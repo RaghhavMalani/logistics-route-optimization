@@ -34,7 +34,7 @@ export function useHandoffs(poll = false) {
     // Leave a response budget inside the ten-second visibility target.
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") void refetch();
-    }, 9_000);
+    }, 8_000);
     return () => window.clearInterval(timer);
   }, [enabled, refetch]);
   return query;

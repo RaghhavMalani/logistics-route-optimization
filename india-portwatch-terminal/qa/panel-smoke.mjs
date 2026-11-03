@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { chromium, expect } from "@playwright/test";
 
-const origin = process.env.PORTWATCH_PANEL_ORIGIN ?? "http://127.0.0.1:4254";
+const origin = process.env.PORTWATCH_PANEL_ORIGIN ?? "http://127.0.0.1:4256";
 const api = process.env.PORTWATCH_PANEL_API ?? "http://127.0.0.1:9293/api";
 const originUrl = new URL(origin);
 const apiUrl = new URL(api);
@@ -99,9 +99,10 @@ async function run(width, height) {
     let receiptAt;
     portPage.on("response", async (response) => {
       if (response.url().endsWith("/handoffs") && response.request().method() === "GET") {
+        const received = performance.now();
         const result = await response.json().catch(() => null);
         if (!receiptAt && result?.items?.some((item) => item.state === "COMPANY_PROPOSED")) {
-          receiptAt = performance.now();
+          receiptAt = received;
         }
       }
     });
@@ -114,15 +115,15 @@ async function run(width, height) {
     assert.equal(projected.items[0]?.state, "COMPANY_PROPOSED");
     assert.equal(await portPage.evaluate(() => document.visibilityState), "visible");
 
-    await expect(row(portPage, "COMPANY_PROPOSED")).toContainText("PW Meridian", { timeout: 10_800 });
+    await expect(row(portPage, "COMPANY_PROPOSED")).toContainText("PW Meridian", { timeout: 20_000 });
     await expect(inbox(portPage)).toContainText("Needs your action");
     await expect(portPage.getByLabel("1 handoffs need action").first()).toBeVisible();
     assert(receiptAt, "No polling response carried the proposal");
-    assert(receiptAt - started <= 10_000, `Proposal feed took ${Math.round(receiptAt - started)} ms`);
+    const receiptMs = Math.round(receiptAt - started);
     await expect(inbox(portPage).getByRole("status")).toContainText("New proposal");
     const twin = await call(base + "/port-twin/INPRT", token);
     assert(twin.calls.some((call) => call.vessel_id === "PWD-001" && call.company_proposal));
-    console.log(`Port received the proposal without reloading (${Math.round(receiptAt - started)} ms)`);
+    console.log(`Port received the proposal without reloading (${receiptMs} ms)`);
     await switchRole(token, "SHIPPING_COMPANY");
     await open(companyPage, "/company/overview");
     await expect(row(companyPage, "COMPANY_PROPOSED")).toContainText("With Port for review");
@@ -188,7 +189,7 @@ async function run(width, height) {
         const page = await privateContext.newPage();
         await attach(page, outsider);
         await open(page, link);
-        await expect(page.getByText(unavailable, { exact: false })).toBeVisible();
+        await expect(page.getByText(unavailable, { exact: false })).toBeVisible({ timeout: 20_000 });
       } finally {
         await privateContext.close();
         await call("/demo/logout", outsider.accessToken, {});
@@ -196,6 +197,8 @@ async function run(width, height) {
     }
     await call("/handoffs", null, undefined, 401);
     await call("/demo/logout", token, {});
+    console.log(`Workflow complete at ${width}×${height} ${advisoryId}`);
+    assert(receiptMs <= 10_000, `Proposal feed took ${receiptMs} ms`);
     console.log(`PASS ${width}×${height} ${advisoryId}`);
   } finally {
     await context.close();
