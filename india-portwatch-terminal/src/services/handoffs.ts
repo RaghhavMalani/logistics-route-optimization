@@ -31,9 +31,10 @@ export function useHandoffs(poll = false) {
   const enabled = Boolean(session) && poll;
   useEffect(() => {
     if (!enabled) return;
+    // Leave a response budget inside the ten-second visibility target.
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") void refetch();
-    }, 10_000);
+    }, 9_000);
     return () => window.clearInterval(timer);
   }, [enabled, refetch]);
   return query;

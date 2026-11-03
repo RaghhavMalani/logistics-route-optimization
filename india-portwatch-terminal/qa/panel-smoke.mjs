@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { chromium, expect } from "@playwright/test";
 
-const origin = process.env.PORTWATCH_PANEL_ORIGIN ?? "http://127.0.0.1:4252";
+const origin = process.env.PORTWATCH_PANEL_ORIGIN ?? "http://127.0.0.1:4254";
 const api = process.env.PORTWATCH_PANEL_API ?? "http://127.0.0.1:9293/api";
 const originUrl = new URL(origin);
 const apiUrl = new URL(api);
@@ -118,6 +118,7 @@ async function run(width, height) {
     await expect(inbox(portPage)).toContainText("Needs your action");
     await expect(portPage.getByLabel("1 handoffs need action").first()).toBeVisible();
     assert(receiptAt, "No polling response carried the proposal");
+    assert(receiptAt - started <= 10_000, `Proposal feed took ${Math.round(receiptAt - started)} ms`);
     await expect(inbox(portPage).getByRole("status")).toContainText("New proposal");
     const twin = await call(base + "/port-twin/INPRT", token);
     assert(twin.calls.some((call) => call.vessel_id === "PWD-001" && call.company_proposal));
