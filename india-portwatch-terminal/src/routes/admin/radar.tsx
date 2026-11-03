@@ -101,6 +101,7 @@ function NationalRadar() {
   if (workspace.portsQuery.isLoading || workspace.portsQuery.isError) {
     return (
       <ScreenFallback
+        aside={<HandoffInbox />}
         title="National Command"
         context={<span>Live maritime picture for Indian waters</span>}
         isLoading={workspace.portsQuery.isLoading}

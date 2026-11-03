@@ -247,6 +247,7 @@ function FleetCommand() {
   if (fleet.isLoading || fleet.isError) {
     return (
       <ScreenFallback
+        aside={<HandoffInbox />}
         title="Fleet Command"
         context={<span>Which ships require intervention</span>}
         isLoading={fleet.isLoading}

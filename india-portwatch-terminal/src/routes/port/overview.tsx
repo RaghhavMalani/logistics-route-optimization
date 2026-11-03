@@ -117,6 +117,7 @@ function PortCockpitScreen() {
   if (query.isLoading || query.isError || !port) {
     return (
       <ScreenFallback
+        aside={<HandoffInbox />}
         title="Port Control"
         context={<span>Approach traffic, arrivals and berth pressure</span>}
         isLoading={query.isLoading}

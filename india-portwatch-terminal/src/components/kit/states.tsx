@@ -216,6 +216,7 @@ export function ScreenFallback({
   retry,
   label,
   hint,
+  aside,
 }: {
   title: string;
   context?: ReactNode;
@@ -224,16 +225,23 @@ export function ScreenFallback({
   retry?: () => void;
   label?: string;
   hint?: string;
+  aside?: ReactNode;
 }) {
+  const status = error ? (
+    <FailureState error={error} retry={retry} hint={hint} />
+  ) : (
+    <LoadingPanel label={label ?? "Loading"} rows={8} />
+  );
   return (
     <Page>
       <PageHeader title={title} context={context} />
       <PageBody>
-        {error ? (
-          <FailureState error={error} retry={retry} hint={hint} />
-        ) : (
-          <LoadingPanel label={label ?? "Loading"} rows={8} />
-        )}
+        {aside ? (
+          <div className="flex flex-col gap-2 lg:flex-row">
+            <div className="min-w-0 flex-1">{status}</div>
+            <aside className="order-first w-full shrink-0 lg:order-last lg:w-[320px]">{aside}</aside>
+          </div>
+        ) : status}
       </PageBody>
     </Page>
   );

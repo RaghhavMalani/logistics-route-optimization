@@ -113,6 +113,7 @@ function VesselBridge() {
   if (fleet.isLoading || fleet.isError) {
     return (
       <ScreenFallback
+        aside={<HandoffInbox />}
         title="Bridge"
         context={
           <span>Own vessel, surrounding traffic and passage weather</span>

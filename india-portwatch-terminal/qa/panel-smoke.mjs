@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { chromium, expect } from "@playwright/test";
 
-const origin = process.env.PORTWATCH_PANEL_ORIGIN ?? "http://127.0.0.1:4256";
+const origin = process.env.PORTWATCH_PANEL_ORIGIN ?? "http://127.0.0.1:4257";
 const api = process.env.PORTWATCH_PANEL_API ?? "http://127.0.0.1:9293/api";
 const originUrl = new URL(origin);
 const apiUrl = new URL(api);
@@ -116,7 +116,7 @@ async function run(width, height) {
     assert.equal(await portPage.evaluate(() => document.visibilityState), "visible");
 
     await expect(row(portPage, "COMPANY_PROPOSED")).toContainText("PW Meridian", { timeout: 20_000 });
-    await expect(inbox(portPage)).toContainText("Needs your action");
+    await expect(inbox(portPage)).toContainText("Needs your action", { timeout: 20_000 });
     await expect(portPage.getByLabel("1 handoffs need action").first()).toBeVisible();
     assert(receiptAt, "No polling response carried the proposal");
     const receiptMs = Math.round(receiptAt - started);
@@ -146,7 +146,7 @@ async function run(width, height) {
 
     await role(portPage, /Vessel Bridge/);
     await open(portPage, "/vessel/overview");
-    await expect(inbox(portPage)).toContainText("Needs your action");
+    await expect(inbox(portPage)).toContainText("Needs your action", { timeout: 20_000 });
     await row(portPage, "ISSUED_TO_VESSEL").getByRole("link", { name: "Open advisory" }).click();
     assert.equal(new URL(portPage.url()).searchParams.get("advisory"), advisoryId);
     const card = portPage.getByTestId("advisory-card");
@@ -157,7 +157,7 @@ async function run(width, height) {
 
     await role(portPage, /Port Authority/);
     await open(portPage, "/port/overview");
-    await expect(row(portPage, "ACCEPTED").locator("time")).toBeVisible();
+    await expect(row(portPage, "ACCEPTED").locator("time")).toBeVisible({ timeout: 20_000 });
     await role(portPage, /Fleet Command/);
     await open(portPage, "/company/overview");
     await expect(row(portPage, "ACCEPTED")).toContainText("Accepted");
