@@ -107,6 +107,7 @@ async function run(width, height) {
       }
     });
     await expect(inbox(portPage)).toContainText("Company proposals for arrivals", { timeout: 20_000 });
+    await expect(portPage.getByRole("tab", { name: "State", exact: true })).toBeVisible({ timeout: 20_000 });
     await switchRole(token, "SHIPPING_COMPANY");
     await call(decision + "/transition", token, { target: "APPROVED", optionId: choice.optionId });
     const started = performance.now();
@@ -206,8 +207,17 @@ async function run(width, height) {
   }
 }
 
+const failures = [];
 try {
-  for (const [width, height] of [[1920, 1080], [1280, 720]]) await run(width, height);
+  for (const [width, height] of [[1920, 1080], [1280, 720]]) {
+    try {
+      await run(width, height);
+    } catch (error) {
+      failures.push(error);
+      console.error(`FAIL ${width}×${height}`, error.message);
+    }
+  }
 } finally {
   await browser.close();
 }
+if (failures.length) throw new AggregateError(failures, "Panel acceptance failed");
