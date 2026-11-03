@@ -1,3 +1,4 @@
+import { useHandoffs } from "@/services/handoffs";
 import { BrandMark } from "@/components/miniature/BrandMark";
 /**
  * The application shell: one thin top strip, one icon rail, one status line.
@@ -316,6 +317,11 @@ function SideNav({
   const { role } = useWorkspace();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const items = NAVIGATION[role];
+  const { session } = useAuth();
+  const handoffs = useHandoffs(true);
+  const count = role === session?.user.role
+    ? handoffs.data?.items.filter((item) => item.nextActor === role).length ?? 0
+    : 0;
   const active = activeNavItem(items, pathname);
 
   return (
@@ -330,6 +336,7 @@ function SideNav({
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = active?.to === item.to;
+          const badge = count > 0 && ["overview", "radar", "advisories"].includes(item.to.split("/").at(-1) ?? "");
           return (
             <Link
               key={item.to}
@@ -348,6 +355,7 @@ function SideNav({
               {collapsed ? null : (
                 <span className="truncate">{item.label}</span>
               )}
+              {badge ? <span aria-label={`${count} handoffs need action`} className="ml-auto rounded bg-[var(--panel-3)] px-1">{count}</span> : null}
             </Link>
           );
         })}

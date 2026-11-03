@@ -1,3 +1,4 @@
+import { HandoffInbox } from "@/components/advisory/HandoffInbox";
 /**
  * The port controller's cockpit.
  *
@@ -205,6 +206,7 @@ function PortCockpitScreen() {
               className="pointer-events-none absolute right-2.5 top-2.5 z-20 flex w-[320px] flex-col gap-2"
               style={{ bottom: bottomStack + 8 }}
             >
+              <HandoffInbox />
               {selectedFix ? (
                 <VesselInspector
                   fix={selectedFix}

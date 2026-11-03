@@ -1,3 +1,4 @@
+import { refreshHandoffs } from "@/services/handoffs";
 /**
  * HTTP calls for the decision engine, the financial twin and the missions.
  *
@@ -268,6 +269,7 @@ export function useCreateDecision(headers: Record<string, string>) {
       createDecision(payload, headers),
     onSuccess: (problem) => {
       client.setQueryData(["decision", problem.decisionId], problem);
+    refreshHandoffs(client);
       void client.invalidateQueries({ queryKey: ["decisions"] });
     },
   });
@@ -277,6 +279,7 @@ export function useDecisionWorkflow(headers: Record<string, string>) {
   const client = useQueryClient();
   const settle = (problem: DecisionProblem) => {
     client.setQueryData(["decision", problem.decisionId], problem);
+    refreshHandoffs(client);
     void client.invalidateQueries({ queryKey: ["decisions"] });
   };
   const transition = useMutation({
@@ -302,7 +305,7 @@ export function useDecisionWorkflow(headers: Record<string, string>) {
       void client.invalidateQueries({
         queryKey: ["decision", result.decision.decisionId],
       });
-      void client.invalidateQueries({ queryKey: ["advisories"] });
+      refreshHandoffs(client);
     },
   });
   const outcome = useMutation({
@@ -323,6 +326,7 @@ export function useDecisionWorkflow(headers: Record<string, string>) {
       ),
     onSuccess: (problem) => {
       client.setQueryData(["decision", problem.decisionId], problem);
+    refreshHandoffs(client);
       void client.invalidateQueries({ queryKey: ["decisions", "learning"] });
     },
   });

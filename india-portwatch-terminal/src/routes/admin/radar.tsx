@@ -1,3 +1,4 @@
+import { HandoffInbox } from "@/components/advisory/HandoffInbox";
 /**
  * National command.
  *
@@ -189,6 +190,7 @@ function NationalRadar() {
 
             {/* ------------------------------------------------------- right -- */}
             <div className="pointer-events-none absolute bottom-2.5 right-2.5 top-2.5 z-20 flex w-[338px] flex-col gap-2">
+              <HandoffInbox />
               {selectedFix ? (
                 <VesselInspector
                   fix={selectedFix}

@@ -1,3 +1,4 @@
+import { refreshHandoffs } from "@/services/handoffs";
 /**
  * The advisory workflow, as an operator sees it.
  *
@@ -252,7 +253,7 @@ export function AdvisoryActions({
       setPending(null);
       setReason("");
       setError(null);
-      void queryClient.invalidateQueries({ queryKey: ["advisories"] });
+      refreshHandoffs(queryClient);
       onDone?.(next);
     },
     onError: (err: unknown) => {
@@ -541,7 +542,7 @@ export function ModifyRecommendation({
       modifyAdvisory(headers, advisory.advisoryId, values, reason),
     onSuccess: () => {
       setError(null);
-      void queryClient.invalidateQueries({ queryKey: ["advisories"] });
+      refreshHandoffs(queryClient);
       onDone?.();
     },
     onError: (err: unknown) =>

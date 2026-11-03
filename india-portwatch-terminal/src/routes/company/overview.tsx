@@ -1,3 +1,4 @@
+import { HandoffInbox } from "@/components/advisory/HandoffInbox";
 /**
  * Fleet Command.
  *
@@ -308,6 +309,7 @@ function FleetCommand() {
 
             {/* --------------------------------------------------- right -- */}
             <div className="pw-company-rail pointer-events-none absolute bottom-2.5 right-2.5 top-2.5 z-20 flex w-[358px] flex-col gap-2">
+              <HandoffInbox />
               <CompanyIntelligenceQueue />
               <ObservedSelection
                 workspace={workspace}

@@ -385,6 +385,7 @@ export interface TwinVehicle {
 }
 
 export interface TwinCall {
+  company_proposal?: boolean;
   call_id: string;
   vessel_id: string;
   name: string;

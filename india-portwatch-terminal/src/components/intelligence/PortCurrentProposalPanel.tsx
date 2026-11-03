@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { refreshHandoffs } from "@/services/handoffs";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/auth/AuthProvider";
 import { Panel, Button } from "@/components/kit/layout";
@@ -31,12 +32,12 @@ interface DemoOutcome {
   totalScheduleShiftHours?: number;
 }
 
-export function PortCurrentProposalPanel() {
+export function PortCurrentProposalPanel({ initialJourneyId = null }: { initialJourneyId?: string | null }) {
   const { session, identityHeaders } = useAuth();
   const client = useQueryClient();
   const [selected, setSelected] = useState<string | null>(null);
   const [compare, setCompare] = useState(true);
-  const [journeyId, setJourneyId] = useState<string | null>(null);
+  const [journeyId, setJourneyId] = useState<string | null>(initialJourneyId);
   const proposals = useQuery({
     queryKey: ["current-proposals"],
     queryFn: ({ signal }) =>
@@ -49,8 +50,8 @@ export function PortCurrentProposalPanel() {
     refetchInterval: 10000,
   });
   const proposal =
-    proposals.data?.proposals.find((p) => p.decisionId === journeyId) ??
-    proposals.data?.proposals[0];
+    journeyId ? proposals.data?.proposals.find((p) => p.decisionId === journeyId)
+      : proposals.data?.proposals[0];
   const decision = useDecision(proposal?.reviewDecisionId ?? null);
   const review = useMutation({
     mutationFn: () =>
@@ -61,7 +62,7 @@ export function PortCurrentProposalPanel() {
       ),
     onSuccess: (problem) => {
       client.setQueryData(["decision", problem.decisionId], problem);
-      void client.invalidateQueries({ queryKey: ["current-proposals"] });
+      refreshHandoffs(client);
       setSelected(proposal?.optionId ?? null);
     },
   });
@@ -74,13 +75,17 @@ export function PortCurrentProposalPanel() {
       ),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: ["decision"] });
-      void client.invalidateQueries({ queryKey: ["advisories"] });
+      refreshHandoffs(client);
     },
   });
   const result =
     outcome.data?.outcome ??
     (decision.data?.evidence.demoOutcome as DemoOutcome | undefined);
-  if (session?.mode !== "demo" || !proposal) return null;
+  if (session?.mode !== "demo" || !proposal) {
+    return initialJourneyId && (session?.mode !== "demo" || proposals.isSuccess)
+      ? <p role="status">Proposal not available in this workspace.</p>
+      : null;
+  }
   return (
     <Panel
       title={

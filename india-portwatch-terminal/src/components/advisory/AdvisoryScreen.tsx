@@ -10,6 +10,8 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { refreshHandoffs } from "@/services/handoffs";
 
 import { useAuth, useWorkspace } from "@/auth/AuthProvider";
 import {
@@ -92,8 +94,11 @@ export function AdvisoryScreen({
   const scope = side === "issuer" ? { portCode } : {};
   const query = useAdvisories(identityHeaders, scope);
   const policy = useAdvisoryPolicy();
+  const search = useRouterState({ select: (state) => state.location.searchStr });
+  const params = new URLSearchParams(search);
+  const advisoryId = params.get("advisory");
   const [filter, setFilter] = useState("open");
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(advisoryId);
   const queryClient = useQueryClient();
 
   /**
@@ -106,7 +111,7 @@ export function AdvisoryScreen({
   const generate = useMutation({
     mutationFn: () => generateAdvisories(identityHeaders, portCode),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["advisories"] });
+      refreshHandoffs(queryClient);
       setFilter("open");
     },
   });
@@ -142,7 +147,9 @@ export function AdvisoryScreen({
   }
 
   const all = query.data?.advisories ?? [];
-  const rows = all.filter((a) => active.states.includes(a.state));
+  const rows = advisoryId
+    ? all.filter((a) => a.advisoryId === advisoryId)
+    : all.filter((a) => active.states.includes(a.state));
   const counts = query.data?.counts ?? {};
 
   return (
@@ -217,7 +224,8 @@ export function AdvisoryScreen({
       ) : null}
 
       <PageBody>
-        {side === "issuer" ? <PortCurrentProposalPanel /> : null}
+        {advisoryId && rows.length === 0 ? <p role="status">Advisory not available in this workspace.</p> : null}
+        {side === "issuer" ? <PortCurrentProposalPanel initialJourneyId={params.get("proposal")} /> : null}
         <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_320px]">
           <Panel
             title={active.label}

@@ -365,6 +365,11 @@ export function PortTwinScreen({ portCode }: { portCode: string }) {
 
           <Panel title="Arrival queue" note={`${waiting.length} waiting`}>
             <Section title={`${approaching.length} approaching`}>
+              {approaching.filter((call) => call.company_proposal).map((call) => (
+                <p key={call.call_id} className="mb-1 text-xs text-[var(--text-2)]">
+                  {call.name} · Company proposal
+                </p>
+              ))}
               {waiting.length === 0 ? (
                 <p className="text-[10.5px] text-[var(--text-3)]">
                   No vessel is at anchor in this state.

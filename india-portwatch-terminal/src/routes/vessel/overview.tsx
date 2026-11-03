@@ -1,3 +1,4 @@
+import { HandoffInbox } from "@/components/advisory/HandoffInbox";
 /**
  * The vessel operator's bridge view.
  *
@@ -194,6 +195,7 @@ function VesselBridge() {
             </div>
 
             <div className="pointer-events-none absolute bottom-2.5 right-2.5 top-2.5 z-20 flex w-[322px] flex-col gap-2">
+              <HandoffInbox />
               {owned.length > 1 ? (
                 <FloatPanel
                   title="Own fleet"
