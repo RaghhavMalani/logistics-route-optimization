@@ -23,3 +23,9 @@ vercel rollback dpl_A1h2oea2ujsFCgL5BCx3hYvjYyYQ --scope flash2404s-projects
 In the dashboard, open india-portwatch, then Deployments, select the deployment above and choose **Instant Rollback**. Confirm that inspecting the production domain reports the original deployment ID and that its login and API health respond. Leave the Git merge commit in place. A later Git reversal is a new commit using git revert -m 1 with the merge SHA. Railway production is outside the release and rollback scope.
 
 [Vercel rollback CLI](https://vercel.com/docs/cli/rollback) · [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback).
+
+## Release readback
+
+Production verified at 2026-11-04T10:31:35.7067103+05:30 on dpl_7M6Jy4gZetTzM28ppd4AmbcS2s3a, frontend 451492fafd6993c6c1573697465e9d202094a07b, isolated API 33f27ecf3be54c2054b7e035fea5b054266980a3.
+
+The GitHub preview remains available for the panel. [Preview login](https://india-portwatch-c81gnkakq-flash2404s-projects.vercel.app/login) · [Preview smoke](preview-smoke.log) · [PR](https://github.com/RaghhavMalani/logistics-route-optimization/pull/9).
