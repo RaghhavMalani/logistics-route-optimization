@@ -1208,3 +1208,11 @@ python /app/state/.release-backups/20261105-before-integrated/restore-state.py &
 | `public_weather_forecasts.sqlite3-shm` | 32768 | `fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb` |
 | `public_weather_forecasts.sqlite3-wal` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `restore-state.py` | 2070 | `b2917933faa497d5a06057099ace870ad1524327bf7fbbf79312d5971a83dd02` |
+
+## Release outcome
+
+The normal PR #10 merge was `d623b901890ddf5c9c75c0ecaadcd58bad1ca14f`. Production health, Tour, both panel-smoke viewports and foreground ×60 split twin passed. Merge-commit GitHub browser CI then failed two active Research cases. Both recorded deployments were rolled back immediately.
+
+Vercel is restored to `dpl_7M6Jy4gZetTzM28ppd4AmbcS2s3a`. Railway restored the recorded old image as `923268ac-7170-44f3-9f03-9dfa79411418`. Its verified image digest is `sha256:bdc94a60379ef2ead4bfbd678eff865c6dc20d1da12bbfb61a84d71fb4148155`, identical to the original rollback record. Both restored health endpoints return `ok`.
+
+Vercel automatic production alias assignment is disabled by rollback. Release-only Railway settings have their prior effective defaults and no extra deployment was triggered. The backup remains on the production volume. See `RELEASE_RESULT.md` and the CI run https://github.com/RaghhavMalani/logistics-route-optimization/actions/runs/42004439655.
