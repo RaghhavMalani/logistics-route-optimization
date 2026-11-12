@@ -339,3 +339,4 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `vessel-r3-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R3` | `costUsdMean` | `thousands:2` | `7.57` |
 | `vessel-r4-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R4` | `hoursMean` | `number:2` | `22.17` |
 | `vessel-r4-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R4` | `costUsdMean` | `thousands:2` | `5.54` |
+| `e6-fuel-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedFraction` | `percent:1` | `79.4` |
