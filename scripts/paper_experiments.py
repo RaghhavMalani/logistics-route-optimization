@@ -92,6 +92,25 @@ def interval_text(row, estimate, lower, upper, digits=2):
     return f"{point:,.{digits}f} [{lo:,.{digits}f}, {hi:,.{digits}f}]"
 
 
+def tail_results(rows):
+    lines = ["", "### Realised cost tails", "",
+             "Cells show estimates and 95% case-bootstrap intervals. Cost CVaR95 uses total realised cost. The other "
+             "columns use regret relative to each case's realised cost oracle. The plain R2 row uses its scored choices.",
+             "", "| Corpus | Rule | Pairs | p90 cost regret (USD) | Worst cost regret (USD) | Cost CVaR95 (USD) | P(regret > $10k) |",
+             "|---|---|---:|---:|---:|---:|---:|"]
+    groups = {}
+    for row in rows:
+        groups.setdefault((row["domain"], row["policy"], row["pairedCases"]), {})[row["metric"]] = row
+    for (domain, policy, pairs), group in groups.items():
+        usd = [interval_text(group[metric], "estimate", "lower95", "upper95", digits=0) for metric in
+               ("costRegretP90Usd", "costRegretWorstUsd", "realisedCostCvar95Usd")]
+        probability = group["probabilityCostRegretOver10000"]
+        p = "{:.1%} [{:.1%}, {:.1%}]".format(*(probability[key] for key in ("estimate", "lower95", "upper95")))
+        lines.append(f"| {domain} | {LABELS.get(policy, policy)} | {pairs} | " + " | ".join([*usd, p]) + " |")
+    lines += ["", "[Cost tail table with exact estimates and paired differences versus the incumbent](../../paper/tables/e1-cost-tails.csv)"]
+    return lines
+
+
 def followup_results(hindsight, gains):
     lines = ["", "## Ex-ante audit of the ten vessel hindsight cases", "",
              "Probabilities use the same frozen Monte Carlo futures that were available at the decision. "
@@ -145,7 +164,7 @@ def update_threats(path, gains):
 
 
 def results(output, rows, deltas, stable, checks, contrast, case_rows, break_even, bench,
-            *, hindsight, gains, contrasts, frontier, r2_support):
+            *, hindsight, gains, contrasts, frontier, r2_support, cost_tails):
     lines = [
         "# Cargo risk study results", "",
         "The vessel corpus uses a synthetic USD 250/h proxy. The cargo corpus prices fictional terms. "
@@ -196,6 +215,7 @@ def results(output, rows, deltas, stable, checks, contrast, case_rows, break_eve
         stem = f"e1-pareto-{domain}" if support == "native" else f"e1-pareto-{domain}-{support}"
         lines.append(f"- {label} · {row['commonCases']} cases scored by every plotted rule. "
                      f"[Pareto plot](../../paper/figures/{stem}.pdf) · {linked('e1-pareto', i, 'shared denominator')}")
+    lines += tail_results(cost_tails)
     lines += ["", "### Preregistered R5 decision", "",
               f"**{'Promote' if all(row['passes'] for row in checks) else 'Do not promote'}** under the committed gate.", ""]
     for i, row in enumerate(checks, 2):
@@ -297,6 +317,8 @@ def main():
         table(tables, name, rows)
     r2_support = scoring.r2_support_summary(*ablation[:2])
     table(tables, "e1-r2-support", r2_support)
+    cost_tails = scoring.cost_tail_comparisons(with_fallbacks, seed, resamples)
+    table(tables, "e1-cost-tails", cost_tails)
     fallback_policies = tuple(policy for policy in POLICIES if policy != "R2") + scoring.R2_VARIANTS[1:]
     frontier = pareto_rows(scored, seed, resamples) + pareto_rows(
         with_fallbacks, seed, resamples, domains=("cargo",), policies=fallback_policies, support="fallbacks",
@@ -339,7 +361,8 @@ def main():
     runtimes["e5_and_runtime"] = perf_counter() - now
     if not smoke and output.resolve() == ROOT / "paper":
         results(ROOT / "docs/paper/RESULTS.md", summary, intervals, stable, checks, contrast, case_rows, break_even, bench,
-                hindsight=hindsight, gains=e6_gain, contrasts=ablation[-1], frontier=frontier, r2_support=r2_support)
+                hindsight=hindsight, gains=e6_gain, contrasts=ablation[-1], frontier=frontier, r2_support=r2_support,
+                cost_tails=cost_tails)
         update_threats(ROOT / "docs/paper/THREATS.md", e6_gain)
     manifest = {
         "gitSha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -351,7 +374,7 @@ def main():
         "seedDerivation": {
             "corpus": "vessel case seed; cargo case seed plus 100000; cargo mix [master,case,620]; hidden truth [master,case,1009]",
             "caseSobol": "[master,case,413]; Sobol replicate streams from [derived seed,stream]",
-            "bootstrap": "E1 [master,901,domainIndex]; E4 [master,904]; E6 [master,906,domainIndex]; ex-ante [master,907,domainIndex]; Pareto [master,908,domainIndex]",
+            "bootstrap": "E1 and R2 fallbacks [master,901,domainIndex]; E4 [master,904]; E6 [master,906,domainIndex]; ex-ante [master,907,domainIndex]; Pareto [master,908,domainIndex]; cost tails [master,909,domainIndex]",
             "e6Truth": "[master,caseSeed,1007] conditional closure; original [master,caseSeed,1009] cargo draws",
             "figures": "E5 cargo [master,510..513], E2 [master,520], E3 [master,521..522], E5 [master,530..533], runtime [master,540..542]",
         },

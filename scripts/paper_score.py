@@ -174,6 +174,49 @@ def ablation(rows, seed, resamples, offered):
     return summary, intervals, ranks, contrasts
 
 
+def cost_tail_metrics(cost, regret):
+    # Use the same upper expected shortfall as the model, across cases here.
+    boundary = (95 * cost.shape[-1] - 1) // 100
+    var = np.partition(cost, boundary, axis=-1)[..., boundary]
+    shortfall = var + np.maximum(cost - var[..., None], 0).mean(axis=-1) / .05
+    return {
+        "costRegretP90Usd": np.quantile(regret, .9, axis=-1),
+        "costRegretWorstUsd": regret.max(axis=-1),
+        "realisedCostCvar95Usd": shortfall,
+        "probabilityCostRegretOver10000": (regret > 10_000).mean(axis=-1),
+    }
+
+
+def cost_tail_comparisons(rows, seed, resamples):
+    records = []
+    for domain_index, domain in enumerate(DOMAINS):
+        policies = (*POLICIES, *R2_VARIANTS[1:]) if domain == "cargo" else POLICIES
+        by_policy = {policy: [row for row in rows if row["domain"] == domain and row["policy"] == policy]
+                     for policy in policies}
+        for policy in policies:
+            left, right = paired(by_policy[policy], by_policy[INCUMBENT])
+            if not left:
+                continue
+            a, b = (np.asarray([(r["cost"], r["costRegret"]) for r in subset], dtype=float).T
+                    for subset in (left, right))
+            design = np.random.default_rng(np.random.SeedSequence([seed, 909, domain_index])).integers(
+                0, len(left), (resamples, len(left))
+            )
+            estimate, incumbent = cost_tail_metrics(*a), cost_tail_metrics(*b)
+            draws, reference_draws = cost_tail_metrics(*a[:, design]), cost_tail_metrics(*b[:, design])
+            for metric, value in estimate.items():
+                lower, upper = ci(draws[metric])
+                delta_lower, delta_upper = ci(draws[metric] - reference_draws[metric])
+                records.append({
+                    "domain": domain, "policy": policy, "metric": metric, "pairedCases": len(left),
+                    "estimate": float(value), "lower95": lower, "upper95": upper,
+                    "incumbentEstimate": float(incumbent[metric]),
+                    "differenceVsIncumbent": float(value - incumbent[metric]),
+                    "differenceLower95": delta_lower, "differenceUpper95": delta_upper,
+                })
+    return records
+
+
 def promotion(splits, gate, offered):
     checks = []
     for split, rows in splits.items():

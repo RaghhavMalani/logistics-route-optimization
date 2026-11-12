@@ -17,6 +17,15 @@
 - The ten hindsight cases are selected on realised outcomes. Their ex-ante
   scores show what the frozen model supported for that subgroup. They do not
   estimate calibration or discrimination across a real population.
+- Conditional R2 results select cases where its chance constraint yields an
+  option. The two fallback comparisons cover the full scoreable cargo support
+  and measure two fixed operational assumptions for abstention.
+- Realised CVaR95 relies on a small upper tail. The empirical maximum's
+  bootstrap interval is bounded by the largest observed value. A zero-width
+  interval for an unobserved exceedance reflects the resampling support.
+  Neither interval establishes a bound on losses in unseen cases. Realised
+  total cost also varies with the underlying case and declared terms, including
+  costs shared by every option. Cost regret subtracts each case's oracle cost.
 
 ## Observed sensitivity under E6
 

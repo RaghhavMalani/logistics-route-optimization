@@ -119,6 +119,18 @@ share a case resample across rules. In the vessel corpus the USD proxy is a
 constant multiple of time, so the frontier degenerates to the minimum delay
 point. [Ablation and Pareto tables](RESULTS.md#cargo-rule-ablation)
 
+The realised tail table uses the intersection of each rule's scoreable cases
+with the incumbent. It reports the linearly interpolated p90 and observed
+maximum of cost regret, the empirical upper 5% expected shortfall of total
+realised cost, and the fraction whose cost regret strictly exceeds USD
+10,000. Expected shortfall uses fractional mass at the empirical VaR
+boundary. R3 optimises modelled cost CVaR within each case. R4 optimises the
+worst modelled cost regret within each case. The realised metrics summarise
+one scored outcome per case across the corpus. Estimate intervals and
+differences versus the incumbent use 10,000 percentile bootstrap resamples
+of matched case IDs, with the same draw used for both policies. The vessel
+costs retain the USD 250/h proxy. [Realised cost tails](RESULTS.md#realised-cost-tails)
+
 For the ten vessel hindsight cases, report $P(\min_{j\ne j_0} A_j < A_{j_0})$
 and $\max_{j\ne j_0}P(A_j<A_{j_0})$. The first probability permits a
 future-specific option and can exceed the probability for any fixed choice.
