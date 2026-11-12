@@ -157,9 +157,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `suez-n-max` | `paper/tables/manuscript-derived.csv` | `metric=suezFuturesMax` | `value` | `number:0` | `1,048,576` |
 | `e7-fixture-count` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseCount` | `value` | `number:0` | `4` |
 | `e7-fixture-switches` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseSwitches` | `value` | `number:0` | `0` |
-| `e7-e5-delta` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseDelta` | `value` | `number:0` | `0` |
-| `e7-e5-lo` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseDeltaLo` | `value` | `number:0` | `0` |
-| `e7-e5-hi` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseDeltaHi` | `value` | `number:0` | `0` |
 | `suez-flip-low` | `paper/tables/e3-break-even.csv` | `case=suez-time-critical;fromOptionId=keep;toOptionId=cape` | `lowerHours` | `number:1` | `229.5` |
 | `suez-flip-high` | `paper/tables/e3-break-even.csv` | `case=suez-time-critical;fromOptionId=keep;toOptionId=cape` | `upperHours` | `number:1` | `243.0` |
 | `e6-nom-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `gainUsd` | `thousands:2` | `9.12` |
@@ -191,25 +188,12 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `e6-comp-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedLower95` | `percent:1` | `81.2` |
 | `e6-comp-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedUpper95` | `percent:1` | `94.0` |
 | `e6-retain-max` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedFraction` | `percent:1` | `104.1` |
-| `e7-cov50-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `coverageBefore` | `percent:2` | `37.79` |
-| `e7-w50-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `meanWidthBefore` | `number:2` | `7.58` |
-| `e7-cov50-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `coverageAfter` | `percent:2` | `38.87` |
-| `e7-w50-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `meanWidthAfter` | `number:2` | `7.96` |
 | `e7-cov80-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `coverageBefore` | `percent:2` | `72.14` |
-| `e7-w80-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `meanWidthBefore` | `number:2` | `18.03` |
 | `e7-cov80-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `coverageAfter` | `percent:2` | `75.12` |
-| `e7-w80-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `meanWidthAfter` | `number:2` | `19.32` |
-| `e7-cov90-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `coverageBefore` | `percent:2` | `84.60` |
-| `e7-w90-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `meanWidthBefore` | `number:2` | `23.88` |
-| `e7-cov90-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `coverageAfter` | `percent:2` | `89.37` |
-| `e7-w90-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `meanWidthAfter` | `number:2` | `26.82` |
 | `e7-mae` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `medianMae` | `number:4` | `6.3985` |
 | `e5-reference-futures` | `paper/tables/e7-case-studies.csv` | `case=s10-meridian` | `referenceFutures` | `number:0` | `4,096` |
 | `e7-r1-switches` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `switches` | `number:0` | `0` |
 | `e7-cargo-pairs` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `pairs` | `number:0` | `182` |
-| `e7-delta` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `deltaMeanRegretUsd` | `number:0` | `0` |
-| `e7-delta-lo` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `deltaLower95Usd` | `number:0` | `0` |
-| `e7-delta-hi` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `deltaUpper95Usd` | `number:0` | `0` |
 | `tbl-cargo-portwatch-robust-over` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000` | `estimate` | `percent:2` | `20.88` |
 | `tbl-cargo-portwatch-robust-p90` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd` | `estimate` | `number:0` | `44,395` |
 | `tbl-cargo-portwatch-robust-worst` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd` | `estimate` | `number:0` | `89,251` |
@@ -338,3 +322,30 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `shift-cov-50` | `paper/tables/v3-forecast-shift.csv` | `variant=calibration;lead=all;nominalPercent=50` | `coverage` | `percent:2` | `50.10` |
 | `shift-cov-80` | `paper/tables/v3-forecast-shift.csv` | `variant=calibration;lead=all;nominalPercent=80` | `coverage` | `percent:2` | `78.63` |
 | `shift-cov-90` | `paper/tables/v3-forecast-shift.csv` | `variant=calibration;lead=all;nominalPercent=90` | `coverage` | `percent:2` | `87.51` |
+| `cal-base-50-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=50` | `coverage` | `percent:2` | `37.79` |
+| `cal-base-50-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=50` | `meanWidth` | `number:2` | `7.58` |
+| `cal-base-50-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=50` | `meanIntervalScore` | `number:2` | `21.74` |
+| `cal-static-50-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=50` | `coverage` | `percent:2` | `38.87` |
+| `cal-static-50-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=50` | `meanWidth` | `number:2` | `7.96` |
+| `cal-static-50-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=50` | `meanIntervalScore` | `number:2` | `21.64` |
+| `cal-rolling-50-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=50` | `coverage` | `percent:2` | `38.57` |
+| `cal-rolling-50-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=50` | `meanWidth` | `number:2` | `7.84` |
+| `cal-rolling-50-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=50` | `meanIntervalScore` | `number:2` | `21.67` |
+| `cal-base-80-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=80` | `coverage` | `percent:2` | `72.14` |
+| `cal-base-80-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=80` | `meanWidth` | `number:2` | `18.03` |
+| `cal-base-80-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=80` | `meanIntervalScore` | `number:2` | `31.53` |
+| `cal-static-80-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=80` | `coverage` | `percent:2` | `75.12` |
+| `cal-static-80-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=80` | `meanWidth` | `number:2` | `19.32` |
+| `cal-static-80-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=80` | `meanIntervalScore` | `number:2` | `31.05` |
+| `cal-rolling-80-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=80` | `coverage` | `percent:2` | `73.80` |
+| `cal-rolling-80-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=80` | `meanWidth` | `number:2` | `18.76` |
+| `cal-rolling-80-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=80` | `meanIntervalScore` | `number:2` | `31.27` |
+| `cal-base-90-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=90` | `coverage` | `percent:2` | `84.60` |
+| `cal-base-90-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=90` | `meanWidth` | `number:2` | `23.88` |
+| `cal-base-90-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=base;lead=all;nominalPercent=90` | `meanIntervalScore` | `number:2` | `38.12` |
+| `cal-static-90-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=90` | `coverage` | `percent:2` | `89.37` |
+| `cal-static-90-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=90` | `meanWidth` | `number:2` | `26.82` |
+| `cal-static-90-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=static;lead=all;nominalPercent=90` | `meanIntervalScore` | `number:2` | `37.23` |
+| `cal-rolling-90-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=90` | `coverage` | `percent:2` | `86.88` |
+| `cal-rolling-90-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=90` | `meanWidth` | `number:2` | `25.18` |
+| `cal-rolling-90-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=90` | `meanIntervalScore` | `number:2` | `37.92` |

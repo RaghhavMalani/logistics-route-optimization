@@ -510,7 +510,35 @@ bands also narrowed, consistent with a shift in the relation between
 errors and interval widths. Adjacent forecasts share dates and
 overlapping multi-day targets, weakening exchangeability. Monthly rolling
 calibration improved on base coverage but lagged static calibration
-at each level. The supplement gives coverage and width by lead. R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
+at each level. The supplement gives coverage and width by lead. We assess width and misses together with the interval score \cite{gneiting}.
+For nominal miscoverage \(\alpha\), it adds \(2/\alpha\) times the
+distance outside the band to its width. Static calibration had the
+lowest pooled score at all levels (Table~\ref{tab:e7}). Rolling improved
+on the base score at each level.
+
+\begin{table}[!t]
+\caption{E7 pooled interval performance on \claim{test-rows} forecasts.
+Width and score are in index points.}
+\label{tab:e7}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Nominal & Method & Coverage (\%) & Width & Score\\
+\midrule
+\claim{level50}\% & Base & \claim{cal-base-50-cov} & \claim{cal-base-50-width} & \claim{cal-base-50-score}\\
+ & Static & \claim{cal-static-50-cov} & \claim{cal-static-50-width} & \claim{cal-static-50-score}\\
+ & Rolling & \claim{cal-rolling-50-cov} & \claim{cal-rolling-50-width} & \claim{cal-rolling-50-score}\\
+\claim{level80}\% & Base & \claim{cal-base-80-cov} & \claim{cal-base-80-width} & \claim{cal-base-80-score}\\
+ & Static & \claim{cal-static-80-cov} & \claim{cal-static-80-width} & \claim{cal-static-80-score}\\
+ & Rolling & \claim{cal-rolling-80-cov} & \claim{cal-rolling-80-width} & \claim{cal-rolling-80-score}\\
+\claim{level90}\% & Base & \claim{cal-base-90-cov} & \claim{cal-base-90-width} & \claim{cal-base-90-score}\\
+ & Static & \claim{cal-static-90-cov} & \claim{cal-static-90-width} & \claim{cal-static-90-score}\\
+ & Rolling & \claim{cal-rolling-90-cov} & \claim{cal-rolling-90-width} & \claim{cal-rolling-90-score}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
 cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
 fixture choices. The paired mean-regret difference is zero on each
 sample. The other rerun rules also retain their choices, including R2 with
@@ -525,42 +553,6 @@ margin was USD~\claim{margin-median}. The ratio's median, p\claim{level90}
 and maximum were \claim{margin-ratio-med}\%, \claim{margin-ratio-p90}\%
 and \claim{margin-ratio-max}\%. Median original wait and cargo shares
 were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
-
-\begin{table}[!t]
-\caption{E7 forecast and decision comparison. The fixed-fit coverage is
-on \claim{test-rows} rows. Width is in index points. Decision regret uses
-synthetic outcomes.}
-\label{tab:e7}
-\centering\footnotesize
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Nominal & \multicolumn{2}{c}{Coverage (\%)} & \multicolumn{2}{c}{Mean width}\\
- & Base & Recal. & Base & Recal.\\
-\midrule
-\claim{level50}\% & \claim{e7-cov50-before} & \claim{e7-cov50-after} & \claim{e7-w50-before} & \claim{e7-w50-after}\\
-\claim{level80}\% & \claim{e7-cov80-before} & \claim{e7-cov80-after} & \claim{e7-w80-before} & \claim{e7-w80-after}\\
-\claim{level90}\% & \claim{e7-cov90-before} & \claim{e7-cov90-after} & \claim{e7-w90-before} & \claim{e7-w90-after}\\
-\bottomrule
-\end{tabular}
-
-\medskip
-\begin{tabular}{@{}lrr@{}}
-\toprule
-R1 decision support & Switches & $\Delta$ regret (USD)\\
-\midrule
-Cargo pairs & \claim{e7-r1-switches}/\claim{e7-cargo-pairs} & \claim{e7-delta} [\claim{e7-delta-lo}, \claim{e7-delta-hi}]\\
-E5 fixtures & \claim{e7-fixture-switches}/\claim{e7-fixture-count} & \claim{e7-e5-delta} [\claim{e7-e5-lo}, \claim{e7-e5-hi}] each\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{e7-coverage.pdf}
-\caption{E7 coverage before and after conformal expansion by lead.
-Dotted lines mark nominal coverage.}
-\label{fig:e7}
-\end{figure}
 
 We multiply the calibrated half-widths by \(k\) around the fixed median
 and the wait slope by \(m\), bound pressure to its scale and retain the
