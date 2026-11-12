@@ -7,3 +7,13 @@
 - The Ever Given case uses recorded milestones and a hypothetical hull, cargo mix and actions. S10 uses a frozen weather teaching fixture. These cases illustrate mechanisms and cannot establish actual losses, insurance settlements, or causal savings.
 - IMF PortWatch publishes with lag and can revise observations. A retained observation within its usual publication window is still lagged. Forecast intervals and selected forecast horizons cannot replace a contemporaneous berth allocation, an observed wait, or a confirmed onward transfer.
 - A prospective frozen comparison with retained as-of sources, declared shipment terms, independent verified arrivals and cargo losses could falsify the practical ranking and benefit claims. Persistent uncertainty miscalibration, weaker capture or higher paired p90 regret under the registered criteria would reject promotion. No policy or commercial execution changes follow from the illustrative results.
+
+- Synthetic truth circularity favours model agreement when the hidden generator
+  shares cost, closure or handling assumptions with the estimator. A cheaper
+  option under a generated penalty or spoilage curve is only evidence under
+  that curve. The E6 interventions perturb the hidden distribution while
+  retaining much of this structure. They cannot estimate performance under
+  arbitrary shocks or missing commercial terms.
+- The ten hindsight cases are selected on realised outcomes. Their ex-ante
+  scores show what the frozen model supported for that subgroup. They do not
+  estimate calibration or discrimination across a real population.

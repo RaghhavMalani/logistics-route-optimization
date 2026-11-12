@@ -84,27 +84,105 @@ def linked(name, line, label="CSV row"):
     return f"[{label}](../../paper/tables/{name}.csv#L{line})"
 
 
-def results(output, rows, deltas, stable, checks, contrast, case_rows, break_even, bench):
+def interval_text(row, estimate, lower, upper, digits=2):
+    values = (row[estimate], row[lower], row[upper])
+    if any(value is None for value in values):
+        return "—"
+    point, lo, hi = values
+    return f"{point:,.{digits}f} [{lo:,.{digits}f}, {hi:,.{digits}f}]"
+
+
+def followup_results(hindsight, gains):
+    lines = ["", "## Ex-ante audit of the ten vessel hindsight cases", "",
+             "Probabilities use the same frozen Monte Carlo futures that were available at the decision. "
+             "The first column of probabilities lets the intervention vary by future. The next uses a fixed option.", "",
+             "| Case | Hindsight time gain (h) | P(any beats keep) | Largest P(fixed option beats keep) | P(modelled hindsight winner beats keep) | Best fixed expected time saving (h) |",
+             "|---|---:|---:|---:|---:|---:|"]
+    for i, row in enumerate(hindsight, 2):
+        values = ["—" if row[key] is None else f"{row[key]:.1%}" for key in ("pAny", "pFixed", "pHindsightWinner")]
+        saving = row["bestFixedExpectedSavingHours"]
+        saving = f"{saving:.2f}" if saving is not None else "—"
+        lines.append(f"| {row['case']} {linked('e1-exante-vessel', i, 'row')} | {row['realisedTimeGainHours']:.2f} | "
+                     + " | ".join(values) + f" | {saving} |")
+    n = len(hindsight)
+    majority = sum((row["pFixed"] or 0) >= .50 for row in hindsight)
+    threshold = sum((row["pFixed"] or 0) >= .90 for row in hindsight)
+    benefit = sum((row["bestFixedExpectedSavingHours"] or 0) > 0 for row in hindsight)
+    lines += ["", f"A fixed option had at least even odds in **{majority}/{n}** cases and reached the frozen 90% threshold "
+              f"in **{threshold}/{n}**. A fixed option had positive modelled expected time savings in **{benefit}/{n}**. "
+              + ("The frozen model supplied no majority-supported intervention for this subgroup. " if majority == 0 else "")
+              + "A zero estimate means no simulated wins in this run. [Per-case probabilities and numerical intervals](../../paper/tables/e1-exante-vessel.csv)",
+              "", "[Model expected versus realised regret by rule and objective](../../paper/tables/e1-expected-realised.csv) "
+              "reports both realised oracle definitions, paired counts and 95% intervals for realised minus model regret.",
+              "", "## E6 · Robustness to hidden-truth misspecification", "",
+              "Positive USD gain favours R5 over the incumbent. The retained percentage divides each gain by the nominal "
+              "gain on the same scored cases. Intervals use matched case resampling.", "",
+              "| Scenario | Cases | R5 cargo gain (USD) [95% CI] | Nominal gain (USD) | Gain retained [95% CI] |",
+              "|---|---:|---:|---:|---:|"]
+    for i, row in enumerate(gains, 2):
+        fraction = tuple(row[key] for key in ("retainedFraction", "retainedLower95", "retainedUpper95"))
+        retained = "—" if any(value is None for value in fraction) else "{:.1%} [{:.1%}, {:.1%}]".format(*fraction)
+        amount = interval_text(row, "gainUsd", "gainLower95Usd", "gainUpper95Usd")
+        lines.append(f"| {row['scenario']} {linked('e6-r5-gain', i, 'row')} | {row['pairedCases']} | {amount} | "
+                     f"{row['nominalGainUsd']:,.2f} | {retained} |")
+    lines += ["", "The [E6 rule table](../../paper/tables/e6-policy.csv) reports mean and p90 regret for both objectives "
+              "and corpora, plus paired intervals, captures and coverage. Fuel and congestion are outside the vessel "
+              "scorecard. [Case scores](../../paper/data/e6-case-scores.csv)"]
+    return lines
+
+
+def update_threats(path, gains):
+    header = "## Observed sensitivity under E6"
+    previous = path.read_text(encoding="utf-8").split(header, 1)[0].rstrip()
+    combined = next(row for row in gains if row["scenario"] == "Compound adverse")
+    gain = interval_text(combined, "gainUsd", "gainLower95Usd", "gainUpper95Usd")
+    paragraph = (f"The compound stress yielded a paired cargo gain of USD {gain} (estimate and 95% interval). "
+                 "The stress cases share the nominal options, delay and cost equations and closure fizzle assumptions. "
+                 "This measures sensitivity to specified changes in the hidden distribution. Prospective fleet performance "
+                 "requires separately observed cases. The vessel scorecard does not price fuel or include port congestion. "
+                 "[Compound result](../../paper/tables/e6-r5-gain.csv#L8)")
+    path.write_text(f"{previous}\n\n{header}\n\n{paragraph}\n", encoding="utf-8", newline="\n")
+
+
+def results(output, rows, deltas, stable, checks, contrast, case_rows, break_even, bench,
+            *, hindsight, gains, contrasts, frontier):
     lines = [
         "# Cargo risk study results", "",
         "The vessel corpus uses a synthetic USD 250/h proxy. The cargo corpus prices fictional terms. "
         "Intervals on policy differences use paired case bootstrap resampling and describe this case-generating design. "
         "See [methods](METHODS.md) and [threats to validity](THREATS.md).", "",
         "## E1 · Held-out policy comparison", "",
-        "| Corpus | Policy | Scored | Mean regret (h) | P90 regret (h) | Mean cost regret (USD) | Δ mean USD vs incumbent [95% CI] | Act-best captures |",
+        "| Corpus | Policy | Scored | Time regret mean / p90 (h) | Cost regret mean / p90 (USD) | Δ mean time [95% CI] | Δ mean cost [95% CI] | Act-best captures |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for i, row in enumerate(rows, 2):
         domain, policy = row["domain"], row["policy"]
-        j, delta = next((j, d) for j, d in enumerate(deltas, 2)
-                        if (d["domain"], d["policy"], d["metric"]) == (domain, policy, "costUsdMean"))
-        lines.append(f"| {domain} | {policy} | {row['scored']}/{row['offered']} | {row['hoursMean']:.2f} | "
-                     f"{row['hoursP90']:.2f} | {row['costUsdMean']:.2f} | {delta['differenceVsIncumbent']:.2f} "
-                     f"[{delta['lower95']:.2f}, {delta['upper95']:.2f}] {linked('e1-paired', j, 'Δ')} | "
+        cells = []
+        for objective in ("hoursMean", "costUsdMean"):
+            j, delta = next((j, d) for j, d in enumerate(deltas, 2)
+                            if (d["domain"], d["policy"], d["metric"]) == (domain, policy, objective))
+            cells.append(interval_text(delta, "differenceVsIncumbent", "lower95", "upper95") + " " + linked('e1-paired', j, 'Δ'))
+        lines.append(f"| {domain} | {policy} | {row['scored']}/{row['offered']} | {row['hoursMean']:.2f} / "
+                     f"{row['hoursP90']:.2f} | {row['costUsdMean']:.2f} / {row['costUsdP90']:.2f} | {' | '.join(cells)} | "
                      f"{row['captured']}/{row['actIsBest']} {linked('e1-policy', i, 'E1')} |")
     lines += ["", "The [E1 summary](../../paper/tables/e1-policy.csv), [paired intervals](../../paper/tables/e1-paired.csv) "
               "and [signed-rank results](../../paper/tables/e1-signed-rank.csv) include the remaining metrics.",
-              "", "### Preregistered R5 decision", "",
+              "", "### Cargo rule ablation", "",
+              "The [ablation table](../../paper/tables/e1-ablation.csv) reports R1–R5, the robust incumbent and the time-only rule. "
+              "Its [paired intervals](../../paper/tables/e1-ablation-paired.csv) use each rule's common scored cases with the incumbent. "
+              "R2 can abstain, so inspect coverage before comparing means.", ""]
+    for i, row in enumerate(contrasts, 2):
+        if row["metric"] in ("hoursMean", "costUsdMean"):
+            unit = "h" if row["metric"] == "hoursMean" else "USD"
+            value = interval_text(row, "differenceVsReference", "lower95", "upper95")
+            lines.append(f"- {row['policy']} minus R1 · mean regret ({unit}) {value} on {row['pairedCases']} cases. "
+                         f"{linked('e1-mechanism-paired', i)}")
+    lines += ["", "### Common-support Pareto comparison", ""]
+    for domain in ("vessel", "cargo"):
+        i, row = next((i, row) for i, row in enumerate(frontier, 2) if row["domain"] == domain)
+        lines.append(f"- {domain.capitalize()} · {row['commonCases']} cases scored by every plotted rule. "
+                     f"[Pareto plot](../../paper/figures/e1-pareto-{domain}.pdf) · {linked('e1-pareto', i, 'shared denominator')}")
+    lines += ["", "### Preregistered R5 decision", "",
               f"**{'Promote' if all(row['passes'] for row in checks) else 'Do not promote'}** under the committed gate.", ""]
     for i, row in enumerate(checks, 2):
         estimate = row["observed"]
@@ -141,7 +219,11 @@ def results(output, rows, deltas, stable, checks, contrast, case_rows, break_eve
     for i, row in enumerate(bench, 2):
         lines.append(f"- {row['profile']} · {row['seconds']:.3f} s · {row['options']} options × {row['consignments']} consignments · "
                      f"{row['futures']} futures · {row['stop']} at USD {row['pairedSeUsd']:.2f} SE. {linked('runtime', i)}")
-    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lines += ["", "The extended stress calculation uses complete nested Sobol prefixes and leaves the interactive budget fixed. "
+              "A row marked maximum N did not meet the USD 25 error target at the preregistered cap. "
+              "[All convergence tiers](../../paper/tables/e5-suez-convergence.csv)"]
+    lines += followup_results(hindsight, gains)
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -235,11 +317,14 @@ def main():
         table(tables, name, rows)
     runtimes["e5_and_runtime"] = perf_counter() - now
     if not smoke and output.resolve() == ROOT / "paper":
-        results(ROOT / "docs/paper/RESULTS.md", summary, intervals, stable, checks, contrast, case_rows, break_even, bench)
+        results(ROOT / "docs/paper/RESULTS.md", summary, intervals, stable, checks, contrast, case_rows, break_even, bench,
+                hindsight=hindsight, gains=e6_gain, contrasts=ablation[-1], frontier=frontier)
+        update_threats(ROOT / "docs/paper/THREATS.md", e6_gain)
     manifest = {
         "gitSha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "seed": seed, "preregistrationHash": registration["registrationHash"],
         "followupRegistrationCommit": FOLLOWUP_REGISTRATION,
+        "followupGateSha256": sha256(canonical_bytes(ROOT / "docs/DECISION_POLICY_GATE.md")).hexdigest(),
         "mode": "tuning smoke" if smoke else "confirmatory", "evaluatedSplits": splits,
         "selected": settings, "bootstrapResamples": resamples,
         "seedDerivation": {

@@ -69,3 +69,70 @@ E2 fixes the top two using a separate Sobol pilot on the synthetic Suez reefer c
 E3 changes each input multiplier from 0.5 to 1.5 one at a time around the nominal margin. Global indices use independent uniform multipliers on the same range. For independently sampled factor vectors $A,B$ and $A_B^{(i)}$ with column $i$ replaced, we use the Jansen estimators $S_i=1-\mathbb E[(f(B)-f(A_B^{(i)}))^2]/(2\operatorname{Var}f)$ and $S_{T_i}=\mathbb E[(f(A)-f(A_B^{(i)}))^2]/(2\operatorname{Var}f)$. The conditional response $f$ averages common inner futures. Outer replicate intervals quantify integration uncertainty conditional on those inner futures. Negative first-order estimates can occur from finite sampling. [SciPy sensitivity index reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.sobol_indices.html)
 
 E5 uses the frozen S10 hourly fixture and existing passage gate and fuel calculation, two synthetic Suez cargo mixes, and the Ever Given mission timeline with illustrative cargo and routes. The observed reopening appears only in a separate conditional calculation. Break-even reports the bracket between two conditional closure grid points that change R1's choice. A case can have multiple flips or none in the evaluated range. [Ever Given mission source](https://boskalis.com/press/press-releases-and-company-news/suez-canal-unblocked-we-pulled-it-off)
+
+## Follow-up analysis
+
+The follow-up was registered at commit `5a4c1d8` before generating its test
+results. It uses the same nominal held-out cases, feasible options, seed and
+frozen decisions as E1. The nominal holdout results were already published.
+The `--smoke` command draws only tuning cases and uses smaller numerical
+budgets. [Registered protocol and scenario grid](../DECISION_POLICY_GATE.md)
+
+For E6, a positive nominal duration rounded to $d$ hours gives an interval for
+the original latent normal. Draw a uniform CDF value between
+$\Phi(\log((d-0.05)/m)/\sigma)$ and
+$\Phi(\log((d+0.05)/m)/\sigma)$, then take its inverse normal. When $d=2$,
+the lower CDF bound is zero to include the floor. For a duration perturbation
+the new draw is $\max(2, m s_m \exp(\sigma s_\sigma Z_c))$. Fizzle status and
+the nominal drain-to-duration ratio are preserved. A fizzle receives an
+independent standard-normal latent driver for the correlation scenario.
+The cargo dependence perturbation sets
+$Z_p=0.50 Z_c+0.35 Z_w+\sqrt{1-0.50^2-0.35^2}\,E_p$ and uses the original
+handling relationship with the new $Z_p$. Thus $\rho=.50$ describes latent
+dependence. The vessel scorecard lacks congestion and fuel exposure, so only
+closure shifts affect it. The fuel shock multiplies the whole realised cargo
+fuel-price band by 1.50.
+
+R1–R5 choices and inputs stay fixed across E6 scenarios. The incumbent's
+existing contingent WAIT may take its provisional option or keep in response
+to the modelled reopening at its review time. E6 computes separate realised
+oracles for time and cost under each scenario. Gain is
+$\overline{R_{\mathrm{inc}}-R_{\mathrm{R5}}}$ on paired cargo cases. The
+retention ratio divides each stressed gain by nominal gain on the same case
+intersection. The 10,000 case resamples use identical IDs in both terms. A
+zero denominator leaves a ratio undefined.
+
+E1 labels both objectives in hours and USD. Zero time regret and zero cost
+regret use a $10^{-9}$ tolerance on their respective scales. The cargo
+ablation keeps all five rules and the incumbent. Time-only minus R1 measures
+the objective switch among expected-value rules. R5 minus R1 measures the
+incremental hybrid rule on common scored cases. The Pareto plots use the same
+case intersection across every plotted rule, so R2 abstentions can reduce the
+support. A rule is dominated when another rule is at least as good on both
+mean regrets and strictly better on one. Marginal 95% bootstrap intervals
+share a case resample across rules. In the vessel corpus the USD proxy is a
+constant multiple of time, so the frontier degenerates to the minimum delay
+point. [Ablation and Pareto tables](RESULTS.md#cargo-rule-ablation)
+
+For the ten vessel hindsight cases, report $P(\min_{j\ne j_0} A_j < A_{j_0})$
+and $\max_{j\ne j_0}P(A_j<A_{j_0})$. The first probability permits a
+future-specific option and can exceed the probability for any fixed choice.
+Also report the probability for the hindsight-optimal options represented in
+the model, with missing values when the winning route has no modelled
+delivery clock. The probability intervals quantify numerical error across
+scrambles. They do not adjust for selection of the highest observed
+fixed-option probability. Expected regret for each rule is the Monte Carlo
+mean of loss minus the within-future minimum loss. Compare it with realised
+regret against both the full scorecard oracle and the oracle restricted to
+modelled options. For the incumbent's contingent WAIT, resolve keep or the
+provisional choice inside each modelled future. Resample the same cases when
+estimating realised-minus-model uncertainty.
+
+The Suez stress extension holds the case and the eight original Sobol
+scrambles fixed for each of the three original seeds. It evaluates complete
+power-of-two prefixes up to $2^{19}$ per scramble in batches of at most
+$2^{14}$. It retains option sums and evaluates the same paired mean gap and
+replicate SE as the original adaptive sampler. A qualifying prefix needs
+the same top-two order at the preceding tier and SE at most USD 25. The
+paper's extended cap does not change the application's sampling budget.
+[SciPy Sobol prefix documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html)
