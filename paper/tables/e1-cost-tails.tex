@@ -1,95 +1,95 @@
 % Requires \usepackage{booktabs}
-\begin{tabular}{lllllllllll}
+\begin{tabular}{lllllllllllll}
 \toprule
-domain & policy & metric & pairedCases & estimate & lower95 & upper95 & incumbentEstimate & differenceVsIncumbent & differenceLower95 & differenceUpper95 \\
+domain & policy & metric & pairedCases & estimate & lower95 & upper95 & incumbentEstimate & differenceVsIncumbent & differenceLower95 & differenceUpper95 & worstCaseIds & referenceWorstCaseIds \\
 \midrule
-vessel & current\_plan & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-vessel & current\_plan & costRegretWorstUsd & 190 & 16850 & 2075 & 16850 & 16850 & 0 & 0 & 0 \\
-vessel & current\_plan & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 \\
-vessel & current\_plan & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 \\
-vessel & heuristic & costRegretP90Usd & 190 & 91362.5 & 55275 & 107420 & 0 & 91362.5 & 55275 & 107420 \\
-vessel & heuristic & costRegretWorstUsd & 190 & 143425 & 129150 & 143425 & 16850 & 126575 & 112300 & 141350 \\
-vessel & heuristic & realisedCostCvar95Usd & 190 & 138509 & 128588 & 148136 & 72409.2 & 66100 & 51259.2 & 81834.8 \\
-vessel & heuristic & probabilityCostRegretOver10000 & 190 & 0.236842 & 0.178947 & 0.3 & 0.0157895 & 0.221053 & 0.163158 & 0.279079 \\
-vessel & portwatch\_balanced & costRegretP90Usd & 190 & 10545 & 7412.5 & 12105 & 0 & 10545 & 7412.5 & 12105 \\
-vessel & portwatch\_balanced & costRegretWorstUsd & 190 & 19450 & 16650 & 19450 & 16850 & 2600 & 0 & 17375 \\
-vessel & portwatch\_balanced & realisedCostCvar95Usd & 190 & 75009.2 & 63367 & 84897.4 & 72409.2 & 2600 & 455.263 & 5135.56 \\
-vessel & portwatch\_balanced & probabilityCostRegretOver10000 & 190 & 0.110526 & 0.0684211 & 0.157895 & 0.0157895 & 0.0947368 & 0.0578947 & 0.136842 \\
-vessel & portwatch\_robust & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-vessel & portwatch\_robust & costRegretWorstUsd & 190 & 16850 & 2075 & 16850 & 16850 & 0 & 0 & 0 \\
-vessel & portwatch\_robust & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 \\
-vessel & portwatch\_robust & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 \\
-vessel & R1 & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-vessel & R1 & costRegretWorstUsd & 190 & 16850 & 2075 & 16850 & 16850 & 0 & 0 & 0 \\
-vessel & R1 & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 \\
-vessel & R1 & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 \\
-vessel & R2 & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-vessel & R2 & costRegretWorstUsd & 190 & 16850 & 2075 & 16850 & 16850 & 0 & 0 & 0 \\
-vessel & R2 & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 \\
-vessel & R2 & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 \\
-vessel & R3 & costRegretP90Usd & 190 & 39512.5 & 1132.31 & 48285 & 0 & 39512.5 & 1132.31 & 48285 \\
-vessel & R3 & costRegretWorstUsd & 190 & 104250 & 90625 & 104250 & 16850 & 87400 & 73775 & 102175 \\
-vessel & R3 & realisedCostCvar95Usd & 190 & 92547.4 & 85204.8 & 98140.8 & 72409.2 & 20138.2 & 6559.14 & 34005.7 \\
-vessel & R3 & probabilityCostRegretOver10000 & 190 & 0.131579 & 0.0842105 & 0.178947 & 0.0157895 & 0.115789 & 0.0631579 & 0.168421 \\
-vessel & R4 & costRegretP90Usd & 190 & 19292.5 & 0 & 47192.5 & 0 & 19292.5 & 0 & 47192.5 \\
-vessel & R4 & costRegretWorstUsd & 190 & 89175 & 70250 & 89175 & 16850 & 72325 & 53400 & 87100 \\
-vessel & R4 & realisedCostCvar95Usd & 190 & 92447.4 & 80337.5 & 105611 & 72409.2 & 20038.2 & 4009.93 & 38328.3 \\
-vessel & R4 & probabilityCostRegretOver10000 & 190 & 0.105263 & 0.0631579 & 0.147368 & 0.0157895 & 0.0894737 & 0.0421053 & 0.136842 \\
-vessel & R5 & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-vessel & R5 & costRegretWorstUsd & 190 & 16850 & 2075 & 16850 & 16850 & 0 & 0 & 0 \\
-vessel & R5 & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 \\
-vessel & R5 & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 \\
-vessel & time\_only & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-vessel & time\_only & costRegretWorstUsd & 190 & 16850 & 2075 & 16850 & 16850 & 0 & 0 & 0 \\
-vessel & time\_only & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 \\
-vessel & time\_only & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 \\
-cargo & current\_plan & costRegretP90Usd & 182 & 44394.6 & 29725.3 & 52469.5 & 44394.6 & 0 & 0 & 0 \\
-cargo & current\_plan & costRegretWorstUsd & 182 & 89250.6 & 76963.4 & 89250.6 & 89250.6 & 0 & 0 & 0 \\
-cargo & current\_plan & realisedCostCvar95Usd & 182 & 346464 & 252932 & 422922 & 346464 & 0 & 0 & 0 \\
-cargo & current\_plan & probabilityCostRegretOver10000 & 182 & 0.208791 & 0.148352 & 0.269231 & 0.208791 & 0 & 0 & 0 \\
-cargo & heuristic & costRegretP90Usd & 182 & 73954.1 & 52363.6 & 214037 & 44394.6 & 29559.5 & 8547.84 & 171546 \\
-cargo & heuristic & costRegretWorstUsd & 182 & 1.44859e+06 & 921054 & 1.44859e+06 & 89250.6 & 1.35934e+06 & 831803 & 1.37162e+06 \\
-cargo & heuristic & realisedCostCvar95Usd & 182 & 957126 & 567847 & 1.24562e+06 & 346464 & 610662 & 233735 & 915529 \\
-cargo & heuristic & probabilityCostRegretOver10000 & 182 & 0.291209 & 0.225275 & 0.357143 & 0.208791 & 0.0824176 & 0.0164835 & 0.148352 \\
-cargo & portwatch\_balanced & costRegretP90Usd & 182 & 50615.7 & 39278.8 & 58575.5 & 44394.6 & 6221.07 & 269.623 & 13606.5 \\
-cargo & portwatch\_balanced & costRegretWorstUsd & 182 & 89250.6 & 79155.7 & 89250.6 & 89250.6 & 0 & 0 & 4396.2 \\
-cargo & portwatch\_balanced & realisedCostCvar95Usd & 182 & 355316 & 262145 & 425772 & 346464 & 8852.09 & 269.063 & 20438.2 \\
-cargo & portwatch\_balanced & probabilityCostRegretOver10000 & 182 & 0.285714 & 0.21978 & 0.351648 & 0.208791 & 0.0769231 & 0.0384615 & 0.115385 \\
-cargo & portwatch\_robust & costRegretP90Usd & 182 & 44394.6 & 29725.3 & 52469.5 & 44394.6 & 0 & 0 & 0 \\
-cargo & portwatch\_robust & costRegretWorstUsd & 182 & 89250.6 & 76963.4 & 89250.6 & 89250.6 & 0 & 0 & 0 \\
-cargo & portwatch\_robust & realisedCostCvar95Usd & 182 & 346464 & 252932 & 422922 & 346464 & 0 & 0 & 0 \\
-cargo & portwatch\_robust & probabilityCostRegretOver10000 & 182 & 0.208791 & 0.148352 & 0.269231 & 0.208791 & 0 & 0 & 0 \\
-cargo & R1 & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 \\
-cargo & R1 & costRegretWorstUsd & 182 & 87740.6 & 0 & 87740.6 & 89250.6 & -1510.04 & -89250.6 & 0 \\
-cargo & R1 & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 \\
-cargo & R1 & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 \\
-cargo & R2 & costRegretP90Usd & 111 & 0 & 0 & 0 & 52115.8 & -52115.8 & -62800.8 & -43566.7 \\
-cargo & R2 & costRegretWorstUsd & 111 & 0 & 0 & 0 & 89250.6 & -89250.6 & -89250.6 & -74748.5 \\
-cargo & R2 & realisedCostCvar95Usd & 111 & 128526 & 98562.8 & 168053 & 158257 & -29731 & -49488 & -10346.1 \\
-cargo & R2 & probabilityCostRegretOver10000 & 111 & 0 & 0 & 0 & 0.333333 & -0.333333 & -0.423423 & -0.243243 \\
-cargo & R3 & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 \\
-cargo & R3 & costRegretWorstUsd & 182 & 759546 & 414474 & 759546 & 89250.6 & 670295 & 325223 & 682583 \\
-cargo & R3 & realisedCostCvar95Usd & 182 & 572489 & 388344 & 730451 & 346464 & 226025 & 72814.3 & 387913 \\
-cargo & R3 & probabilityCostRegretOver10000 & 182 & 0.043956 & 0.0164835 & 0.0769231 & 0.208791 & -0.164835 & -0.230769 & -0.0989011 \\
-cargo & R4 & costRegretP90Usd & 182 & 0 & 0 & 874.469 & 44394.6 & -44394.6 & -52469.5 & -28430.6 \\
-cargo & R4 & costRegretWorstUsd & 182 & 759546 & 511116 & 759546 & 89250.6 & 670295 & 421866 & 682583 \\
-cargo & R4 & realisedCostCvar95Usd & 182 & 620786 & 451679 & 745111 & 346464 & 274322 & 123563 & 411858 \\
-cargo & R4 & probabilityCostRegretOver10000 & 182 & 0.0549451 & 0.021978 & 0.0879121 & 0.208791 & -0.153846 & -0.225275 & -0.0824176 \\
-cargo & R5 & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 \\
-cargo & R5 & costRegretWorstUsd & 182 & 87740.6 & 0 & 87740.6 & 89250.6 & -1510.04 & -89250.6 & 0 \\
-cargo & R5 & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 \\
-cargo & R5 & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 \\
-cargo & time\_only & costRegretP90Usd & 182 & 44394.6 & 29725.3 & 52469.5 & 44394.6 & 0 & 0 & 0 \\
-cargo & time\_only & costRegretWorstUsd & 182 & 89250.6 & 76963.4 & 89250.6 & 89250.6 & 0 & 0 & 0 \\
-cargo & time\_only & realisedCostCvar95Usd & 182 & 346464 & 252932 & 422922 & 346464 & 0 & 0 & 0 \\
-cargo & time\_only & probabilityCostRegretOver10000 & 182 & 0.208791 & 0.148352 & 0.269231 & 0.208791 & 0 & 0 & 0 \\
-cargo & R2\_keep\_current\_plan & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 \\
-cargo & R2\_keep\_current\_plan & costRegretWorstUsd & 182 & 87740.6 & 0 & 87740.6 & 89250.6 & -1510.04 & -89250.6 & 0 \\
-cargo & R2\_keep\_current\_plan & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 \\
-cargo & R2\_keep\_current\_plan & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 \\
-cargo & R2\_defer\_to\_incumbent & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 \\
-cargo & R2\_defer\_to\_incumbent & costRegretWorstUsd & 182 & 87740.6 & 0 & 87740.6 & 89250.6 & -1510.04 & -89250.6 & 0 \\
-cargo & R2\_defer\_to\_incumbent & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 \\
-cargo & R2\_defer\_to\_incumbent & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 \\
+vessel & current\_plan & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- \\
+vessel & current\_plan & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 & -- & -- \\
+vessel & current\_plan & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 & -- & -- \\
+vessel & current\_plan & costRegretWorstUsd & 190 & 16850 & -- & -- & 16850 & 0 & -- & -- & vessel-5015 & vessel-5015 \\
+vessel & heuristic & costRegretP90Usd & 190 & 91362.5 & 55275 & 107420 & 0 & 91362.5 & 55275 & 107420 & -- & -- \\
+vessel & heuristic & realisedCostCvar95Usd & 190 & 138509 & 128588 & 148136 & 72409.2 & 66100 & 51259.2 & 81834.8 & -- & -- \\
+vessel & heuristic & probabilityCostRegretOver10000 & 190 & 0.236842 & 0.178947 & 0.3 & 0.0157895 & 0.221053 & 0.163158 & 0.279079 & -- & -- \\
+vessel & heuristic & costRegretWorstUsd & 190 & 143425 & -- & -- & 16850 & 126575 & -- & -- & vessel-5053 & vessel-5015 \\
+vessel & portwatch\_balanced & costRegretP90Usd & 190 & 10545 & 7412.5 & 12105 & 0 & 10545 & 7412.5 & 12105 & -- & -- \\
+vessel & portwatch\_balanced & realisedCostCvar95Usd & 190 & 75009.2 & 63367 & 84897.4 & 72409.2 & 2600 & 455.263 & 5135.56 & -- & -- \\
+vessel & portwatch\_balanced & probabilityCostRegretOver10000 & 190 & 0.110526 & 0.0684211 & 0.157895 & 0.0157895 & 0.0947368 & 0.0578947 & 0.136842 & -- & -- \\
+vessel & portwatch\_balanced & costRegretWorstUsd & 190 & 19450 & -- & -- & 16850 & 2600 & -- & -- & vessel-5186 & vessel-5015 \\
+vessel & portwatch\_robust & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- \\
+vessel & portwatch\_robust & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 & -- & -- \\
+vessel & portwatch\_robust & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 & -- & -- \\
+vessel & portwatch\_robust & costRegretWorstUsd & 190 & 16850 & -- & -- & 16850 & 0 & -- & -- & vessel-5015 & vessel-5015 \\
+vessel & R1 & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- \\
+vessel & R1 & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 & -- & -- \\
+vessel & R1 & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 & -- & -- \\
+vessel & R1 & costRegretWorstUsd & 190 & 16850 & -- & -- & 16850 & 0 & -- & -- & vessel-5015 & vessel-5015 \\
+vessel & R2 & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- \\
+vessel & R2 & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 & -- & -- \\
+vessel & R2 & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 & -- & -- \\
+vessel & R2 & costRegretWorstUsd & 190 & 16850 & -- & -- & 16850 & 0 & -- & -- & vessel-5015 & vessel-5015 \\
+vessel & R3 & costRegretP90Usd & 190 & 39512.5 & 1132.31 & 48285 & 0 & 39512.5 & 1132.31 & 48285 & -- & -- \\
+vessel & R3 & realisedCostCvar95Usd & 190 & 92547.4 & 85204.8 & 98140.8 & 72409.2 & 20138.2 & 6559.14 & 34005.7 & -- & -- \\
+vessel & R3 & probabilityCostRegretOver10000 & 190 & 0.131579 & 0.0842105 & 0.178947 & 0.0157895 & 0.115789 & 0.0631579 & 0.168421 & -- & -- \\
+vessel & R3 & costRegretWorstUsd & 190 & 104250 & -- & -- & 16850 & 87400 & -- & -- & vessel-5046 & vessel-5015 \\
+vessel & R4 & costRegretP90Usd & 190 & 19292.5 & 0 & 47192.5 & 0 & 19292.5 & 0 & 47192.5 & -- & -- \\
+vessel & R4 & realisedCostCvar95Usd & 190 & 92447.4 & 80337.5 & 105611 & 72409.2 & 20038.2 & 4009.93 & 38328.3 & -- & -- \\
+vessel & R4 & probabilityCostRegretOver10000 & 190 & 0.105263 & 0.0631579 & 0.147368 & 0.0157895 & 0.0894737 & 0.0421053 & 0.136842 & -- & -- \\
+vessel & R4 & costRegretWorstUsd & 190 & 89175 & -- & -- & 16850 & 72325 & -- & -- & vessel-5076 & vessel-5015 \\
+vessel & R5 & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- \\
+vessel & R5 & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 & -- & -- \\
+vessel & R5 & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 & -- & -- \\
+vessel & R5 & costRegretWorstUsd & 190 & 16850 & -- & -- & 16850 & 0 & -- & -- & vessel-5015 & vessel-5015 \\
+vessel & time\_only & costRegretP90Usd & 190 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- \\
+vessel & time\_only & realisedCostCvar95Usd & 190 & 72409.2 & 59874.7 & 83234.5 & 72409.2 & 0 & 0 & 0 & -- & -- \\
+vessel & time\_only & probabilityCostRegretOver10000 & 190 & 0.0157895 & 0 & 0.0368421 & 0.0157895 & 0 & 0 & 0 & -- & -- \\
+vessel & time\_only & costRegretWorstUsd & 190 & 16850 & -- & -- & 16850 & 0 & -- & -- & vessel-5015 & vessel-5015 \\
+cargo & current\_plan & costRegretP90Usd & 182 & 44394.6 & 29725.3 & 52469.5 & 44394.6 & 0 & 0 & 0 & -- & -- \\
+cargo & current\_plan & realisedCostCvar95Usd & 182 & 346464 & 252932 & 422922 & 346464 & 0 & 0 & 0 & -- & -- \\
+cargo & current\_plan & probabilityCostRegretOver10000 & 182 & 0.208791 & 0.148352 & 0.269231 & 0.208791 & 0 & 0 & 0 & -- & -- \\
+cargo & current\_plan & costRegretWorstUsd & 182 & 89250.6 & -- & -- & 89250.6 & 0 & -- & -- & cargo-5139 & cargo-5139 \\
+cargo & heuristic & costRegretP90Usd & 182 & 73954.1 & 52363.6 & 214037 & 44394.6 & 29559.5 & 8547.84 & 171546 & -- & -- \\
+cargo & heuristic & realisedCostCvar95Usd & 182 & 957126 & 567847 & 1.24562e+06 & 346464 & 610662 & 233735 & 915529 & -- & -- \\
+cargo & heuristic & probabilityCostRegretOver10000 & 182 & 0.291209 & 0.225275 & 0.357143 & 0.208791 & 0.0824176 & 0.0164835 & 0.148352 & -- & -- \\
+cargo & heuristic & costRegretWorstUsd & 182 & 1.44859e+06 & -- & -- & 89250.6 & 1.35934e+06 & -- & -- & cargo-5147 & cargo-5139 \\
+cargo & portwatch\_balanced & costRegretP90Usd & 182 & 50615.7 & 39278.8 & 58575.5 & 44394.6 & 6221.07 & 269.623 & 13606.5 & -- & -- \\
+cargo & portwatch\_balanced & realisedCostCvar95Usd & 182 & 355316 & 262145 & 425772 & 346464 & 8852.09 & 269.063 & 20438.2 & -- & -- \\
+cargo & portwatch\_balanced & probabilityCostRegretOver10000 & 182 & 0.285714 & 0.21978 & 0.351648 & 0.208791 & 0.0769231 & 0.0384615 & 0.115385 & -- & -- \\
+cargo & portwatch\_balanced & costRegretWorstUsd & 182 & 89250.6 & -- & -- & 89250.6 & 0 & -- & -- & cargo-5139 & cargo-5139 \\
+cargo & portwatch\_robust & costRegretP90Usd & 182 & 44394.6 & 29725.3 & 52469.5 & 44394.6 & 0 & 0 & 0 & -- & -- \\
+cargo & portwatch\_robust & realisedCostCvar95Usd & 182 & 346464 & 252932 & 422922 & 346464 & 0 & 0 & 0 & -- & -- \\
+cargo & portwatch\_robust & probabilityCostRegretOver10000 & 182 & 0.208791 & 0.148352 & 0.269231 & 0.208791 & 0 & 0 & 0 & -- & -- \\
+cargo & portwatch\_robust & costRegretWorstUsd & 182 & 89250.6 & -- & -- & 89250.6 & 0 & -- & -- & cargo-5139 & cargo-5139 \\
+cargo & R1 & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 & -- & -- \\
+cargo & R1 & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 & -- & -- \\
+cargo & R1 & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 & -- & -- \\
+cargo & R1 & costRegretWorstUsd & 182 & 87740.6 & -- & -- & 89250.6 & -1510.04 & -- & -- & cargo-5198 & cargo-5139 \\
+cargo & R2 & costRegretP90Usd & 111 & 0 & 0 & 0 & 52115.8 & -52115.8 & -62800.8 & -43566.7 & -- & -- \\
+cargo & R2 & realisedCostCvar95Usd & 111 & 128526 & 98562.8 & 168053 & 158257 & -29731 & -49488 & -10346.1 & -- & -- \\
+cargo & R2 & probabilityCostRegretOver10000 & 111 & 0 & 0 & 0 & 0.333333 & -0.333333 & -0.423423 & -0.243243 & -- & -- \\
+cargo & R2 & costRegretWorstUsd & 111 & 0 & -- & -- & 89250.6 & -89250.6 & -- & -- & cargo-5003, cargo-5007, cargo-5009, cargo-5010, cargo-5011, cargo-5012, cargo-5013, cargo-5014, cargo-5016, cargo-5017, cargo-5019, cargo-5021, cargo-5022, cargo-5023, cargo-5024, cargo-5026, cargo-5027, cargo-5029, cargo-5030, cargo-5031, cargo-5032, cargo-5036, cargo-5037, cargo-5039, cargo-5040, cargo-5041, cargo-5042, cargo-5043, cargo-5044, cargo-5045, cargo-5047, cargo-5048, cargo-5049, cargo-5050, cargo-5051, cargo-5052, cargo-5054, cargo-5056, cargo-5059, cargo-5066, cargo-5067, cargo-5068, cargo-5070, cargo-5071, cargo-5074, cargo-5075, cargo-5078, cargo-5080, cargo-5081, cargo-5089, cargo-5090, cargo-5094, cargo-5095, cargo-5096, cargo-5100, cargo-5101, cargo-5103, cargo-5104, cargo-5108, cargo-5109, cargo-5110, cargo-5112, cargo-5113, cargo-5114, cargo-5116, cargo-5117, cargo-5122, cargo-5124, cargo-5128, cargo-5131, cargo-5134, cargo-5135, cargo-5137, cargo-5139, cargo-5141, cargo-5150, cargo-5151, cargo-5153, cargo-5154, cargo-5155, cargo-5156, cargo-5157, cargo-5159, cargo-5160, cargo-5161, cargo-5162, cargo-5165, cargo-5166, cargo-5168, cargo-5169, cargo-5171, cargo-5172, cargo-5173, cargo-5174, cargo-5175, cargo-5177, cargo-5178, cargo-5179, cargo-5180, cargo-5181, cargo-5182, cargo-5185, cargo-5186, cargo-5187, cargo-5188, cargo-5192, cargo-5194, cargo-5195, cargo-5197, cargo-5199, cargo-5200 & cargo-5139 \\
+cargo & R3 & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 & -- & -- \\
+cargo & R3 & realisedCostCvar95Usd & 182 & 572489 & 388344 & 730451 & 346464 & 226025 & 72814.3 & 387913 & -- & -- \\
+cargo & R3 & probabilityCostRegretOver10000 & 182 & 0.043956 & 0.0164835 & 0.0769231 & 0.208791 & -0.164835 & -0.230769 & -0.0989011 & -- & -- \\
+cargo & R3 & costRegretWorstUsd & 182 & 759546 & -- & -- & 89250.6 & 670295 & -- & -- & cargo-5136 & cargo-5139 \\
+cargo & R4 & costRegretP90Usd & 182 & 0 & 0 & 874.469 & 44394.6 & -44394.6 & -52469.5 & -28430.6 & -- & -- \\
+cargo & R4 & realisedCostCvar95Usd & 182 & 620786 & 451679 & 745111 & 346464 & 274322 & 123563 & 411858 & -- & -- \\
+cargo & R4 & probabilityCostRegretOver10000 & 182 & 0.0549451 & 0.021978 & 0.0879121 & 0.208791 & -0.153846 & -0.225275 & -0.0824176 & -- & -- \\
+cargo & R4 & costRegretWorstUsd & 182 & 759546 & -- & -- & 89250.6 & 670295 & -- & -- & cargo-5136 & cargo-5139 \\
+cargo & R5 & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 & -- & -- \\
+cargo & R5 & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 & -- & -- \\
+cargo & R5 & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 & -- & -- \\
+cargo & R5 & costRegretWorstUsd & 182 & 87740.6 & -- & -- & 89250.6 & -1510.04 & -- & -- & cargo-5198 & cargo-5139 \\
+cargo & time\_only & costRegretP90Usd & 182 & 44394.6 & 29725.3 & 52469.5 & 44394.6 & 0 & 0 & 0 & -- & -- \\
+cargo & time\_only & realisedCostCvar95Usd & 182 & 346464 & 252932 & 422922 & 346464 & 0 & 0 & 0 & -- & -- \\
+cargo & time\_only & probabilityCostRegretOver10000 & 182 & 0.208791 & 0.148352 & 0.269231 & 0.208791 & 0 & 0 & 0 & -- & -- \\
+cargo & time\_only & costRegretWorstUsd & 182 & 89250.6 & -- & -- & 89250.6 & 0 & -- & -- & cargo-5139 & cargo-5139 \\
+cargo & R2\_keep\_current\_plan & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 & -- & -- \\
+cargo & R2\_keep\_current\_plan & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 & -- & -- \\
+cargo & R2\_keep\_current\_plan & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 & -- & -- \\
+cargo & R2\_keep\_current\_plan & costRegretWorstUsd & 182 & 87740.6 & -- & -- & 89250.6 & -1510.04 & -- & -- & cargo-5198 & cargo-5139 \\
+cargo & R2\_defer\_to\_incumbent & costRegretP90Usd & 182 & 0 & 0 & 0 & 44394.6 & -44394.6 & -52469.5 & -29725.3 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & realisedCostCvar95Usd & 182 & 346464 & 252704 & 422922 & 346464 & 0 & 0 & 0 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & probabilityCostRegretOver10000 & 182 & 0.00549451 & 0 & 0.0164835 & 0.208791 & -0.203297 & -0.263736 & -0.148352 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & costRegretWorstUsd & 182 & 87740.6 & -- & -- & 89250.6 & -1510.04 & -- & -- & cargo-5198 & cargo-5139 \\
 \bottomrule
 \end{tabular}
