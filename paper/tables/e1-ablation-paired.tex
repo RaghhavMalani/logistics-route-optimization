@@ -1,133 +1,133 @@
 % Requires \usepackage{booktabs}
-\begin{tabular}{llllllll}
+\begin{tabular}{llllllllll}
 \toprule
-domain & policy & metric & pairedCases & differenceVsIncumbent & lower95 & upper95 & validResamples \\
+domain & policy & metric & pairedCases & differenceVsIncumbent & lower95 & upper95 & validResamples & worstCaseIds & referenceWorstCaseIds \\
 \midrule
-cargo & portwatch\_robust & hoursMean & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & hoursP90 & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & hoursWorst & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & costUsdMean & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & costUsdP90 & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & costUsdWorst & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & zeroTimeRegret & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & zeroCostRegret & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & intervention & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & portwatch\_robust & capture & 182 & 0 & 0 & 0 & 10000 \\
-cargo & portwatch\_robust & decisionMsMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & hoursMean & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & hoursP90 & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & hoursWorst & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & costUsdMean & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & costUsdP90 & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & costUsdWorst & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & zeroTimeRegret & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & zeroCostRegret & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & intervention & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & time\_only & capture & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & decisionMsMedian & 182 & 36.9289 & 33.9317 & 40.5931 & 10000 \\
-cargo & R1 & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
-cargo & R1 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R1 & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
-cargo & R1 & hoursWorst & 182 & 472.884 & 416.378 & 519.684 & 10000 \\
-cargo & R1 & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 \\
-cargo & R1 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R1 & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 \\
-cargo & R1 & costUsdWorst & 182 & -1510.04 & -89250.6 & 0 & 10000 \\
-cargo & R1 & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 \\
-cargo & R1 & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R1 & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R1 & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & R1 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R1 & decisionMsMedian & 182 & 37.9847 & 35.0748 & 41.7222 & 10000 \\
-cargo & R2 & hoursMean & 111 & 116.004 & 86.27 & 146.69 & 10000 \\
-cargo & R2 & hoursMedian & 111 & 0 & 0 & 0 & 10000 \\
-cargo & R2 & hoursP90 & 111 & 376.051 & 317.728 & 438.533 & 10000 \\
-cargo & R2 & hoursWorst & 111 & 518.71 & 462.204 & 521.554 & 10000 \\
-cargo & R2 & costUsdMean & 111 & -14954.6 & -19445.3 & -10731.9 & 10000 \\
-cargo & R2 & costUsdMedian & 111 & 0 & 0 & 0 & 10000 \\
-cargo & R2 & costUsdP90 & 111 & -52115.8 & -62800.8 & -43566.7 & 10000 \\
-cargo & R2 & costUsdWorst & 111 & -89250.6 & -89250.6 & -74748.5 & 10000 \\
-cargo & R2 & zeroTimeRegret & 111 & -0.36036 & -0.45045 & -0.27027 & 10000 \\
-cargo & R2 & zeroCostRegret & 111 & 0.369369 & 0.279279 & 0.459459 & 10000 \\
-cargo & R2 & intervention & 111 & 0.369369 & 0.279279 & 0.459459 & 10000 \\
-cargo & R2 & unnecessary & 111 & -- & -- & -- & 0 \\
-cargo & R2 & capture & 111 & 1 & 1 & 1 & 10000 \\
-cargo & R2 & decisionMsMedian & 111 & 31.3403 & 28.6102 & 34.1884 & 10000 \\
-cargo & R2\_keep\_current\_plan & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
-cargo & R2\_keep\_current\_plan & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R2\_keep\_current\_plan & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
-cargo & R2\_keep\_current\_plan & hoursWorst & 182 & 472.884 & 416.378 & 519.684 & 10000 \\
-cargo & R2\_keep\_current\_plan & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 \\
-cargo & R2\_keep\_current\_plan & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R2\_keep\_current\_plan & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 \\
-cargo & R2\_keep\_current\_plan & costUsdWorst & 182 & -1510.04 & -89250.6 & 0 & 10000 \\
-cargo & R2\_keep\_current\_plan & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 \\
-cargo & R2\_keep\_current\_plan & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R2\_keep\_current\_plan & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R2\_keep\_current\_plan & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & R2\_keep\_current\_plan & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R2\_keep\_current\_plan & decisionMsMedian & 182 & -- & -- & -- & 0 \\
-cargo & R2\_defer\_to\_incumbent & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & hoursWorst & 182 & 472.884 & 416.378 & 519.684 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & costUsdWorst & 182 & -1510.04 & -89250.6 & 0 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & R2\_defer\_to\_incumbent & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R2\_defer\_to\_incumbent & decisionMsMedian & 182 & -- & -- & -- & 0 \\
-cargo & R3 & hoursMean & 182 & 82.883 & 62.1667 & 104.63 & 10000 \\
-cargo & R3 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R3 & hoursP90 & 182 & 349.037 & 285.092 & 389.734 & 10000 \\
-cargo & R3 & hoursWorst & 182 & 472.884 & 433.547 & 519.684 & 10000 \\
-cargo & R3 & costUsdMean & 182 & 9180.39 & -4000.93 & 24776.8 & 10000 \\
-cargo & R3 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R3 & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 \\
-cargo & R3 & costUsdWorst & 182 & 670295 & 325223 & 682583 & 10000 \\
-cargo & R3 & zeroTimeRegret & 182 & -0.263736 & -0.32967 & -0.203297 & 10000 \\
-cargo & R3 & zeroCostRegret & 182 & 0.181319 & 0.10989 & 0.252747 & 10000 \\
-cargo & R3 & intervention & 182 & 0.269231 & 0.203297 & 0.335165 & 10000 \\
-cargo & R3 & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & R3 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R3 & decisionMsMedian & 182 & 38.1184 & 35.2709 & 41.847 & 10000 \\
-cargo & R4 & hoursMean & 182 & 87.5458 & 66.2941 & 109.521 & 10000 \\
-cargo & R4 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R4 & hoursP90 & 182 & 349.037 & 292.532 & 389.734 & 10000 \\
-cargo & R4 & hoursWorst & 182 & 472.884 & 433.547 & 519.684 & 10000 \\
-cargo & R4 & costUsdMean & 182 & 17054 & 1159.84 & 35696.9 & 10000 \\
-cargo & R4 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R4 & costUsdP90 & 182 & -44394.6 & -52469.5 & -28430.6 & 10000 \\
-cargo & R4 & costUsdWorst & 182 & 670295 & 421866 & 682583 & 10000 \\
-cargo & R4 & zeroTimeRegret & 182 & -0.274725 & -0.346154 & -0.208791 & 10000 \\
-cargo & R4 & zeroCostRegret & 182 & 0.159341 & 0.0824176 & 0.230769 & 10000 \\
-cargo & R4 & intervention & 182 & 0.302198 & 0.236264 & 0.368132 & 10000 \\
-cargo & R4 & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & R4 & capture & 182 & 1 & 1 & 1 & 10000 \\
-cargo & R4 & decisionMsMedian & 182 & 37.6875 & 35.0498 & 41.6483 & 10000 \\
-cargo & R5 & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
-cargo & R5 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R5 & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
-cargo & R5 & hoursWorst & 182 & 472.884 & 416.378 & 519.684 & 10000 \\
-cargo & R5 & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 \\
-cargo & R5 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
-cargo & R5 & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 \\
-cargo & R5 & costUsdWorst & 182 & -1510.04 & -89250.6 & 0 & 10000 \\
-cargo & R5 & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 \\
-cargo & R5 & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R5 & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
-cargo & R5 & unnecessary & 182 & -- & -- & -- & 0 \\
-cargo & R5 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R5 & decisionMsMedian & 182 & 38.1869 & 35.2058 & 41.7763 & 10000 \\
+cargo & portwatch\_robust & hoursMean & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & hoursP90 & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & hoursWorst & 182 & 0 & -- & -- & 0 & cargo-5198 & cargo-5198 \\
+cargo & portwatch\_robust & costUsdMean & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & costUsdP90 & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & costUsdWorst & 182 & 0 & -- & -- & 0 & cargo-5139 & cargo-5139 \\
+cargo & portwatch\_robust & zeroTimeRegret & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & zeroCostRegret & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & intervention & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & portwatch\_robust & capture & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & portwatch\_robust & decisionMsMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & hoursMean & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & hoursP90 & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & hoursWorst & 182 & 0 & -- & -- & 0 & cargo-5198 & cargo-5198 \\
+cargo & time\_only & costUsdMean & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & costUsdP90 & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & costUsdWorst & 182 & 0 & -- & -- & 0 & cargo-5139 & cargo-5139 \\
+cargo & time\_only & zeroTimeRegret & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & zeroCostRegret & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & intervention & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & time\_only & capture & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & time\_only & decisionMsMedian & 182 & 36.9289 & 33.9317 & 40.5931 & 10000 & -- & -- \\
+cargo & R1 & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 & -- & -- \\
+cargo & R1 & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R1 & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 & -- & -- \\
+cargo & R1 & hoursWorst & 182 & 472.884 & -- & -- & 0 & cargo-5197 & cargo-5198 \\
+cargo & R1 & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 & -- & -- \\
+cargo & R1 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R1 & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 & -- & -- \\
+cargo & R1 & costUsdWorst & 182 & -1510.04 & -- & -- & 0 & cargo-5198 & cargo-5139 \\
+cargo & R1 & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 & -- & -- \\
+cargo & R1 & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R1 & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R1 & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R1 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 & -- & -- \\
+cargo & R1 & decisionMsMedian & 182 & 37.9847 & 35.0748 & 41.7222 & 10000 & -- & -- \\
+cargo & R2 & hoursMean & 111 & 116.004 & 86.27 & 146.69 & 10000 & -- & -- \\
+cargo & R2 & hoursMedian & 111 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R2 & hoursP90 & 111 & 376.051 & 317.728 & 438.533 & 10000 & -- & -- \\
+cargo & R2 & hoursWorst & 111 & 518.71 & -- & -- & 0 & cargo-5197 & cargo-5175 \\
+cargo & R2 & costUsdMean & 111 & -14954.6 & -19445.3 & -10731.9 & 10000 & -- & -- \\
+cargo & R2 & costUsdMedian & 111 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R2 & costUsdP90 & 111 & -52115.8 & -62800.8 & -43566.7 & 10000 & -- & -- \\
+cargo & R2 & costUsdWorst & 111 & -89250.6 & -- & -- & 0 & cargo-5003, cargo-5007, cargo-5009, cargo-5010, cargo-5011, cargo-5012, cargo-5013, cargo-5014, cargo-5016, cargo-5017, cargo-5019, cargo-5021, cargo-5022, cargo-5023, cargo-5024, cargo-5026, cargo-5027, cargo-5029, cargo-5030, cargo-5031, cargo-5032, cargo-5036, cargo-5037, cargo-5039, cargo-5040, cargo-5041, cargo-5042, cargo-5043, cargo-5044, cargo-5045, cargo-5047, cargo-5048, cargo-5049, cargo-5050, cargo-5051, cargo-5052, cargo-5054, cargo-5056, cargo-5059, cargo-5066, cargo-5067, cargo-5068, cargo-5070, cargo-5071, cargo-5074, cargo-5075, cargo-5078, cargo-5080, cargo-5081, cargo-5089, cargo-5090, cargo-5094, cargo-5095, cargo-5096, cargo-5100, cargo-5101, cargo-5103, cargo-5104, cargo-5108, cargo-5109, cargo-5110, cargo-5112, cargo-5113, cargo-5114, cargo-5116, cargo-5117, cargo-5122, cargo-5124, cargo-5128, cargo-5131, cargo-5134, cargo-5135, cargo-5137, cargo-5139, cargo-5141, cargo-5150, cargo-5151, cargo-5153, cargo-5154, cargo-5155, cargo-5156, cargo-5157, cargo-5159, cargo-5160, cargo-5161, cargo-5162, cargo-5165, cargo-5166, cargo-5168, cargo-5169, cargo-5171, cargo-5172, cargo-5173, cargo-5174, cargo-5175, cargo-5177, cargo-5178, cargo-5179, cargo-5180, cargo-5181, cargo-5182, cargo-5185, cargo-5186, cargo-5187, cargo-5188, cargo-5192, cargo-5194, cargo-5195, cargo-5197, cargo-5199, cargo-5200 & cargo-5139 \\
+cargo & R2 & zeroTimeRegret & 111 & -0.36036 & -0.45045 & -0.27027 & 10000 & -- & -- \\
+cargo & R2 & zeroCostRegret & 111 & 0.369369 & 0.279279 & 0.459459 & 10000 & -- & -- \\
+cargo & R2 & intervention & 111 & 0.369369 & 0.279279 & 0.459459 & 10000 & -- & -- \\
+cargo & R2 & unnecessary & 111 & -- & -- & -- & 0 & -- & -- \\
+cargo & R2 & capture & 111 & 1 & 1 & 1 & 10000 & -- & -- \\
+cargo & R2 & decisionMsMedian & 111 & 31.3403 & 28.6102 & 34.1884 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & hoursWorst & 182 & 472.884 & -- & -- & 0 & cargo-5197 & cargo-5198 \\
+cargo & R2\_keep\_current\_plan & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & costUsdWorst & 182 & -1510.04 & -- & -- & 0 & cargo-5198 & cargo-5139 \\
+cargo & R2\_keep\_current\_plan & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R2\_keep\_current\_plan & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 & -- & -- \\
+cargo & R2\_keep\_current\_plan & decisionMsMedian & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & hoursWorst & 182 & 472.884 & -- & -- & 0 & cargo-5197 & cargo-5198 \\
+cargo & R2\_defer\_to\_incumbent & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & costUsdWorst & 182 & -1510.04 & -- & -- & 0 & cargo-5198 & cargo-5139 \\
+cargo & R2\_defer\_to\_incumbent & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 & -- & -- \\
+cargo & R2\_defer\_to\_incumbent & decisionMsMedian & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R3 & hoursMean & 182 & 82.883 & 62.1667 & 104.63 & 10000 & -- & -- \\
+cargo & R3 & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R3 & hoursP90 & 182 & 349.037 & 285.092 & 389.734 & 10000 & -- & -- \\
+cargo & R3 & hoursWorst & 182 & 472.884 & -- & -- & 0 & cargo-5197 & cargo-5198 \\
+cargo & R3 & costUsdMean & 182 & 9180.39 & -4000.93 & 24776.8 & 10000 & -- & -- \\
+cargo & R3 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R3 & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 & -- & -- \\
+cargo & R3 & costUsdWorst & 182 & 670295 & -- & -- & 0 & cargo-5136 & cargo-5139 \\
+cargo & R3 & zeroTimeRegret & 182 & -0.263736 & -0.32967 & -0.203297 & 10000 & -- & -- \\
+cargo & R3 & zeroCostRegret & 182 & 0.181319 & 0.10989 & 0.252747 & 10000 & -- & -- \\
+cargo & R3 & intervention & 182 & 0.269231 & 0.203297 & 0.335165 & 10000 & -- & -- \\
+cargo & R3 & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R3 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 & -- & -- \\
+cargo & R3 & decisionMsMedian & 182 & 38.1184 & 35.2709 & 41.847 & 10000 & -- & -- \\
+cargo & R4 & hoursMean & 182 & 87.5458 & 66.2941 & 109.521 & 10000 & -- & -- \\
+cargo & R4 & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R4 & hoursP90 & 182 & 349.037 & 292.532 & 389.734 & 10000 & -- & -- \\
+cargo & R4 & hoursWorst & 182 & 472.884 & -- & -- & 0 & cargo-5197 & cargo-5198 \\
+cargo & R4 & costUsdMean & 182 & 17054 & 1159.84 & 35696.9 & 10000 & -- & -- \\
+cargo & R4 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R4 & costUsdP90 & 182 & -44394.6 & -52469.5 & -28430.6 & 10000 & -- & -- \\
+cargo & R4 & costUsdWorst & 182 & 670295 & -- & -- & 0 & cargo-5136 & cargo-5139 \\
+cargo & R4 & zeroTimeRegret & 182 & -0.274725 & -0.346154 & -0.208791 & 10000 & -- & -- \\
+cargo & R4 & zeroCostRegret & 182 & 0.159341 & 0.0824176 & 0.230769 & 10000 & -- & -- \\
+cargo & R4 & intervention & 182 & 0.302198 & 0.236264 & 0.368132 & 10000 & -- & -- \\
+cargo & R4 & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R4 & capture & 182 & 1 & 1 & 1 & 10000 & -- & -- \\
+cargo & R4 & decisionMsMedian & 182 & 37.6875 & 35.0498 & 41.6483 & 10000 & -- & -- \\
+cargo & R5 & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 & -- & -- \\
+cargo & R5 & hoursMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R5 & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 & -- & -- \\
+cargo & R5 & hoursWorst & 182 & 472.884 & -- & -- & 0 & cargo-5197 & cargo-5198 \\
+cargo & R5 & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 & -- & -- \\
+cargo & R5 & costUsdMedian & 182 & 0 & 0 & 0 & 10000 & -- & -- \\
+cargo & R5 & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 & -- & -- \\
+cargo & R5 & costUsdWorst & 182 & -1510.04 & -- & -- & 0 & cargo-5198 & cargo-5139 \\
+cargo & R5 & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 & -- & -- \\
+cargo & R5 & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R5 & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 & -- & -- \\
+cargo & R5 & unnecessary & 182 & -- & -- & -- & 0 & -- & -- \\
+cargo & R5 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 & -- & -- \\
+cargo & R5 & decisionMsMedian & 182 & 38.1869 & 35.2058 & 41.7763 & 10000 & -- & -- \\
 \bottomrule
 \end{tabular}

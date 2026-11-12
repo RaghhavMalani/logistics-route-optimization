@@ -1,0 +1,5 @@
+case,rules,chosenOption,oracleOption,consignment,goodsClass,handlingClass,cifUsd,deadlineUtc,chosenTotalUsd,oracleTotalUsd,differenceUsd,chosenSpoilage,oracleSpoilage,chosenOnTime,oracleOnTime
+cargo-5136,"R3, R4",speed_up,keep_plan,CASE-CARGO-01,Machine parts for scheduled assembly,dry,39106.0,2026-09-23T10:58:16.934901+00:00,233046.79274016534,36015.68118611332,197031.11155405204,False,False,False,False
+cargo-5136,"R3, R4",speed_up,keep_plan,CASE-CARGO-02,Machine parts for scheduled assembly,dry,24895.0,2026-09-25T07:21:15.742654+00:00,192453.2744530535,562.5960427763957,191890.67841027712,False,False,False,False
+cargo-5136,"R3, R4",speed_up,keep_plan,CASE-CARGO-03,Paint and varnish,DG,16978.0,2026-09-23T05:14:23.063815+00:00,239737.4110146014,40826.13958165148,198911.27143294993,False,False,False,False
+cargo-5136,"R3, R4",speed_up,keep_plan,CASE-CARGO-04,Bulk mineral filler,dry,33602.0,2026-09-23T08:52:25.193690+00:00,187854.50602250517,30174.408081334703,157680.09794117048,False,False,False,False

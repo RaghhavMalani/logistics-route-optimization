@@ -38,7 +38,7 @@ The [ablation table](../../paper/tables/e1-ablation.csv) reports R1–R5, the ro
 - R5 minus R1 · mean regret (h) 0.00 [0.00, 0.00] on 182 cases. [CSV row](../../paper/tables/e1-mechanism-paired.csv#L16)
 - R5 minus R1 · mean regret (USD) 0.00 [0.00, 0.00] on 182 cases. [CSV row](../../paper/tables/e1-mechanism-paired.csv#L20)
 
-R1 and R5 chose identical options in **182/182 cargo cases** and **190/190 vessel cases**. The time-only versus R1 contrast attributes the observed cargo cost gain to the cost objective. The hybrid gate added zero measured gain on either corpus.
+R1, R2 with either fixed fallback, and R5 chose identical options in **182/182 cargo cases**. They represent one observed cost-objective result. R1 and R5 also agreed in all 190/190 vessel cases. The time-only contrast isolates the observed effect of changing the objective, and the hybrid gate added zero measured gain on these cases.
 
 ### R2 on common cargo support
 
@@ -60,34 +60,118 @@ The conditional row uses cases where R2 chose an option. The fallback rows fill 
 
 ### Realised cost tails
 
-Cells show estimates and 95% case-bootstrap intervals. Cost CVaR95 uses total realised cost. The other columns use regret relative to each case's realised cost oracle. The plain R2 row uses its scored choices.
+Brackets give 95% case-bootstrap intervals for p90, CVaR95 and the exceedance share. The maximum is an observed point with its case ID. Cost CVaR95 uses total realised cost across cases. The other columns use regret relative to the realised cost oracle. Plain R2 uses its scored choices.
 
 | Corpus | Rule | Pairs | p90 cost regret (USD) | Worst cost regret (USD) | Cost CVaR95 (USD) | P(regret > $10k) |
 |---|---|---:|---:|---:|---:|---:|
-| vessel | Current plan | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
-| vessel | Heuristic | 190 | 91,362 [55,275, 107,420] | 143,425 [129,150, 143,425] | 138,509 [128,588, 148,136] | 23.7% [17.9%, 30.0%] |
-| vessel | Balanced | 190 | 10,545 [7,412, 12,105] | 19,450 [16,650, 19,450] | 75,009 [63,367, 84,897] | 11.1% [6.8%, 15.8%] |
-| vessel | Incumbent robust | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
-| vessel | R1 | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
-| vessel | R2 | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
-| vessel | R3 | 190 | 39,512 [1,132, 48,285] | 104,250 [90,625, 104,250] | 92,547 [85,205, 98,141] | 13.2% [8.4%, 17.9%] |
-| vessel | R4 | 190 | 19,292 [0, 47,192] | 89,175 [70,250, 89,175] | 92,447 [80,338, 105,611] | 10.5% [6.3%, 14.7%] |
-| vessel | R5 | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
-| vessel | Time only | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
-| cargo | Current plan | 182 | 44,395 [29,725, 52,470] | 89,251 [76,963, 89,251] | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
-| cargo | Heuristic | 182 | 73,954 [52,364, 214,037] | 1,448,587 [921,054, 1,448,587] | 957,126 [567,847, 1,245,624] | 29.1% [22.5%, 35.7%] |
-| cargo | Balanced | 182 | 50,616 [39,279, 58,575] | 89,251 [79,156, 89,251] | 355,316 [262,145, 425,772] | 28.6% [22.0%, 35.2%] |
-| cargo | Incumbent robust | 182 | 44,395 [29,725, 52,470] | 89,251 [76,963, 89,251] | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
-| cargo | R1 | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
-| cargo | R2 | 111 | 0 [0, 0] | 0 [0, 0] | 128,526 [98,563, 168,053] | 0.0% [0.0%, 0.0%] |
-| cargo | R3 | 182 | 0 [0, 0] | 759,546 [414,474, 759,546] | 572,489 [388,344, 730,451] | 4.4% [1.6%, 7.7%] |
-| cargo | R4 | 182 | 0 [0, 874] | 759,546 [511,116, 759,546] | 620,786 [451,679, 745,111] | 5.5% [2.2%, 8.8%] |
-| cargo | R5 | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
-| cargo | Time only | 182 | 44,395 [29,725, 52,470] | 89,251 [76,963, 89,251] | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
-| cargo | R2 → keep | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
-| cargo | R2 → incumbent | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+| vessel | Current plan | 190 | 0 [0, 0] | 16,850 (vessel-5015) | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | Heuristic | 190 | 91,362 [55,275, 107,420] | 143,425 (vessel-5053) | 138,509 [128,588, 148,136] | 23.7% [17.9%, 30.0%] |
+| vessel | Balanced | 190 | 10,545 [7,412, 12,105] | 19,450 (vessel-5186) | 75,009 [63,367, 84,897] | 11.1% [6.8%, 15.8%] |
+| vessel | Incumbent robust | 190 | 0 [0, 0] | 16,850 (vessel-5015) | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | R1 | 190 | 0 [0, 0] | 16,850 (vessel-5015) | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | R2 | 190 | 0 [0, 0] | 16,850 (vessel-5015) | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | R3 | 190 | 39,512 [1,132, 48,285] | 104,250 (vessel-5046) | 92,547 [85,205, 98,141] | 13.2% [8.4%, 17.9%] |
+| vessel | R4 | 190 | 19,292 [0, 47,192] | 89,175 (vessel-5076) | 92,447 [80,338, 105,611] | 10.5% [6.3%, 14.7%] |
+| vessel | R5 | 190 | 0 [0, 0] | 16,850 (vessel-5015) | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | Time only | 190 | 0 [0, 0] | 16,850 (vessel-5015) | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| cargo | Current plan | 182 | 44,395 [29,725, 52,470] | 89,251 (cargo-5139) | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
+| cargo | Heuristic | 182 | 73,954 [52,364, 214,037] | 1,448,587 (cargo-5147) | 957,126 [567,847, 1,245,624] | 29.1% [22.5%, 35.7%] |
+| cargo | Balanced | 182 | 50,616 [39,279, 58,575] | 89,251 (cargo-5139) | 355,316 [262,145, 425,772] | 28.6% [22.0%, 35.2%] |
+| cargo | Incumbent robust | 182 | 44,395 [29,725, 52,470] | 89,251 (cargo-5139) | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
+| cargo | R1 | 182 | 0 [0, 0] | 87,741 (cargo-5198) | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+| cargo | R2 | 111 | 0 [0, 0] | 0 (cargo-5003, cargo-5007, cargo-5009 and 108 ties) | 128,526 [98,563, 168,053] | 0.0% [0.0%, 0.0%] |
+| cargo | R3 | 182 | 0 [0, 0] | 759,546 (cargo-5136) | 572,489 [388,344, 730,451] | 4.4% [1.6%, 7.7%] |
+| cargo | R4 | 182 | 0 [0, 874] | 759,546 (cargo-5136) | 620,786 [451,679, 745,111] | 5.5% [2.2%, 8.8%] |
+| cargo | R5 | 182 | 0 [0, 0] | 87,741 (cargo-5198) | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+| cargo | Time only | 182 | 44,395 [29,725, 52,470] | 89,251 (cargo-5139) | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
+| cargo | R2 → keep | 182 | 0 [0, 0] | 87,741 (cargo-5198) | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+| cargo | R2 → incumbent | 182 | 0 [0, 0] | 87,741 (cargo-5198) | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
 
-[Cost tail table with exact estimates and paired differences versus the incumbent](../../paper/tables/e1-cost-tails.csv)
+[Exact estimates, maximum case IDs and paired differences](../../paper/tables/e1-cost-tails.csv)
+
+### Cargo cost tails excluding cargo-5136
+
+Brackets give 95% case-bootstrap intervals for p90, CVaR95 and the exceedance share. The maximum is an observed point with its case ID. Cost CVaR95 uses total realised cost across cases. The other columns use regret relative to the realised cost oracle. Plain R2 uses its scored choices.
+
+| Corpus | Rule | Pairs | p90 cost regret (USD) | Worst cost regret (USD) | Cost CVaR95 (USD) | P(regret > $10k) |
+|---|---|---:|---:|---:|---:|---:|
+| cargo | Current plan | 181 | 44,487 [29,869, 52,509] | 89,251 (cargo-5139) | 347,153 [253,709, 424,161] | 21.0% [14.9%, 27.1%] |
+| cargo | Heuristic | 181 | 66,805 [52,116, 98,674] | 1,448,587 (cargo-5147) | 886,286 [514,061, 1,234,166] | 28.7% [22.1%, 35.4%] |
+| cargo | Balanced | 181 | 50,673 [39,282, 58,659] | 89,251 (cargo-5139) | 356,054 [262,136, 427,696] | 28.2% [21.5%, 34.8%] |
+| cargo | Incumbent robust | 181 | 44,487 [29,869, 52,509] | 89,251 (cargo-5139) | 347,153 [253,709, 424,161] | 21.0% [14.9%, 27.1%] |
+| cargo | R1 | 181 | 0 [0, 0] | 87,741 (cargo-5198) | 347,153 [253,627, 424,161] | 0.6% [0.0%, 1.7%] |
+| cargo | R2 | 111 | 0 [0, 0] | 0 (cargo-5003, cargo-5007, cargo-5009 and 108 ties) | 128,526 [98,563, 168,053] | 0.0% [0.0%, 0.0%] |
+| cargo | R3 | 181 | 0 [0, 0] | 651,588 (cargo-5123) | 516,677 [356,760, 639,788] | 3.9% [1.1%, 6.6%] |
+| cargo | R4 | 181 | 0 [0, 515] | 651,588 (cargo-5123) | 568,485 [418,997, 668,782] | 5.0% [2.2%, 8.3%] |
+| cargo | R5 | 181 | 0 [0, 0] | 87,741 (cargo-5198) | 347,153 [253,627, 424,161] | 0.6% [0.0%, 1.7%] |
+| cargo | Time only | 181 | 44,487 [29,869, 52,509] | 89,251 (cargo-5139) | 347,153 [253,709, 424,161] | 21.0% [14.9%, 27.1%] |
+| cargo | R2 → keep | 181 | 0 [0, 0] | 87,741 (cargo-5198) | 347,153 [253,627, 424,161] | 0.6% [0.0%, 1.7%] |
+| cargo | R2 → incumbent | 181 | 0 [0, 0] | 87,741 (cargo-5198) | 347,153 [253,627, 424,161] | 0.6% [0.0%, 1.7%] |
+
+[Exact estimates, maximum case IDs and paired differences](../../paper/tables/e1-cost-tails-without-outlier.csv)
+
+### Cargo worst-regret replay
+
+A single case, **cargo-5136**, generated both maxima.
+The reconstruction uses the original synthetic outcome. Ex-ante probabilities use the original predictive model with an extended scrambled Sobol sample. Each threshold is compared with its unrounded observed value.
+
+| Case and rules | Chosen → realised oracle | Chosen / oracle cost (USD) | Regret (USD) | P(regret ≥ observed) | P(total ≥ regret amount) | P(total ≥ realised total) |
+|---|---|---:|---:|---:|---:|---:|
+| cargo-5136 · R3, R4 | Divert via Cape of Good Hope at 21.2 kn → Continue current plan | 899,672.74 / 140,126.82 | 759,545.92 | 29.8634% (156,570/524,288) | 100.0000% (524,288/524,288) | 85.6205% (448,898/524,288) |
+
+| Consignment | Cargo | Chosen / oracle cost (USD) | Chosen − oracle (USD) |
+|---|---|---:|---:|
+| cargo-5136 / CASE-CARGO-01 | Machine parts for scheduled assembly | 233,046.79 / 36,015.68 | +197,031.11 |
+| cargo-5136 / CASE-CARGO-02 | Machine parts for scheduled assembly | 192,453.27 / 562.60 | +191,890.68 |
+| cargo-5136 / CASE-CARGO-03 | Paint and varnish | 239,737.41 / 40,826.14 | +198,911.27 |
+| cargo-5136 / CASE-CARGO-04 | Bulk mineral filler | 187,854.51 / 30,174.41 | +157,680.10 |
+
+| Largest component differences | Chosen − oracle (USD) |
+|---|---:|
+| cargo/CASE-CARGO-03/late_penalty | +198,914.56 |
+| cargo/CASE-CARGO-01/late_penalty | +197,038.69 |
+| cargo/CASE-CARGO-02/late_penalty | +191,895.50 |
+| cargo/CASE-CARGO-04/late_penalty | +157,686.61 |
+| voyage/fuel | +14,032.76 |
+| cargo/CASE-CARGO-01/war_risk_premium | -129.05 |
+| cargo/CASE-CARGO-01/inventory_carrying | +121.47 |
+| cargo/CASE-CARGO-04/war_risk_premium | -110.89 |
+
+For cargo-5136, additional late penalties contributed USD 745,535.36 and fuel contributed USD 14,032.76. The selected option's realised total was USD 899,672.74 and its predictive VaR95 was USD 946,596.38. The regret threshold compares the chosen cost with a different option in the same future.
+
+| Rule | Case share of realised CVaR95 | Weighted contribution (USD) | CVaR95 drop after exclusion (USD) |
+|---|---:|---:|---:|
+| R3 | 17.27% | 98,865.14 | 55,811.22 |
+| R4 | 15.93% | 98,865.14 | 52,301.10 |
+
+[Case and simulated hit counts](../../paper/tables/e1-worst-cargo-cases.csv) · [All components](../../paper/tables/e1-worst-cargo-components.csv) · [Consignment terms](../../paper/tables/e1-worst-cargo-consignments.csv) · [Cross-sectional CVaR influence](../../paper/tables/e1-worst-cargo-cvar-influence.csv)
+
+### Predictive VaR backtest on synthetic cargo
+
+Each test compares the realised total cost with the chosen option's own pre-outcome cost quantile. R2 fallbacks and time-only use the shared predictive cost model evaluated on their selected options. R3's predictive CVaR is an expected shortfall over modelled futures for one decision. The realised CVaR95 tables instead average the upper tail across cases using one observed synthetic cost per case.
+
+| Rule | VaR level | Exceedances / scored | Expected | Observed | Kupiec p | Mean exceedance (USD) |
+|---|---:|---:|---:|---:|---:|---:|
+| R1 | 90% | 15/182 | 10% | 8.24% | 0.4162 | 47,196.10 |
+| R1 | 95% | 9/182 | 5% | 4.95% | 0.9728 | 45,582.64 |
+| R2 | 90% | 7/111 | 10% | 6.31% | 0.1668 | 3,917.83 |
+| R2 | 95% | 4/111 | 5% | 3.60% | 0.4783 | 5,724.89 |
+| R3 | 90% | 16/182 | 10% | 8.79% | 0.5797 | 44,347.48 |
+| R3 | 95% | 9/182 | 5% | 4.95% | 0.9728 | 45,582.64 |
+| R4 | 90% | 15/182 | 10% | 8.24% | 0.4162 | 28,816.72 |
+| R4 | 95% | 8/182 | 5% | 4.40% | 0.7027 | 27,242.14 |
+| R5 | 90% | 15/182 | 10% | 8.24% | 0.4162 | 47,196.10 |
+| R5 | 95% | 9/182 | 5% | 4.95% | 0.9728 | 45,582.64 |
+| time_only | 90% | 17/182 | 10% | 9.34% | 0.7646 | 42,213.72 |
+| time_only | 95% | 9/182 | 5% | 4.95% | 0.9728 | 45,935.90 |
+| R2_keep_current_plan | 90% | 15/182 | 10% | 8.24% | 0.4162 | 47,196.10 |
+| R2_keep_current_plan | 95% | 9/182 | 5% | 4.95% | 0.9728 | 45,582.64 |
+| R2_defer_to_incumbent | 90% | 15/182 | 10% | 8.24% | 0.4162 | 47,196.10 |
+| R2_defer_to_incumbent | 95% | 9/182 | 5% | 4.95% | 0.9728 | 45,582.64 |
+
+The Kupiec tests do not reject marginal coverage at the 5% test level on this synthetic corpus. They do not establish conditional calibration or predictive CVaR calibration.
+
+[VaR backtest summary](../../paper/tables/e1-cargo-var.csv) · [Per-case predictive and realised costs](../../paper/data/e1-cargo-var-cases.csv)
 
 ### Preregistered R5 decision
 

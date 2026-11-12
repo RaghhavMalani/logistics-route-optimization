@@ -1,5 +1,6 @@
 {
   "artifacts": {
+    "data/e1-cargo-var-cases.csv": "8ee3be4297d217255801d5d91ea4abf7c11d409cd58ba3a25b147fd66db7fb6f",
     "data/e1-exante-case-regret.csv": "56c34b7faf49f128f824bee51e9d9d12398b1ca5e200700b14eb3f2062f95f71",
     "data/e6-case-scores.csv": "fd7096abb76862f62ea526da6a2719f8e11f5326d899e008a65051d2d629c09b",
     "data/test-case-scores.csv": "3aa5d57cf0521e16aa2f70d225951dc04c24b9afe77b1a1a5e20f8bd0e4fa017",
@@ -34,30 +35,42 @@
     "figures/e5-suez-time-critical-arrival.png": "a6b7a96ae1aa6ca9f9db88e8eb768616de348ac14c521ec0d04dc0a684e21e0f",
     "figures/e5-suez-time-critical-cost.pdf": "f2a7cd5837b5d8bbf55e9dd60fcc9465120699718592f94f9f2472f69f5f0cf8",
     "figures/e5-suez-time-critical-cost.png": "1ddb3bf3adff14d46fd48a301c6091457fe23c9812d22cbd4a9477a83cfdc921",
-    "tables/e1-ablation-paired.csv": "e4949eeb9fec7942646d6ce02a34ee4f22fd4beb5226576053e5bcc771f61cd7",
-    "tables/e1-ablation-paired.tex": "09886c636c6c167c242567e09f108a851377ec6a6ec1c083c3fba84b4232d4dc",
+    "tables/e1-ablation-paired.csv": "a44b579cc23aaae8fe50c7764ceeb0827097ea989da90dc08b09da13e56df5fe",
+    "tables/e1-ablation-paired.tex": "6f85732316a8ce926bcd4f75d8954a32067606984eb362287e79724d42da41ae",
     "tables/e1-ablation-signed-rank.csv": "a81e9fb527f886a09724a2282ae39914ec32b9e34d8ab017eb8830c8de505312",
     "tables/e1-ablation-signed-rank.tex": "1830482cfcc99d475dda849268470858ad20e30d5a6b11aae81d1391c05dacee",
-    "tables/e1-ablation.csv": "b546545c950a1cdd5af8e692995c20984e0ca5b074eeb29eeb3ae5f2f69aeeb3",
-    "tables/e1-ablation.tex": "cda945de93a2ee7a49c4427648640f4528a08f771bcf7831d3e85c12a57854c5",
-    "tables/e1-cost-tails.csv": "30fc07d9cb1e9f01e5b4a547c49904e13c469949b4d9bcbdbb2b93fce857ae4a",
-    "tables/e1-cost-tails.tex": "8006935f9d58309c237f2e5486b02257a0143df6a9a85d30933a6b6cd5ab7975",
+    "tables/e1-ablation.csv": "00eb8a16d1bf30752d2342ddc97a2e149dbaf18baf4e1a590c6035182840bb8a",
+    "tables/e1-ablation.tex": "f6d97c52a28802abd4ee6ac01fcbcac7f999b86a47522828a3f2df372b4d48b0",
+    "tables/e1-cargo-var.csv": "54dcddffaac6e4884d86b29a69c487ae1899a512f2d755389e516929c0f7d9b7",
+    "tables/e1-cargo-var.tex": "537872a7c1ed63ff4f6767a47f661a2478392ba4ef5662cabaa5a4b67b2b7949",
+    "tables/e1-cost-tails-without-outlier.csv": "1bc328365e428940dc981b8976ef65af721eb464e3478ffe7d74895c9b31db57",
+    "tables/e1-cost-tails-without-outlier.tex": "4f2edf82e8dd9056c6912e0676b7fdc4c81f76bcdeaf0fe2ea500dbe9e31ec32",
+    "tables/e1-cost-tails.csv": "643f5c30c8e214278ed9a7c8d8cf65d1f544703a60a8ba6b6f19dc846498eedd",
+    "tables/e1-cost-tails.tex": "a7682f0eb652c80d8f9573122b2f28440b78236d1289cf180ea17ef130444bb4",
     "tables/e1-exante-vessel.csv": "426bff18991e187bffa3e658f1258b81542955ca4c6df86dcdd95a1ad77fab02",
     "tables/e1-exante-vessel.tex": "20c527e9983164c1a750dc29dc5f62b112528a29d0f2a1cf98e189b6a195f445",
     "tables/e1-expected-realised.csv": "38038a06d403327bfcb22a3612082e38612d141a48306e440fdac9859d6bb0d9",
     "tables/e1-expected-realised.tex": "5bd0a109eac2039909c76899170c22a5e663f64a075fa4b42c8455ddb542fb57",
-    "tables/e1-mechanism-paired.csv": "0bc1195618717e53fe23427e6e9c21daa9a040cc5361eeb7922bdaada25097e0",
-    "tables/e1-mechanism-paired.tex": "dae2e6cdc43afd802aea00453dca8f5b67a33267f7b05b1fb0ef2362c8c3e5b4",
-    "tables/e1-paired.csv": "18aa94f6513a889ff74e90026e0062dafdb466e18166627c334f41de84847fa0",
-    "tables/e1-paired.tex": "4c4cb7275a4a075cfac8c9bfd93237cc1fdb68fd4c4bf8f4d5199c3420e7a7ed",
+    "tables/e1-mechanism-paired.csv": "2a09e25a4ff108a5ba0aacb0674770a9eefc633153f282f5440bc0aea1ff93c4",
+    "tables/e1-mechanism-paired.tex": "196223e54c8ad9c215beaf3ef199ffb708841f09ada85f8154ef9aeef82dc217",
+    "tables/e1-paired.csv": "92aec1dae2210b838f9f09e6bcbfea0c1526433450771fb4454df5dcfe8f4626",
+    "tables/e1-paired.tex": "00113af57262508efefe75ead76ca17ac7ce6db37aef74a26936e835150a725e",
     "tables/e1-pareto.csv": "b9314d188c69feef27a62d2d757c7caf09cc3eaa57bd6910af703872e7b81e2f",
     "tables/e1-pareto.tex": "e6113b943d571cd1d07ab11396765e08a63095f5e5aa2e75a37ac09c9c4e765f",
-    "tables/e1-policy.csv": "aabb6899b453b0fb14c84a1638f423ec967757e7167826ccb8b359c9ce2e11e8",
-    "tables/e1-policy.tex": "271cab0688432a59c39830b3d4d2de30f55e706ebe75c1b6627df0ed6758951d",
+    "tables/e1-policy.csv": "625fe0ca22ceb993f4d23a49c443d1e9741853a30b30af06f0b3beb445870888",
+    "tables/e1-policy.tex": "5fcb9895c26e7301ff6a3683e79a521c2d403203bd662270b44eda6964d61b4e",
     "tables/e1-r2-support.csv": "d126bdf9c0ea4def048104f41ba881e6d3a20e0754040bd442650ed1d98dd123",
     "tables/e1-r2-support.tex": "2a4a426e912b090882db4da086038498da8a49d8b25c7a9c85b1163914084cf0",
     "tables/e1-signed-rank.csv": "ed0d6e5f9e7c37e62d897e01eb52c6df51feb1bb8fdedd9638c33ae0e345676d",
     "tables/e1-signed-rank.tex": "24b121efd884b748ab6bcb258d831667065706513289fd25587d51dc8e1a566f",
+    "tables/e1-worst-cargo-cases.csv": "7440db69f912d3d6bc6d15b3ee6a5405cdf234a881ae5660bb66bcff12a69097",
+    "tables/e1-worst-cargo-cases.tex": "fe1e3f55d854363e0956066dec20a1b4f6c7a3b9737cded4a764a6204e35559d",
+    "tables/e1-worst-cargo-components.csv": "7a2262d69393edc2f34ae4863f14e449ad34672c887d660b8cfe0f505c46d223",
+    "tables/e1-worst-cargo-components.tex": "bb2a96b8a739fcd52974b33462e09110190df4379d339bf5796950332ae360c2",
+    "tables/e1-worst-cargo-consignments.csv": "67bceea261e02c518ea8d3d5f10ce97e28f4a5af6569db86b1340b2b90da4556",
+    "tables/e1-worst-cargo-consignments.tex": "038d3a2fb4c2567fac9f0e5754115e9541ec7c7a285f989a5abbe05a9305208e",
+    "tables/e1-worst-cargo-cvar-influence.csv": "fe8b65b9a21b7d5990cb9fbf1a9ba517acdcbdb49a4e26b96e3ac802797dd39d",
+    "tables/e1-worst-cargo-cvar-influence.tex": "12b4b3dbbea7f7111e3d04d12d489b5c662f3b0f2bc9d9938d5331ec9f5725b5",
     "tables/e2-stable-rank.csv": "8176b2bb10cbdb3cfeb9c8adac22e7c1e24cd5d86ced61a3abe21cbc61d79e6a",
     "tables/e2-stable-rank.tex": "31b3af85711b2e311ebe03d06c77de17d01de3186fa20df63795db48d788c140",
     "tables/e2-variance.csv": "af241bf01e93bdd9f2634bb723ac7e9a1ba2659471a26ae83eec2518312ee2b3",
@@ -90,6 +103,16 @@
     "tables/runtime.tex": "941d311cf13066cc01eb5139e06c1419a5b9a8aafa786ef9f7af9e8b61d448b5"
   },
   "bootstrapResamples": 10000,
+  "cargoChoiceAgreement": {
+    "matchingChoices": 182,
+    "pairedCases": 182,
+    "rules": [
+      "R1",
+      "R2_keep_current_plan",
+      "R2_defer_to_incumbent",
+      "R5"
+    ]
+  },
   "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
   "evaluatedSplits": [
     "validation",
@@ -148,5 +171,24 @@
   "selected": {
     "epsilon": 0.1,
     "q": 0.9
+  },
+  "tailFollowup": {
+    "bootstrapResamples": 10000,
+    "codeCommit": "83dd553bd6a15db6b2e47939186485f9895de31b",
+    "frozenCommit": "b2106baa015d67a1d494bb063055bd6215ec71d5",
+    "frozenScoresSha256": "3aa5d57cf0521e16aa2f70d225951dc04c24b9afe77b1a1a5e20f8bd0e4fa017",
+    "outlierCaseIds": [
+      "cargo-5136"
+    ],
+    "protocolSha256": "ead6c0e9418c66614cb13a8fe08428b68d8e996c9f886d9d13366d626cb4150a",
+    "registrationCommit": "8af9442952839e14a6b30e17f0bfd7b3f16d48b5",
+    "runtimeSeconds": 16.218392100010533,
+    "seed": 20261112,
+    "seedDerivation": "[master, caseSeed, 930] offline tail; original [master, caseSeed, 1009] hidden outcome",
+    "varConfidence": [
+      0.9,
+      0.95
+    ],
+    "worstReplayFutures": 524288
   }
 }
