@@ -1,0 +1,87 @@
+% Requires \usepackage{booktabs}
+\begin{tabular}{lllllllllllll}
+\toprule
+domain & rule & objective & realisedOracle & offered & modelScored & realisedScored & pairedCases & modelMeanRegret & realisedMeanRegret & realisedMinusModel & lower95 & upper95 \\
+\midrule
+vessel & current\_plan & hours & full realised & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & current\_plan & hours & modelled options & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & current\_plan & USD & full realised & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & current\_plan & USD & modelled options & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & heuristic & hours & full realised & 200 & 190 & 190 & 190 & 68.494 & 70.4332 & 1.93911 & -3.22996 & 6.99895 \\
+vessel & heuristic & hours & modelled options & 200 & 190 & 190 & 190 & 68.494 & 70.4332 & 1.93911 & -3.22996 & 6.99895 \\
+vessel & heuristic & USD & full realised & 200 & 190 & 190 & 190 & 17123.5 & 17608.3 & 484.778 & -807.491 & 1749.74 \\
+vessel & heuristic & USD & modelled options & 200 & 190 & 190 & 190 & 17123.5 & 17608.3 & 484.778 & -807.491 & 1749.74 \\
+vessel & portwatch\_balanced & hours & full realised & 200 & 190 & 190 & 190 & 13.2345 & 12.1379 & -1.09658 & -2.71952 & 0.584047 \\
+vessel & portwatch\_balanced & hours & modelled options & 200 & 190 & 190 & 190 & 13.2345 & 12.1379 & -1.09658 & -2.71952 & 0.584047 \\
+vessel & portwatch\_balanced & USD & full realised & 200 & 190 & 190 & 190 & 3308.62 & 3034.47 & -274.144 & -679.881 & 146.012 \\
+vessel & portwatch\_balanced & USD & modelled options & 200 & 190 & 190 & 190 & 3308.62 & 3034.47 & -274.144 & -679.881 & 146.012 \\
+vessel & portwatch\_robust & hours & full realised & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & portwatch\_robust & hours & modelled options & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & portwatch\_robust & USD & full realised & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & portwatch\_robust & USD & modelled options & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & R1 & hours & full realised & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & R1 & hours & modelled options & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & R1 & USD & full realised & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & R1 & USD & modelled options & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & R2 & hours & full realised & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & R2 & hours & modelled options & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & R2 & USD & full realised & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & R2 & USD & modelled options & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & R3 & hours & full realised & 200 & 190 & 190 & 190 & 31.5934 & 30.2789 & -1.3145 & -6.40201 & 3.62347 \\
+vessel & R3 & hours & modelled options & 200 & 190 & 190 & 190 & 31.5934 & 30.2789 & -1.3145 & -6.40201 & 3.62347 \\
+vessel & R3 & USD & full realised & 200 & 190 & 190 & 190 & 7898.36 & 7569.74 & -328.625 & -1600.5 & 905.867 \\
+vessel & R3 & USD & modelled options & 200 & 190 & 190 & 190 & 7898.36 & 7569.74 & -328.625 & -1600.5 & 905.867 \\
+vessel & R4 & hours & full realised & 200 & 190 & 190 & 190 & 25.7963 & 22.1668 & -3.62942 & -8.11304 & 0.234401 \\
+vessel & R4 & hours & modelled options & 200 & 190 & 190 & 190 & 25.7963 & 22.1668 & -3.62942 & -8.11304 & 0.234401 \\
+vessel & R4 & USD & full realised & 200 & 190 & 190 & 190 & 6449.06 & 5541.71 & -907.354 & -2028.26 & 58.6002 \\
+vessel & R4 & USD & modelled options & 200 & 190 & 190 & 190 & 6449.06 & 5541.71 & -907.354 & -2028.26 & 58.6002 \\
+vessel & R5 & hours & full realised & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & R5 & hours & modelled options & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & R5 & USD & full realised & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & R5 & USD & modelled options & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & time\_only & hours & full realised & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & time\_only & hours & modelled options & 200 & 190 & 190 & 190 & 1.05517 & 1.04842 & -0.00674998 & -0.813137 & 1.03012 \\
+vessel & time\_only & USD & full realised & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+vessel & time\_only & USD & modelled options & 200 & 190 & 190 & 190 & 263.793 & 262.105 & -1.6875 & -203.284 & 257.529 \\
+cargo & current\_plan & hours & full realised & 200 & 182 & 182 & 182 & 0.915679 & 0.439732 & -0.475947 & -1.01434 & 0.243472 \\
+cargo & current\_plan & hours & modelled options & 200 & 182 & 182 & 182 & 0.915679 & 0.439732 & -0.475947 & -1.01434 & 0.243472 \\
+cargo & current\_plan & USD & full realised & 200 & 182 & 182 & 182 & 9909.5 & 9602.75 & -306.756 & -1227.37 & 928.177 \\
+cargo & current\_plan & USD & modelled options & 200 & 182 & 182 & 182 & 9909.5 & 9602.75 & -306.756 & -1227.37 & 928.177 \\
+cargo & heuristic & hours & full realised & 200 & 182 & 182 & 182 & 75.3534 & 79.2643 & 3.91092 & -0.144043 & 8.08085 \\
+cargo & heuristic & hours & modelled options & 200 & 182 & 182 & 182 & 75.3534 & 79.2643 & 3.91092 & -0.144043 & 8.08085 \\
+cargo & heuristic & USD & full realised & 200 & 182 & 182 & 182 & 52412 & 56180.6 & 3768.67 & -1148.79 & 8567.59 \\
+cargo & heuristic & USD & modelled options & 200 & 182 & 182 & 182 & 52412 & 56180.6 & 3768.67 & -1148.79 & 8567.59 \\
+cargo & portwatch\_balanced & hours & full realised & 200 & 182 & 182 & 182 & 11.478 & 10.0427 & -1.43534 & -2.78371 & -0.161026 \\
+cargo & portwatch\_balanced & hours & modelled options & 200 & 182 & 182 & 182 & 11.478 & 10.0427 & -1.43534 & -2.78371 & -0.161026 \\
+cargo & portwatch\_balanced & USD & full realised & 200 & 182 & 182 & 182 & 14888.5 & 13015 & -1873.43 & -3536.38 & -192.316 \\
+cargo & portwatch\_balanced & USD & modelled options & 200 & 182 & 182 & 182 & 14888.5 & 13015 & -1873.43 & -3536.38 & -192.316 \\
+cargo & portwatch\_robust & hours & full realised & 200 & 182 & 182 & 182 & 0.915679 & 0.439732 & -0.475947 & -1.01434 & 0.243472 \\
+cargo & portwatch\_robust & hours & modelled options & 200 & 182 & 182 & 182 & 0.915679 & 0.439732 & -0.475947 & -1.01434 & 0.243472 \\
+cargo & portwatch\_robust & USD & full realised & 200 & 182 & 182 & 182 & 9909.5 & 9602.75 & -306.756 & -1227.37 & 928.177 \\
+cargo & portwatch\_robust & USD & modelled options & 200 & 182 & 182 & 182 & 9909.5 & 9602.75 & -306.756 & -1227.37 & 928.177 \\
+cargo & R1 & hours & full realised & 200 & 182 & 182 & 182 & 71.3646 & 71.1893 & -0.175277 & -4.52957 & 3.60685 \\
+cargo & R1 & hours & modelled options & 200 & 182 & 182 & 182 & 71.3646 & 71.1893 & -0.175277 & -4.52957 & 3.60685 \\
+cargo & R1 & USD & full realised & 200 & 182 & 182 & 182 & 655 & 482.091 & -172.909 & -1050.4 & 1014.82 \\
+cargo & R1 & USD & modelled options & 200 & 182 & 182 & 182 & 655 & 482.091 & -172.909 & -1050.4 & 1014.82 \\
+cargo & R2 & hours & full realised & 200 & 111 & 111 & 111 & 116.171 & 116.031 & -0.139476 & -7.07908 & 5.86678 \\
+cargo & R2 & hours & modelled options & 200 & 111 & 111 & 111 & 116.171 & 116.031 & -0.139476 & -7.07908 & 5.86678 \\
+cargo & R2 & USD & full realised & 200 & 111 & 111 & 111 & 18.3491 & 0 & -18.3491 & -40.787 & -2.68355 \\
+cargo & R2 & USD & modelled options & 200 & 111 & 111 & 111 & 18.3491 & 0 & -18.3491 & -40.787 & -2.68355 \\
+cargo & R3 & hours & full realised & 200 & 182 & 182 & 182 & 81.7538 & 83.3228 & 1.56898 & -3.17335 & 6.04887 \\
+cargo & R3 & hours & modelled options & 200 & 182 & 182 & 182 & 81.7538 & 83.3228 & 1.56898 & -3.17335 & 6.04887 \\
+cargo & R3 & USD & full realised & 200 & 182 & 182 & 182 & 16853.8 & 18783.1 & 1929.31 & -3017.31 & 6529.51 \\
+cargo & R3 & USD & modelled options & 200 & 182 & 182 & 182 & 16853.8 & 18783.1 & 1929.31 & -3017.31 & 6529.51 \\
+cargo & R4 & hours & full realised & 200 & 182 & 182 & 182 & 87.4015 & 87.9855 & 0.583981 & -4.7052 & 5.44923 \\
+cargo & R4 & hours & modelled options & 200 & 182 & 182 & 182 & 87.4015 & 87.9855 & 0.583981 & -4.7052 & 5.44923 \\
+cargo & R4 & USD & full realised & 200 & 182 & 182 & 182 & 25995.1 & 26656.8 & 661.701 & -5191.86 & 5824.67 \\
+cargo & R4 & USD & modelled options & 200 & 182 & 182 & 182 & 25995.1 & 26656.8 & 661.701 & -5191.86 & 5824.67 \\
+cargo & R5 & hours & full realised & 200 & 182 & 182 & 182 & 71.3646 & 71.1893 & -0.175277 & -4.52957 & 3.60685 \\
+cargo & R5 & hours & modelled options & 200 & 182 & 182 & 182 & 71.3646 & 71.1893 & -0.175277 & -4.52957 & 3.60685 \\
+cargo & R5 & USD & full realised & 200 & 182 & 182 & 182 & 655 & 482.091 & -172.909 & -1050.4 & 1014.82 \\
+cargo & R5 & USD & modelled options & 200 & 182 & 182 & 182 & 655 & 482.091 & -172.909 & -1050.4 & 1014.82 \\
+cargo & time\_only & hours & full realised & 200 & 182 & 182 & 182 & 0.915679 & 0.439732 & -0.475947 & -1.01434 & 0.243472 \\
+cargo & time\_only & hours & modelled options & 200 & 182 & 182 & 182 & 0.915679 & 0.439732 & -0.475947 & -1.01434 & 0.243472 \\
+cargo & time\_only & USD & full realised & 200 & 182 & 182 & 182 & 9909.5 & 9602.75 & -306.756 & -1227.37 & 928.177 \\
+cargo & time\_only & USD & modelled options & 200 & 182 & 182 & 182 & 9909.5 & 9602.75 & -306.756 & -1227.37 & 928.177 \\
+\bottomrule
+\end{tabular}

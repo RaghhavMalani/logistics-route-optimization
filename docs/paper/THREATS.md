@@ -17,3 +17,7 @@
 - The ten hindsight cases are selected on realised outcomes. Their ex-ante
   scores show what the frozen model supported for that subgroup. They do not
   estimate calibration or discrimination across a real population.
+
+## Observed sensitivity under E6
+
+The compound stress yielded a paired cargo gain of USD 8,000.06 [5,431.44, 10,742.71] (estimate and 95% interval). The stress cases share the nominal options, delay and cost equations and closure fizzle assumptions. This measures sensitivity to specified changes in the hidden distribution. Prospective fleet performance requires separately observed cases. The vessel scorecard does not price fuel or include port congestion. [Compound result](../../paper/tables/e6-r5-gain.csv#L8)

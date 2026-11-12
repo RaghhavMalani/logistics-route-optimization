@@ -1,0 +1,35 @@
+% Requires \usepackage{booktabs}
+\begin{tabular}{lllllllll}
+\toprule
+domain & policy & metric & pairedCases & lower95 & upper95 & validResamples & reference & differenceVsReference \\
+\midrule
+cargo & time\_only & hoursMean & 182 & -91.0745 & -51.0686 & 10000 & R1 & -70.7496 \\
+cargo & time\_only & hoursMedian & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & time\_only & hoursP90 & 182 & -375.511 & -255.662 & 10000 & R1 & -322.21 \\
+cargo & time\_only & hoursWorst & 182 & -519.684 & -416.378 & 10000 & R1 & -472.884 \\
+cargo & time\_only & costUsdMean & 182 & 6365.86 & 12046.8 & 10000 & R1 & 9120.66 \\
+cargo & time\_only & costUsdMedian & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & time\_only & costUsdP90 & 182 & 29725.3 & 52469.5 & 10000 & R1 & 44394.6 \\
+cargo & time\_only & costUsdWorst & 182 & 0 & 89250.6 & 10000 & R1 & 1510.04 \\
+cargo & time\_only & zeroTimeRegret & 182 & 0.159341 & 0.28022 & 10000 & R1 & 0.21978 \\
+cargo & time\_only & zeroCostRegret & 182 & -0.285714 & -0.164835 & 10000 & R1 & -0.225275 \\
+cargo & time\_only & intervention & 182 & -0.285714 & -0.164835 & 10000 & R1 & -0.225275 \\
+cargo & time\_only & unnecessary & 182 & -- & -- & 0 & R1 & -- \\
+cargo & time\_only & capture & 182 & -1 & -0.921053 & 10000 & R1 & -0.97619 \\
+cargo & time\_only & decisionMsMedian & 182 & -2.1847 & -0.9409 & 10000 & R1 & -1.25855 \\
+cargo & R5 & hoursMean & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & hoursMedian & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & hoursP90 & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & hoursWorst & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & costUsdMean & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & costUsdMedian & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & costUsdP90 & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & costUsdWorst & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & zeroTimeRegret & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & zeroCostRegret & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & intervention & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & unnecessary & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & capture & 182 & 0 & 0 & 10000 & R1 & 0 \\
+cargo & R5 & decisionMsMedian & 182 & -0.6308 & 0.88675 & 10000 & R1 & 0.1784 \\
+\bottomrule
+\end{tabular}

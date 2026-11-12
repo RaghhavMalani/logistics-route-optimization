@@ -1,0 +1,15 @@
+domain,policy,regret,pairedCases,nonzeroPairs,pTwoSided
+cargo,portwatch_robust,hours,182,0,1.0
+cargo,portwatch_robust,costUsd,182,0,1.0
+cargo,time_only,hours,182,0,1.0
+cargo,time_only,costUsd,182,0,1.0
+cargo,R1,hours,182,41,1.701548815822331e-10
+cargo,R1,costUsd,182,41,1.701548815822331e-10
+cargo,R2,hours,111,41,2.1577049075504977e-10
+cargo,R2,costUsd,111,41,2.1577049075504977e-10
+cargo,R3,hours,182,49,3.121845515832965e-12
+cargo,R3,costUsd,182,49,7.874304725993338e-06
+cargo,R4,hours,182,55,4.1770913554130666e-12
+cargo,R4,costUsd,182,55,0.0002829948600757166
+cargo,R5,hours,182,41,1.701548815822331e-10
+cargo,R5,costUsd,182,41,1.701548815822331e-10
