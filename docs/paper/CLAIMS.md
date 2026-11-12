@@ -3,12 +3,11 @@
 Each row supplies a displayed value in the manuscript. Repeated uses of the same claim use the same identifier.
 CSV rows use unique equality selectors. JSON rows use dotted paths and zero-based array positions.
 The formats round numeric values, convert fractions to percentages, or express USD in thousands.
-Algebraic and protocol constants are recorded separately from outcome data in the settings table.
+Whitelisted mathematical constants are exempt only in equations. Protocol settings and case identifiers retain committed sources.
 Run python docs/paper/check_claims.py from this checkout to verify the ledger and TeX values.
 
 | Claim | Source | Row | Column | Format | Value |
 |---|---|---|---|---|---|
-| `zero` | `paper/tables/manuscript-settings.csv` | `parameter=zero` | `value` | `number:0` | `0` |
 | `one` | `paper/tables/manuscript-settings.csv` | `parameter=one` | `value` | `number:0` | `1` |
 | `pressure-max` | `paper/tables/manuscript-settings.csv` | `parameter=pressureUpper` | `value` | `number:0` | `100` |
 | `pressure-baseline` | `paper/tables/manuscript-settings.csv` | `parameter=pressureBaseline` | `value` | `number:0` | `50` |
@@ -23,8 +22,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `level90` | `paper/tables/manuscript-settings.csv` | `parameter=nominal90` | `value` | `number:0` | `90` |
 | `alpha-cvar` | `paper/tables/manuscript-settings.csv` | `parameter=alphaCvar` | `value` | `number:2` | `0.95` |
 | `ci-level` | `paper/tables/manuscript-settings.csv` | `parameter=confidenceLevel` | `value` | `number:0` | `95` |
-| `hours-day` | `paper/tables/manuscript-settings.csv` | `parameter=hoursDay` | `value` | `number:0` | `24` |
-| `hours-year` | `paper/tables/manuscript-settings.csv` | `parameter=hoursYear` | `value` | `literal` | `8760` |
 | `priority` | `paper/tables/manuscript-settings.csv` | `parameter=priority` | `value` | `number:0` | `1` |
 | `time-price` | `paper/tables/manuscript-settings.csv` | `parameter=timePrice` | `value` | `number:0` | `250` |
 | `cif-factor` | `paper/tables/manuscript-settings.csv` | `parameter=insuredCifFactor` | `value` | `number:2` | `1.10` |

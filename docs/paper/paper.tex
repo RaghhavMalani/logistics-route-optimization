@@ -109,7 +109,7 @@ For port \(p\) and date \(t\), let \(a_{p,t}\) be the trailing
 \(b_{p,t}\) be the expanding mean of those averages strictly before \(t\)
 \cite{imf}. The pressure target is
 \begin{equation}
- y_{p,t}=\operatorname{clip}_{[\claim{zero},\claim{pressure-max}]}
+ y_{p,t}=\operatorname{clip}_{[0,\claim{pressure-max}]}
  \left(\claim{pressure-baseline}\,\frac{a_{p,t}}{b_{p,t}}\right).
  \label{eq:pressure}
 \end{equation}
@@ -142,14 +142,14 @@ bands. The adaptive ensemble combines persistence, boosting, and ridge.
 \subsection{Quantiles and Recalibration}
 Histogram gradient boosting (GBM) learns the residual from the origin
 index for each quantile \(\tau\) with the pinball loss
-\(\rho_\tau(e)=\max(\tau e,(\tau-\claim{one})e)\).
+\(\rho_\tau(e)=\max(\tau e,(\tau-1)e)\).
 For each lead and coverage level
-\(\claim{one}-\alpha\), we compute
+\(1-\alpha\), we compute
 \[
- s_i=\max(\ell_i-y_i,\ y_i-u_i,\ \claim{zero})
+ s_i=\max(\ell_i-y_i,\ y_i-u_i,\ 0)
 \]
 on validation rows. The correction \(\widehat{s}\) is the order statistic
-at rank \(\lceil(n+\claim{one})(\claim{one}-\alpha)\rceil\)
+at rank \(\lceil(n+1)(1-\alpha)\rceil\)
 \cite{romano}. We expand the raw band to
 \([\ell-\widehat{s},u+\widehat{s}]\), clip it to the index domain, and
 enlarge wider bands as needed to preserve nesting. The monthly rolling variant starts with the static corrections and
@@ -165,7 +165,7 @@ time, value and carrying rate, and, where relevant, remaining shelf life,
 power tolerance, and insured route exposure. For option \(j\), let \(A_{ij}\)
 be delivery time, \(D_{ij}\) positive delay relative to plan, \(B_{ij}\)
 dwell, \(T_{ij}\) detention, and \(U_{ij}\) hours without power. With
-\(x_+=\max(x,\claim{zero})\) and deadlines and tolerances denoted by lower
+\(x_+=\max(x,0)\) and deadlines and tolerances denoted by lower
 case variables, the voyage loss is
 \begin{equation}
 \begin{aligned}
@@ -182,7 +182,7 @@ C_{ij}^{\rm ins} &= V_i^{\rm ins}\bigg(r_i^{\rm base}+
 \end{aligned}
 \label{eq:loss}
 \end{equation}
-\(H_d=\claim{hours-day}\) and \(H_y=\claim{hours-year}\) convert hourly
+\(H_d=24\) and \(H_y=8760\) convert hourly
 clocks to days and years. Late penalties can charge once or at a daily
 rate. \(\mathcal{A}_j\) identifies the applicable war-risk areas.
 Retention and general-average cost require declared event and coverage
@@ -218,7 +218,7 @@ For continuous loss,
 For mass at the cutoff we use
 \begin{equation}
 \mathrm{CVaR}_\alpha(L)=
-\min_z\left(z+\frac{\mathbb{E}[(L-z)_+]}{\claim{one}-\alpha}\right).
+\min_z\left(z+\frac{\mathbb{E}[(L-z)_+]}{1-\alpha}\right).
 \label{eq:cvar}
 \end{equation}
 Let \(v_j=\mathrm{CVaR}_\alpha(L_j)\). The rules share feasible options and
@@ -276,7 +276,7 @@ nominal \claim{level80}\% endpoints and the same median, option set,
 cargo terms, and Sobol uniforms. A declared local wait function
 \[
  B^{\rm wait}(Y) =
- \max\{\claim{zero},\ \claim{wait-median}+\claim{wait-slope}(Y-\hat q_{\rm med})\}
+ \max\{0,\ \claim{wait-median}+\claim{wait-slope}(Y-\hat q_{\rm med})\}
 \]
 maps sampled pressure \(Y\) to hours before applying the option's berth
 exposure. This transfer is illustrative. The original E1/E5 studies used
