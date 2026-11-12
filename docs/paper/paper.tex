@@ -42,28 +42,24 @@ common random numbers, quasi-Monte Carlo.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Port planners and shipping companies must compare arrival windows and route
-options while both port activity and passage conditions are uncertain. Suez
-and Red Sea disruptions can force longer voyages, and exposure to the Strait
+Suez and Red Sea disruptions can force longer voyages, and the Strait
 of Hormuz matters for cargo flows through the Persian Gulf \cite{unctad}.
-For a journey serving an Indian port, the fastest option can incur a higher
-total cost if it changes cargo handling, penalties, or war-risk coverage.
-Port-call data provide a way to track relative activity when berth and
-anchorage outcomes are unavailable \cite{imf}.
+Port calls provide a proxy for activity when verified berth and anchorage
+outcomes are unavailable \cite{imf}. Route planning also requires
+assumptions about how that uncertainty affects arrival times, delivery
+penalties, and insured exposures. We study whether improving forecast
+intervals changes a decision once these cargo costs are priced.
 
-A usable decision system must show how forecast uncertainty enters the
-comparison and how the answer depends on cargo terms. We ask whether
-recalibration changes simulated choices after these terms are priced.
-The contributions are as follows.
 \begin{itemize}
-\item A chronological benchmark for port pressure that removes a documented
-  look-ahead feature and evaluates horizon-specific recalibration.
-\item A Monte Carlo comparison using common random numbers (CRN) and scrambled
-  Sobol sampling to reduce uncertainty in differences between options.
-\item A cargo-aware objective, matched time and cost comparisons, and a
-  sensitivity study with perturbed hidden outcomes.
-\item A test of whether recalibration changes choices, an ex-ante audit of
-  hindsight wins, and a record of the failed hybrid-rule promotion gate.
+\item RQ1. Are port-pressure forecasts calibrated, and how much does
+recalibration help? We compare chronological traffic benchmarks and
+evaluate static and rolling interval corrections.
+\item RQ2. Does a cargo-aware objective change decisions, and at what
+time and tail cost? We compare paired Monte Carlo decisions and audit
+their tails and the failed hybrid-rule promotion.
+\item RQ3. Does forecast recalibration propagate to decisions? We trace
+changes in berth wait through the cost model and vary the pressure
+interval widths and wait sensitivity.
 \end{itemize}
 
 \section{Related Work}
@@ -299,7 +295,7 @@ an Intel CPU and \claim{cpu-threads} logical processors in
 \claim{e1e6-seconds}~s. The registered E7 run took \claim{e7-seconds}~s.
 
 \section{Results}
-\subsection{Forecast Accuracy}
+\subsection{RQ1: Forecast accuracy}
 Table~\ref{tab:forecast} shows the chronological benchmark. GBM history plus
 calendar leads in pooled MAE, while ridge has the lowest RMSE. Persistence
 has lower day-\claim{one} MAE, and the GBM is better at subsequent horizons
@@ -332,7 +328,48 @@ Weekly lag & \claim{lag-mae} & \claim{lag-rmse} & -- & --\\
 \label{fig:horizon}
 \end{figure}
 
-\subsection{E1 and E4: Policy Choice and Cargo Objective}
+\subsection{RQ1: Forecast interval calibration}
+Table~\ref{tab:forecast} reports the later-cutoff benchmark fit (MAE
+\claim{gbm-mae}). E7 refits the same GBM specification at an earlier
+cutoff to reserve a clean calibration block (MAE \claim{e7-mae}) and
+holds that refit's median fixed. Recalibration
+widens intervals and increases coverage at all nominal levels in the pooled
+test (Table~\ref{tab:e7}). The bands still under-cover. Base coverage fell between calibration and
+test at all three levels, from \claim{shift-cov-50}\%,
+\claim{shift-cov-80}\% and \claim{shift-cov-90}\%, respectively. Test
+bands also narrowed, consistent with a shift in the relation between
+errors and interval widths. Adjacent forecasts share dates and
+overlapping multi-day targets, weakening exchangeability. Monthly rolling
+calibration improved on base coverage but lagged static calibration
+at each level. The supplement gives coverage and width by lead. We assess width and misses together with the interval score \cite{gneiting}.
+For nominal miscoverage \(\alpha\), it adds \(2/\alpha\) times the
+distance outside the band to its width. Static calibration had the
+lowest pooled score at all levels (Table~\ref{tab:e7}). Rolling improved
+on the base score at each level.
+
+\begin{table}[!t]
+\caption{E7 pooled interval performance on \claim{test-rows} forecasts.
+Width and score are in index points.}
+\label{tab:e7}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Nominal & Method & Coverage (\%) & Width & Score\\
+\midrule
+\claim{level50}\% & Base & \claim{cal-base-50-cov} & \claim{cal-base-50-width} & \claim{cal-base-50-score}\\
+ & Static & \claim{cal-static-50-cov} & \claim{cal-static-50-width} & \claim{cal-static-50-score}\\
+ & Rolling & \claim{cal-rolling-50-cov} & \claim{cal-rolling-50-width} & \claim{cal-rolling-50-score}\\
+\claim{level80}\% & Base & \claim{cal-base-80-cov} & \claim{cal-base-80-width} & \claim{cal-base-80-score}\\
+ & Static & \claim{cal-static-80-cov} & \claim{cal-static-80-width} & \claim{cal-static-80-score}\\
+ & Rolling & \claim{cal-rolling-80-cov} & \claim{cal-rolling-80-width} & \claim{cal-rolling-80-score}\\
+\claim{level90}\% & Base & \claim{cal-base-90-cov} & \claim{cal-base-90-width} & \claim{cal-base-90-score}\\
+ & Static & \claim{cal-static-90-cov} & \claim{cal-static-90-width} & \claim{cal-static-90-score}\\
+ & Rolling & \claim{cal-rolling-90-cov} & \claim{cal-rolling-90-width} & \claim{cal-rolling-90-score}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: Policy choice and the cargo objective}
 Table~\ref{tab:ablation} compares decisions against the robust incumbent.
 R1 reduced mean synthetic cargo cost regret from USD~\claim{incumbent-cost}
 to USD~\claim{r1-cost}, a reduction of USD~\claim{cargo-gain}.
@@ -497,47 +534,7 @@ Compound adverse & \claim{e6-comp-g} & \claim{e6-comp-p} [\claim{e6-comp-l}, \cl
 \end{tabular}
 \end{table}
 
-\subsection{E7: Calibration and Decision Sensitivity}
-Table~\ref{tab:forecast} reports the later-cutoff benchmark fit (MAE
-\claim{gbm-mae}). E7 refits the same GBM specification at an earlier
-cutoff to reserve a clean calibration block (MAE \claim{e7-mae}) and
-holds that refit's median fixed. Recalibration
-widens intervals and increases coverage at all nominal levels in the pooled
-test (Table~\ref{tab:e7}). The bands still under-cover. Base coverage fell between calibration and
-test at all three levels, from \claim{shift-cov-50}\%,
-\claim{shift-cov-80}\% and \claim{shift-cov-90}\%, respectively. Test
-bands also narrowed, consistent with a shift in the relation between
-errors and interval widths. Adjacent forecasts share dates and
-overlapping multi-day targets, weakening exchangeability. Monthly rolling
-calibration improved on base coverage but lagged static calibration
-at each level. The supplement gives coverage and width by lead. We assess width and misses together with the interval score \cite{gneiting}.
-For nominal miscoverage \(\alpha\), it adds \(2/\alpha\) times the
-distance outside the band to its width. Static calibration had the
-lowest pooled score at all levels (Table~\ref{tab:e7}). Rolling improved
-on the base score at each level.
-
-\begin{table}[!t]
-\caption{E7 pooled interval performance on \claim{test-rows} forecasts.
-Width and score are in index points.}
-\label{tab:e7}
-\centering\footnotesize
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Nominal & Method & Coverage (\%) & Width & Score\\
-\midrule
-\claim{level50}\% & Base & \claim{cal-base-50-cov} & \claim{cal-base-50-width} & \claim{cal-base-50-score}\\
- & Static & \claim{cal-static-50-cov} & \claim{cal-static-50-width} & \claim{cal-static-50-score}\\
- & Rolling & \claim{cal-rolling-50-cov} & \claim{cal-rolling-50-width} & \claim{cal-rolling-50-score}\\
-\claim{level80}\% & Base & \claim{cal-base-80-cov} & \claim{cal-base-80-width} & \claim{cal-base-80-score}\\
- & Static & \claim{cal-static-80-cov} & \claim{cal-static-80-width} & \claim{cal-static-80-score}\\
- & Rolling & \claim{cal-rolling-80-cov} & \claim{cal-rolling-80-width} & \claim{cal-rolling-80-score}\\
-\claim{level90}\% & Base & \claim{cal-base-90-cov} & \claim{cal-base-90-width} & \claim{cal-base-90-score}\\
- & Static & \claim{cal-static-90-cov} & \claim{cal-static-90-width} & \claim{cal-static-90-score}\\
- & Rolling & \claim{cal-rolling-90-cov} & \claim{cal-rolling-90-width} & \claim{cal-rolling-90-score}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
+\subsection{RQ3: Do forecast changes reach decisions?}
 R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
 cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
 fixture choices. The paired mean-regret difference is zero on each
