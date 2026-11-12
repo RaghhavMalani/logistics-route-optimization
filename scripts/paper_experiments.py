@@ -17,7 +17,7 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts import paper_e6 as robustness, paper_figures as figs, paper_score as scoring
+from scripts import paper_e6 as robustness, paper_exante as exante, paper_figures as figs, paper_score as scoring
 from src.portwatch_os.decision.commercial import digest
 from src.portwatch_os.decision.paper_corpus import PAPER_SEED
 
@@ -164,10 +164,20 @@ def main():
     resamples = 99 if smoke else 10_000
     splits = ("tuning",) if smoke else ("validation", "test")
     scores, offered = {}, {}
+    exante_cases, hindsight = [], []
+
+    def collect_diagnostics(case, problem, nominal):
+        regret, missed = exante.diagnostic_case(case, problem, nominal, seed, smoke)
+        exante_cases.extend(regret)
+        if missed is not None:
+            hindsight.append(missed)
+
     for split in splits:
         now = perf_counter()
         if split == splits[-1]:
-            scores[split], e6_cases, failures = robustness.study_split(split, seed, settings, smoke)
+            scores[split], e6_cases, failures = robustness.study_split(
+                split, seed, settings, smoke, diagnostics=collect_diagnostics,
+            )
             table(data, "e6-case-scores", e6_cases, latex=False)
         else:
             scores[split], failures = scoring.score_split(split, seed, settings, smoke)
@@ -194,6 +204,12 @@ def main():
     table(tables, "e6-policy", e6_comparisons)
     table(tables, "e6-r5-gain", e6_gain)
     runtimes["e6_summary"] = perf_counter() - now
+    if not smoke and len(hindsight) != 10:
+        raise RuntimeError("The original ten vessel hindsight cases were not reproduced")
+    table(data, "e1-exante-case-regret", exante_cases, latex=False)
+    table(tables, "e1-exante-vessel", hindsight, columns=tuple(hindsight[0]) if hindsight else ("case",))
+    expected = exante.expected_comparisons(exante_cases, seed, resamples, offered[splits[-1]])
+    table(tables, "e1-expected-realised", expected)
     studies = list(figs.studies(seed))
     case = studies[1][0]
     now = perf_counter()
@@ -224,7 +240,7 @@ def main():
         "seedDerivation": {
             "corpus": "vessel case seed; cargo case seed plus 100000; cargo mix [master,case,620]; hidden truth [master,case,1009]",
             "caseSobol": "[master,case,413]; Sobol replicate streams from [derived seed,stream]",
-            "bootstrap": "E1 [master,901,domainIndex]; E4 [master,904]; E6 [master,906,domainIndex]",
+            "bootstrap": "E1 [master,901,domainIndex]; E4 [master,904]; E6 [master,906,domainIndex]; ex-ante [master,907,domainIndex]",
             "e6Truth": "[master,caseSeed,1007] conditional closure; original [master,caseSeed,1009] cargo draws",
             "figures": "E5 cargo [master,510..513], E2 [master,520], E3 [master,521..522], E5 [master,530..533], runtime [master,540..542]",
         },
