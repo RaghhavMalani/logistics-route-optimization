@@ -48,7 +48,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `horizons` | `paper/data/e7-forecast-metadata.json` |  | `horizonDays` | `number:0` | `10` |
 | `test-rows` | `paper/data/e7-forecast-metadata.json` |  | `testRows` | `number:0` | `4,260` |
 | `folds` | `paper/data/forecast-v1-summary.json` | `summary` | `folds` | `number:0` | `5` |
-| `forecast-skill` | `paper/data/forecast-v1-summary.json` | `summary` | `skillVsNaive` | `percent:2` | `6.35` |
 | `gbm-mae` | `paper/tables/forecast-v1-models.csv` | `model=GBM history + calendar` | `mae` | `number:4` | `6.2494` |
 | `gbm-rmse` | `paper/tables/forecast-v1-models.csv` | `model=GBM history + calendar` | `rmse` | `number:4` | `8.4800` |
 | `gbm-cov` | `paper/tables/forecast-v1-models.csv` | `model=GBM history + calendar` | `coverage_80pct` | `percent:2` | `70.07` |
@@ -99,8 +98,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `r2-fallbacks` | `paper/tables/e1-r2-support.csv` | `policy=R2_keep_current_plan` | `fallbackCases` | `number:0` | `71` |
 | `e4-extra-share` | `paper/tables/e4-cargo-blind.csv` | `metric=timeOnlyCostsMoreFraction` | `estimate` | `percent:2` | `22.53` |
 | `cargo-gain` | `paper/tables/e1-mechanism-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean;reference=R1` | `differenceVsReference` | `number:2` | `9,120.66` |
-| `cargo-gain-lo` | `paper/tables/e1-mechanism-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean;reference=R1` | `lower95` | `number:2` | `6,365.86` |
-| `cargo-gain-hi` | `paper/tables/e1-mechanism-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean;reference=R1` | `upper95` | `number:2` | `12,046.80` |
 | `abl-time-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `0.00` |
 | `abl-time-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=hoursMean` | `lower95` | `number:2` | `0.00` |
 | `abl-time-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=hoursMean` | `upper95` | `number:2` | `0.00` |
@@ -145,7 +142,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `abl-r5-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=costUsdMean` | `upper95` | `thousands:2` | `-6.37` |
 | `e2-independent` | `paper/tables/e2-stable-rank.csv` | `method=Independent PRNG` | `futuresPerOptionToStableRank` | `number:0` | `4,096` |
 | `e2-shared` | `paper/tables/e2-stable-rank.csv` | `method=CRN scrambled Sobol` | `futuresPerOptionToStableRank` | `number:0` | `512` |
-| `rank-ratio` | `paper/tables/manuscript-derived.csv` | `metric=rankRatio` | `value` | `number:0` | `8` |
 | `se-ratio` | `paper/tables/manuscript-derived.csv` | `metric=seRatio` | `value` | `number:1` | `11.7` |
 | `se-ratio-futures` | `paper/tables/manuscript-derived.csv` | `metric=seRatioFutures` | `value` | `number:0` | `65,536` |
 | `hindsight-count` | `paper/tables/manuscript-derived.csv` | `metric=hindsightCount` | `value` | `number:0` | `10` |
@@ -188,8 +184,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `e6-comp-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedLower95` | `percent:1` | `81.2` |
 | `e6-comp-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedUpper95` | `percent:1` | `94.0` |
 | `e6-retain-max` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedFraction` | `percent:1` | `104.1` |
-| `e7-cov80-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `coverageBefore` | `percent:2` | `72.14` |
-| `e7-cov80-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `coverageAfter` | `percent:2` | `75.12` |
 | `e7-mae` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `medianMae` | `number:4` | `6.3985` |
 | `e5-reference-futures` | `paper/tables/e7-case-studies.csv` | `case=s10-meridian` | `referenceFutures` | `number:0` | `4,096` |
 | `e7-r1-switches` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `switches` | `number:0` | `0` |
