@@ -1,0 +1,217 @@
+# Numeric claims ledger
+
+Each row supplies a displayed value in the manuscript. Repeated uses of the same claim use the same identifier.
+CSV rows use unique equality selectors. JSON rows use dotted paths and zero-based array positions.
+The formats round numeric values, convert fractions to percentages, or express USD in thousands.
+Algebraic and protocol constants are recorded separately from outcome data in the settings table.
+Run python docs/paper/check_claims.py from this checkout to verify the ledger and TeX values.
+
+| Claim | Source | Row | Column | Format | Value |
+|---|---|---|---|---|---|
+| `zero` | `paper/tables/manuscript-settings.csv` | `parameter=zero` | `value` | `number:0` | `0` |
+| `one` | `paper/tables/manuscript-settings.csv` | `parameter=one` | `value` | `number:0` | `1` |
+| `pressure-max` | `paper/tables/manuscript-settings.csv` | `parameter=pressureUpper` | `value` | `number:0` | `100` |
+| `pressure-baseline` | `paper/tables/manuscript-settings.csv` | `parameter=pressureBaseline` | `value` | `number:0` | `50` |
+| `traffic-window` | `paper/tables/manuscript-settings.csv` | `parameter=trafficWindow` | `value` | `number:0` | `7` |
+| `baseline-days` | `paper/tables/manuscript-settings.csv` | `parameter=indexBaselineDays` | `value` | `number:0` | `14` |
+| `lag-one` | `paper/tables/manuscript-settings.csv` | `parameter=lagShort` | `value` | `number:0` | `1` |
+| `lag-three` | `paper/tables/manuscript-settings.csv` | `parameter=lagMedium` | `value` | `number:0` | `3` |
+| `v1-weather-lag` | `paper/tables/manuscript-settings.csv` | `parameter=v1WeatherLag` | `value` | `number:0` | `7` |
+| `weather-lookahead` | `paper/tables/manuscript-settings.csv` | `parameter=archivedForwardDays` | `value` | `number:0` | `5` |
+| `level50` | `paper/tables/manuscript-settings.csv` | `parameter=nominal50` | `value` | `number:0` | `50` |
+| `level80` | `paper/tables/manuscript-settings.csv` | `parameter=nominal80` | `value` | `number:0` | `80` |
+| `level90` | `paper/tables/manuscript-settings.csv` | `parameter=nominal90` | `value` | `number:0` | `90` |
+| `alpha-cvar` | `paper/tables/manuscript-settings.csv` | `parameter=alphaCvar` | `value` | `number:2` | `0.95` |
+| `ci-level` | `paper/tables/manuscript-settings.csv` | `parameter=confidenceLevel` | `value` | `number:0` | `95` |
+| `hours-day` | `paper/tables/manuscript-settings.csv` | `parameter=hoursDay` | `value` | `number:0` | `24` |
+| `hours-year` | `paper/tables/manuscript-settings.csv` | `parameter=hoursYear` | `value` | `literal` | `8760` |
+| `priority` | `paper/tables/manuscript-settings.csv` | `parameter=priority` | `value` | `number:0` | `1` |
+| `time-price` | `paper/tables/manuscript-settings.csv` | `parameter=timePrice` | `value` | `number:0` | `250` |
+| `cif-factor` | `paper/tables/manuscript-settings.csv` | `parameter=insuredCifFactor` | `value` | `number:2` | `1.10` |
+| `tail-threshold` | `paper/tables/manuscript-settings.csv` | `parameter=tailThreshold` | `value` | `number:0` | `10,000` |
+| `mc-threshold` | `paper/tables/manuscript-settings.csv` | `parameter=mcThreshold` | `value` | `number:0` | `25` |
+| `e1-scrambles` | `paper/tables/manuscript-settings.csv` | `parameter=e1Scrambles` | `value` | `number:0` | `4` |
+| `e1-draws` | `paper/tables/manuscript-settings.csv` | `parameter=e1PerScramble` | `value` | `number:0` | `512` |
+| `e5-scrambles` | `paper/tables/manuscript-settings.csv` | `parameter=e5Scrambles` | `value` | `number:0` | `8` |
+| `e5-draws` | `paper/tables/manuscript-settings.csv` | `parameter=e5PerScramble` | `value` | `number:0` | `2,048` |
+| `wait-median` | `paper/tables/manuscript-settings.csv` | `parameter=waitMedian` | `value` | `number:0` | `3` |
+| `wait-slope` | `paper/tables/manuscript-settings.csv` | `parameter=waitSlope` | `value` | `number:2` | `0.36` |
+| `ports` | `paper/data/e7-forecast-metadata.json` |  | `ports` | `number:0` | `12` |
+| `panel-rows` | `paper/data/e7-forecast-metadata.json` |  | `panelRows` | `number:0` | `4,740` |
+| `panel-start` | `paper/data/e7-forecast-metadata.json` |  | `panelStart` | `literal` | `2025-09-03` |
+| `panel-end` | `paper/data/e7-forecast-metadata.json` |  | `panelEnd` | `literal` | `2026-10-02` |
+| `e7-train-end` | `paper/data/e7-forecast-metadata.json` |  | `trainTargetThrough` | `literal` | `2026-07-05` |
+| `e7-cal-start` | `paper/data/e7-forecast-metadata.json` |  | `calibrationOriginFrom` | `literal` | `2026-07-06` |
+| `e7-cal-end` | `paper/data/e7-forecast-metadata.json` |  | `calibrationTargetThrough` | `literal` | `2026-08-22` |
+| `e7-test-start` | `paper/data/e7-forecast-metadata.json` |  | `testOriginFrom` | `literal` | `2026-08-23` |
+| `e7-test-end` | `paper/data/e7-forecast-metadata.json` |  | `testOriginThrough` | `literal` | `2026-10-01` |
+| `horizons` | `paper/data/e7-forecast-metadata.json` |  | `horizonDays` | `number:0` | `10` |
+| `test-rows` | `paper/data/e7-forecast-metadata.json` |  | `testRows` | `number:0` | `4,260` |
+| `folds` | `paper/data/forecast-v1-summary.json` | `summary` | `folds` | `number:0` | `5` |
+| `forecast-skill` | `paper/data/forecast-v1-summary.json` | `summary` | `skillVsNaive` | `percent:2` | `6.35` |
+| `gbm-mae` | `paper/tables/forecast-v1-models.csv` | `model=GBM history + calendar` | `mae` | `number:4` | `6.2494` |
+| `gbm-rmse` | `paper/tables/forecast-v1-models.csv` | `model=GBM history + calendar` | `rmse` | `number:4` | `8.4800` |
+| `gbm-cov` | `paper/tables/forecast-v1-models.csv` | `model=GBM history + calendar` | `coverage_80pct` | `percent:2` | `70.07` |
+| `gbm-width` | `paper/tables/forecast-v1-models.csv` | `model=GBM history + calendar` | `interval_width` | `number:2` | `17.00` |
+| `wx-mae` | `paper/tables/forecast-v1-models.csv` | `model=GBM quantile` | `mae` | `number:4` | `6.2842` |
+| `wx-rmse` | `paper/tables/forecast-v1-models.csv` | `model=GBM quantile` | `rmse` | `number:4` | `8.5366` |
+| `wx-cov` | `paper/tables/forecast-v1-models.csv` | `model=GBM quantile` | `coverage_80pct` | `percent:2` | `73.19` |
+| `wx-width` | `paper/tables/forecast-v1-models.csv` | `model=GBM quantile` | `interval_width` | `number:2` | `17.38` |
+| `ens-mae` | `paper/tables/forecast-v1-models.csv` | `model=Adaptive ensemble` | `mae` | `number:4` | `6.3628` |
+| `ens-rmse` | `paper/tables/forecast-v1-models.csv` | `model=Adaptive ensemble` | `rmse` | `number:4` | `8.6956` |
+| `ens-cov` | `paper/tables/forecast-v1-models.csv` | `model=Adaptive ensemble` | `coverage_80pct` | `percent:2` | `87.28` |
+| `ens-width` | `paper/tables/forecast-v1-models.csv` | `model=Adaptive ensemble` | `interval_width` | `number:2` | `23.37` |
+| `hist-mae` | `paper/tables/forecast-v1-models.csv` | `model=GBM history only` | `mae` | `number:4` | `6.3968` |
+| `hist-rmse` | `paper/tables/forecast-v1-models.csv` | `model=GBM history only` | `rmse` | `number:4` | `8.6308` |
+| `hist-cov` | `paper/tables/forecast-v1-models.csv` | `model=GBM history only` | `coverage_80pct` | `percent:2` | `84.04` |
+| `hist-width` | `paper/tables/forecast-v1-models.csv` | `model=GBM history only` | `interval_width` | `number:2` | `21.54` |
+| `ridge-mae` | `paper/tables/forecast-v1-models.csv` | `model=Ridge quantile` | `mae` | `number:4` | `6.4893` |
+| `ridge-rmse` | `paper/tables/forecast-v1-models.csv` | `model=Ridge quantile` | `rmse` | `number:4` | `8.4623` |
+| `ridge-cov` | `paper/tables/forecast-v1-models.csv` | `model=Ridge quantile` | `coverage_80pct` | `percent:2` | `85.85` |
+| `ridge-width` | `paper/tables/forecast-v1-models.csv` | `model=Ridge quantile` | `interval_width` | `number:2` | `23.36` |
+| `pers-mae` | `paper/tables/forecast-v1-models.csv` | `model=Naive persistence` | `mae` | `number:4` | `6.6735` |
+| `pers-rmse` | `paper/tables/forecast-v1-models.csv` | `model=Naive persistence` | `rmse` | `number:4` | `9.0992` |
+| `pers-cov` | `paper/tables/forecast-v1-models.csv` | `model=Naive persistence` | `coverage_80pct` | `percent:2` | `88.40` |
+| `pers-width` | `paper/tables/forecast-v1-models.csv` | `model=Naive persistence` | `interval_width` | `number:2` | `26.13` |
+| `lag-mae` | `paper/tables/forecast-v1-models.csv` | `model=Seasonal naive (7d)` | `mae` | `number:4` | `8.4191` |
+| `lag-rmse` | `paper/tables/forecast-v1-models.csv` | `model=Seasonal naive (7d)` | `rmse` | `number:4` | `11.2921` |
+| `r5-q` | `paper/RUN_MANIFEST.json` | `selected` | `q` | `number:2` | `0.90` |
+| `r5-epsilon` | `paper/RUN_MANIFEST.json` | `selected` | `epsilon` | `number:2` | `0.10` |
+| `r1r5-cargo` | `paper/RUN_MANIFEST.json` | `r1R5ChoiceAgreement.1` | `matchingChoices` | `number:0` | `182` |
+| `r1r5-vessel` | `paper/RUN_MANIFEST.json` | `r1R5ChoiceAgreement.0` | `matchingChoices` | `number:0` | `190` |
+| `seed` | `paper/RUN_MANIFEST.json` |  | `seed` | `literal` | `20261112` |
+| `cpu-threads` | `paper/RUN_MANIFEST.json` |  | `logicalCpus` | `number:0` | `24` |
+| `bootstrap-count` | `paper/RUN_MANIFEST.json` |  | `bootstrapResamples` | `number:0` | `10,000` |
+| `e1e6-seconds` | `paper/RUN_MANIFEST.json` | `runtimeSeconds` | `total` | `number:2` | `209.87` |
+| `e7-seconds` | `paper/RUN_MANIFEST.json` | `e7.runtimeSeconds` | `total` | `number:2` | `61.60` |
+| `cargo-offered` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `offered` | `number:0` | `200` |
+| `vessel-offered` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R1` | `offered` | `number:0` | `200` |
+| `cargo-pairs` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `scored` | `number:0` | `182` |
+| `vessel-pairs` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R1` | `scored` | `number:0` | `190` |
+| `cargo-captured` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `captured` | `number:0` | `41` |
+| `cargo-capturable` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `actIsBest` | `number:0` | `42` |
+| `incumbent-cost` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=portwatch_robust` | `costUsdMean` | `number:2` | `9,602.75` |
+| `r1-cost` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `costUsdMean` | `number:2` | `482.09` |
+| `vessel-captured` | `paper/tables/r5-promotion.csv` | `split=test;metric=vesselCapture` | `captured` | `number:0` | `0` |
+| `vessel-capturable` | `paper/tables/r5-promotion.csv` | `split=test;metric=vesselCapture` | `eligible` | `number:0` | `10` |
+| `r5-capture-gate` | `paper/tables/r5-promotion.csv` | `split=test;metric=vesselCapture` | `threshold` | `percent:0` | `50` |
+| `r2-native-pairs` | `paper/tables/e1-r2-support.csv` | `policy=R2` | `pairedCases` | `number:0` | `111` |
+| `r2-fallbacks` | `paper/tables/e1-r2-support.csv` | `policy=R2_keep_current_plan` | `fallbackCases` | `number:0` | `71` |
+| `e4-extra-share` | `paper/tables/e4-cargo-blind.csv` | `metric=timeOnlyCostsMoreFraction` | `estimate` | `percent:2` | `22.53` |
+| `cargo-gain` | `paper/tables/e1-mechanism-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean;reference=R1` | `differenceVsReference` | `number:2` | `9,120.66` |
+| `cargo-gain-lo` | `paper/tables/e1-mechanism-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean;reference=R1` | `lower95` | `number:2` | `6,365.86` |
+| `cargo-gain-hi` | `paper/tables/e1-mechanism-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean;reference=R1` | `upper95` | `number:2` | `12,046.80` |
+| `abl-time-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `0.00` |
+| `abl-time-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=hoursMean` | `lower95` | `number:2` | `0.00` |
+| `abl-time-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=hoursMean` | `upper95` | `number:2` | `0.00` |
+| `abl-time-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `0.00` |
+| `abl-time-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean` | `lower95` | `thousands:2` | `0.00` |
+| `abl-time-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean` | `upper95` | `thousands:2` | `0.00` |
+| `cargo-r1-hours-delta` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R1;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `70.75` |
+| `abl-r1-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R1;metric=hoursMean` | `lower95` | `number:2` | `51.07` |
+| `abl-r1-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R1;metric=hoursMean` | `upper95` | `number:2` | `91.07` |
+| `abl-r1-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R1;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `-9.12` |
+| `abl-r1-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R1;metric=costUsdMean` | `lower95` | `thousands:2` | `-12.05` |
+| `abl-r1-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R1;metric=costUsdMean` | `upper95` | `thousands:2` | `-6.37` |
+| `abl-r2-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `116.00` |
+| `abl-r2-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=hoursMean` | `lower95` | `number:2` | `86.27` |
+| `abl-r2-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=hoursMean` | `upper95` | `number:2` | `146.69` |
+| `abl-r2-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `-14.95` |
+| `abl-r2-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=costUsdMean` | `lower95` | `thousands:2` | `-19.45` |
+| `abl-r2-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=costUsdMean` | `upper95` | `thousands:2` | `-10.73` |
+| `abl-r2f-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `70.75` |
+| `abl-r2f-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=hoursMean` | `lower95` | `number:2` | `51.07` |
+| `abl-r2f-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=hoursMean` | `upper95` | `number:2` | `91.07` |
+| `abl-r2f-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `-9.12` |
+| `abl-r2f-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=costUsdMean` | `lower95` | `thousands:2` | `-12.05` |
+| `abl-r2f-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=costUsdMean` | `upper95` | `thousands:2` | `-6.37` |
+| `abl-r3-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `82.88` |
+| `abl-r3-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=hoursMean` | `lower95` | `number:2` | `62.17` |
+| `abl-r3-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=hoursMean` | `upper95` | `number:2` | `104.63` |
+| `abl-r3-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `9.18` |
+| `abl-r3-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=costUsdMean` | `lower95` | `thousands:2` | `-4.00` |
+| `abl-r3-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=costUsdMean` | `upper95` | `thousands:2` | `24.78` |
+| `abl-r4-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `87.55` |
+| `abl-r4-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=hoursMean` | `lower95` | `number:2` | `66.29` |
+| `abl-r4-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=hoursMean` | `upper95` | `number:2` | `109.52` |
+| `abl-r4-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `17.05` |
+| `abl-r4-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=costUsdMean` | `lower95` | `thousands:2` | `1.16` |
+| `abl-r4-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=costUsdMean` | `upper95` | `thousands:2` | `35.70` |
+| `abl-r5-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `70.75` |
+| `abl-r5-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=hoursMean` | `lower95` | `number:2` | `51.07` |
+| `abl-r5-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=hoursMean` | `upper95` | `number:2` | `91.07` |
+| `abl-r5-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `-9.12` |
+| `abl-r5-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=costUsdMean` | `lower95` | `thousands:2` | `-12.05` |
+| `abl-r5-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=costUsdMean` | `upper95` | `thousands:2` | `-6.37` |
+| `e2-independent` | `paper/tables/e2-stable-rank.csv` | `method=Independent PRNG` | `futuresPerOptionToStableRank` | `number:0` | `4,096` |
+| `e2-shared` | `paper/tables/e2-stable-rank.csv` | `method=CRN scrambled Sobol` | `futuresPerOptionToStableRank` | `number:0` | `512` |
+| `rank-ratio` | `paper/tables/manuscript-derived.csv` | `metric=rankRatio` | `value` | `number:0` | `8` |
+| `se-ratio` | `paper/tables/manuscript-derived.csv` | `metric=seRatio` | `value` | `number:1` | `11.7` |
+| `se-ratio-futures` | `paper/tables/manuscript-derived.csv` | `metric=seRatioFutures` | `value` | `number:0` | `65,536` |
+| `hindsight-count` | `paper/tables/manuscript-derived.csv` | `metric=hindsightCount` | `value` | `number:0` | `10` |
+| `hindsight-min` | `paper/tables/manuscript-derived.csv` | `metric=hindsightPAnyMin` | `value` | `percent:1` | `2.9` |
+| `hindsight-max` | `paper/tables/manuscript-derived.csv` | `metric=hindsightPAnyMax` | `value` | `percent:1` | `20.5` |
+| `suez-s-min` | `paper/tables/manuscript-derived.csv` | `metric=suezSecondsMin` | `value` | `number:1` | `4.4` |
+| `suez-s-max` | `paper/tables/manuscript-derived.csv` | `metric=suezSecondsMax` | `value` | `number:1` | `7.9` |
+| `suez-n-min` | `paper/tables/manuscript-derived.csv` | `metric=suezFuturesMin` | `value` | `number:0` | `524,288` |
+| `suez-n-max` | `paper/tables/manuscript-derived.csv` | `metric=suezFuturesMax` | `value` | `number:0` | `1,048,576` |
+| `e7-fixture-count` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseCount` | `value` | `number:0` | `4` |
+| `e7-fixture-switches` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseSwitches` | `value` | `number:0` | `0` |
+| `e7-e5-delta` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseDelta` | `value` | `number:0` | `0` |
+| `e7-e5-lo` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseDeltaLo` | `value` | `number:0` | `0` |
+| `e7-e5-hi` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseDeltaHi` | `value` | `number:0` | `0` |
+| `suez-flip-low` | `paper/tables/e3-break-even.csv` | `case=suez-time-critical;fromOptionId=keep;toOptionId=cape` | `lowerHours` | `number:1` | `229.5` |
+| `suez-flip-high` | `paper/tables/e3-break-even.csv` | `case=suez-time-critical;fromOptionId=keep;toOptionId=cape` | `upperHours` | `number:1` | `243.0` |
+| `e6-nom-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `gainUsd` | `thousands:2` | `9.12` |
+| `e6-nom-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `retainedFraction` | `percent:1` | `100.0` |
+| `e6-nom-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `retainedLower95` | `percent:1` | `100.0` |
+| `e6-nom-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `retainedUpper95` | `percent:1` | `100.0` |
+| `e6-tail-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `gainUsd` | `thousands:2` | `9.41` |
+| `e6-tail-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `retainedFraction` | `percent:1` | `103.2` |
+| `e6-tail-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `retainedLower95` | `percent:1` | `100.7` |
+| `e6-tail-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `retainedUpper95` | `percent:1` | `106.9` |
+| `e6-short-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `gainUsd` | `thousands:2` | `8.82` |
+| `e6-short-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `retainedFraction` | `percent:1` | `96.7` |
+| `e6-short-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `retainedLower95` | `percent:1` | `94.7` |
+| `e6-short-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `retainedUpper95` | `percent:1` | `98.1` |
+| `e6-long-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `gainUsd` | `thousands:2` | `9.49` |
+| `e6-long-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedFraction` | `percent:1` | `104.1` |
+| `e6-long-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedLower95` | `percent:1` | `102.6` |
+| `e6-long-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedUpper95` | `percent:1` | `106.0` |
+| `e6-corr-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `gainUsd` | `thousands:2` | `9.12` |
+| `e6-corr-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `retainedFraction` | `percent:1` | `100.0` |
+| `e6-corr-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `retainedLower95` | `percent:1` | `99.9` |
+| `e6-corr-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `retainedUpper95` | `percent:1` | `100.1` |
+| `e6-fuel-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `gainUsd` | `thousands:2` | `7.25` |
+| `e6-retain-min` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedFraction` | `percent:1` | `79.4` |
+| `e6-fuel-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedLower95` | `percent:1` | `74.3` |
+| `e6-fuel-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedUpper95` | `percent:1` | `83.3` |
+| `e6-comp-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `gainUsd` | `thousands:2` | `8.00` |
+| `e6-comp-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedFraction` | `percent:1` | `87.7` |
+| `e6-comp-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedLower95` | `percent:1` | `81.2` |
+| `e6-comp-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedUpper95` | `percent:1` | `94.0` |
+| `e6-retain-max` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedFraction` | `percent:1` | `104.1` |
+| `e7-cov50-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `coverageBefore` | `percent:2` | `37.79` |
+| `e7-w50-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `meanWidthBefore` | `number:2` | `7.58` |
+| `e7-cov50-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `coverageAfter` | `percent:2` | `38.87` |
+| `e7-w50-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=50` | `meanWidthAfter` | `number:2` | `7.96` |
+| `e7-cov80-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `coverageBefore` | `percent:2` | `72.14` |
+| `e7-w80-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `meanWidthBefore` | `number:2` | `18.03` |
+| `e7-cov80-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `coverageAfter` | `percent:2` | `75.12` |
+| `e7-w80-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `meanWidthAfter` | `number:2` | `19.32` |
+| `e7-cov90-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `coverageBefore` | `percent:2` | `84.60` |
+| `e7-w90-before` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `meanWidthBefore` | `number:2` | `23.88` |
+| `e7-cov90-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `coverageAfter` | `percent:2` | `89.37` |
+| `e7-w90-after` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=90` | `meanWidthAfter` | `number:2` | `26.82` |
+| `e7-mae` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `medianMae` | `number:4` | `6.3985` |
+| `e5-reference-futures` | `paper/tables/e7-case-studies.csv` | `case=s10-meridian` | `referenceFutures` | `number:0` | `4,096` |
+| `e7-r1-switches` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `switches` | `number:0` | `0` |
+| `e7-cargo-pairs` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `pairs` | `number:0` | `182` |
+| `e7-delta` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `deltaMeanRegretUsd` | `number:0` | `0` |
+| `e7-delta-lo` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `deltaLower95Usd` | `number:0` | `0` |
+| `e7-delta-hi` | `paper/tables/e7-cargo-decisions.csv` | `rule=R1` | `deltaUpper95Usd` | `number:0` | `0` |
+| `tail-r3-worst` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=R3;metric=costRegretWorstUsd` | `estimate` | `number:0` | `759,546` |
+| `tail-r1-worst` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=R1;metric=costRegretWorstUsd` | `estimate` | `number:0` | `87,741` |
+| `tail-r3-cvar` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=R3;metric=realisedCostCvar95Usd` | `estimate` | `number:0` | `572,489` |
+| `tail-r4-cvar` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=R4;metric=realisedCostCvar95Usd` | `estimate` | `number:0` | `620,786` |
+| `tail-r1-cvar` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=R1;metric=realisedCostCvar95Usd` | `estimate` | `number:0` | `346,464` |
