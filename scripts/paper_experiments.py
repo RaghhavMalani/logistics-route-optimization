@@ -25,6 +25,7 @@ from src.portwatch_os.decision.paper_corpus import PAPER_SEED, POLICIES
 FOLLOWUP_REGISTRATION = "5a4c1d8cfd86a5f79cd9e64af4ac3ef993e9aeb7"
 E7_REGISTRATION = "10bc7d47ea0d25bebedb69ca45c0d7d50f4d598c"
 E7_GATE_HEADING = b"\n## E7 protocol"
+V3_GATE_HEADING = b"\n## Paper v3 follow-up protocol"
 
 
 def canonical_bytes(path):
@@ -95,22 +96,27 @@ def interval_text(row, estimate, lower, upper, digits=2):
     return f"{point:,.{digits}f} [{lo:,.{digits}f}, {hi:,.{digits}f}]"
 
 
-def tail_results(rows):
-    lines = ["", "### Realised cost tails", "",
-             "Cells show estimates and 95% case-bootstrap intervals. Cost CVaR95 uses total realised cost. The other "
-             "columns use regret relative to each case's realised cost oracle. The plain R2 row uses its scored choices.",
+def tail_results(rows, title="Realised cost tails", source="e1-cost-tails"):
+    lines = ["", f"### {title}", "",
+             "Brackets give 95% case-bootstrap intervals for p90, CVaR95 and the exceedance share. The maximum is "
+             "an observed point with its case ID. Cost CVaR95 uses total realised cost across cases. The other "
+             "columns use regret relative to the realised cost oracle. Plain R2 uses its scored choices.",
              "", "| Corpus | Rule | Pairs | p90 cost regret (USD) | Worst cost regret (USD) | Cost CVaR95 (USD) | P(regret > $10k) |",
              "|---|---|---:|---:|---:|---:|---:|"]
     groups = {}
     for row in rows:
         groups.setdefault((row["domain"], row["policy"], row["pairedCases"]), {})[row["metric"]] = row
     for (domain, policy, pairs), group in groups.items():
-        usd = [interval_text(group[metric], "estimate", "lower95", "upper95", digits=0) for metric in
-               ("costRegretP90Usd", "costRegretWorstUsd", "realisedCostCvar95Usd")]
+        p90, cvar = (interval_text(group[metric], "estimate", "lower95", "upper95", digits=0) for metric in
+                     ("costRegretP90Usd", "realisedCostCvar95Usd"))
+        maximum = group["costRegretWorstUsd"]
+        cases = maximum["worstCaseIds"].split(", ")
+        display = ", ".join(cases[:3]) + (f" and {len(cases) - 3} ties" if len(cases) > 3 else "")
+        worst = f"{maximum['estimate']:,.0f} ({display})"
         probability = group["probabilityCostRegretOver10000"]
         p = "{:.1%} [{:.1%}, {:.1%}]".format(*(probability[key] for key in ("estimate", "lower95", "upper95")))
-        lines.append(f"| {domain} | {LABELS.get(policy, policy)} | {pairs} | " + " | ".join([*usd, p]) + " |")
-    lines += ["", "[Cost tail table with exact estimates and paired differences versus the incumbent](../../paper/tables/e1-cost-tails.csv)"]
+        lines.append(f"| {domain} | {LABELS.get(policy, policy)} | {pairs} | " + " | ".join([p90, worst, cvar, p]) + " |")
+    lines += ["", f"[Exact estimates, maximum case IDs and paired differences](../../paper/tables/{source}.csv)"]
     return lines
 
 
@@ -277,7 +283,8 @@ def run_e7(output, seed, forecast_python):
     gate = "docs/DECISION_POLICY_GATE.md"
     subprocess.check_call(["git", "merge-base", "--is-ancestor", E7_REGISTRATION, "HEAD"], cwd=ROOT)
     registered_gate = subprocess.check_output(["git", "show", f"{E7_REGISTRATION}:{gate}"], cwd=ROOT)
-    if registered_gate.replace(b"\r\n", b"\n") != canonical_bytes(ROOT / gate):
+    e7_gate = canonical_bytes(ROOT / gate).split(V3_GATE_HEADING, 1)[0].rstrip(b"\n") + b"\n"
+    if registered_gate.replace(b"\r\n", b"\n") != e7_gate:
         raise RuntimeError("The registered E7 protocol changed")
     registration = locked_registration(seed, smoke=False)
     manifest_path = output / "RUN_MANIFEST.json"
@@ -297,7 +304,7 @@ def run_e7(output, seed, forecast_python):
     manifest["e7"] = {
         "registrationCommit": E7_REGISTRATION,
         "codeCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "protocolSha256": sha256(canonical_bytes(ROOT / gate)).hexdigest(),
+        "protocolSha256": sha256(e7_gate).hexdigest(),
         "seed": seed, "bootstrapResamples": paper_e7.BOOTSTRAPS,
         "scope": "retrospective coverage and synthetic forecast overlays on frozen decisions",
         "forecast": json.loads((output / "data/e7-forecast-metadata.json").read_text(encoding="utf-8")),
@@ -432,7 +439,9 @@ def main():
         "gitSha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "seed": seed, "preregistrationHash": registration["registrationHash"],
         "followupRegistrationCommit": FOLLOWUP_REGISTRATION,
-        "followupGateSha256": sha256(canonical_bytes(ROOT / "docs/DECISION_POLICY_GATE.md")).hexdigest(),
+        "followupGateSha256": sha256(
+            canonical_bytes(ROOT / "docs/DECISION_POLICY_GATE.md").split(E7_GATE_HEADING, 1)[0].rstrip(b"\n") + b"\n"
+        ).hexdigest(),
         "mode": "tuning smoke" if smoke else "confirmatory", "evaluatedSplits": splits,
         "selected": settings, "bootstrapResamples": resamples,
         "r1R5ChoiceAgreement": choice_agreement,
