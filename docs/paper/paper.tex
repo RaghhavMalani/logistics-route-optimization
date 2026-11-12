@@ -370,6 +370,57 @@ cases. Circles are non-dominated points. Coincident rules share a marker.}
 \label{fig:pareto}
 \end{figure}
 
+\subsection{RQ2: Tail behaviour of the risk-averse rules}
+Predictive CVaR, the R3 objective, averages the upper tail of simulated
+total costs for one option in one decision. Realised CVaR in
+Table~\ref{tab:tails} averages the upper tail of the chosen options'
+realised total costs across cases, with fractional weight at the cutoff.
+We report maximum regret as a point value with its case identifier
+\cite{bickel}. The supplement gives intervals for the other tail metrics.
+
+One synthetic case, \claim{tbl-cargo-r3-case}, gave R3 and R4 the same
+USD~\claim{tbl-cargo-r3-worst} maximum regret. Both diverted via the Cape
+and incurred large late penalties. The model assigned
+\claim{worst-probability}\% probability to at least that much regret for
+the diversion against the cheapest action in each simulated future. The
+case contributed \claim{worst-share-r3}\% and \claim{worst-share-r4}\% of
+R3's and R4's realised CVaR, respectively. Both still have higher realised
+CVaR than R1 when that case is excluded. Both also raised the frequency
+of regret above the threshold in the vessel corpus.
+
+A VaR exceedance occurs when realised cost exceeds the predicted quantile
+for the chosen option. The cargo Kupiec tests \cite{kupiec} did not reject
+nominal coverage at either tested level. They measure exceedance frequency.
+The supplement gives exceedance sizes and both backtests.
+
+\begin{table*}[!t]
+\caption{Synthetic E1 cost tails in USD. CVaR and VaR use
+\claim{var-confidence}\%. R1, R2 with either fallback and R5 share the R1
+group on cargo. Dashes indicate no VaR backtest.}
+\label{tab:tails}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rule & $P(\mathrm{regret}>\claim{tail-threshold})$ (\%) &
+p\claim{level90} regret & Worst regret (case) & Realised CVaR &
+VaR exceed. (\%) & Kupiec $p$\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Cargo}}\\
+Incumbent & \claim{tbl-cargo-portwatch-robust-over} & \claim{tbl-cargo-portwatch-robust-p90} & \claim{tbl-cargo-portwatch-robust-worst} (\claim{tbl-cargo-portwatch-robust-case}) & \claim{tbl-cargo-portwatch-robust-cvar} & -- & --\\
+Time only & \claim{tbl-cargo-time-only-over} & \claim{tbl-cargo-time-only-p90} & \claim{tbl-cargo-time-only-worst} (\claim{tbl-cargo-time-only-case}) & \claim{tbl-cargo-time-only-cvar} & \claim{tbl-cargo-time-only-var} & \claim{tbl-cargo-time-only-kupiec}\\
+R1 group & \claim{tbl-cargo-r1-over} & \claim{tbl-cargo-r1-p90} & \claim{tbl-cargo-r1-worst} (\claim{tbl-cargo-r1-case}) & \claim{tbl-cargo-r1-cvar} & \claim{tbl-cargo-r1-var} & \claim{tbl-cargo-r1-kupiec}\\
+R2 conditional & \claim{tbl-cargo-r2-over} & \claim{tbl-cargo-r2-p90} & \claim{tbl-cargo-r2-worst} (all tied) & \claim{tbl-cargo-r2-cvar} & \claim{tbl-cargo-r2-var} & \claim{tbl-cargo-r2-kupiec}\\
+R3 & \claim{tbl-cargo-r3-over} & \claim{tbl-cargo-r3-p90} & \claim{tbl-cargo-r3-worst} (\claim{tbl-cargo-r3-case}) & \claim{tbl-cargo-r3-cvar} & \claim{tbl-cargo-r3-var} & \claim{tbl-cargo-r3-kupiec}\\
+R4 & \claim{tbl-cargo-r4-over} & \claim{tbl-cargo-r4-p90} & \claim{tbl-cargo-r4-worst} (\claim{tbl-cargo-r4-case}) & \claim{tbl-cargo-r4-cvar} & \claim{tbl-cargo-r4-var} & \claim{tbl-cargo-r4-kupiec}\\
+\multicolumn{7}{@{}l}{\textit{Vessel}}\\
+Incumbent & \claim{tbl-vessel-portwatch-robust-over} & \claim{tbl-vessel-portwatch-robust-p90} & \claim{tbl-vessel-portwatch-robust-worst} (\claim{tbl-vessel-portwatch-robust-case}) & \claim{tbl-vessel-portwatch-robust-cvar} & -- & --\\
+R1 & \claim{tbl-vessel-r1-over} & \claim{tbl-vessel-r1-p90} & \claim{tbl-vessel-r1-worst} (\claim{tbl-vessel-r1-case}) & \claim{tbl-vessel-r1-cvar} & -- & --\\
+R3 & \claim{tbl-vessel-r3-over} & \claim{tbl-vessel-r3-p90} & \claim{tbl-vessel-r3-worst} (\claim{tbl-vessel-r3-case}) & \claim{tbl-vessel-r3-cvar} & -- & --\\
+R4 & \claim{tbl-vessel-r4-over} & \claim{tbl-vessel-r4-p90} & \claim{tbl-vessel-r4-worst} (\claim{tbl-vessel-r4-case}) & \claim{tbl-vessel-r4-cvar} & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \subsection{E2, E3, and E5: Numerical Precision and Cases}
 For the Suez reefer fixture, the first stable tier required
 \claim{e2-independent} futures per option with independent pseudorandom
@@ -496,19 +547,6 @@ probability that any represented intervention beat keep was
 intervention had negative expected time savings in every case. This
 outcome-selected diagnostic measures the frozen model's support for acting
 in those cases.
-
-The realised cargo tails were worse for R3 and R4 on several measures. The
-observed maximum cost regret was USD~\claim{tail-r3-worst} for both R3 and
-R4 versus USD~\claim{tail-r1-worst} for R1. Realised
-\(\mathrm{CVaR}_{\claim{alpha-cvar}}\) of total cost was
-USD~\claim{tail-r3-cvar} for R3 and USD~\claim{tail-r4-cvar} for R4
-versus USD~\claim{tail-r1-cvar} for R1. R3 and R4 both had a zero
-\claim{level90}th percentile of cost regret despite these larger extremes.
-The E1 tail ledger reports intervals and exceedance rates for all rules.
-The trade-off in Fig.~\ref{fig:pareto} makes both the extra time and the
-priced benefit visible. In E7, common port shocks changed interval width
-without crossing the tested option-ranking boundaries. More demanding
-numerical precision may require an offline run, as the Suez example shows.
 
 \section{Threats to Validity}
 The decision corpora use synthetic cases and fictional cargo terms.
