@@ -216,3 +216,77 @@ This follow-up is retrospective. It does not reopen the R5 promotion gate.
   are selected examples. Use seed 20261112 with distinct substreams for
   assignment, reference futures and resampling. Interpret all decision
   outcomes as synthetic sensitivities.
+
+## Paper v3 follow-up protocol
+
+Freeze the published E1 and E7 rows and their fitted models. Reuse the
+master seed 20261112, feasible options, hidden outcomes, and E7 assignments.
+The follow-up reuses examined test dates and synthetic outcomes. It does not
+reopen the promotion gate or estimate operational benefits.
+
+### Sampler tails
+
+- Main E1 uses the fallback wait distribution with inverse-CDF knots
+  (0.10, 0 h), (0.50, 3 h), and (0.90, 12 h). Main E7 uses the attached
+  pressure quantiles at the same probabilities. Both hold the draw at the
+  nearest outer knot below 0.10 or above 0.90. The wait map floors hours
+  at zero and applies the original option exposure.
+- For each of the 182 frozen E1 cargo cases, reproduce the original
+  adaptive sample size and decisions for R1, R3 and R4. Reprice the same
+  futures with linearly extrapolated inverse-CDF tails using the adjacent
+  segment slopes, flooring wait at zero. Preserve the original realised
+  cost oracle and all other variables. Also compare the original and
+  statically calibrated E7 arms under pressure extrapolation, clipping
+  pressure to [0, 100]. Keep the original E7 sample size in these arms.
+- Report choice switches, paired mean regret change and its 10,000-draw
+  percentile interval, and the observed maximum with case ID. Report
+  p90 regret, realised cost CVaR95 and P(regret > USD 10,000), with paired
+  case-bootstrap intervals. Report results separately for E1 and the E7
+  pressure comparison.
+
+### E7 margin and stress grid
+
+- For each E7 case, reprice the original and statically calibrated arms
+  with berth exposure set to zero, retaining their shared futures. For
+  each option the expected wait cost is full expected cost minus that
+  counterfactual, and its share divides by full expected cost. On the
+  original arm, also remove closure to estimate its marginal expected
+  cost under the same terms. Wait and closure effects can interact.
+- Define the original R1 margin as runner-up minus winner mean cost.
+  Divide the largest absolute change in expected wait cost across the
+  case's options by the margin. Also report the largest change relative
+  to the original winner's wait-cost change, divided by the same margin.
+  Report median, p90, and maximum across positive-margin cases. Count
+  ties and cases with fewer than two options separately.
+- Start from the statically calibrated E7 arm with its original median.
+  Cross half-width multipliers k in {1, 1.5, 2, 3, 5} with wait-slope
+  multipliers m in {1, 2, 4}. Apply them around the median, clipping
+  pressure to [0, 100]. Use the main endpoint-clamped inverse CDF and
+  original exposure multipliers. All cells use the same per-case Sobol
+  uniforms and original scoring outcomes.
+- Compare each cell against (k=1, m=1) for R1 and R3. Report switches and
+  the mean cost-regret difference with paired 95% percentile intervals
+  from 10,000 resamples. Use common bootstrap draws across cells and
+  rules. Report the first cell meeting 1% and 5% by increasing k*m,
+  breaking ties by smaller m then smaller k. Also retain the full grid
+  so the reader can compare different perturbations at a given threshold.
+  Use distinct seeded substreams for the sampler and grid bootstraps.
+
+### Rolling conformal calibration and interval score
+
+- Reproduce the E7 history-plus-calendar quantile model fitted through
+  2026-07-05. Verify the fixed predictions against the frozen E7 release.
+  Reuse the original static corrections for August test origins. For each
+  later calendar month compute new corrections by lead and nominal level
+  from the preceding 48 calendar days of forecast origins, requiring the
+  target date to precede the update. The data contain dates rather than
+  verified availability timestamps. Use the same nonnegative conformal
+  scores, finite-sample ceiling rank, physical clipping and interval
+  nesting as E7. Freeze the correction for the entire month. Do not refit
+  the GBM or tune the window using test outcomes.
+- Report coverage, mean width, and mean interval score for base, static
+  split conformal, and rolling conformal at 50%, 80%, and 90%, pooled and
+  at every lead. The interval score is width plus 2/alpha times the
+  distance from the interval when missed. Report raw interval performance
+  by calibration and test block as a descriptive check for distribution
+  shift. Overlapping targets and delayed publication limit inference.
