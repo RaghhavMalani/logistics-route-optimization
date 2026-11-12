@@ -65,12 +65,13 @@ def ci(values):
     return tuple(map(float, np.quantile(finite, [.025, .975]))) if len(finite) else (None, None)
 
 
-def compare(rows, seed, resamples, offered):
+def compare(rows, seed, resamples, offered, *, domains=DOMAINS, policies=POLICIES, reference=INCUMBENT):
     headlines, intervals, tests = [], [], []
-    for domain_index, domain in enumerate(DOMAINS):
+    for domain in domains:
+        domain_index = DOMAINS.index(domain)
         by_policy = {p: [row for row in rows if row["domain"] == domain and row["policy"] == p]
-                     for p in POLICIES}
-        for policy in POLICIES:
+                     for p in policies}
+        for policy in policies:
             complete = by_policy[policy]
             valid = [row for row in complete if row["scored"]]
             eligible = sum(row["actIsBest"] for row in complete)
@@ -85,7 +86,7 @@ def compare(rows, seed, resamples, offered):
                 "captured": captured, "actIsBest": eligible,
                 **{k: (float(v) if v is not None and np.isfinite(v) else None) for k, v in summary.items()},
             })
-            left, right = paired(complete, by_policy[INCUMBENT])
+            left, right = paired(complete, by_policy[reference])
             if not left:
                 continue
             lv, rv = statistics(left), statistics(right)
@@ -110,6 +111,24 @@ def compare(rows, seed, resamples, offered):
                 tests.append({"domain": domain, "policy": policy, "regret": metric,
                               "pairedCases": len(left), "nonzeroPairs": nonzero, "pTwoSided": p})
     return headlines, intervals, tests
+
+
+ABLATION_RULES = (INCUMBENT, "time_only", "R1", "R2", "R3", "R4", "R5")
+
+
+def ablation(rows, seed, resamples, offered):
+    summary, intervals, ranks = compare(rows, seed, resamples, offered, domains=("cargo",), policies=ABLATION_RULES)
+    # These two contrasts share the cost-aware expected-value rule and its
+    # original scoreable intersection. Their signs have different directions.
+    _, paired_r1, _ = compare(rows, seed, resamples, offered, domains=("cargo",),
+                              policies=("time_only", "R1", "R5"), reference="R1")
+    contrasts = []
+    for row in paired_r1:
+        if row["policy"] == "R1":
+            continue
+        renamed = {key: value for key, value in row.items() if key != "differenceVsIncumbent"}
+        contrasts.append(renamed | {"reference": "R1", "differenceVsReference": row["differenceVsIncumbent"]})
+    return summary, intervals, ranks, contrasts
 
 
 def promotion(splits, gate, offered):

@@ -183,6 +183,10 @@ def main():
     for name, rows in (("e1-policy", summary), ("e1-paired", intervals), ("e1-signed-rank", signed_ranks),
                        ("e4-cargo-blind", contrast), ("r5-promotion", checks)):
         table(tables, name, rows)
+    ablation = scoring.ablation(scored, seed, resamples, offered[splits[-1]])
+    for name, rows in zip(("e1-ablation", "e1-ablation-paired", "e1-ablation-signed-rank", "e1-mechanism-paired"),
+                          ablation, strict=True):
+        table(tables, name, rows)
     runtimes["e1_e4_summary"] = perf_counter() - now
     now = perf_counter()
     e6_comparisons = robustness.regret_comparisons(e6_cases, seed, resamples, offered[splits[-1]])
