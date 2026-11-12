@@ -1,0 +1,30 @@
+parameter,value,source
+zero,0,Algebraic constant and lower pressure bound in src/ingestion/portwatch_source.py
+one,1,Algebraic constant
+pressureUpper,100,src/ingestion/portwatch_source.py _build_observed
+pressureBaseline,50,src/ingestion/portwatch_source.py _build_observed
+trafficWindow,7,src/ingestion/portwatch_source.py _trailing
+indexBaselineDays,14,src/ingestion/portwatch_source.py _expanding_baseline
+lagShort,1,src/forecasting/tft_dataset.py _LAGS
+lagMedium,3,src/forecasting/tft_dataset.py _LAGS
+lagLong,7,src/forecasting/tft_dataset.py _LAGS
+v1WeatherLag,7,docs/paper/reproduce.py WEATHER_LAG_DAYS
+archivedForwardDays,5,src/experts/weather_persistence_expert.py _FORWARD_DAYS
+nominal50,50,docs/DECISION_POLICY_GATE.md E7 nominal levels
+nominal80,80,docs/DECISION_POLICY_GATE.md E7 nominal levels
+nominal90,90,docs/DECISION_POLICY_GATE.md E7 nominal levels
+alphaCvar,0.95,src/portwatch_os/decision/cargo_risk.py cvar
+confidenceLevel,95,docs/paper/METHODS.md paired bootstrap and simulation intervals
+hoursDay,24,src/portwatch_os/decision/cargo_risk.py daily rate conversion
+hoursYear,8760,src/portwatch_os/decision/cargo_risk.py annual carrying rate conversion
+priority,1,src/portwatch_os/decision/cargo_sampling.py priority miss
+timePrice,250,src/portwatch_os/decision/paper_corpus.py TIME_PRICE
+insuredCifFactor,1.10,src/portwatch_os/decision/cargo_risk.py insured value assumption
+tailThreshold,10000,scripts/paper_score.py realised cost tail metrics
+mcThreshold,25,paper/tables/runtime.csv Suez stress threshold
+e1Scrambles,4,docs/DECISION_POLICY_GATE.md E7 protocol
+e1PerScramble,512,docs/DECISION_POLICY_GATE.md E7 protocol
+e5Scrambles,8,docs/DECISION_POLICY_GATE.md E7 protocol
+e5PerScramble,2048,docs/DECISION_POLICY_GATE.md E7 protocol
+waitMedian,3,scripts/paper_e7.py WAIT_MEDIAN
+waitSlope,0.36,scripts/paper_e7.py WAIT_SLOPE

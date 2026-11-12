@@ -1,0 +1,220 @@
+{
+  "version": "chronological-holdout-v4",
+  "generatedAt": "2026-11-11T08:24:29.008470+00:00",
+  "target": "congestion_index",
+  "reproducibility": {
+    "codeRevision": "350b14a4d04e4046489e528bca9c6b9c20a40921",
+    "forecastCodeSha256": "e7f4c2bde6884997b2a8e9aa63c22b8af79aff1a6a2ff0475365e084bb64c6b3",
+    "datasetSha256": "989758c4b3db100c854f3baef239aa02223db8e51aef75b69a1a6a7550eddc4f",
+    "datasetRows": 4740,
+    "seed": {
+      "gbm": 42,
+      "tft": 42
+    },
+    "dependencies": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scikit-learn": "1.9.0",
+      "pytorch-forecasting": "1.7.0"
+    },
+    "configuration": {
+      "horizonDays": 10,
+      "folds": 5,
+      "includeTft": false,
+      "tftEpochs": 12,
+      "includeAblations": true
+    }
+  },
+  "horizonDays": 10,
+  "summary": {
+    "folds": 5,
+    "testRows": 4260,
+    "models": [
+      "GBM history + calendar",
+      "GBM quantile",
+      "Adaptive ensemble",
+      "GBM history only",
+      "Ridge quantile",
+      "Naive persistence",
+      "Seasonal naive (7d)"
+    ],
+    "bestModel": "GBM history + calendar",
+    "bestMae": 6.2494,
+    "bestRmse": 8.48,
+    "bestCoverage80": 0.7007,
+    "naiveMae": 6.6735,
+    "skillVsNaive": 0.0635,
+    "tftEvaluated": false,
+    "ensembleSecondModel": "Ridge quantile",
+    "ensembleMembers": [
+      "persistence",
+      "gbm",
+      "second"
+    ]
+  },
+  "ensembleWeights": {
+    "members": [
+      "persistence",
+      "gbm",
+      "second"
+    ],
+    "globalWeights": {
+      "persistence": 0.8,
+      "gbm": 0.2,
+      "second": 0.0
+    },
+    "byHorizon": {
+      "1": {
+        "persistence": 0.9,
+        "gbm": 0.1,
+        "second": 0.0
+      },
+      "2": {
+        "persistence": 0.9,
+        "gbm": 0.1,
+        "second": 0.0
+      },
+      "3": {
+        "persistence": 0.8,
+        "gbm": 0.2,
+        "second": 0.0
+      },
+      "4": {
+        "persistence": 0.8,
+        "gbm": 0.2,
+        "second": 0.0
+      },
+      "5": {
+        "persistence": 0.8,
+        "gbm": 0.2,
+        "second": 0.0
+      },
+      "6": {
+        "persistence": 0.7,
+        "gbm": 0.3,
+        "second": 0.0
+      },
+      "7": {
+        "persistence": 0.6,
+        "gbm": 0.3,
+        "second": 0.1
+      },
+      "8": {
+        "persistence": 0.6,
+        "gbm": 0.3,
+        "second": 0.1
+      },
+      "9": {
+        "persistence": 0.7,
+        "gbm": 0.3,
+        "second": 0.0
+      },
+      "10": {
+        "persistence": 0.7,
+        "gbm": 0.2,
+        "second": 0.1
+      }
+    },
+    "byRegime": {},
+    "byPort": {
+      "CHENNAI": {
+        "persistence": 0.0,
+        "gbm": 1.0,
+        "second": 0.0
+      },
+      "COCHIN": {
+        "persistence": 0.0,
+        "gbm": 1.0,
+        "second": 0.0
+      },
+      "DEENDAYAL": {
+        "persistence": 1.0,
+        "gbm": 0.0,
+        "second": 0.0
+      },
+      "JNPT": {
+        "persistence": 1.0,
+        "gbm": 0.0,
+        "second": 0.0
+      },
+      "KAMARAJAR": {
+        "persistence": 0.0,
+        "gbm": 1.0,
+        "second": 0.0
+      },
+      "KOLKATA": {
+        "persistence": 1.0,
+        "gbm": 0.0,
+        "second": 0.0
+      },
+      "MORMUGAO": {
+        "persistence": 0.1,
+        "gbm": 0.6,
+        "second": 0.3
+      },
+      "MUNDRA": {
+        "persistence": 0.6,
+        "gbm": 0.0,
+        "second": 0.4
+      },
+      "NEW_MANGALORE": {
+        "persistence": 0.1,
+        "gbm": 0.9,
+        "second": 0.0
+      },
+      "PARADIP": {
+        "persistence": 0.9,
+        "gbm": 0.0,
+        "second": 0.1
+      },
+      "TUTICORIN": {
+        "persistence": 0.4,
+        "gbm": 0.0,
+        "second": 0.6
+      },
+      "VIZAG": {
+        "persistence": 0.9,
+        "gbm": 0.0,
+        "second": 0.1
+      }
+    },
+    "conformalByHorizon": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.0
+    },
+    "fitted": true,
+    "source": "stacked out-of-fold on 4 expanding walk-forward folds over persistence, gbm, second; pinball-optimal per horizon",
+    "folds": 4,
+    "generatedAt": "2026-11-11T08:24:24.144854+00:00",
+    "secondOpinionModel": "Ridge quantile",
+    "evaluationProtocol": "chronological-holdout-v4"
+  },
+  "trainOrigins": 394,
+  "evaluationSplit": {
+    "weightFitThrough": "2026-07-05T00:00:00",
+    "calibrationFrom": "2026-07-06T00:00:00",
+    "calibrationThrough": "2026-08-22T00:00:00",
+    "holdoutFrom": "2026-08-23T00:00:00",
+    "holdoutThrough": "2026-10-02T00:00:00",
+    "excludedFullHistoryFeatures": [],
+    "historicalFutureWeather": "excluded: no issue-time archive supplied"
+  },
+  "protocol": "expanding-window base-model fits; weights fitted on earlier out-of-fold predictions; calibration on a separate later block; all headline metrics on the untouched final fold; crossing labels purged at both boundaries; full-history regime features and unversioned future weather excluded",
+  "ablations": {
+    "enabled": true,
+    "reference": "GBM quantile",
+    "variants": [
+      "GBM history + calendar",
+      "GBM history only"
+    ],
+    "meaning": "Predeclared feature removals on the same chronological rows; no causal weather-effect or operational savings claim."
+  }
+}

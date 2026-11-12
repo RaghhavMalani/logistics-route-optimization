@@ -1,0 +1,17 @@
+metric,value,sourceCalculation
+rankRatio,8.0,e2-stable-rank.csv; independent / shared Sobol
+seRatio,11.672536247910418,e2-variance.csv; independent / shared Sobol at largest common N
+seRatioFutures,65536,e2-variance.csv; largest common futuresPerOption
+hindsightCount,10,e1-exante-vessel.csv; row count
+hindsightPAnyMin,0.029296875,e1-exante-vessel.csv; min(pAny)
+hindsightPAnyMax,0.205078125,e1-exante-vessel.csv; max(pAny)
+hindsightBestSavingMax,-4.433209207677543,e1-exante-vessel.csv; max(bestFixedExpectedSavingHours)
+suezSecondsMin,4.427951899997424,runtime.csv; Suez stress extended min(seconds)
+suezSecondsMax,7.895212200004607,runtime.csv; Suez stress extended max(seconds)
+suezFuturesMin,524288,runtime.csv; Suez stress extended min(futures)
+suezFuturesMax,1048576,runtime.csv; Suez stress extended max(futures)
+e7CaseCount,4,e7-case-studies.csv; row count
+e7CaseSwitches,0,e7-case-studies.csv; sum(switched)
+e7CaseDelta,0.0,e7-case-studies.csv; common deltaMeanRegretUsd
+e7CaseDeltaLo,0.0,e7-case-studies.csv; common deltaLower95Usd
+e7CaseDeltaHi,0.0,e7-case-studies.csv; common deltaUpper95Usd
