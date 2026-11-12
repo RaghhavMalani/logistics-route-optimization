@@ -158,3 +158,61 @@ replicate, streaming batches capped at $2^{14}$. Continue to require the same
 top-two order across consecutive powers of two and paired SE at most USD 25.
 Report the first qualifying tier or the cap. This numerical extension applies
 only to the stress fixture and has no effect on the holdout policy picks.
+
+## E7 protocol · forecast calibration and synthetic decision sensitivity
+
+Register this protocol before generating E7 test predictions or scoring E7
+decisions. The earlier forecasting and decision holdouts are already public.
+This follow-up is retrospective. It does not reopen the R5 promotion gate.
+
+- Freeze the same PortWatch panel and the v1 lowest-MAE feature set: traffic
+  history, static port descriptors, horizon and target-date calendar. Exclude
+  all weather, trade, contextual and full-history regime features. Train the
+  histogram GBM residual quantiles at .05, .10, .25, .50, .75, .90 and .95
+  once, using only labels through 2026-07-05. Keep this fitted model fixed for
+  calibration and test. Use origins from 2026-07-06 for calibration, retaining
+  only targets before 2026-08-23. The final test uses origins from 2026-08-23
+  with targets through 2026-10-02. The earlier v1 final-fold fit used a later
+  cutoff and serves as a separate point-forecast benchmark.
+- On the 0–100 scale, clip the base quantiles to the domain and expand wider
+  bands as needed to contain the median and narrower bands. Within each
+  horizon and nominal level (.50, .80, .90), fit a nonnegative symmetric
+  conformal offset with the ceiling rank
+  $\lceil(n+1)(1-\alpha)\rceil$ of $\max(l-y,y-u,0)$. Apply the offsets
+  without using test outcomes. Clip and nest intervals again. Report counts,
+  pre/post coverage and mean width by horizon and pooled. Serial dependence,
+  overlapping horizons and source revisions preclude a distribution-free
+  coverage guarantee for this chronological experiment.
+- Overlay the same forecast row on all berth-exposed options in each frozen
+  E1 cargo case and E5 fixture. Within each horizon, assign sorted case IDs
+  without replacement to a seeded permutation of sorted test port–origin
+  rows. Use the horizon obtained by rounding planned delivery hours up to
+  days, clipped to the forecast range. The assignment ignores outcomes,
+  and links by lead time only. The forecast dates and ports are unrelated
+  to the synthetic journeys. The historical Ever Given fixture receives
+  this overlay as a counterfactual illustration only.
+- Feed the original or calibrated .10/.90 endpoints with the same .50
+  median into the existing port sampler. Use its declared linear wait
+  mapping with median 3 h, slope .36 h per index point and a floor of zero.
+  Preserve the original exposure multipliers. This models wait sensitivity
+  only, since neither the PortWatch target nor the corpus supplies verified
+  berth-wait observations. S10 has zero berth exposure and is a control.
+- Use identical scrambled Sobol futures across options and arms, at fixed
+  original caps: four scrambles of 512 futures per E1 case, eight scrambles
+  of 2,048 per E5 case. Hold rules, terms, closures and feasible options
+  fixed. Score R1–R5 and time-only for E1. For R2, resolve abstentions to
+  keep and report their counts in both arms. The primary decision contrast
+  is R1. E1 uses each case's original hidden outcome and cost oracle. For
+  E5 compare R1 with a fixed, independent sample of 4,096 reference futures
+  from each original illustrative case, using its original assumed berth
+  distribution. For Ever Given, condition the reference futures on the
+  recorded reopening; cargo, vessel and other reference inputs remain
+  illustrative.
+- Report option switches with denominator and cost regret in both arms.
+  Use 10,000 paired percentile bootstrap resamples for the switch fraction
+  and calibrated-minus-original mean cost regret on E1 case pairs. For E5,
+  report each fixture's deterministic option pair and a paired interval
+  across reference futures for its cost-regret difference. The E5 fixtures
+  are selected examples. Use seed 20261112 with distinct substreams for
+  assignment, reference futures and resampling. Interpret all decision
+  outcomes as synthetic sensitivities.
