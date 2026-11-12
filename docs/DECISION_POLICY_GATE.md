@@ -85,3 +85,76 @@ if validation has already rejected promotion. The rules and parameter grid
 are fixed before the test run. The incumbent remains the operating default.
 
 Locked registration hash: 47f4dcdc1b98cdce2d1ff25ed3d4a6baac49db6639c28c7cc442428c5c5f72dd
+
+## Paper follow-up preregistration
+
+This is a robustness and diagnostic follow-up to the published E1 test. It is
+not an independent holdout or a second promotion gate. The original
+preregistration, source hashes, train/validation/test split, policy code, seed
+20261112, and R5 settings ($q=.90$, $\epsilon=.10$) remain fixed. No follow-up
+test output is used to choose a policy, threshold, perturbation, or budget.
+Smoke runs use only the tuning split.
+
+### E6 truth perturbations
+
+Each row is applied to hidden test outcomes only. The Monte Carlo, observed
+event, feasibility, options and all R1–R5 choices use the original model and
+the same random futures as E1. The incumbent's pre-existing contingent WAIT
+can resolve differently only through its original rule for an observed
+reopening by the review time.
+
+| Scenario | Closure lognormal sigma | Positive-duration median | Closure–congestion latent rho | Fuel prices |
+|---|---:|---:|---:|---:|
+| Nominal | Original | Original | Original hidden-truth construction | Original |
+| Heavy tail | 1.5× | 1× | Original | 1× |
+| Shorter closure | 1× | 0.70× | Original | 1× |
+| Longer closure | 1× | 1.30× | Original | 1× |
+| Correlated delays | 1× | 1× | 0.50 | 1× |
+| Fuel shock | 1× | 1× | Original | 1.50× |
+| Compound adverse | 1.5× | 1.30× | 0.50 | 1.50× |
+
+Use the same latent future for all options and scenarios in a case. To pair with
+the published closure draws, sample the latent normal conditional on the
+original rounded positive duration, using a uniform draw derived from
+`SeedSequence([master, caseSeed, 1007])`. The draw integrates the rounding bin
+and any mass at the 2 h floor. Retain the fizzle and nominal drain fraction.
+The nominal row uses the exact original realised outcomes. For the correlation
+scenarios use $Z_p=.50Z_c+.35Z_w+\sqrt{1-.50^2-.35^2}\,E_p$, then carry the
+new port variate into the existing downstream-handling copula. $Z_c$ is the
+conditional duration driver or an independent standard normal for fizzles.
+The 0.50 is a latent correlation, not the Pearson correlation of zero-inflated
+duration and berth hours. A fuel shock multiplies each realised cargo fuel
+price by 1.50, with identical fuel draws and tonnes. The vessel scorecard has
+no congestion or fuel exposure. Those scenarios reproduce its nominal scores.
+
+Report realised time and USD regret against their separate, scenario-specific
+oracles, coverage, and 10,000 paired case-bootstrap percentile intervals for
+differences versus the incumbent. The cargo gain retained is the mean incumbent
+minus R5 cost regret under a perturbation divided by the same nominal gain,
+on common scored cases. Use the same resampled cases for numerator and
+denominator. Report negative gain and undefined ratios explicitly. Report the
+nominal denominator alongside each estimate.
+
+### Follow-up diagnostics and numerical check
+
+The cargo ablation reports R1–R5 and the incumbent, with the existing
+time-only comparator to isolate the effect of the cargo objective. Report R5
+minus R1 directly with paired intervals. Show both objectives throughout and
+draw the Pareto frontier on cases all plotted rules score.
+
+For the ten published vessel hindsight cases, report the ex-ante probability
+that any sampled feasible intervention beats keep, the largest probability
+for a single fixed intervention, and the probability for the hindsight winner
+where the model includes it. Count cases with a fixed intervention at 50% and
+at the frozen R5 threshold of 90%, and with positive modelled expected time
+savings. Keep abstentions and unsupported options explicit. Compare model
+expected and realised regret by rule on paired cases, distinguishing the
+original realised oracle from the realised oracle restricted to modelled
+options.
+
+For the separate Suez stress fixture, extend the same eight scrambled Sobol
+replicates and the three existing seeds through at most $2^{19}$ futures per
+replicate, streaming batches capped at $2^{14}$. Continue to require the same
+top-two order across consecutive powers of two and paired SE at most USD 25.
+Report the first qualifying tier or the cap. This numerical extension applies
+only to the stress fixture and has no effect on the holdout policy picks.
