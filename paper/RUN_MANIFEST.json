@@ -9,6 +9,7 @@
     "data/forecast-v1-summary.json": "0f437dfba2195b245b9d09b5df8c05e3ac089953b8f318856bf9280e4c0f9d5c",
     "data/test-case-scores.csv": "3aa5d57cf0521e16aa2f70d225951dc04c24b9afe77b1a1a5e20f8bd0e4fa017",
     "data/test-excluded.csv": "7663d3687fff993a62d3676248bcb0e6e2d52fb3aad691bbdb38cebff53bdd93",
+    "data/v3-rolling-predictions.csv": "8d31e274ea60b88393f9622922bea92af7a1fc3d83c700d779a2570e19f4ca93",
     "data/validation-case-scores.csv": "c07677d78e0ba3d04f9a3bccd2ce046eecf8919b18b747cd6c565195dbce0ac1",
     "data/validation-excluded.csv": "7012f5c9cd92985d5821d1a4cdcc9015a14d5c270a36221cd6b9e7fa0b314440",
     "figures/e1-pareto-cargo-fallbacks.pdf": "d5c88e92af89d8d764ce79c1ba1843d5862ca2a3ccebe5052475bb229e06b10e",
@@ -120,7 +121,10 @@
     "tables/r5-promotion.csv": "48c3a696dbd18a900ba0ddb30e46edc13de3d92d485d8c435eac31bf0b8d1262",
     "tables/r5-promotion.tex": "196b145d53789142fae2097a660282311d4853d4aa652c811278577e2e3bb727",
     "tables/runtime.csv": "588035cf4e626ebd767b5efc3dc1cf7e2710f614b5b6342e2b812cc43e21fc9a",
-    "tables/runtime.tex": "941d311cf13066cc01eb5139e06c1419a5b9a8aafa786ef9f7af9e8b61d448b5"
+    "tables/runtime.tex": "941d311cf13066cc01eb5139e06c1419a5b9a8aafa786ef9f7af9e8b61d448b5",
+    "tables/v3-forecast-intervals.csv": "312f3a6fdedfa6bb41f3bdc5639eed5a2fb999b60d97f635481b22e1b6e569e3",
+    "tables/v3-forecast-shift.csv": "3eb520e5c89559a9028ff9659f6000c2f668bf9f9be234f53614ee8c3e46a992",
+    "tables/v3-rolling-offsets.csv": "949c08540d84bcce7223a26e63809eee09f74280f5e7d905e5ed320e47395580"
   },
   "bootstrapResamples": 10000,
   "cargoChoiceAgreement": {
@@ -267,5 +271,20 @@
       0.95
     ],
     "worstReplayFutures": 524288
+  },
+  "v3": {
+    "forecast": {
+      "codeCommit": "566928f80d086d455bab2f76836f137da29116dc",
+      "dependencies": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scikit-learn": "1.9.0"
+      },
+      "frozen": "fde5182",
+      "preregistrationCommit": "577e5f68edb456e845a0552df8bdeb92e55e40fd",
+      "protocolSha256": "eea837bd7d9b6504ec8c36477d26572fff967c362832218451ad7a36692bbeae",
+      "seconds": 5.752695800008951,
+      "seed": 20261112
+    }
   }
 }
