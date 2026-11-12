@@ -30,7 +30,7 @@ cargo & time\_only & zeroCostRegret & 182 & 0 & 0 & 0 & 10000 \\
 cargo & time\_only & intervention & 182 & 0 & 0 & 0 & 10000 \\
 cargo & time\_only & unnecessary & 182 & -- & -- & -- & 0 \\
 cargo & time\_only & capture & 182 & 0 & 0 & 0 & 10000 \\
-cargo & time\_only & decisionMsMedian & 182 & 52.9039 & 47.1637 & 58.9607 & 10000 \\
+cargo & time\_only & decisionMsMedian & 182 & 36.9289 & 33.9317 & 40.5931 & 10000 \\
 cargo & R1 & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
 cargo & R1 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
 cargo & R1 & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
@@ -44,7 +44,7 @@ cargo & R1 & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
 cargo & R1 & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
 cargo & R1 & unnecessary & 182 & -- & -- & -- & 0 \\
 cargo & R1 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R1 & decisionMsMedian & 182 & 54.1624 & 48.6059 & 60.3204 & 10000 \\
+cargo & R1 & decisionMsMedian & 182 & 37.9847 & 35.0748 & 41.7222 & 10000 \\
 cargo & R2 & hoursMean & 111 & 116.004 & 86.27 & 146.69 & 10000 \\
 cargo & R2 & hoursMedian & 111 & 0 & 0 & 0 & 10000 \\
 cargo & R2 & hoursP90 & 111 & 376.051 & 317.728 & 438.533 & 10000 \\
@@ -58,7 +58,35 @@ cargo & R2 & zeroCostRegret & 111 & 0.369369 & 0.279279 & 0.459459 & 10000 \\
 cargo & R2 & intervention & 111 & 0.369369 & 0.279279 & 0.459459 & 10000 \\
 cargo & R2 & unnecessary & 111 & -- & -- & -- & 0 \\
 cargo & R2 & capture & 111 & 1 & 1 & 1 & 10000 \\
-cargo & R2 & decisionMsMedian & 111 & 41.4263 & 38.5547 & 48.5163 & 10000 \\
+cargo & R2 & decisionMsMedian & 111 & 31.3403 & 28.6102 & 34.1884 & 10000 \\
+cargo & R2\_keep\_current\_plan & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
+cargo & R2\_keep\_current\_plan & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
+cargo & R2\_keep\_current\_plan & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
+cargo & R2\_keep\_current\_plan & hoursWorst & 182 & 472.884 & 416.378 & 519.684 & 10000 \\
+cargo & R2\_keep\_current\_plan & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 \\
+cargo & R2\_keep\_current\_plan & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
+cargo & R2\_keep\_current\_plan & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 \\
+cargo & R2\_keep\_current\_plan & costUsdWorst & 182 & -1510.04 & -89250.6 & 0 & 10000 \\
+cargo & R2\_keep\_current\_plan & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 \\
+cargo & R2\_keep\_current\_plan & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
+cargo & R2\_keep\_current\_plan & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
+cargo & R2\_keep\_current\_plan & unnecessary & 182 & -- & -- & -- & 0 \\
+cargo & R2\_keep\_current\_plan & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
+cargo & R2\_keep\_current\_plan & decisionMsMedian & 182 & -- & -- & -- & 0 \\
+cargo & R2\_defer\_to\_incumbent & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & hoursWorst & 182 & 472.884 & 416.378 & 519.684 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & costUsdMean & 182 & -9120.66 & -12046.8 & -6365.86 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & costUsdMedian & 182 & 0 & 0 & 0 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & costUsdP90 & 182 & -44394.6 & -52469.5 & -29725.3 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & costUsdWorst & 182 & -1510.04 & -89250.6 & 0 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & zeroTimeRegret & 182 & -0.21978 & -0.28022 & -0.159341 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & unnecessary & 182 & -- & -- & -- & 0 \\
+cargo & R2\_defer\_to\_incumbent & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
+cargo & R2\_defer\_to\_incumbent & decisionMsMedian & 182 & -- & -- & -- & 0 \\
 cargo & R3 & hoursMean & 182 & 82.883 & 62.1667 & 104.63 & 10000 \\
 cargo & R3 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
 cargo & R3 & hoursP90 & 182 & 349.037 & 285.092 & 389.734 & 10000 \\
@@ -72,7 +100,7 @@ cargo & R3 & zeroCostRegret & 182 & 0.181319 & 0.10989 & 0.252747 & 10000 \\
 cargo & R3 & intervention & 182 & 0.269231 & 0.203297 & 0.335165 & 10000 \\
 cargo & R3 & unnecessary & 182 & -- & -- & -- & 0 \\
 cargo & R3 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R3 & decisionMsMedian & 182 & 54.2747 & 48.7768 & 60.4654 & 10000 \\
+cargo & R3 & decisionMsMedian & 182 & 38.1184 & 35.2709 & 41.847 & 10000 \\
 cargo & R4 & hoursMean & 182 & 87.5458 & 66.2941 & 109.521 & 10000 \\
 cargo & R4 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
 cargo & R4 & hoursP90 & 182 & 349.037 & 292.532 & 389.734 & 10000 \\
@@ -86,7 +114,7 @@ cargo & R4 & zeroCostRegret & 182 & 0.159341 & 0.0824176 & 0.230769 & 10000 \\
 cargo & R4 & intervention & 182 & 0.302198 & 0.236264 & 0.368132 & 10000 \\
 cargo & R4 & unnecessary & 182 & -- & -- & -- & 0 \\
 cargo & R4 & capture & 182 & 1 & 1 & 1 & 10000 \\
-cargo & R4 & decisionMsMedian & 182 & 54.1113 & 48.519 & 60.4291 & 10000 \\
+cargo & R4 & decisionMsMedian & 182 & 37.6875 & 35.0498 & 41.6483 & 10000 \\
 cargo & R5 & hoursMean & 182 & 70.7496 & 51.0686 & 91.0745 & 10000 \\
 cargo & R5 & hoursMedian & 182 & 0 & 0 & 0 & 10000 \\
 cargo & R5 & hoursP90 & 182 & 322.21 & 255.662 & 375.511 & 10000 \\
@@ -100,6 +128,6 @@ cargo & R5 & zeroCostRegret & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
 cargo & R5 & intervention & 182 & 0.225275 & 0.164835 & 0.285714 & 10000 \\
 cargo & R5 & unnecessary & 182 & -- & -- & -- & 0 \\
 cargo & R5 & capture & 182 & 0.97619 & 0.921053 & 1 & 10000 \\
-cargo & R5 & decisionMsMedian & 182 & 54.3408 & 48.677 & 60.5686 & 10000 \\
+cargo & R5 & decisionMsMedian & 182 & 38.1869 & 35.2058 & 41.7763 & 10000 \\
 \bottomrule
 \end{tabular}

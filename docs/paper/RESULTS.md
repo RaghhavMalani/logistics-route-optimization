@@ -38,10 +38,56 @@ The [ablation table](../../paper/tables/e1-ablation.csv) reports R1–R5, the ro
 - R5 minus R1 · mean regret (h) 0.00 [0.00, 0.00] on 182 cases. [CSV row](../../paper/tables/e1-mechanism-paired.csv#L16)
 - R5 minus R1 · mean regret (USD) 0.00 [0.00, 0.00] on 182 cases. [CSV row](../../paper/tables/e1-mechanism-paired.csv#L20)
 
+R1 and R5 chose identical options in **182/182 cargo cases** and **190/190 vessel cases**. The time-only versus R1 contrast attributes the observed cargo cost gain to the cost objective. The hybrid gate added zero measured gain on either corpus.
+
+### R2 on common cargo support
+
+The conditional row uses cases where R2 chose an option. The fallback rows fill its abstentions with the recorded keep or incumbent choice. Deltas compare each row with the incumbent on the same cases.
+
+| R2 scoring | Pairs | Fallbacks | Mean time regret (h) | Mean cost regret (USD) | Δ time (h) [95% CI] | Δ cost (USD) [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|
+| R2 conditional | 111 | 0 | 116.03 | 0.00 | 116.00 [86.27, 146.69] | -14,954.59 [-19,445.29, -10,731.88] |
+| R2 → keep | 182 | 71 | 71.19 | 482.09 | 70.75 [51.07, 91.07] | -9,120.66 [-12,046.80, -6,365.86] |
+| R2 → incumbent | 182 | 71 | 71.19 | 482.09 | 70.75 [51.07, 91.07] | -9,120.66 [-12,046.80, -6,365.86] |
+
+[R2 support table](../../paper/tables/e1-r2-support.csv)
+
 ### Common-support Pareto comparison
 
 - Vessel · 190 cases scored by every plotted rule. [Pareto plot](../../paper/figures/e1-pareto-vessel.pdf) · [shared denominator](../../paper/tables/e1-pareto.csv#L2)
-- Cargo · 111 cases scored by every plotted rule. [Pareto plot](../../paper/figures/e1-pareto-cargo.pdf) · [shared denominator](../../paper/tables/e1-pareto.csv#L12)
+- Cargo, conditional R2 · 111 cases scored by every plotted rule. [Pareto plot](../../paper/figures/e1-pareto-cargo.pdf) · [shared denominator](../../paper/tables/e1-pareto.csv#L12)
+- Cargo, R2 with either fallback · 182 cases scored by every plotted rule. [Pareto plot](../../paper/figures/e1-pareto-cargo-fallbacks.pdf) · [shared denominator](../../paper/tables/e1-pareto.csv#L22)
+
+### Realised cost tails
+
+Cells show estimates and 95% case-bootstrap intervals. Cost CVaR95 uses total realised cost. The other columns use regret relative to each case's realised cost oracle. The plain R2 row uses its scored choices.
+
+| Corpus | Rule | Pairs | p90 cost regret (USD) | Worst cost regret (USD) | Cost CVaR95 (USD) | P(regret > $10k) |
+|---|---|---:|---:|---:|---:|---:|
+| vessel | Current plan | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | Heuristic | 190 | 91,362 [55,275, 107,420] | 143,425 [129,150, 143,425] | 138,509 [128,588, 148,136] | 23.7% [17.9%, 30.0%] |
+| vessel | Balanced | 190 | 10,545 [7,412, 12,105] | 19,450 [16,650, 19,450] | 75,009 [63,367, 84,897] | 11.1% [6.8%, 15.8%] |
+| vessel | Incumbent robust | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | R1 | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | R2 | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | R3 | 190 | 39,512 [1,132, 48,285] | 104,250 [90,625, 104,250] | 92,547 [85,205, 98,141] | 13.2% [8.4%, 17.9%] |
+| vessel | R4 | 190 | 19,292 [0, 47,192] | 89,175 [70,250, 89,175] | 92,447 [80,338, 105,611] | 10.5% [6.3%, 14.7%] |
+| vessel | R5 | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| vessel | Time only | 190 | 0 [0, 0] | 16,850 [2,075, 16,850] | 72,409 [59,875, 83,235] | 1.6% [0.0%, 3.7%] |
+| cargo | Current plan | 182 | 44,395 [29,725, 52,470] | 89,251 [76,963, 89,251] | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
+| cargo | Heuristic | 182 | 73,954 [52,364, 214,037] | 1,448,587 [921,054, 1,448,587] | 957,126 [567,847, 1,245,624] | 29.1% [22.5%, 35.7%] |
+| cargo | Balanced | 182 | 50,616 [39,279, 58,575] | 89,251 [79,156, 89,251] | 355,316 [262,145, 425,772] | 28.6% [22.0%, 35.2%] |
+| cargo | Incumbent robust | 182 | 44,395 [29,725, 52,470] | 89,251 [76,963, 89,251] | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
+| cargo | R1 | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+| cargo | R2 | 111 | 0 [0, 0] | 0 [0, 0] | 128,526 [98,563, 168,053] | 0.0% [0.0%, 0.0%] |
+| cargo | R3 | 182 | 0 [0, 0] | 759,546 [414,474, 759,546] | 572,489 [388,344, 730,451] | 4.4% [1.6%, 7.7%] |
+| cargo | R4 | 182 | 0 [0, 874] | 759,546 [511,116, 759,546] | 620,786 [451,679, 745,111] | 5.5% [2.2%, 8.8%] |
+| cargo | R5 | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+| cargo | Time only | 182 | 44,395 [29,725, 52,470] | 89,251 [76,963, 89,251] | 346,464 [252,932, 422,922] | 20.9% [14.8%, 26.9%] |
+| cargo | R2 → keep | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+| cargo | R2 → incumbent | 182 | 0 [0, 0] | 87,741 [0, 87,741] | 346,464 [252,704, 422,922] | 0.5% [0.0%, 1.6%] |
+
+[Cost tail table with exact estimates and paired differences versus the incumbent](../../paper/tables/e1-cost-tails.csv)
 
 ### Preregistered R5 decision
 
@@ -101,15 +147,15 @@ The recorded Ever Given reopening is scored separately in the [conditional repla
 
 ## Runtime
 
-- matched clocks · 0.082 s · 3 options × 12 consignments · 1024 futures · converged at USD 0.00 SE. [CSV row](../../paper/tables/runtime.csv#L2)
-- matched clocks · 0.073 s · 3 options × 12 consignments · 1024 futures · converged at USD 0.00 SE. [CSV row](../../paper/tables/runtime.csv#L3)
-- matched clocks · 0.069 s · 3 options × 12 consignments · 1024 futures · converged at USD 0.00 SE. [CSV row](../../paper/tables/runtime.csv#L4)
-- Suez stress · 0.415 s · 3 options × 12 consignments · 16384 futures · maximum N at USD 213.26 SE. [CSV row](../../paper/tables/runtime.csv#L5)
-- Suez stress · 0.558 s · 3 options × 12 consignments · 16384 futures · maximum N at USD 267.16 SE. [CSV row](../../paper/tables/runtime.csv#L6)
-- Suez stress · 0.428 s · 3 options × 12 consignments · 16384 futures · maximum N at USD 183.15 SE. [CSV row](../../paper/tables/runtime.csv#L7)
-- Suez stress extended · 9.732 s · 3 options × 12 consignments · 1048576 futures · converged at USD 15.98 SE. [CSV row](../../paper/tables/runtime.csv#L8)
-- Suez stress extended · 6.165 s · 3 options × 12 consignments · 524288 futures · converged at USD 20.55 SE. [CSV row](../../paper/tables/runtime.csv#L9)
-- Suez stress extended · 6.564 s · 3 options × 12 consignments · 524288 futures · converged at USD 22.85 SE. [CSV row](../../paper/tables/runtime.csv#L10)
+- matched clocks · 0.074 s · 3 options × 12 consignments · 1024 futures · converged at USD 0.00 SE. [CSV row](../../paper/tables/runtime.csv#L2)
+- matched clocks · 0.068 s · 3 options × 12 consignments · 1024 futures · converged at USD 0.00 SE. [CSV row](../../paper/tables/runtime.csv#L3)
+- matched clocks · 0.059 s · 3 options × 12 consignments · 1024 futures · converged at USD 0.00 SE. [CSV row](../../paper/tables/runtime.csv#L4)
+- Suez stress · 0.368 s · 3 options × 12 consignments · 16384 futures · maximum N at USD 213.26 SE. [CSV row](../../paper/tables/runtime.csv#L5)
+- Suez stress · 0.375 s · 3 options × 12 consignments · 16384 futures · maximum N at USD 267.16 SE. [CSV row](../../paper/tables/runtime.csv#L6)
+- Suez stress · 0.381 s · 3 options × 12 consignments · 16384 futures · maximum N at USD 183.15 SE. [CSV row](../../paper/tables/runtime.csv#L7)
+- Suez stress extended · 7.895 s · 3 options × 12 consignments · 1048576 futures · converged at USD 15.98 SE. [CSV row](../../paper/tables/runtime.csv#L8)
+- Suez stress extended · 4.607 s · 3 options × 12 consignments · 524288 futures · converged at USD 20.55 SE. [CSV row](../../paper/tables/runtime.csv#L9)
+- Suez stress extended · 4.428 s · 3 options × 12 consignments · 524288 futures · converged at USD 22.85 SE. [CSV row](../../paper/tables/runtime.csv#L10)
 
 The extended stress calculation uses complete nested Sobol prefixes and leaves the interactive budget fixed. A row marked maximum N did not meet the USD 25 error target at the preregistered cap. [All convergence tiers](../../paper/tables/e5-suez-convergence.csv)
 
