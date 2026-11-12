@@ -45,7 +45,8 @@ def metrics(vectors):
         result[label + "P90"] = np.quantile(values, .9, axis=-1)
         result[label + "Worst"] = values.max(axis=-1)
     result.update(
-        zeroRegret=(cost <= 1e-9).mean(axis=-1),
+        zeroTimeRegret=(hours <= 1e-9).mean(axis=-1),
+        zeroCostRegret=(cost <= 1e-9).mean(axis=-1),
         intervention=acts.mean(axis=-1),
         unnecessary=divide(np.nansum(bad, axis=-1), np.isfinite(bad).sum(axis=-1)),
         capture=divide(captures.sum(axis=-1), eligible.sum(axis=-1)),

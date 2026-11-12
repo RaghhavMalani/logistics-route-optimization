@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts import paper_e6 as robustness, paper_exante as exante, paper_figures as figs, paper_score as scoring
+from scripts.paper_pareto import pareto_rows, plot_pareto
 from src.portwatch_os.decision.commercial import digest
 from src.portwatch_os.decision.paper_corpus import PAPER_SEED
 
@@ -197,6 +198,9 @@ def main():
     for name, rows in zip(("e1-ablation", "e1-ablation-paired", "e1-ablation-signed-rank", "e1-mechanism-paired"),
                           ablation, strict=True):
         table(tables, name, rows)
+    frontier = pareto_rows(scored, seed, resamples)
+    table(tables, "e1-pareto", frontier)
+    plot_pareto(frontier, figures)
     runtimes["e1_e4_summary"] = perf_counter() - now
     now = perf_counter()
     e6_comparisons = robustness.regret_comparisons(e6_cases, seed, resamples, offered[splits[-1]])
@@ -240,7 +244,7 @@ def main():
         "seedDerivation": {
             "corpus": "vessel case seed; cargo case seed plus 100000; cargo mix [master,case,620]; hidden truth [master,case,1009]",
             "caseSobol": "[master,case,413]; Sobol replicate streams from [derived seed,stream]",
-            "bootstrap": "E1 [master,901,domainIndex]; E4 [master,904]; E6 [master,906,domainIndex]; ex-ante [master,907,domainIndex]",
+            "bootstrap": "E1 [master,901,domainIndex]; E4 [master,904]; E6 [master,906,domainIndex]; ex-ante [master,907,domainIndex]; Pareto [master,908,domainIndex]",
             "e6Truth": "[master,caseSeed,1007] conditional closure; original [master,caseSeed,1009] cargo draws",
             "figures": "E5 cargo [master,510..513], E2 [master,520], E3 [master,521..522], E5 [master,530..533], runtime [master,540..542]",
         },

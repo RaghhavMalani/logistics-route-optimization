@@ -7,7 +7,7 @@ import numpy as np
 from scripts.paper_score import ci
 from src.portwatch_os.decision.cargo_sampling import replicate_ci
 from src.portwatch_os.decision.model import WAIT_FOR_MORE_INFORMATION
-from src.portwatch_os.decision.paper_corpus import DOMAINS, INCUMBENT, POLICIES, prepared
+from src.portwatch_os.decision.paper_corpus import DOMAINS, INCUMBENT, POLICIES, TIME_PRICE, prepared
 
 TOLERANCE = 1e-9
 
@@ -45,7 +45,8 @@ def _hindsight(case, models, worlds):
     fixed_expected = max((float(delta.mean()) for delta in alternatives.values()), default=None)
     output = {
         "case": case.id, "futures": worlds.samples, "scrambles": worlds.scrambles,
-        "realisedTimeGainHours": keep_real - best_real, "hindsightWinners": " | ".join(winners),
+        "realisedTimeGainHours": keep_real - best_real, "realisedCostGainUsd": (keep_real - best_real) * TIME_PRICE,
+        "hindsightWinners": " | ".join(winners),
         "hindsightWinnersModelled": len(winner_win), "modelledInterventions": len(wins),
         "bestFixedIntervention": models[best_fixed].option.label if best_fixed else None,
         "bestFixedExpectedSavingHours": fixed_expected,
