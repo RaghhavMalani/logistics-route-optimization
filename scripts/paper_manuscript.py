@@ -93,7 +93,7 @@ def pareto():
                    color=PALETTE[0] if front else PALETTE[1])
         ax.annotate(label, (x, y), xytext=offset, textcoords="offset points",
                     fontsize=7.1, ha="right" if rule == "R1" else "left")
-    ax.set(xlabel="Mean time regret (h)", ylabel="Mean cost regret (USD thousands)",
+    ax.set(xlabel="Mean time regret (h)", ylabel="Mean cost regret (USD k)",
            xlim=(-4, 99), ylim=(-3, 62))
     ax.grid(alpha=.18)
     save(fig, FIGURES, "manuscript-cargo-pareto")
@@ -122,7 +122,7 @@ def tornado():
     ax.barh(ticks - .16, delta.low, height=.3, color=PALETTE[0], label="Low input")
     ax.barh(ticks + .16, delta.high, height=.3, color=PALETTE[1], label="High input")
     ax.axvline(0, color=".25", linewidth=.8)
-    ax.set(yticks=ticks, yticklabels=delta.index, xlabel="Change in keep minus Cape cost (USD thousands)")
+    ax.set(yticks=ticks, yticklabels=delta.index, xlabel="Change in cost gap (USD k)")
     ax.tick_params(labelsize=7.7)
     ax.legend(frameon=False, fontsize=7, loc="lower left")
     save(fig, FIGURES, "manuscript-tornado")
