@@ -164,7 +164,7 @@ def update_threats(path, gains):
 
 
 def results(output, rows, deltas, stable, checks, contrast, case_rows, break_even, bench,
-            *, hindsight, gains, contrasts, frontier, r2_support, cost_tails):
+            *, hindsight, gains, contrasts, frontier, r2_support, cost_tails, choice_agreement):
     lines = [
         "# Cargo risk study results", "",
         "The vessel corpus uses a synthetic USD 250/h proxy. The cargo corpus prices fictional terms. "
@@ -196,6 +196,13 @@ def results(output, rows, deltas, stable, checks, contrast, case_rows, break_eve
             value = interval_text(row, "differenceVsReference", "lower95", "upper95")
             lines.append(f"- {row['policy']} minus R1 · mean regret ({unit}) {value} on {row['pairedCases']} cases. "
                          f"{linked('e1-mechanism-paired', i)}")
+    by_domain = {row["domain"]: row for row in choice_agreement}
+    counts = [f"{by_domain[domain]['matchingChoices']}/{by_domain[domain]['pairedCases']} {domain} cases"
+              for domain in ("cargo", "vessel")]
+    lines += ["", f"R1 and R5 chose identical options in **{counts[0]}** and **{counts[1]}**."]
+    if all(row["matchingChoices"] == row["r1Scored"] == row["r5Scored"] > 0 for row in choice_agreement):
+        lines[-1] += (" The time-only versus R1 contrast attributes the observed cargo cost gain to the cost objective. "
+                      "The hybrid gate added zero measured gain on either corpus.")
     lines += ["", "### R2 on common cargo support", "",
               "The conditional row uses cases where R2 chose an option. The fallback rows fill its abstentions with the "
               "recorded keep or incumbent choice. Deltas compare each row with the incumbent on the same cases.", "",
@@ -304,6 +311,7 @@ def main():
         runtimes[f"score_{split}"] = perf_counter() - now
     now = perf_counter()
     scored = scores[splits[-1]]
+    choice_agreement = scoring.r1_r5_agreement(scored)
     summary, intervals, signed_ranks = scoring.compare(scored, seed, resamples, offered[splits[-1]])
     contrast = scoring.time_only_comparison(scored, seed, resamples)
     checks = [] if smoke else scoring.promotion(scores, registration["gate"], offered)
@@ -362,7 +370,7 @@ def main():
     if not smoke and output.resolve() == ROOT / "paper":
         results(ROOT / "docs/paper/RESULTS.md", summary, intervals, stable, checks, contrast, case_rows, break_even, bench,
                 hindsight=hindsight, gains=e6_gain, contrasts=ablation[-1], frontier=frontier, r2_support=r2_support,
-                cost_tails=cost_tails)
+                cost_tails=cost_tails, choice_agreement=choice_agreement)
         update_threats(ROOT / "docs/paper/THREATS.md", e6_gain)
     manifest = {
         "gitSha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -371,6 +379,7 @@ def main():
         "followupGateSha256": sha256(canonical_bytes(ROOT / "docs/DECISION_POLICY_GATE.md")).hexdigest(),
         "mode": "tuning smoke" if smoke else "confirmatory", "evaluatedSplits": splits,
         "selected": settings, "bootstrapResamples": resamples,
+        "r1R5ChoiceAgreement": choice_agreement,
         "seedDerivation": {
             "corpus": "vessel case seed; cargo case seed plus 100000; cargo mix [master,case,620]; hidden truth [master,case,1009]",
             "caseSobol": "[master,case,413]; Sobol replicate streams from [derived seed,stream]",

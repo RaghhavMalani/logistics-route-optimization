@@ -106,15 +106,16 @@ E1 labels both objectives in hours and USD. Zero time regret and zero cost
 regret use a $10^{-9}$ tolerance on their respective scales. The cargo
 ablation keeps all five rules and the incumbent. Time-only minus R1 measures
 the objective switch among expected-value rules. R5 minus R1 measures the
-incremental hybrid rule on common scored cases. The Pareto plots use the same
-case intersection across every plotted rule, so R2 abstentions can reduce the
-support. The second cargo plot and the R2 sensitivity table use two complete
+incremental hybrid rule on common scored cases. A separate agreement check
+matches the recorded option IDs of R1 and R5 by case in each corpus. Each
+Pareto plot uses the case intersection across its plotted rules. R2 abstentions
+can reduce that support. The second cargo plot and the R2 sensitivity table use two complete
 decision rules on the intersection where both keep and the incumbent are
 scoreable. They retain R2's choices and substitute the recorded current-plan
 or incumbent choice only when R2 abstains. Both use the same realised oracles
 and paired case bootstrap as E1. This is a scoring diagnostic on the published
-holdout with the frozen chance limit. A rule is dominated when another rule is at least as good on both
-mean regrets and strictly better on one. Marginal 95% bootstrap intervals
+holdout with the frozen chance limit. A rule is dominated when another rule
+is at least as good on both mean regrets and strictly better on one. Marginal 95% bootstrap intervals
 share a case resample across rules. In the vessel corpus the USD proxy is a
 constant multiple of time, so the frontier degenerates to the minimum delay
 point. [Ablation and Pareto tables](RESULTS.md#cargo-rule-ablation)

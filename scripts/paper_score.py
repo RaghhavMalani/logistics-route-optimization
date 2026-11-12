@@ -217,6 +217,17 @@ def cost_tail_comparisons(rows, seed, resamples):
     return records
 
 
+def r1_r5_agreement(rows):
+    records = []
+    for domain in DOMAINS:
+        r1, r5 = ([row for row in rows if row["domain"] == domain and row["policy"] == policy and row["scored"]]
+                  for policy in ("R1", "R5"))
+        left, right = paired(r1, r5)
+        records.append({"domain": domain, "r1Scored": len(r1), "r5Scored": len(r5), "pairedCases": len(left),
+                        "matchingChoices": sum(a["choice"] == b["choice"] for a, b in zip(left, right, strict=True))})
+    return records
+
+
 def promotion(splits, gate, offered):
     checks = []
     for split, rows in splits.items():
