@@ -134,8 +134,7 @@ assumption.
 The comparison uses \claim{folds} expanding-window folds. Model fitting
 admits only targets available by the cutoff under the panel's date
 assumption. Ensemble weights use earlier out-of-fold predictions and
-interval adjustment uses a separate chronological block. Crossing labels
-are purged. The final reporting period reuses previously examined dates.
+interval adjustment uses a separate chronological block. We exclude training targets that cross the fold cutoff. The final reporting period reuses previously examined dates.
 Persistence repeats the origin value, the weekly-lag rule repeats its
 value from a week earlier, and ridge uses horizon-specific residual
 bands. The adaptive ensemble combines persistence, boosting, and ridge.
@@ -239,11 +238,10 @@ closure horizons: FIZZLE, SHORT, BASE and LONG (no closure, half the
 stated duration, the stated duration, and twice that duration). It
 compares each option to the quickest feasible option in each horizon
 and may keep or defer under its intervention and evidence checks.
-The time-only comparator minimises expected delivery time. The tuning
-grid fixed \(q=\claim{r5-q}\) and \(\epsilon=\claim{r5-epsilon}\) before
-evaluation. The preregistered gate requires coverage, vessel time-tail
-and capture thresholds, and a paired cargo cost-tail check on validation
-and test. Unscoreable cases stay in coverage denominators.
+The time-only comparator minimises expected delivery time. Before evaluating R5, we set \(q=\claim{r5-q}\) and \(\epsilon=\claim{r5-epsilon}\) in the tuning grid. The promotion test required sufficient case coverage,
+limited vessel time regret, enough beneficial vessel interventions, and a
+paired cargo cost-tail check on validation and test. Coverage counts all
+offered cases, including cases without a comparable realised outcome.
 
 \section{Experimental Setup}
 \subsection{Forecast and Decision Samples}
@@ -266,8 +264,7 @@ against the best feasible realised choice for each objective. We report
 mean, \claim{level90}th percentile, and maximum cost regret, realised
 cost CVaR, and the share exceeding USD~\claim{tail-threshold} regret.
 Capture requires a selected intervention to improve on keep when one
-could do so. Unnecessary interventions are reported among scoreable
-interventions. Paired \claim{ci-level}\% percentile intervals use
+could do so. We measure unnecessary interventions among interventions with a comparable realised outcome. Paired \claim{ci-level}\% percentile intervals use
 \claim{bootstrap-count} resamples. Two-sided paired Wilcoxon tests use
 the Pratt zero convention and are descriptive.
 
@@ -297,7 +294,7 @@ The experiments use seed \claim{seed}. Run \texttt{python} with
 \path{--e7} with the pinned forecasting interpreter. The manifest records
 inputs, outputs, and timings. The decision benchmark ran on Windows with
 an Intel CPU and \claim{cpu-threads} logical processors in
-\claim{e1e6-seconds}~s. The registered E7 run took \claim{e7-seconds}~s.
+\claim{e1e6-seconds}~s. E7 took \claim{e7-seconds}~s.
 
 \section{Results}
 \subsection{RQ1: Forecast accuracy}
@@ -386,7 +383,7 @@ cargo interventions. R2 chose an option in \claim{r2-native-pairs}
 cases and had zero cost regret on that subset. With either fallback, R2 matched R1 and R5 on all
 \claim{cargo-agreement}/\claim{cargo-pairs} cargo choices. We report a
 single cost-objective result for those rules.
-On common support, the time-only rule cost more than R1 in
+Among cases scored for both rules, the time-only rule cost more than R1 in
 \claim{e4-extra-share}\% of pairs. In those cases the time-only choice
 cost USD~\claim{e4-extra-mean} more on average
 (\claim{ci-level}\% CI \claim{e4-extra-lo}--\claim{e4-extra-hi}).
@@ -398,7 +395,7 @@ validation capture check as well.
 
 \begin{table*}[!t]
 \caption{Synthetic E1 cargo ablation. Mean regret differences versus the robust
-incumbent on the row's paired support. Brackets show paired
+incumbent on cases with outcomes for both the rule and the incumbent. Brackets show paired
 \claim{ci-level}\% intervals. Lower is better.}
 \label{tab:ablation}
 \centering\small
@@ -564,7 +561,7 @@ Compound adverse & \claim{e6-comp-g} & \claim{e6-comp-p} [\claim{e6-comp-l}, \cl
 R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
 cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
 fixture choices. The paired mean-regret difference is zero on each
-sample. The other rerun rules also retain their choices, including R2 with
+sample. The other decision rules also retain their choices, including R2 with
 its keep fallback. These degenerate bootstrap intervals follow from the
 identical paired choices and the fixed scoring outcomes.
 
@@ -612,14 +609,12 @@ R1 and R5 picked identical options in \claim{r1r5-cargo}/\claim{cargo-pairs}
 cargo cases and \claim{r1r5-vessel}/\claim{vessel-pairs} vessel cases.
 The observed cost gain is attributable to the cost objective in the
 expected-value comparison. The hybrid gate added zero gain on this corpus
-and failed the registered vessel capture requirement.
+and failed the required share of beneficial vessel interventions.
 
-Among the \claim{hindsight-count} outcome-selected vessel wins, the ex-ante
+Among the \claim{hindsight-count} vessel cases where an intervention beat keep in hindsight, the ex-ante
 probability that any represented intervention beat keep was
 \claim{hindsight-min}--\claim{hindsight-max}\%, and even the best fixed
-intervention had negative expected time savings in every case. This
-outcome-selected diagnostic measures the frozen model's support for acting
-in those cases.
+intervention had negative expected time savings in every case. This check asks whether the model would have supported acting before the outcome was known.
 
 \section{Threats to Validity}
 The final reporting period reuses dates examined in earlier work. IMF
@@ -651,7 +646,7 @@ slope. R1 stayed fixed throughout the tested grid. Cost-aware selection lowered 
 regret at the expense of time. Prospective work will retain forecasts in
 an issue-time ledger, collect verified arrivals, berth and cargo outcomes,
 incorporate real contract terms, integrate live AIS when licensed, and
-evaluate the regime-aware TFT against the traffic baselines.
+evaluate a regime-aware Temporal Fusion Transformer against the traffic baselines.
 
 \section*{Data and Code Availability}
 The repository retains the frozen PortWatch panel, committed split and
