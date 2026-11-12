@@ -1,0 +1,550 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,cite,graphicx,url}
+\urlstyle{same}
+\graphicspath{{figures/}{../../paper/figures/}}
+\newcommand{\claim}[1]{\csname paperclaim@#1\endcsname}
+\input{claims-values.tex}
+
+\title{From Probabilistic Port-Pressure Forecasts to Cargo-Aware Decisions:
+A Monte Carlo Decision-Support System for Indian Ports}
+\author{\IEEEauthorblockN{Ananya Prabhu, Preksha S Hiremath, Raghhav Malani,
+Raza Naqvi, and Nazmin Begum}
+\IEEEauthorblockA{\textit{Computer Science, PES University}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Routing around maritime disruptions requires forecasts of port activity and an
+accounting of how delays affect individual consignments. Across
+\claim{ports} Indian ports, gradient boosting with traffic history and calendar
+features achieved the lowest mean absolute error, \claim{gbm-mae} index
+points, \claim{forecast-skill}\% below persistence. Its original reporting
+interval at nominal \claim{level80}\% covered \claim{gbm-cov}\% of outcomes.
+In a separate fixed-fit experiment, split conformal recalibration increased
+coverage from \claim{e7-cov80-before}\% to \claim{e7-cov80-after}\%.
+In the synthetic cargo corpus, minimising expected cost reduced mean cost
+regret by USD~\claim{cargo-gain} versus the incumbent
+(\claim{ci-level}\% CI \claim{cargo-gain-lo}--\claim{cargo-gain-hi}).
+Stress scenarios retained \claim{e6-retain-min}--\claim{e6-retain-max}\% of
+the nominal gain. In a Suez fixture, shared scrambled Sobol futures cut
+the sample requirement for a stable ranking by a factor of \claim{rank-ratio}
+and achieved an
+\claim{se-ratio}-fold reduction in standard error at the largest shared
+budget. Recalibration changed \claim{e7-r1-switches} of \claim{e7-cargo-pairs}
+cargo choices under the primary rule. The decision results use synthetic
+outcomes and illustrative cargo contracts.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Port congestion proxies, conformal prediction, cargo risk, decision support,
+common random numbers, quasi-Monte Carlo.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Port planners and shipping companies must compare arrival windows and route
+options while both port activity and passage conditions are uncertain. Suez
+and Red Sea disruptions can force longer voyages, and exposure to the Strait
+of Hormuz matters for cargo flows through the Persian Gulf \cite{unctad}.
+For a journey serving an Indian port, the fastest option can incur a higher
+total cost if it changes cargo handling, penalties, or war-risk coverage.
+Port-call data provide a way to track relative activity when berth and
+anchorage outcomes are unavailable \cite{imf}.
+
+A usable decision system must show how forecast uncertainty enters the
+comparison and how the answer depends on cargo terms. We ask whether
+recalibration changes simulated choices after these terms are priced.
+The contributions are as follows.
+\begin{itemize}
+\item A chronological benchmark for port pressure that removes a documented
+  look-ahead feature and evaluates horizon-specific recalibration.
+\item A Monte Carlo comparison using common random numbers (CRN) and scrambled
+  Sobol sampling to reduce uncertainty in differences between options.
+\item A cargo-aware objective, matched time and cost comparisons, and a
+  sensitivity study with perturbed hidden outcomes.
+\item A test of whether recalibration changes choices, an ex-ante audit of
+  hindsight wins, and a record of the failed hybrid-rule promotion gate.
+\end{itemize}
+
+\section{Related Work}
+Vessel-level Automatic Identification System (AIS) trajectories support
+measurement of anchorage waiting and service time \cite{kim}. Congestion
+classification at Busan has used tree-based models with temporal inputs
+\cite{ha}. Port and terminal planning also includes berth allocation and
+quay crane scheduling \cite{bierwirth}. We study forecasts of a continuous
+index of relative calls and then test their use in a voyage-level decision.
+
+Gradient boosting supports non-linear forecasts under different loss
+functions \cite{friedman}. Conformalized quantile regression uses a reserved
+calibration set to adjust interval endpoints \cite{romano}. Temporal Fusion
+Transformers (TFTs) distinguish fixed, historical, and known-future
+covariates \cite{lim}. Hidden semi-Markov models include latent-state
+durations in their likelihood \cite{yu}.
+
+Expected cost, chance constraints \cite{charnes}, conditional value-at-risk
+(CVaR) \cite{rockafellar}, and minimax regret \cite{savage} specify different
+ways to rank uncertain actions. CRN uses paired futures to estimate option
+differences \cite{glasserman}. Sobol nets cover the integration domain
+systematically \cite{sobol}, and independent scrambles support numerical
+error estimates \cite{owen}.
+
+\section{System Overview}
+Fig.~\ref{fig:architecture} shows the advisory workflow. A source receipt
+records observation and availability times. The workflow flags stale or
+unavailable inputs and labels declared assumptions and simulated outcomes.
+The forecast supplies a pressure distribution. The decision engine
+propagates it through delivery clocks and applicable cargo terms. Company
+reviews route and cost options, Port reviews local constraints, and Vessel
+receives the advisory with the underlying provenance. Operational clearance
+and execution remain with the authorised roles.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{manuscript-architecture.pdf}
+\caption{System overview. The retrospective forecast overlay is evaluated
+in the Monte Carlo comparison. Role handoffs are advisory.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Forecasting Method}
+\subsection{Target, Features, and Split}
+For port \(p\) and date \(t\), let \(a_{p,t}\) be the trailing
+\claim{traffic-window}-day average of AIS-derived vessel calls and let
+\(b_{p,t}\) be the expanding mean of those averages strictly before \(t\)
+\cite{imf}. The pressure target is
+\begin{equation}
+ y_{p,t}=\operatorname{clip}_{[\claim{zero},\claim{pressure-max}]}
+ \left(\claim{pressure-baseline}\,\frac{a_{p,t}}{b_{p,t}}\right).
+ \label{eq:pressure}
+\end{equation}
+A value of \claim{pressure-baseline} represents the port's own historical
+baseline. The pipeline requires \claim{baseline-days} prior values to
+initialize the denominator. The early panel uses the first defined index
+where the denominator is unavailable. The study's scored targets are
+well after this initialization.
+
+Traffic inputs include the index, estimated throughput, and a delay proxy.
+They use origin-day values, lags at \claim{lag-one}, \claim{lag-three},
+and \claim{traffic-window} days, and trailing means. Learned models also
+use static port descriptors and horizon. Calendar features describe the
+target date. The archived field \path{weather_forward_load} matched the
+mean of the next \claim{weather-lookahead} composite values on every
+complete window. We removed it along with other unverified contextual
+features. The restricted benchmark compares history alone, history plus
+calendar, and history plus calendar plus \claim{v1-weather-lag}-day-lagged
+ERA5 weather \cite{hersbach}. The lag is a retrospective availability
+assumption.
+
+The comparison uses \claim{folds} expanding-window folds. Model fitting
+admits only targets available by the cutoff under the panel's date
+assumption. Ensemble weights use earlier out-of-fold predictions and
+interval adjustment uses a separate chronological block. Crossing labels
+are purged. The final reporting period reuses previously examined dates.
+Persistence repeats the origin value, the weekly-lag rule repeats its
+value from a week earlier, and ridge uses horizon-specific residual
+bands. The adaptive ensemble combines persistence, boosting, and ridge.
+
+\subsection{Quantiles and Recalibration}
+Histogram gradient boosting (GBM) learns the residual from the origin
+index for each quantile \(\tau\) with the pinball loss
+\(\rho_\tau(e)=\max(\tau e,(\tau-\claim{one})e)\).
+E7 freezes a new fit of the history-and-calendar specification before
+its validation period and keeps the fitted median fixed. The reporting
+benchmark used a later fit cutoff. For each lead and coverage level
+\(\claim{one}-\alpha\), we compute
+\[
+ s_i=\max(\ell_i-y_i,\ y_i-u_i,\ \claim{zero})
+\]
+on validation rows. The correction \(\widehat{s}\) is the order statistic
+at rank \(\lceil(n+\claim{one})(\claim{one}-\alpha)\rceil\)
+\cite{romano}. We expand the raw band to
+\([\ell-\widehat{s},u+\widehat{s}]\), clip it to the index domain, and
+enlarge wider bands as needed to preserve nesting. Overlapping outcomes
+and temporal dependence motivate reporting empirical coverage at
+each horizon.
+
+\section{Decision Method}
+\subsection{Consignments and Cost}
+Each consignment declares a deadline, priority, dwell and detention free
+time, value and carrying rate, and, where relevant, remaining shelf life,
+power tolerance, and insured route exposure. For option \(j\), let \(A_{ij}\)
+be delivery time, \(D_{ij}\) positive delay relative to plan, \(B_{ij}\)
+dwell, \(T_{ij}\) detention, and \(U_{ij}\) hours without power. With
+\(x_+=\max(x,\claim{zero})\) and deadlines and tolerances denoted by lower
+case variables, the voyage loss is
+\begin{equation}
+\begin{aligned}
+L_j &= C_j^{\rm voyage}+\sum_i L_{ij},\\
+L_{ij} &= C_i^{\rm late}(A_{ij}-d_i)
+ + \frac{r_i^{\rm dem}(B_{ij}-b_i)_+}{H_d} \\
+ &\quad +\frac{r_i^{\rm det}(T_{ij}-t_i)_+}{H_d}
+ +\frac{V_i r_i^{\rm annual}D_{ij}}{H_y}\\
+ &\quad + V_i\mathbb{I}\{U_{ij}>u_i\lor A_{ij}>s_i\}
+ + C_{ij}^{\rm ins},\\
+C_{ij}^{\rm ins} &= V_i^{\rm ins}\bigg(r_i^{\rm base}+
+ \sum_{a\in\mathcal{A}_j}r_{ia}^{\rm war}\bigg)
+ + C_{ij}^{\rm ret}+C_{ij}^{\rm GA}.
+\end{aligned}
+\label{eq:loss}
+\end{equation}
+\(H_d=\claim{hours-day}\) and \(H_y=\claim{hours-year}\) convert hourly
+clocks to days and years. Late penalties can charge once or at a daily
+rate. \(\mathcal{A}_j\) identifies the applicable war-risk areas.
+Retention and general-average cost require declared event and coverage
+terms. An illustrative default uses
+\(\claim{cif-factor}\) times cost, insurance, and freight value. Voyage
+charges and fuel enter once. Missing terms are declared and excluded.
+A known subtotal is comparable only when the same components and basis
+apply across options. Cost rollups preserve the shared scenario draw.
+
+\subsection{Sampling and Stopping}
+Inverse CDF transforms and a declared Gaussian copula map shared uniforms
+to closure, weather, port pressure, handling, fuel, and available FX.
+The port sampler interpolates between the quantile endpoints and median
+with constant tails. The standard error (SE) of the mean cost gap is the standard deviation
+of independent scramble means divided by the square root of the number of
+scrambles. The adaptive run doubles complete prefixes until the top-two
+order persists and the paired SE meets the threshold, or until the cap.
+The stopping criterion concerns the mean gap.
+
+\subsection{Decision Rules and Promotion}
+Let \(j_k\) be keep, \(\mu_j=\mathbb{E}L_j\), \(p_j\) the probability of
+missing any priority-\claim{priority} deadline, and \(V_\alpha\) value-at-risk.
+For continuous loss,
+\(\mathrm{CVaR}_\alpha(L)=\mathbb{E}[L\mid L\ge V_\alpha(L)]\).
+For mass at the cutoff we use
+\begin{equation}
+\mathrm{CVaR}_\alpha(L)=
+\min_z\left(z+\frac{\mathbb{E}[(L-z)_+]}{\claim{one}-\alpha}\right).
+\label{eq:cvar}
+\end{equation}
+Let \(v_j=\mathrm{CVaR}_\alpha(L_j)\). The rules share feasible options and
+sample outcomes.
+\begin{description}
+\item[R1] Minimise \(\mu_j\).
+\item[R2] Minimise \(\mu_j\) subject to \(p_j\le\epsilon\).
+Abstain if there is no eligible option with a declared probability.
+\item[R3] Minimise \(\mathrm{CVaR}_{\claim{alpha-cvar}}(L_j)\).
+\item[R4] Minimise \(\max_\omega[L_j(\omega)-\min_i L_i(\omega)]\).
+\item[R5] Among interventions with \(\Pr(L_j<L_{j_k})\ge q\),
+\(v_j\le v_{j_k}\), and \(p_j\le\epsilon\), minimise \(\mu_j\).
+Keep if no intervention qualifies.
+\end{description}
+The cargo-blind comparator minimises expected delivery time. The tuning
+grid fixed \(q=\claim{r5-q}\) and \(\epsilon=\claim{r5-epsilon}\) before
+evaluation. The preregistered gate requires coverage, vessel time-tail
+and capture thresholds, and a paired cargo cost-tail check on validation
+and test. Unscoreable cases stay in coverage denominators.
+
+\section{Experimental Setup}
+\subsection{Forecast and Decision Samples}
+The frozen PortWatch panel contains \claim{panel-rows} port-days at
+\claim{ports} Indian ports from \claim{panel-start} to \claim{panel-end}.
+We test \claim{one}--\claim{horizons}-day leads. E7 trains through
+\claim{e7-train-end}. Calibration origins start \claim{e7-cal-start} and
+their retained targets end \claim{e7-cal-end}. Test origins span
+\claim{e7-test-start} to \claim{e7-test-end} with targets through
+\claim{panel-end}. Each model contributes \claim{test-rows} test forecasts.
+Forecast metrics are median MAE, root mean squared error (RMSE), empirical
+interval coverage, and mean interval width.
+
+The test design offers \claim{vessel-offered} synthetic vessel cases and
+\claim{cargo-offered} synthetic cargo cases, with \claim{vessel-pairs}
+and \claim{cargo-pairs} scored by R1. The vessel cost is an illustrative
+USD~\claim{time-price}/delay-hour conversion. Cargo has distinct seeded
+consignment mixes and hidden futures. We score time and cost regret
+against the best feasible realised choice for each objective. We report
+mean, \claim{level90}th percentile, and maximum cost regret, realised
+cost CVaR, and the share exceeding USD~\claim{tail-threshold} regret.
+Capture requires a selected intervention to improve on keep when one
+could do so. Unnecessary interventions are reported among scoreable
+interventions. Paired \claim{ci-level}\% percentile intervals use
+\claim{bootstrap-count} resamples. Two-sided paired Wilcoxon tests use
+the Pratt zero convention and are descriptive.
+
+\subsection{Forecast-to-Decision Experiment}
+E7 assigns forecast rows without replacement by lead time to frozen cargo
+cases and illustrative fixtures. Forecast ports and dates are unrelated
+to the synthetic voyages. Each pair uses the original and calibrated
+nominal \claim{level80}\% endpoints and the same median, option set,
+cargo terms, and Sobol uniforms. A declared local wait function
+\[
+ B^{\rm wait}(Y) =
+ \max\{\claim{zero},\ \claim{wait-median}+\claim{wait-slope}(Y-\hat q_{\rm med})\}
+\]
+maps sampled pressure \(Y\) to hours before applying the option's berth
+exposure. This transfer is illustrative. The original E1/E5 studies used
+an assumed berth distribution. E7 retains the original hidden cargo
+outcomes for E1 and uses \claim{e5-reference-futures} independent
+reference futures per E5 case. The Ever Given reference fixes reopening
+to the recorded timeline while retaining illustrative inputs.
+E1 uses \claim{e1-scrambles} scrambles of \claim{e1-draws} futures each and
+E5 uses \claim{e5-scrambles} of \claim{e5-draws}. R2 abstentions resolve
+to keep for the paired E7 comparison.
+
+\subsection{Reproducibility and Runtime}
+The experiments use seed \claim{seed}. Run \texttt{python} with
+\path{scripts/paper_experiments.py} and \texttt{--all} for E1--E6, then
+\path{--e7} with the pinned forecasting interpreter. The manifest records
+inputs, outputs, and timings. The decision benchmark ran on Windows with
+an Intel CPU and \claim{cpu-threads} logical processors in
+\claim{e1e6-seconds}~s. The registered E7 run took \claim{e7-seconds}~s.
+
+\section{Results}
+\subsection{Forecast Accuracy}
+Table~\ref{tab:forecast} shows the chronological benchmark. GBM history plus
+calendar leads in pooled MAE, while ridge has the lowest RMSE. Persistence
+has lower day-\claim{one} MAE, and the GBM is better at subsequent horizons
+(Fig.~\ref{fig:horizon}). Adding lagged weather increases MAE slightly.
+
+\begin{table}[!t]
+\caption{Forecast comparison. Errors and width are in index points. Coverage
+is for the nominal \claim{level80}\% interval.}
+\label{tab:forecast}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & MAE & RMSE & Cov. (\%) & Width\\
+\midrule
+GBM history + calendar & \claim{gbm-mae} & \claim{gbm-rmse} & \claim{gbm-cov} & \claim{gbm-width}\\
+GBM + lagged weather & \claim{wx-mae} & \claim{wx-rmse} & \claim{wx-cov} & \claim{wx-width}\\
+Adaptive ensemble & \claim{ens-mae} & \claim{ens-rmse} & \claim{ens-cov} & \claim{ens-width}\\
+GBM history only & \claim{hist-mae} & \claim{hist-rmse} & \claim{hist-cov} & \claim{hist-width}\\
+Ridge & \claim{ridge-mae} & \claim{ridge-rmse} & \claim{ridge-cov} & \claim{ridge-width}\\
+Persistence & \claim{pers-mae} & \claim{pers-rmse} & \claim{pers-cov} & \claim{pers-width}\\
+Weekly lag & \claim{lag-mae} & \claim{lag-rmse} & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{manuscript-forecast-mae.pdf}
+\caption{MAE by lead for the main forecast variants and persistence.}
+\label{fig:horizon}
+\end{figure}
+
+\subsection{E1 and E4: Policy Choice and Cargo Objective}
+Table~\ref{tab:ablation} compares decisions against the robust incumbent.
+R1 reduced mean synthetic cargo cost regret from USD~\claim{incumbent-cost}
+to USD~\claim{r1-cost}, a reduction of USD~\claim{cargo-gain}.
+Mean time regret increased by \claim{cargo-r1-hours-delta}~h.
+It captured \claim{cargo-captured} of \claim{cargo-capturable} beneficial
+cargo interventions. R2 chose an option in \claim{r2-native-pairs}
+cases and had zero cost regret on that subset. Its \claim{r2-fallbacks}
+abstentions had the same scored outcomes under both registered fallbacks.
+On common support, the time-only rule cost more than R1 in
+\claim{e4-extra-share}\% of pairs. Fig.~\ref{fig:pareto} shows the
+mean time--cost frontier. Vessel R5 captured \claim{vessel-captured}
+of \claim{vessel-capturable} beneficial test interventions, below the
+gate's \claim{r5-capture-gate}\% capture requirement. It failed the
+validation capture check as well.
+
+\begin{table*}[!t]
+\caption{E1 cargo ablation. Mean regret differences versus the robust
+incumbent on the row's paired support. Brackets show paired
+\claim{ci-level}\% intervals. Lower is better.}
+\label{tab:ablation}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & Pairs & $\Delta$ time regret (h) & $\Delta$ cost regret (USD thousands)\\
+\midrule
+Time only & \claim{cargo-pairs} & \claim{abl-time-d} [\claim{abl-time-l}, \claim{abl-time-u}] & \claim{abl-time-cd} [\claim{abl-time-cl}, \claim{abl-time-cu}]\\
+R1 & \claim{cargo-pairs} & \claim{cargo-r1-hours-delta} [\claim{abl-r1-l}, \claim{abl-r1-u}] & \claim{abl-r1-cd} [\claim{abl-r1-cl}, \claim{abl-r1-cu}]\\
+R2, conditional & \claim{r2-native-pairs} & \claim{abl-r2-d} [\claim{abl-r2-l}, \claim{abl-r2-u}] & \claim{abl-r2-cd} [\claim{abl-r2-cl}, \claim{abl-r2-cu}]\\
+R2, either fallback & \claim{cargo-pairs} & \claim{abl-r2f-d} [\claim{abl-r2f-l}, \claim{abl-r2f-u}] & \claim{abl-r2f-cd} [\claim{abl-r2f-cl}, \claim{abl-r2f-cu}]\\
+R3 & \claim{cargo-pairs} & \claim{abl-r3-d} [\claim{abl-r3-l}, \claim{abl-r3-u}] & \claim{abl-r3-cd} [\claim{abl-r3-cl}, \claim{abl-r3-cu}]\\
+R4 & \claim{cargo-pairs} & \claim{abl-r4-d} [\claim{abl-r4-l}, \claim{abl-r4-u}] & \claim{abl-r4-cd} [\claim{abl-r4-cl}, \claim{abl-r4-cu}]\\
+R5 & \claim{cargo-pairs} & \claim{abl-r5-d} [\claim{abl-r5-l}, \claim{abl-r5-u}] & \claim{abl-r5-cd} [\claim{abl-r5-cl}, \claim{abl-r5-cu}]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{manuscript-cargo-pareto.pdf}
+\caption{Cargo time and cost regret on \claim{cargo-pairs} synthetic
+cases. Circles are non-dominated points. Coincident rules share a marker.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{E2, E3, and E5: Numerical Precision and Cases}
+For the Suez reefer fixture, the first stable tier required
+\claim{e2-independent} futures per option with independent pseudorandom
+draws and \claim{e2-shared} with shared pseudorandom or shared scrambled
+Sobol draws. Stability required two consecutive same-sign
+\claim{ci-level}\% intervals excluding zero for a pilot-selected option
+pair. At \claim{se-ratio-futures} draws, the independent SE was
+\claim{se-ratio} times the shared Sobol SE (Fig.~\ref{fig:variance}).
+
+The E3 tornado shows large changes in the keep--Cape cost gap when the
+closure median and remaining shelf life vary (Fig.~\ref{fig:tornado}).
+The time-critical Suez fixture flips from keep to Cape in the
+\claim{suez-flip-low}--\claim{suez-flip-high}~h closure bracket. The
+S10 passage fixture favours slower steaming at the same conditional
+approach time. Both synthetic Suez mixes and the illustrative Ever Given
+fixture favour keep in expected cost. The latter uses a recorded
+reopening only in conditional scoring \cite{boskalis}.
+In the Suez stress test, meeting the USD~\claim{mc-threshold} paired
+SE threshold took \claim{suez-n-min}--\claim{suez-n-max} futures
+and \claim{suez-s-min}--\claim{suez-s-max}~s across the recorded runs.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{manuscript-variance.pdf}
+\caption{SE of the mean cost gap versus futures per option for the
+synthetic Suez reefer fixture. Both axes are logarithmic.}
+\label{fig:variance}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{manuscript-tornado.pdf}
+\caption{E3 sensitivity of the illustrative keep-minus-Cape cost gap to
+low and high values of one declared input at a time.}
+\label{fig:tornado}
+\end{figure}
+
+\subsection{E6: Hidden-Outcome Stress Tests}
+With frozen decisions, the mean cargo gain retains
+\claim{e6-retain-min}--\claim{e6-retain-max}\% of nominal across the
+declared perturbations (Table~\ref{tab:stress}). The compound scenario
+combines adverse closure, dependence, and fuel changes. Each denominator
+is the nominal gain on the same cases as the stressed run.
+
+\begin{table}[!t]
+\caption{E6 synthetic mean cost-regret gain of R5 versus incumbent
+on \claim{cargo-pairs} pairs. Retention includes the paired
+\claim{ci-level}\% interval.}
+\label{tab:stress}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Hidden outcome & Gain (USD k) & Retained (\%)\\
+\midrule
+Nominal & \claim{e6-nom-g} & \claim{e6-nom-p} [\claim{e6-nom-l}, \claim{e6-nom-u}]\\
+Heavy tail & \claim{e6-tail-g} & \claim{e6-tail-p} [\claim{e6-tail-l}, \claim{e6-tail-u}]\\
+Shorter closure & \claim{e6-short-g} & \claim{e6-short-p} [\claim{e6-short-l}, \claim{e6-short-u}]\\
+Longer closure & \claim{e6-long-g} & \claim{e6-long-p} [\claim{e6-long-l}, \claim{e6-long-u}]\\
+Correlated delays & \claim{e6-corr-g} & \claim{e6-corr-p} [\claim{e6-corr-l}, \claim{e6-corr-u}]\\
+Fuel shock & \claim{e6-fuel-g} & \claim{e6-retain-min} [\claim{e6-fuel-l}, \claim{e6-fuel-u}]\\
+Compound adverse & \claim{e6-comp-g} & \claim{e6-comp-p} [\claim{e6-comp-l}, \claim{e6-comp-u}]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{E7: Calibration and Decision Sensitivity}
+The fixed pre-calibration GBM has median MAE \claim{e7-mae}. Recalibration
+widens intervals and increases coverage at all nominal levels in the pooled
+test (Table~\ref{tab:e7}). The bands still under-cover, especially the
+nominal \claim{level50}\% interval. Fig.~\ref{fig:e7} shows the variation
+across leads. R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
+cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
+fixture choices. The paired mean-regret difference is zero on each
+sample. The other rerun rules also retain their choices, including R2 with
+its keep fallback. These degenerate bootstrap intervals follow from the
+identical paired choices and the fixed scoring outcomes.
+
+\begin{table}[!t]
+\caption{E7 forecast and decision comparison. The fixed-fit coverage is
+on \claim{test-rows} rows. Width is in index points. Decision regret uses
+synthetic outcomes.}
+\label{tab:e7}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Nominal & \multicolumn{2}{c}{Coverage (\%)} & \multicolumn{2}{c}{Mean width}\\
+ & Base & Recal. & Base & Recal.\\
+\midrule
+\claim{level50}\% & \claim{e7-cov50-before} & \claim{e7-cov50-after} & \claim{e7-w50-before} & \claim{e7-w50-after}\\
+\claim{level80}\% & \claim{e7-cov80-before} & \claim{e7-cov80-after} & \claim{e7-w80-before} & \claim{e7-w80-after}\\
+\claim{level90}\% & \claim{e7-cov90-before} & \claim{e7-cov90-after} & \claim{e7-w90-before} & \claim{e7-w90-after}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrr@{}}
+\toprule
+R1 decision support & Switches & $\Delta$ regret (USD)\\
+\midrule
+Cargo pairs & \claim{e7-r1-switches}/\claim{e7-cargo-pairs} & \claim{e7-delta} [\claim{e7-delta-lo}, \claim{e7-delta-hi}]\\
+E5 fixtures & \claim{e7-fixture-switches}/\claim{e7-fixture-count} & \claim{e7-e5-delta} [\claim{e7-e5-lo}, \claim{e7-e5-hi}] each\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{e7-coverage.pdf}
+\caption{E7 coverage before and after conformal expansion by lead.
+Dotted lines mark nominal coverage.}
+\label{fig:e7}
+\end{figure}
+
+\section{Discussion}
+R1 and R5 picked identical options in \claim{r1r5-cargo}/\claim{cargo-pairs}
+cargo cases and \claim{r1r5-vessel}/\claim{vessel-pairs} vessel cases.
+The observed cost gain is attributable to the cost objective in the
+expected-value comparison. The hybrid gate added zero gain on this corpus
+and failed the registered vessel capture requirement.
+
+Among the \claim{hindsight-count} outcome-selected vessel wins, the ex-ante
+probability that any represented intervention beat keep was
+\claim{hindsight-min}--\claim{hindsight-max}\%, and even the best fixed
+intervention had negative expected time savings in every case. This
+outcome-selected diagnostic measures the frozen model's support for acting
+in those cases.
+
+The realised cargo tails were worse for R3 and R4 on several measures. The
+observed maximum cost regret was USD~\claim{tail-r3-worst} for both R3 and
+R4 versus USD~\claim{tail-r1-worst} for R1. Realised
+\(\mathrm{CVaR}_{\claim{alpha-cvar}}\) of total cost was
+USD~\claim{tail-r3-cvar} for R3 and USD~\claim{tail-r4-cvar} for R4
+versus USD~\claim{tail-r1-cvar} for R1. R3 and R4 both had a zero
+\claim{level90}th percentile of cost regret despite these larger extremes.
+The E1 tail ledger reports intervals and exceedance rates for all rules.
+The trade-off in Fig.~\ref{fig:pareto} makes both the extra time and the
+priced benefit visible. In E7, common port shocks changed interval width
+without crossing the tested option-ranking boundaries. More demanding
+numerical precision may require an offline run, as the Suez example shows.
+
+\section{Threats to Validity}
+The decision corpora use synthetic cases and fictional cargo terms.
+The truth and scoring model share assumptions about closure, handling,
+and costs. E6 changes selected parameters and dependence while preserving
+the model family, so its retention ratios apply to the registered
+perturbations. Bootstrap intervals reflect variation in the sampled cases
+or reference futures. Maximum and tail estimates have limited empirical
+support, and the E7 zero intervals describe these fixed pairs.
+
+IMF PortWatch data arrive with a lag and may be revised \cite{imf}.
+The frozen panel lacks a complete publication-vintage archive. Port
+pressure and the E7 wait mapping require independent vessel-level berth
+outcomes for operational validation. The case studies use illustrative
+hulls, cargo, and costs even where a reopening time is historical.
+The regime-aware TFT remains proposed and unevaluated.
+
+\section{Conclusion and Future Work}
+Chronological forecasting and a cargo-aware cost model can be tested
+together by varying the uncertainty supplied to paired decision runs.
+Conformal expansion improved empirical coverage, while the tested
+decision picks stayed fixed. Cost-aware selection lowered synthetic cost
+regret at the expense of time. Prospective work will retain forecasts in
+an issue-time ledger, collect verified arrivals, berth and cargo outcomes,
+incorporate real contract terms, integrate live AIS when licensed, and
+evaluate the regime-aware TFT against the traffic baselines.
+
+\section*{Data and Code Availability}
+The repository retains the frozen PortWatch panel, committed split and
+case evidence, and the figure and table sources under \path{paper/}.
+The E7 coverage table includes interval widths at every lead.
+The manuscript's numeric ledger identifies the exact source cells.
+\section*{Acknowledgment}
+The authors thank PES University for supporting the capstone project.
+
+\IEEEtriggeratref{5}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
