@@ -55,6 +55,8 @@ def present(value, spec):
     if spec == "literal":
         return str(value)
     kind, precision = spec.split(":", 1)
+    if kind == "scientific":
+        return f"{float(value):.{int(precision)}e}"
     transforms = {"number": Decimal("1"), "percent": Decimal("100"), "thousands": Decimal(".001")}
     adjusted = Decimal(str(value)) * transforms[kind]
     return f"{adjusted:,.{int(precision)}f}"
@@ -74,7 +76,7 @@ def records():
         actual = present(source_value(path, selector, column), spec)
         if actual != displayed:
             raise ValueError(f"{key}: ledger has {displayed}, source produces {actual}")
-        if not re.fullmatch(r"[-0-9.,]+", actual):
+        if not re.fullmatch(r"(?:[-0-9.,]+(?:e[+-]\d+)?|(?:cargo|vessel)-\d+)", actual):
             raise ValueError(f"{key}: unsupported numeric display {actual}")
         rows[key] = actual
     return rows
@@ -95,7 +97,15 @@ def manuscript_claims(source):
         r"(?:\[[^\]]*\])?\{[^{}]*\}", "", body,
     )
     body = re.sub(r"\\multicolumn\{\d+\}", "", body)
-    body = re.sub(r"\b(?:E[1-7]|R[1-5]|S10|ERA5)\b", "", body)
+    body = re.sub(r"\b(?:E[1-7]|R[1-5]|RQ[1-3]|S10|ERA5)\b", "", body)
+    # Exempt standalone algebraic constants inside math only. Fractions,
+    # decimals, percentages and all other numbers still require a ledger key.
+    math = re.compile(
+        r"\\\(.*?\\\)|\\\[.*?\\\]|"
+        r"\\begin\{equation\}.*?\\end\{equation\}|\$[^$\n]*\$", re.DOTALL
+    )
+    constants = re.compile(r"(?<!\w)(?<!\d[.,])(?<!\.)(?:8760|24|2|1|0)(?!\w|[.,]\d|\\%)")
+    body = math.sub(lambda match: constants.sub("", match.group()), body)
     if match := re.search(r"\d", body):
         i = match.start()
         raise ValueError(f"Untracked number in manuscript: {body[max(0, i - 25):i + 25]!r}")
