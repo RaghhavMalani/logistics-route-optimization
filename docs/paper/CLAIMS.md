@@ -280,3 +280,10 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `knot-h-mid` | `paper/tables/v3-protocol-settings.csv` | `parameter=fallbackMedianHours` | `value` | `number:0` | `3` |
 | `knot-h-high` | `paper/tables/v3-protocol-settings.csv` | `parameter=fallbackUpperHours` | `value` | `number:0` | `12` |
 | `sampler-r3-switches` | `paper/tables/v3-sampler-comparisons.csv` | `comparison=E1 fallback tails;rule=R3` | `switches` | `number:0` | `1` |
+| `margin-median` | `paper/tables/v3-margin-summary.csv` | `metric=marginUsdMedian` | `value` | `number:0` | `21,371` |
+| `margin-ratio-med` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioMedian` | `value` | `percent:3` | `0.037` |
+| `margin-ratio-p90` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioP90` | `value` | `percent:3` | `0.647` |
+| `margin-ratio-max` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioMax` | `value` | `percent:2` | `23.34` |
+| `margin-positive` | `paper/tables/v3-margin-summary.csv` | `metric=positiveMargins` | `value` | `number:0` | `181` |
+| `margin-wait` | `paper/tables/v3-margin-summary.csv` | `metric=originalWaitShareMedian` | `value` | `percent:2` | `0.30` |
+| `margin-cargo` | `paper/tables/v3-margin-summary.csv` | `metric=originalCargoShareMedian` | `value` | `percent:2` | `67.80` |
