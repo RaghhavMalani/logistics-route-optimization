@@ -285,7 +285,7 @@ def run_e7(output, seed, forecast_python):
     if manifest["seed"] != seed or manifest["selected"] != registration["selected"]:
         raise RuntimeError("E7 requires the published E1–E6 evidence on the same seed and rules")
     for artifact in ("data/test-case-scores.csv", "tables/e5-cases.csv", "tables/e1-r2-support.csv"):
-        if sha256((output / artifact).read_bytes()).hexdigest() != manifest["artifacts"][artifact]:
+        if sha256(canonical_bytes(output / artifact)).hexdigest() != manifest["artifacts"][artifact]:
             raise RuntimeError(f"Published comparison input changed: {artifact}")
 
     forecast_start = perf_counter()
@@ -307,7 +307,9 @@ def run_e7(output, seed, forecast_python):
         "runtimeSeconds": {"forecast": forecast_seconds, "total": perf_counter() - started},
     }
     manifest["artifacts"].update({
-        file.relative_to(output).as_posix(): sha256(file.read_bytes()).hexdigest()
+        file.relative_to(output).as_posix(): sha256(
+            canonical_bytes(file) if file.suffix in (".csv", ".json") else file.read_bytes()
+        ).hexdigest()
         for folder in ("data", "tables", "figures") for file in (output / folder).glob("e7-*")
         if file.is_file()
     })
