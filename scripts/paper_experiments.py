@@ -23,6 +23,8 @@ from src.portwatch_os.decision.commercial import digest
 from src.portwatch_os.decision.paper_corpus import PAPER_SEED, POLICIES
 
 FOLLOWUP_REGISTRATION = "5a4c1d8cfd86a5f79cd9e64af4ac3ef993e9aeb7"
+E7_REGISTRATION = "10bc7d47ea0d25bebedb69ca45c0d7d50f4d598c"
+E7_GATE_HEADING = b"\n## E7 protocol"
 
 
 def canonical_bytes(path):
@@ -48,7 +50,8 @@ def locked_registration(seed, *, smoke):
         subprocess.check_call(["git", "merge-base", "--is-ancestor", FOLLOWUP_REGISTRATION, "HEAD"], cwd=ROOT)
         gate = "docs/DECISION_POLICY_GATE.md"
         followup = subprocess.check_output(["git", "show", f"{FOLLOWUP_REGISTRATION}:{gate}"], cwd=ROOT)
-        if followup.replace(b"\r\n", b"\n") != canonical_bytes(ROOT / gate):
+        legacy_gate = canonical_bytes(ROOT / gate).split(E7_GATE_HEADING, 1)[0]
+        if followup.replace(b"\r\n", b"\n").rstrip(b"\n") != legacy_gate.rstrip(b"\n"):
             raise RuntimeError("The preregistered follow-up gate changed")
     return registration
 
@@ -267,15 +270,66 @@ def results(output, rows, deltas, stable, checks, contrast, case_rows, break_eve
     output.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+def run_e7(output, seed, forecast_python):
+    from scripts import paper_e7
+
+    started = perf_counter()
+    gate = "docs/DECISION_POLICY_GATE.md"
+    subprocess.check_call(["git", "merge-base", "--is-ancestor", E7_REGISTRATION, "HEAD"], cwd=ROOT)
+    registered_gate = subprocess.check_output(["git", "show", f"{E7_REGISTRATION}:{gate}"], cwd=ROOT)
+    if registered_gate.replace(b"\r\n", b"\n") != canonical_bytes(ROOT / gate):
+        raise RuntimeError("The registered E7 protocol changed")
+    registration = locked_registration(seed, smoke=False)
+    manifest_path = output / "RUN_MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest["seed"] != seed or manifest["selected"] != registration["selected"]:
+        raise RuntimeError("E7 requires the published E1–E6 evidence on the same seed and rules")
+    for artifact in ("data/test-case-scores.csv", "tables/e5-cases.csv", "tables/e1-r2-support.csv"):
+        if sha256((output / artifact).read_bytes()).hexdigest() != manifest["artifacts"][artifact]:
+            raise RuntimeError(f"Published comparison input changed: {artifact}")
+
+    forecast_start = perf_counter()
+    subprocess.check_call([
+        forecast_python, "-m", "scripts.paper_e7_forecast", "--output", str(output.resolve())
+    ], cwd=ROOT)
+    forecast_seconds = perf_counter() - forecast_start
+    paper_e7.run(output, seed, registration["selected"])
+    manifest["e7"] = {
+        "registrationCommit": E7_REGISTRATION,
+        "codeCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "protocolSha256": sha256(canonical_bytes(ROOT / gate)).hexdigest(),
+        "seed": seed, "bootstrapResamples": paper_e7.BOOTSTRAPS,
+        "scope": "retrospective coverage and synthetic forecast overlays on frozen decisions",
+        "forecast": json.loads((output / "data/e7-forecast-metadata.json").read_text(encoding="utf-8")),
+        "decisionDependencies": {name: version(name) for name in ("numpy", "pandas", "scipy", "pydantic", "matplotlib")},
+        "seedDerivation": "[master,711,horizon] assignment; [master,712,case] reference; "
+                          "[master,713,rule] E1 bootstrap; [master,714,case] E5 bootstrap",
+        "runtimeSeconds": {"forecast": forecast_seconds, "total": perf_counter() - started},
+    }
+    manifest["artifacts"].update({
+        file.relative_to(output).as_posix(): sha256(file.read_bytes()).hexdigest()
+        for folder in ("data", "tables", "figures") for file in (output / folder).glob("e7-*")
+        if file.is_file()
+    })
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"E7 finished in {manifest['e7']['runtimeSeconds']['total']:.2f}s", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--all", action="store_true")
     modes.add_argument("--smoke", action="store_true")
+    modes.add_argument("--e7", action="store_true")
     parser.add_argument("--seed", type=int, default=PAPER_SEED)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--forecast-python", default=sys.executable,
+                        help="Interpreter for the E7 forecast environment")
     args = parser.parse_args()
     seed, smoke = args.seed, args.smoke
+    if args.e7:
+        run_e7(args.output or ROOT / "paper", seed, args.forecast_python)
+        return
     started = perf_counter()
     registration = locked_registration(seed, smoke=smoke)
     output = args.output or ROOT / ("work/paper-smoke" if smoke else "paper")
