@@ -555,6 +555,36 @@ Dotted lines mark nominal coverage.}
 \label{fig:e7}
 \end{figure}
 
+We multiply the calibrated half-widths by \(k\) around the fixed median
+and the wait slope by \(m\), bound pressure to its scale and retain the
+same uniforms and outcomes. R1 stayed fixed throughout
+Table~\ref{tab:choice-grid}. In order of increasing \(km\), breaking ties
+by smaller \(m\), R3 first met the \claim{grid-one}\% threshold at
+\(k=\claim{grid-first-k}\), \(m=\claim{grid-first-m}\)
+(\claim{grid-first-count}/\claim{e7-cargo-pairs}, \claim{grid-first-rate}\%).
+The paired mean cost-regret change was USD~\claim{grid-first-delta}
+[\claim{grid-first-lo}, \claim{grid-first-hi}]. Neither rule met the
+\claim{grid-five}\% threshold. The supplement gives each cell's paired
+cost-regret interval.
+
+\begin{table}[!t]
+\caption{E7 stress grid. R1/R3 switches out of \claim{e7-cargo-pairs}
+synthetic decisions, relative to the calibrated baseline.}
+\label{tab:choice-grid}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Width \(k\) & $m=$\claim{grid-m-base} & $m=$\claim{grid-m-double} & $m=$\claim{grid-m-four}\\
+\midrule
+\claim{grid-k-base} & \claim{grid-base-1-r1}/\claim{grid-base-1-r3} & \claim{grid-base-2-r1}/\claim{grid-base-2-r3} & \claim{grid-base-4-r1}/\claim{grid-base-4-r3}\\
+\claim{grid-k-small} & \claim{grid-small-1-r1}/\claim{grid-small-1-r3} & \claim{grid-small-2-r1}/\claim{grid-small-2-r3} & \claim{grid-small-4-r1}/\claim{grid-small-4-r3}\\
+\claim{grid-k-double} & \claim{grid-double-1-r1}/\claim{grid-double-1-r3} & \claim{grid-double-2-r1}/\claim{grid-double-2-r3} & \claim{grid-double-4-r1}/\claim{grid-double-4-r3}\\
+\claim{grid-k-triple} & \claim{grid-triple-1-r1}/\claim{grid-triple-1-r3} & \claim{grid-triple-2-r1}/\claim{grid-triple-2-r3} & \claim{grid-triple-4-r1}/\claim{grid-triple-4-r3}\\
+\claim{grid-k-five} & \claim{grid-five-1-r1}/\claim{grid-five-1-r3} & \claim{grid-five-2-r1}/\claim{grid-five-2-r3} & \claim{grid-five-4-r1}/\claim{grid-five-4-r3}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Discussion}
 R1 and R5 picked identical options in \claim{r1r5-cargo}/\claim{cargo-pairs}
 cargo cases and \claim{r1r5-vessel}/\claim{vessel-pairs} vessel cases.
