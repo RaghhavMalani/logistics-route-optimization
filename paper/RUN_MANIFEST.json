@@ -2,6 +2,9 @@
   "artifacts": {
     "data/e1-exante-case-regret.csv": "56c34b7faf49f128f824bee51e9d9d12398b1ca5e200700b14eb3f2062f95f71",
     "data/e6-case-scores.csv": "fd7096abb76862f62ea526da6a2719f8e11f5326d899e008a65051d2d629c09b",
+    "data/e7-cargo-pairs.csv": "75309f2ea550e04ad180546ee7108df3d5c23f6886cf26ed8d4dd0145e856be3",
+    "data/e7-forecast-metadata.json": "d1c4958ec3dab23cb0017d07ad034991a0d4e59d5e253cf90622f79945d2942f",
+    "data/e7-forecast-predictions.csv": "f005bae629e12e209325ed702d3e0a1627c44e216d91bd6af5f9a5731cb949ba",
     "data/test-case-scores.csv": "3aa5d57cf0521e16aa2f70d225951dc04c24b9afe77b1a1a5e20f8bd0e4fa017",
     "data/test-excluded.csv": "7663d3687fff993a62d3676248bcb0e6e2d52fb3aad691bbdb38cebff53bdd93",
     "data/validation-case-scores.csv": "c07677d78e0ba3d04f9a3bccd2ce046eecf8919b18b747cd6c565195dbce0ac1",
@@ -34,6 +37,8 @@
     "figures/e5-suez-time-critical-arrival.png": "a6b7a96ae1aa6ca9f9db88e8eb768616de348ac14c521ec0d04dc0a684e21e0f",
     "figures/e5-suez-time-critical-cost.pdf": "f2a7cd5837b5d8bbf55e9dd60fcc9465120699718592f94f9f2472f69f5f0cf8",
     "figures/e5-suez-time-critical-cost.png": "1ddb3bf3adff14d46fd48a301c6091457fe23c9812d22cbd4a9477a83cfdc921",
+    "figures/e7-coverage.pdf": "24f68832f6e12a7726f9d67999de485f8518305bc63b782c96a37b0af4b268e3",
+    "figures/e7-coverage.png": "dcd022e027ae09e5da7f12e66c569833aaee88f58657d06b3c7229073e128744",
     "tables/e1-ablation-paired.csv": "e4949eeb9fec7942646d6ce02a34ee4f22fd4beb5226576053e5bcc771f61cd7",
     "tables/e1-ablation-paired.tex": "09886c636c6c167c242567e09f108a851377ec6a6ec1c083c3fba84b4232d4dc",
     "tables/e1-ablation-signed-rank.csv": "a81e9fb527f886a09724a2282ae39914ec32b9e34d8ab017eb8830c8de505312",
@@ -84,6 +89,10 @@
     "tables/e6-policy.tex": "7a6fb7e83ab6f0598b9251fd1dafdb8bb3873236234e3dca0d88e29d0cfbb139",
     "tables/e6-r5-gain.csv": "3fffdd2131ed3405debd5ca52c43a657bac6344b447022755eae5fb25a405eee",
     "tables/e6-r5-gain.tex": "8eea95aceb69480ede4a03dde05e01558793b556c9cef6e51d1bbf96e7595adb",
+    "tables/e7-cargo-decisions.csv": "80540bb2a7a16a7053b737891c087e34bad7afdcb1be096e1a9ba3e504f7f963",
+    "tables/e7-case-studies.csv": "eb8d0ec6114837bd24013daec344789e4a29239e179657339f4ebc5f4679d31f",
+    "tables/e7-conformal-offsets.csv": "c58773a40539454b2782fbdd20cb4bb4f6b97559d09a3e48b3908b471e3ede78",
+    "tables/e7-coverage.csv": "427124b168ab65ac6b6903056fbdb495342152507d98144fa530be3bf45e19b7",
     "tables/r5-promotion.csv": "48c3a696dbd18a900ba0ddb30e46edc13de3d92d485d8c435eac31bf0b8d1262",
     "tables/r5-promotion.tex": "196b145d53789142fae2097a660282311d4853d4aa652c811278577e2e3bb727",
     "tables/runtime.csv": "588035cf4e626ebd767b5efc3dc1cf7e2710f614b5b6342e2b812cc43e21fc9a",
@@ -91,6 +100,57 @@
   },
   "bootstrapResamples": 10000,
   "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "e7": {
+    "bootstrapResamples": 10000,
+    "codeCommit": "5581e83804e38d4e5f5bc6ca6e191163f2238585",
+    "decisionDependencies": {
+      "matplotlib": "3.10.3",
+      "numpy": "2.3.4",
+      "pandas": "2.3.1",
+      "pydantic": "2.13.4",
+      "scipy": "1.16.3"
+    },
+    "forecast": {
+      "calibrationOriginFrom": "2026-07-06",
+      "calibrationRows": 5100,
+      "calibrationTargetThrough": "2026-08-22",
+      "dependencies": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scikit-learn": "1.9.0"
+      },
+      "horizonDays": 10,
+      "panelEnd": "2026-10-02",
+      "panelRows": 4740,
+      "panelSha256": "e30f3dffefcc68bbe89b47476121e74bfd229505fa3c69b8d4cc79861ec23703",
+      "panelStart": "2025-09-03",
+      "ports": 12,
+      "quantiles": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        0.95
+      ],
+      "testOriginFrom": "2026-08-23",
+      "testOriginThrough": "2026-10-01",
+      "testRows": 4260,
+      "testTargetThrough": "2026-10-02",
+      "trainRows": 36060,
+      "trainTargetThrough": "2026-07-05"
+    },
+    "protocolSha256": "3e83eb6d08bf3583a405decd9d3353e33e70fdea7b702ab0fe91ad8173a8729b",
+    "registrationCommit": "10bc7d47ea0d25bebedb69ca45c0d7d50f4d598c",
+    "runtimeSeconds": {
+      "forecast": 30.215350100013893,
+      "total": 61.60095900000306
+    },
+    "scope": "retrospective coverage and synthetic forecast overlays on frozen decisions",
+    "seed": 20261112,
+    "seedDerivation": "[master,711,horizon] assignment; [master,712,case] reference; [master,713,rule] E1 bootstrap; [master,714,case] E5 bootstrap"
+  },
   "evaluatedSplits": [
     "validation",
     "test"

@@ -1,0 +1,31 @@
+{
+  "panelSha256": "e30f3dffefcc68bbe89b47476121e74bfd229505fa3c69b8d4cc79861ec23703",
+  "ports": 12,
+  "panelRows": 4740,
+  "panelStart": "2025-09-03",
+  "panelEnd": "2026-10-02",
+  "trainTargetThrough": "2026-07-05",
+  "trainRows": 36060,
+  "calibrationOriginFrom": "2026-07-06",
+  "calibrationTargetThrough": "2026-08-22",
+  "calibrationRows": 5100,
+  "testOriginFrom": "2026-08-23",
+  "testOriginThrough": "2026-10-01",
+  "testTargetThrough": "2026-10-02",
+  "testRows": 4260,
+  "horizonDays": 10,
+  "quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.0"
+  }
+}
