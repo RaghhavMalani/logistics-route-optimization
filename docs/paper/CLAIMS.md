@@ -342,3 +342,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `e6-fuel-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedFraction` | `percent:1` | `79.4` |
 | `wilcoxon-time` | `paper/tables/e1-signed-rank.csv` | `domain=cargo;policy=R1;regret=hours` | `pTwoSided` | `scientific:2` | `1.70e-10` |
 | `wilcoxon-cost` | `paper/tables/e1-signed-rank.csv` | `domain=cargo;policy=R1;regret=costUsd` | `pTwoSided` | `scientific:2` | `1.70e-10` |
+| `e4-extra-mean` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `estimate` | `number:0` | `40,487` |
+| `e4-extra-lo` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `lower95` | `number:0` | `33,841` |
+| `e4-extra-hi` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `upper95` | `number:0` | `47,057` |
