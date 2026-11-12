@@ -1,6 +1,6 @@
 # Reference verification
 
-Verification date: 2026-11-12. The links below identify publisher, proceedings, institutional, or author-supplied sources. The bibliography uses the corresponding DOI where available.
+Original references verified 2026-11-12. New entries verified 2026-11-13. The links below identify publisher, proceedings, institutional, or author-supplied sources. The bibliography uses the corresponding DOI where available.
 
 | Key | Title | Venue | Year | DOI or stable source | Verified |
 |---|---|---|---:|---|---|
@@ -21,5 +21,14 @@ Verification date: 2026-11-12. The links below identify publisher, proceedings, 
 | owen | Monte Carlo Variance of Scrambled Net Quadrature | SIAM Journal on Numerical Analysis | 1997 | [10.1137/S0036142994277468](https://epubs.siam.org/doi/10.1137/S0036142994277468) | Yes |
 | hersbach | The ERA5 global reanalysis | Quarterly Journal of the Royal Meteorological Society | 2020 | [10.1002/qj.3803](https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.3803) | Yes |
 | boskalis | Suez Canal unblocked: “We pulled it off!” | Boskalis official press release | 2021 | [Original PDF](https://boskalis.com/media/uwvju1hi/3ac54996-e1e8-4976-9c00-1116ae8d57e6.pdf) | Yes |
+| gibbs | Adaptive Conformal Inference Under Distribution Shift | Advances in Neural Information Processing Systems | 2021 | [NeurIPS proceedings](https://proceedings.neurips.cc/paper_files/paper/2021/hash/0d441de75945e5acbc865406fc9a2559-Abstract.html) | Yes |
+| xu | Conformal prediction interval for dynamic time-series | International Conference on Machine Learning | 2021 | [PMLR](https://proceedings.mlr.press/v139/xu21h.html) | Yes |
+| gneiting | Strictly Proper Scoring Rules, Prediction, and Estimation | Journal of the American Statistical Association | 2007 | [10.1198/016214506000001437](https://doi.org/10.1198/016214506000001437) | Yes |
+| kupiec | Techniques for Verifying the Accuracy of Risk Measurement Models | Journal of Derivatives | 1995 | [Federal Reserve working-paper record](https://fedinprint.org/item/fedgfe/34596/original) and journal DOI 10.3905/jod.1995.407942 | Yes, institutional version |
+| psaraftis | Speed models for energy-efficient maritime transportation: A taxonomy and survey | Transportation Research Part C | 2013 | [10.1016/j.trc.2012.09.012](https://www.sciencedirect.com/science/article/pii/S0968090X12001246) | Yes |
+| meng | Containership Routing and Scheduling in Liner Shipping: Overview and Future Research Directions | Transportation Science | 2014 | [10.1287/trsc.2013.0461](https://pubsonline.informs.org/doi/10.1287/trsc.2013.0461) | Yes |
+| notteboom | The Time Factor in Liner Shipping Services | Maritime Economics & Logistics | 2006 | [10.1057/palgrave.mel.9100148](https://link.springer.com/article/10.1057/palgrave.mel.9100148) | Yes |
+| lecuyer | Recent Advances in Randomized Quasi-Monte Carlo Methods | Modeling Uncertainty | 2002 | [10.1007/0-306-48102-2_20](https://link.springer.com/chapter/10.1007/0-306-48102-2_20) | Yes |
+| bickel | Some Asymptotic Theory for the Bootstrap | The Annals of Statistics | 1981 | [10.1214/aos/1176345637](https://projecteuclid.org/euclid.aos/1176345637) | Yes |
 
-**Disposition.** Seventeen references retained. The v1 project-release webpage was removed as a bibliography entry because it was not independently retrievable during the v1 check. The repository evidence is identified in Data and Code Availability. General UNCTAD and PortWatch pages were replaced by the UNCTAD chokepoints report and IMF working paper.
+The bibliography retains all 17 v2 references and adds nine, for 26 total. Vovk, Gammerman and Shafer (2005) was verified and omitted to keep the bibliography focused on interval calibration under shift. Efron and Tibshirani (1993) was identified but the publisher DOI page could not be independently accessed during this check. Bickel and Freedman supplies the directly relevant result for the sample maximum. [Vovk et al., Springer](https://doi.org/10.1007/b106715), [Efron and Tibshirani, publisher DOI](https://doi.org/10.1201/9780429246593).
