@@ -20,12 +20,20 @@
 - Conditional R2 results select cases where its chance constraint yields an
   option. The two fallback comparisons cover the full scoreable cargo support
   and measure two fixed operational assumptions for abstention.
-- Realised CVaR95 relies on a small upper tail. The empirical maximum's
-  bootstrap interval is bounded by the largest observed value. A zero-width
-  interval for an unobserved exceedance reflects the resampling support.
-  Neither interval establishes a bound on losses in unseen cases. Realised
-  total cost also varies with the underlying case and declared terms, including
-  costs shared by every option. Cost regret subtracts each case's oracle cost.
+- Cross-sectional realised CVaR95 relies on a small upper tail of
+  heterogeneous total costs, including costs shared by all options. It is a
+  different estimand from the per-decision predictive CVaR that R3 minimises.
+  Cost regret subtracts each case's oracle cost. The observed maximum is
+  reported with its case ID. An unobserved exceedance can produce a
+  zero-width bootstrap interval because resampling uses the observed support.
+- Excluding the observed worst-regret case is a retrospective sensitivity
+  diagnostic. Its direct CVaR contribution and the leave-out change answer
+  different questions, since deleting a case changes the empirical tail.
+- The VaR replay uses the same synthetic generator and published E1 cases.
+  Discrete losses and finite predictive samples can create ties. Kupiec's
+  asymptotic test checks marginal exceedance counts and has limited power
+  for rare outcomes. It cannot establish conditional calibration, the
+  calibration of predictive CVaR, or performance on prospective cargo.
 
 ## Observed sensitivity under E6
 

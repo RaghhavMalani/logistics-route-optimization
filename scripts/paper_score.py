@@ -36,14 +36,15 @@ def divide(a, b):
     return np.divide(a, b, out=np.full(np.shape(a), np.nan), where=b > 0)
 
 
-def metrics(vectors):
+def metrics(vectors, *, maxima=True):
     hours, cost, acts, bad, eligible, captures, elapsed = vectors
     result = {}
     for label, values in (("hours", hours), ("costUsd", cost)):
         result[label + "Mean"] = values.mean(axis=-1)
         result[label + "Median"] = np.median(values, axis=-1)
         result[label + "P90"] = np.quantile(values, .9, axis=-1)
-        result[label + "Worst"] = values.max(axis=-1)
+        if maxima:
+            result[label + "Worst"] = values.max(axis=-1)
     result.update(
         zeroTimeRegret=(hours <= 1e-9).mean(axis=-1),
         zeroCostRegret=(cost <= 1e-9).mean(axis=-1),
@@ -66,6 +67,14 @@ def ci(values):
     return tuple(map(float, np.quantile(finite, [.025, .975]))) if len(finite) else (None, None)
 
 
+MAXIMUM_FIELDS = {"hoursWorst": "hoursRegret", "costUsdWorst": "costRegret"}
+
+
+def worst_case_ids(rows, field):
+    maximum = max(row[field] for row in rows)
+    return ", ".join(sorted(row["case"] for row in rows if abs(row[field] - maximum) <= 1e-9))
+
+
 def compare(rows, seed, resamples, offered, *, domains=DOMAINS, policies=POLICIES, reference=INCUMBENT):
     headlines, intervals, tests = [], [], []
     for domain in domains:
@@ -86,6 +95,8 @@ def compare(rows, seed, resamples, offered, *, domains=DOMAINS, policies=POLICIE
                 "assessableInterventions": sum(row["unnecessary"] is not None for row in valid),
                 "captured": captured, "actIsBest": eligible,
                 **{k: (float(v) if v is not None and np.isfinite(v) else None) for k, v in summary.items()},
+                **{f"{metric}CaseIds": worst_case_ids(valid, field) if valid else None
+                   for metric, field in MAXIMUM_FIELDS.items()},
             })
             left, right = paired(complete, by_policy[reference])
             if not left:
@@ -95,14 +106,18 @@ def compare(rows, seed, resamples, offered, *, domains=DOMAINS, policies=POLICIE
                 0, len(left), (resamples, len(left))
             )
             lpoint, rpoint = metrics(lv), metrics(rv)
-            lm, rm = metrics(tuple(a[idx] for a in lv)), metrics(tuple(b[idx] for b in rv))
+            lm, rm = (metrics(tuple(vector[idx] for vector in inputs), maxima=False) for inputs in (lv, rv))
             for metric in lpoint:
                 delta = lpoint[metric] - rpoint[metric]
-                lower, upper = ci(lm[metric] - rm[metric])
+                field = MAXIMUM_FIELDS.get(metric)
+                draws = () if field else lm[metric] - rm[metric]
+                lower, upper = ci(draws)
                 intervals.append({"domain": domain, "policy": policy, "metric": metric,
                                   "pairedCases": len(left), "differenceVsIncumbent": float(delta) if np.isfinite(delta) else None,
                                   "lower95": lower, "upper95": upper,
-                                  "validResamples": int(np.isfinite(lm[metric] - rm[metric]).sum())})
+                                  "validResamples": int(np.isfinite(draws).sum()),
+                                  "worstCaseIds": worst_case_ids(left, field) if field else None,
+                                  "referenceWorstCaseIds": worst_case_ids(right, field) if field else None})
             for metric, a, b in (("hours", lv[0], rv[0]), ("costUsd", lv[1], rv[1])):
                 differences = np.round(a - b, 9)
                 nonzero = np.count_nonzero(differences)
@@ -174,24 +189,28 @@ def ablation(rows, seed, resamples, offered):
     return summary, intervals, ranks, contrasts
 
 
-def cost_tail_metrics(cost, regret):
+def cost_tail_metrics(cost, regret, *, maximum=True):
     # Use the same upper expected shortfall as the model, across cases here.
     boundary = (95 * cost.shape[-1] - 1) // 100
     var = np.partition(cost, boundary, axis=-1)[..., boundary]
     shortfall = var + np.maximum(cost - var[..., None], 0).mean(axis=-1) / .05
-    return {
+    metrics = {
         "costRegretP90Usd": np.quantile(regret, .9, axis=-1),
-        "costRegretWorstUsd": regret.max(axis=-1),
         "realisedCostCvar95Usd": shortfall,
         "probabilityCostRegretOver10000": (regret > 10_000).mean(axis=-1),
     }
+    if maximum:
+        metrics["costRegretWorstUsd"] = regret.max(axis=-1)
+    return metrics
 
 
-def cost_tail_comparisons(rows, seed, resamples):
+def cost_tail_comparisons(rows, seed, resamples, *, domains=DOMAINS, exclude=()):
     records = []
-    for domain_index, domain in enumerate(DOMAINS):
+    for domain in domains:
+        domain_index = DOMAINS.index(domain)
         policies = (*POLICIES, *R2_VARIANTS[1:]) if domain == "cargo" else POLICIES
-        by_policy = {policy: [row for row in rows if row["domain"] == domain and row["policy"] == policy]
+        by_policy = {policy: [row for row in rows if row["domain"] == domain and row["policy"] == policy
+                              and row["case"] not in exclude]
                      for policy in policies}
         for policy in policies:
             left, right = paired(by_policy[policy], by_policy[INCUMBENT])
@@ -203,16 +222,19 @@ def cost_tail_comparisons(rows, seed, resamples):
                 0, len(left), (resamples, len(left))
             )
             estimate, incumbent = cost_tail_metrics(*a), cost_tail_metrics(*b)
-            draws, reference_draws = cost_tail_metrics(*a[:, design]), cost_tail_metrics(*b[:, design])
+            draws, reference_draws = (cost_tail_metrics(*values[:, design], maximum=False) for values in (a, b))
             for metric, value in estimate.items():
-                lower, upper = ci(draws[metric])
-                delta_lower, delta_upper = ci(draws[metric] - reference_draws[metric])
+                worst = metric == "costRegretWorstUsd"
+                lower, upper = (None, None) if worst else ci(draws[metric])
+                delta_lower, delta_upper = (None, None) if worst else ci(draws[metric] - reference_draws[metric])
                 records.append({
                     "domain": domain, "policy": policy, "metric": metric, "pairedCases": len(left),
                     "estimate": float(value), "lower95": lower, "upper95": upper,
                     "incumbentEstimate": float(incumbent[metric]),
                     "differenceVsIncumbent": float(value - incumbent[metric]),
                     "differenceLower95": delta_lower, "differenceUpper95": delta_upper,
+                    "worstCaseIds": worst_case_ids(left, "costRegret") if worst else None,
+                    "referenceWorstCaseIds": worst_case_ids(right, "costRegret") if worst else None,
                 })
     return records
 

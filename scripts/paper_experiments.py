@@ -92,22 +92,27 @@ def interval_text(row, estimate, lower, upper, digits=2):
     return f"{point:,.{digits}f} [{lo:,.{digits}f}, {hi:,.{digits}f}]"
 
 
-def tail_results(rows):
-    lines = ["", "### Realised cost tails", "",
-             "Cells show estimates and 95% case-bootstrap intervals. Cost CVaR95 uses total realised cost. The other "
-             "columns use regret relative to each case's realised cost oracle. The plain R2 row uses its scored choices.",
+def tail_results(rows, title="Realised cost tails", source="e1-cost-tails"):
+    lines = ["", f"### {title}", "",
+             "Brackets give 95% case-bootstrap intervals for p90, CVaR95 and the exceedance share. The maximum is "
+             "an observed point with its case ID. Cost CVaR95 uses total realised cost across cases. The other "
+             "columns use regret relative to the realised cost oracle. Plain R2 uses its scored choices.",
              "", "| Corpus | Rule | Pairs | p90 cost regret (USD) | Worst cost regret (USD) | Cost CVaR95 (USD) | P(regret > $10k) |",
              "|---|---|---:|---:|---:|---:|---:|"]
     groups = {}
     for row in rows:
         groups.setdefault((row["domain"], row["policy"], row["pairedCases"]), {})[row["metric"]] = row
     for (domain, policy, pairs), group in groups.items():
-        usd = [interval_text(group[metric], "estimate", "lower95", "upper95", digits=0) for metric in
-               ("costRegretP90Usd", "costRegretWorstUsd", "realisedCostCvar95Usd")]
+        p90, cvar = (interval_text(group[metric], "estimate", "lower95", "upper95", digits=0) for metric in
+                     ("costRegretP90Usd", "realisedCostCvar95Usd"))
+        maximum = group["costRegretWorstUsd"]
+        cases = maximum["worstCaseIds"].split(", ")
+        display = ", ".join(cases[:3]) + (f" and {len(cases) - 3} ties" if len(cases) > 3 else "")
+        worst = f"{maximum['estimate']:,.0f} ({display})"
         probability = group["probabilityCostRegretOver10000"]
         p = "{:.1%} [{:.1%}, {:.1%}]".format(*(probability[key] for key in ("estimate", "lower95", "upper95")))
-        lines.append(f"| {domain} | {LABELS.get(policy, policy)} | {pairs} | " + " | ".join([*usd, p]) + " |")
-    lines += ["", "[Cost tail table with exact estimates and paired differences versus the incumbent](../../paper/tables/e1-cost-tails.csv)"]
+        lines.append(f"| {domain} | {LABELS.get(policy, policy)} | {pairs} | " + " | ".join([p90, worst, cvar, p]) + " |")
+    lines += ["", f"[Exact estimates, maximum case IDs and paired differences](../../paper/tables/{source}.csv)"]
     return lines
 
 
@@ -272,6 +277,7 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--all", action="store_true")
     modes.add_argument("--smoke", action="store_true")
+    modes.add_argument("--tail-followup", action="store_true")
     parser.add_argument("--seed", type=int, default=PAPER_SEED)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -279,6 +285,11 @@ def main():
     started = perf_counter()
     registration = locked_registration(seed, smoke=smoke)
     output = args.output or ROOT / ("work/paper-smoke" if smoke else "paper")
+    if args.tail_followup:
+        from scripts import paper_tail_followup
+
+        paper_tail_followup.run(output, seed, registration, table, tail_results)
+        return
     output.mkdir(parents=True, exist_ok=True)
     tables, figures, data = (output / name for name in ("tables", "figures", "data"))
     for folder in (tables, figures, data):

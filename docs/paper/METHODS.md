@@ -120,17 +120,53 @@ share a case resample across rules. In the vessel corpus the USD proxy is a
 constant multiple of time, so the frontier degenerates to the minimum delay
 point. [Ablation and Pareto tables](RESULTS.md#cargo-rule-ablation)
 
-The realised tail table uses the intersection of each rule's scoreable cases
-with the incumbent. It reports the linearly interpolated p90 and observed
-maximum of cost regret, the empirical upper 5% expected shortfall of total
-realised cost, and the fraction whose cost regret strictly exceeds USD
-10,000. Expected shortfall uses fractional mass at the empirical VaR
-boundary. R3 optimises modelled cost CVaR within each case. R4 optimises the
-worst modelled cost regret within each case. The realised metrics summarise
-one scored outcome per case across the corpus. Estimate intervals and
-differences versus the incumbent use 10,000 percentile bootstrap resamples
-of matched case IDs, with the same draw used for both policies. The vessel
-costs retain the USD 250/h proxy. [Realised cost tails](RESULTS.md#realised-cost-tails)
+**Per-decision predictive CVaR.** R3 minimises the expected shortfall of
+an option's predictive total cost over simulated futures conditional on the
+case and its available inputs. R4 minimises the worst modelled regret
+across that case's sampled futures. These are decision criteria.
+
+**Cross-sectional realised CVaR95.** The tail table uses one realised
+total cost per scoreable case on each rule's intersection with the incumbent.
+It averages the largest 5% of those costs, including fractional mass at
+the empirical VaR boundary. This describes the distribution of realised
+costs across heterogeneous cases. It measures a different distribution
+from the conditional objective R3 optimises. The other tail metrics use
+regret against each case's realised cost oracle. We report the linearly
+interpolated p90 regret, the observed maximum with its case ID, and the
+fraction with regret strictly above USD 10,000. The vessel costs retain the
+USD 250/h proxy.
+
+We retain 10,000 paired case-bootstrap draws for p90, cross-sectional
+realised CVaR95, the exceedance fraction, and their differences versus
+the incumbent. The ordinary case bootstrap is inconsistent for maxima
+in general. All E1 time and cost maxima and differences of maxima are
+reported as observed points, with the relevant case IDs and ties.
+[Bootstrap asymptotic theory](https://doi.org/10.1214/aos/1176345637)
+
+The registered retrospective tail replay uses the frozen E1 decisions.
+The chosen option's predictive total-cost VaR is the linearly interpolated
+90th or 95th percentile of its original adaptive Sobol sample. A failure
+occurs when the realised cost is strictly above VaR. The Kupiec
+proportion-of-failures test uses
+$2[\ell(\hat p)-\ell(p_0)]$, where $\ell(p)=x\log p+(n-x)\log(1-p)$,
+$x$ is the failure count, $\hat p=x/n$, and $p_0$ is 0.10 or 0.05.
+We use the asymptotic $\chi^2_1$ reference and the boundary limit when
+$x=0$ or $x=n$. Mean exceedance is the average positive cost minus VaR
+conditional on a failure. Conditional R2 keeps its original scored
+support. Both fallback rules use the shared cost predictions for the
+recorded fallback option on an abstention. The backtest measures marginal
+quantile coverage and the size of misses.
+[Kupiec](https://fedinprint.org/item/fedgfe/34596/original)
+
+The worst-case replay uses the same hidden draw to trace each cost
+component. The extended ex-ante sample evaluates the chance of exceeding
+the observed regret against a within-future cost oracle, and separately
+compares total costs against the stated thresholds. Deletion recomputes
+the cross-sectional upper tail on the remaining cases. The case's direct
+contribution is its weighted cost in the original empirical upper tail.
+These quantities differ because deletion changes the tail mass and which
+other cases fill it.
+[Registered diagnostic](../../paper/TAIL_FOLLOWUP_PROTOCOL.md)
 
 For the ten vessel hindsight cases, report $P(\min_{j\ne j_0} A_j < A_{j_0})$
 and $\max_{j\ne j_0}P(A_j<A_{j_0})$. The first probability permits a
