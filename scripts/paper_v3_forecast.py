@@ -28,7 +28,7 @@ def rolling(frame, median, bands, static_offsets):
     months = test_origins.dt.to_period("M")
     forecast = frame.loc[test, e7.KEYS].copy()
     history = []
-    for month in months.unique().sort_values():
+    for month in sorted(months.unique()):
         cutoff = max(month.start_time, e7.TEST_START)
         origins, targets = frame["forecast_origin_date"], frame["target_date"]
         past = (origins >= cutoff - pd.Timedelta(days=WINDOW_DAYS)) & (targets < cutoff)
