@@ -13,12 +13,13 @@ matplotlib.use("Agg")
 logging.getLogger("fontTools").setLevel(logging.WARNING)
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.stats import qmc
+from scipy.stats import qmc, t
 
 from src.portwatch_os.cargo.demo_consignments import assumption
 from src.portwatch_os.decision.cargo_policy import RuleSettings, closure_sweep, decide
 from src.portwatch_os.decision.cargo_sampling import (
-    RiskOption, RiskStudy, Sampling, adaptive, input_key, map_futures, replicate_ci, sample_losses, worlds_for,
+    DIMENSIONS, RiskOption, RiskStudy, Sampling, adaptive, comparable, input_key, map_futures, replicate_ci,
+    sample_losses, worlds_for,
 )
 from src.portwatch_os.decision.cargo_risk import cvar
 from src.portwatch_os.decision.commercial import instant
@@ -309,6 +310,51 @@ def sensitivity(study, master, root, smoke):
     return tornado, indices
 
 
+def extended_stress(study, config, max_power):
+    """Advance each original scramble without retaining the complete loss arrays."""
+    order = sorted(study.options, key=lambda option: (option.id != study.keepOptionId, option.id))
+    streams = [qmc.Sobol(DIMENSIONS, scramble=True, seed=np.random.default_rng(seed))
+               for seed in np.random.SeedSequence([config.seed, 0]).spawn(config.scrambles)]
+    sums = np.zeros((config.scrambles, len(order)))
+    previous, consumed = None, 0
+    stages = []
+    started = perf_counter()
+    for power in range(config.minPower, max_power + 1):
+        target = 2**power
+        for replicate, stream in enumerate(streams):
+            remaining = target - consumed
+            while remaining:
+                size = min(2**14, remaining)
+                world = map_futures(study, stream.random(size)[None, :, :])
+                losses = [sample_losses(study, option, world) for option in order]
+                if not consumed and not comparable(losses):
+                    raise RuntimeError("The fixed Suez fixture must have comparable option costs")
+                sums[replicate] += [row.costs.known_subtotal.sum() for row in losses]
+                remaining -= size
+        estimates = sums / target
+        ranking = np.argsort(estimates.mean(axis=0), kind="stable")[:2]
+        best, runner_up = map(int, ranking)
+        pair = (order[best].id, order[runner_up].id)
+        gap = estimates[:, runner_up] - estimates[:, best]
+        mean = float(gap.mean())
+        se = float(gap.std(ddof=1) / np.sqrt(config.scrambles))
+        width = float(t.ppf(.975, config.scrambles - 1) * se)
+        stable = pair == previous
+        converged = stable and se <= config.standardErrorThreshold
+        stages.append({
+            "seed": config.seed, "futures": target * config.scrambles, "perScramble": target,
+            "scrambles": config.scrambles, "seconds": perf_counter() - started,
+            "preferred": pair[0], "runnerUp": pair[1], "stable": stable,
+            "gapUsd": mean, "pairedSeUsd": se, "lower95Usd": mean - width, "upper95Usd": mean + width,
+            "thresholdUsd": config.standardErrorThreshold,
+            "stop": "converged" if converged else "maximum N" if power == max_power else "continue",
+        })
+        if converged:
+            break
+        previous, consumed = pair, target
+    return stages
+
+
 def runtime(study, master, smoke):
     cargo = tuple(item.model_copy(update={"id": f"{item.id}-{i}"})
                   for i in range(3) for item in study.consignments)
@@ -328,4 +374,12 @@ def runtime(study, master, smoke):
                          "options": len(trial.options), "consignments": len(cargo), "futures": diag["n"],
                          "stop": diag["stop"], "pairedSeUsd": diag["difference"]["standardError"],
                          "thresholdUsd": config.standardErrorThreshold})
-    return rows
+    stages = []
+    for idx in range(1 if smoke else 3):
+        config = Sampling(seed=seed_for(master, 540 + idx), minPower=3 if smoke else 6,
+                          maxPower=4 if smoke else 11, standardErrorThreshold=25)
+        run = extended_stress(stress, config, max_power=4 if smoke else 19)
+        stages.extend(run)
+        rows.append({"profile": "Suez stress extended", "options": len(stress.options), "consignments": len(cargo),
+                     **{key: run[-1][key] for key in ("seed", "seconds", "futures", "stop", "pairedSeUsd", "thresholdUsd")}})
+    return rows, stages

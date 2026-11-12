@@ -228,9 +228,10 @@ def main():
     runtimes["e3"] = perf_counter() - now
     now = perf_counter()
     case_rows, break_even, unknown, historical, choices = figs.case_outputs(studies, seed, settings, figures, smoke)
-    bench = figs.runtime(case, seed, smoke)
+    bench, convergence = figs.runtime(case, seed, smoke)
     for name, rows in (("e5-cases", case_rows), ("e3-break-even", break_even), ("e5-unknown-costs", unknown),
-                       ("e5-historical-conditional", historical), ("e5-rule-choices", choices), ("runtime", bench)):
+                       ("e5-historical-conditional", historical), ("e5-rule-choices", choices), ("runtime", bench),
+                       ("e5-suez-convergence", convergence)):
         table(tables, name, rows)
     runtimes["e5_and_runtime"] = perf_counter() - now
     if not smoke and output.resolve() == ROOT / "paper":
