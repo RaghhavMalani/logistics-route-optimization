@@ -334,3 +334,7 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `grid-first-hi` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=3.0;m=1` | `deltaUpper95Usd` | `number:0` | `1,446` |
 | `grid-one` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressOnePct` | `value` | `percent:0` | `1` |
 | `grid-five` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressFivePct` | `value` | `percent:0` | `5` |
+| `rolling-days` | `paper/tables/v3-protocol-settings.csv` | `parameter=rollingLookbackDays` | `value` | `number:0` | `48` |
+| `shift-cov-50` | `paper/tables/v3-forecast-shift.csv` | `variant=calibration;lead=all;nominalPercent=50` | `coverage` | `percent:2` | `50.10` |
+| `shift-cov-80` | `paper/tables/v3-forecast-shift.csv` | `variant=calibration;lead=all;nominalPercent=80` | `coverage` | `percent:2` | `78.63` |
+| `shift-cov-90` | `paper/tables/v3-forecast-shift.csv` | `variant=calibration;lead=all;nominalPercent=90` | `coverage` | `percent:2` | `87.51` |

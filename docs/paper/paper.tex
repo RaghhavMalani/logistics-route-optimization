@@ -160,9 +160,11 @@ on validation rows. The correction \(\widehat{s}\) is the order statistic
 at rank \(\lceil(n+\claim{one})(\claim{one}-\alpha)\rceil\)
 \cite{romano}. We expand the raw band to
 \([\ell-\widehat{s},u+\widehat{s}]\), clip it to the index domain, and
-enlarge wider bands as needed to preserve nesting. Overlapping outcomes
-and temporal dependence motivate reporting empirical coverage at
-each horizon.
+enlarge wider bands as needed to preserve nesting. The monthly rolling variant starts with the static corrections and
+recomputes them by lead and nominal level using the preceding
+\claim{rolling-days} calendar days of forecast origins and targets dated
+before each update. It freezes offsets within each month and keeps the
+GBM fixed.
 
 \section{Decision Method}
 \subsection{Consignments and Cost}
@@ -501,9 +503,14 @@ Compound adverse & \claim{e6-comp-g} & \claim{e6-comp-p} [\claim{e6-comp-l}, \cl
 \subsection{E7: Calibration and Decision Sensitivity}
 The fixed pre-calibration GBM has median MAE \claim{e7-mae}. Recalibration
 widens intervals and increases coverage at all nominal levels in the pooled
-test (Table~\ref{tab:e7}). The bands still under-cover, especially the
-nominal \claim{level50}\% interval. Fig.~\ref{fig:e7} shows the variation
-across leads. R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
+test (Table~\ref{tab:e7}). The bands still under-cover. Base coverage fell between calibration and
+test at all three levels, from \claim{shift-cov-50}\%,
+\claim{shift-cov-80}\% and \claim{shift-cov-90}\%, respectively. Test
+bands also narrowed, consistent with a shift in the relation between
+errors and interval widths. Adjacent forecasts share dates and
+overlapping multi-day targets, weakening exchangeability. Monthly rolling
+calibration improved on base coverage but lagged static calibration
+at each level. The supplement gives coverage and width by lead. R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
 cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
 fixture choices. The paired mean-regret difference is zero on each
 sample. The other rerun rules also retain their choices, including R2 with
