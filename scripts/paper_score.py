@@ -114,7 +114,49 @@ def compare(rows, seed, resamples, offered, *, domains=DOMAINS, policies=POLICIE
     return headlines, intervals, tests
 
 
-ABLATION_RULES = (INCUMBENT, "time_only", "R1", "R2", "R3", "R4", "R5")
+R2_FALLBACKS = (
+    ("R2_keep_current_plan", "current_plan"),
+    ("R2_defer_to_incumbent", INCUMBENT),
+)
+R2_VARIANTS = ("R2", *(name for name, _ in R2_FALLBACKS))
+ABLATION_RULES = (INCUMBENT, "time_only", "R1", *R2_VARIANTS, "R3", "R4", "R5")
+
+
+def cargo_r2_fallbacks(rows):
+    cargo = {(row["case"], row["policy"]): row for row in rows if row["domain"] == "cargo"}
+    support = sorted(case for (case, policy), keep in cargo.items()
+                     if policy == "current_plan" and keep["scored"] and cargo[case, INCUMBENT]["scored"])
+    variants = []
+    for policy, fallback in R2_FALLBACKS:
+        for case in support:
+            r2 = cargo[case, "R2"]
+            selected = cargo[case, fallback] if r2["choice"] is None else r2
+            if not selected["scored"]:
+                raise RuntimeError(f"R2 selected an unscoreable option on common support: {case}")
+            variants.append(selected | {"policy": policy, "decisionMs": None})
+    return variants
+
+
+def r2_support_summary(headlines, intervals):
+    paired_means = {(row["policy"], row["metric"]): row for row in intervals}
+    native_count = next(row["scored"] for row in headlines if row["policy"] == "R2")
+    records = []
+    for row in headlines:
+        policy = row["policy"]
+        if policy not in R2_VARIANTS or not row["scored"]:
+            continue
+        time = paired_means[policy, "hoursMean"]
+        cost = paired_means[policy, "costUsdMean"]
+        records.append({
+            "policy": policy, "pairedCases": time["pairedCases"],
+            "fallbackCases": row["scored"] - native_count,
+            "meanTimeRegretHours": row["hoursMean"], "meanCostRegretUsd": row["costUsdMean"],
+            "timeDifferenceHours": time["differenceVsIncumbent"],
+            "timeLower95Hours": time["lower95"], "timeUpper95Hours": time["upper95"],
+            "costDifferenceUsd": cost["differenceVsIncumbent"],
+            "costLower95Usd": cost["lower95"], "costUpper95Usd": cost["upper95"],
+        })
+    return records
 
 
 def ablation(rows, seed, resamples, offered):

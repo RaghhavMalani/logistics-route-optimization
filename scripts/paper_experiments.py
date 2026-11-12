@@ -18,9 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts import paper_e6 as robustness, paper_exante as exante, paper_figures as figs, paper_score as scoring
-from scripts.paper_pareto import pareto_rows, plot_pareto
+from scripts.paper_pareto import LABELS, pareto_rows, plot_pareto
 from src.portwatch_os.decision.commercial import digest
-from src.portwatch_os.decision.paper_corpus import PAPER_SEED
+from src.portwatch_os.decision.paper_corpus import PAPER_SEED, POLICIES
 
 FOLLOWUP_REGISTRATION = "5a4c1d8cfd86a5f79cd9e64af4ac3ef993e9aeb7"
 
@@ -145,7 +145,7 @@ def update_threats(path, gains):
 
 
 def results(output, rows, deltas, stable, checks, contrast, case_rows, break_even, bench,
-            *, hindsight, gains, contrasts, frontier):
+            *, hindsight, gains, contrasts, frontier, r2_support):
     lines = [
         "# Cargo risk study results", "",
         "The vessel corpus uses a synthetic USD 250/h proxy. The cargo corpus prices fictional terms. "
@@ -177,11 +177,25 @@ def results(output, rows, deltas, stable, checks, contrast, case_rows, break_eve
             value = interval_text(row, "differenceVsReference", "lower95", "upper95")
             lines.append(f"- {row['policy']} minus R1 · mean regret ({unit}) {value} on {row['pairedCases']} cases. "
                          f"{linked('e1-mechanism-paired', i)}")
-    lines += ["", "### Common-support Pareto comparison", ""]
-    for domain in ("vessel", "cargo"):
-        i, row = next((i, row) for i, row in enumerate(frontier, 2) if row["domain"] == domain)
-        lines.append(f"- {domain.capitalize()} · {row['commonCases']} cases scored by every plotted rule. "
-                     f"[Pareto plot](../../paper/figures/e1-pareto-{domain}.pdf) · {linked('e1-pareto', i, 'shared denominator')}")
+    lines += ["", "### R2 on common cargo support", "",
+              "The conditional row uses cases where R2 chose an option. The fallback rows fill its abstentions with the "
+              "recorded keep or incumbent choice. Deltas compare each row with the incumbent on the same cases.", "",
+              "| R2 scoring | Pairs | Fallbacks | Mean time regret (h) | Mean cost regret (USD) | Δ time (h) [95% CI] | Δ cost (USD) [95% CI] |",
+              "|---|---:|---:|---:|---:|---:|---:|"]
+    for row in r2_support:
+        time = interval_text(row, "timeDifferenceHours", "timeLower95Hours", "timeUpper95Hours")
+        cost = interval_text(row, "costDifferenceUsd", "costLower95Usd", "costUpper95Usd")
+        label = LABELS.get(row["policy"], "R2 conditional")
+        lines.append(f"| {label} | {row['pairedCases']} | {row['fallbackCases']} | {row['meanTimeRegretHours']:,.2f} | "
+                     f"{row['meanCostRegretUsd']:,.2f} | {time} | {cost} |")
+    lines += ["", "[R2 support table](../../paper/tables/e1-r2-support.csv)",
+              "", "### Common-support Pareto comparison", ""]
+    for domain, support, label in (("vessel", "native", "Vessel"), ("cargo", "native", "Cargo, conditional R2"),
+                                   ("cargo", "fallbacks", "Cargo, R2 with either fallback")):
+        i, row = next((i, row) for i, row in enumerate(frontier, 2) if (row["domain"], row["support"]) == (domain, support))
+        stem = f"e1-pareto-{domain}" if support == "native" else f"e1-pareto-{domain}-{support}"
+        lines.append(f"- {label} · {row['commonCases']} cases scored by every plotted rule. "
+                     f"[Pareto plot](../../paper/figures/{stem}.pdf) · {linked('e1-pareto', i, 'shared denominator')}")
     lines += ["", "### Preregistered R5 decision", "",
               f"**{'Promote' if all(row['passes'] for row in checks) else 'Do not promote'}** under the committed gate.", ""]
     for i, row in enumerate(checks, 2):
@@ -276,13 +290,20 @@ def main():
     for name, rows in (("e1-policy", summary), ("e1-paired", intervals), ("e1-signed-rank", signed_ranks),
                        ("e4-cargo-blind", contrast), ("r5-promotion", checks)):
         table(tables, name, rows)
-    ablation = scoring.ablation(scored, seed, resamples, offered[splits[-1]])
+    with_fallbacks = scored + scoring.cargo_r2_fallbacks(scored)
+    ablation = scoring.ablation(with_fallbacks, seed, resamples, offered[splits[-1]])
     for name, rows in zip(("e1-ablation", "e1-ablation-paired", "e1-ablation-signed-rank", "e1-mechanism-paired"),
                           ablation, strict=True):
         table(tables, name, rows)
-    frontier = pareto_rows(scored, seed, resamples)
+    r2_support = scoring.r2_support_summary(*ablation[:2])
+    table(tables, "e1-r2-support", r2_support)
+    fallback_policies = tuple(policy for policy in POLICIES if policy != "R2") + scoring.R2_VARIANTS[1:]
+    frontier = pareto_rows(scored, seed, resamples) + pareto_rows(
+        with_fallbacks, seed, resamples, domains=("cargo",), policies=fallback_policies, support="fallbacks",
+    )
     table(tables, "e1-pareto", frontier)
     plot_pareto(frontier, figures)
+    plot_pareto(frontier, figures, domains=("cargo",), support="fallbacks")
     runtimes["e1_e4_summary"] = perf_counter() - now
     now = perf_counter()
     e6_comparisons = robustness.regret_comparisons(e6_cases, seed, resamples, offered[splits[-1]])
@@ -318,7 +339,7 @@ def main():
     runtimes["e5_and_runtime"] = perf_counter() - now
     if not smoke and output.resolve() == ROOT / "paper":
         results(ROOT / "docs/paper/RESULTS.md", summary, intervals, stable, checks, contrast, case_rows, break_even, bench,
-                hindsight=hindsight, gains=e6_gain, contrasts=ablation[-1], frontier=frontier)
+                hindsight=hindsight, gains=e6_gain, contrasts=ablation[-1], frontier=frontier, r2_support=r2_support)
         update_threats(ROOT / "docs/paper/THREATS.md", e6_gain)
     manifest = {
         "gitSha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
