@@ -168,6 +168,15 @@ These quantities differ because deletion changes the tail mass and which
 other cases fill it.
 [Registered diagnostic](../../paper/TAIL_FOLLOWUP_PROTOCOL.md)
 
+To regenerate the follow-up from the committed E1 case scores, run
+python with the same dependency pins and seed:
+
+    python scripts/paper_experiments.py --tail-followup --seed 20261112
+
+The replay verifies the score file against the frozen commit. Use the
+committed score file for this command, since fresh benchmark timings
+change the file even when the option choices agree.
+
 For the ten vessel hindsight cases, report $P(\min_{j\ne j_0} A_j < A_{j_0})$
 and $\max_{j\ne j_0}P(A_j<A_{j_0})$. The first probability permits a
 future-specific option and can exceed the probability for any fixed choice.

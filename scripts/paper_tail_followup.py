@@ -89,6 +89,11 @@ def outliers(rows):
 def predictive_rows(case, frozen, paired, master, settings):
     losses, futures, _ = prepared(case, master)
     options = {row.option.id: row for row in losses}
+    oracle = min(cost for _, cost in case.realised.values())
+    for score in (row for row in frozen.values() if row["scored"]):
+        cost = case.realised[score["choice"]][1]
+        if abs(cost - score["cost"]) > 1e-8 or abs(cost - oracle - score["costRegret"]) > 1e-8:
+            raise RuntimeError(f"Realised replay changed {case.id}/{score['policy']}")
     for rule in RULES:
         if rule == "time_only":
             winner = min(losses, key=lambda row: (
@@ -103,8 +108,8 @@ def predictive_rows(case, frozen, paired, master, settings):
             continue
         choice = score["choice"]
         cost = options[choice].costs.total
-        if cost is None or abs(case.realised[choice][1] - score["cost"]) > 1e-8:
-            raise RuntimeError(f"Predictive and realised cost bases differ: {case.id}/{rule}")
+        if cost is None:
+            raise RuntimeError(f"Missing predictive total cost: {case.id}/{rule}")
         for alpha, var in zip(ALPHAS, np.quantile(cost, ALPHAS, method="linear"), strict=True):
             excess = score["cost"] - var
             yield {
@@ -297,6 +302,8 @@ def update_results(summary, components, shipments, influence, var, full, reduced
     body = tail_results(full)
     body += tail_results(reduced, f"Cargo cost tails excluding {flagged}", "e1-cost-tails-without-outlier")
     body += ["", "### Cargo worst-regret replay", "",
+             (f"A single case, **{flagged}**, generated both maxima." if len({row["case"] for row in summary}) == 1
+              else f"The maximum-regret case set is **{flagged}**."),
              "The reconstruction uses the original synthetic outcome. Ex-ante probabilities use the original "
              "predictive model with an extended scrambled Sobol sample. Each threshold is compared with its "
              "unrounded observed value.", "",
@@ -319,6 +326,15 @@ def update_results(summary, components, shipments, influence, var, full, reduced
              "|---|---:|"]
     for row in sorted(components, key=lambda row: abs(row["differenceUsd"]), reverse=True)[:8]:
         body.append(f"| {row['component']} | {row['differenceUsd']:+,.2f} |")
+    for row in summary:
+        case_components = [item for item in components if all(item[key] == row[key]
+                           for key in ("case", "chosenOption", "oracleOption"))]
+        late = sum(item["differenceUsd"] for item in case_components if item["component"].endswith("/late_penalty"))
+        fuel = sum(item["differenceUsd"] for item in case_components if item["component"] == "voyage/fuel")
+        body += ["", f"For {row['case']}, additional late penalties contributed USD {late:,.2f} and fuel "
+                 f"contributed USD {fuel:,.2f}. The selected option's realised total was USD "
+                 f"{row['chosenCostUsd']:,.2f} and its predictive VaR95 was USD {row['chosenPredictiveVar95Usd']:,.2f}. "
+                 "The regret threshold compares the chosen cost with a different option in the same future."]
     body += ["", "| Rule | Case share of realised CVaR95 | Weighted contribution (USD) | CVaR95 drop after exclusion (USD) |",
              "|---|---:|---:|---:|"]
     for row in (row for row in influence if row["rule"] in ("R3", "R4")):
@@ -331,8 +347,9 @@ def update_results(summary, components, shipments, influence, var, full, reduced
              "", "### Predictive VaR backtest on synthetic cargo", "",
              "Each test compares the realised total cost with the chosen option's own pre-outcome cost "
              "quantile. R2 fallbacks and time-only use the shared predictive cost model evaluated on their "
-             "selected options. Predictive CVaR within a decision and realised CVaR across cases answer "
-             "different questions.", "",
+             "selected options. R3's predictive CVaR is an expected shortfall over modelled futures for "
+             "one decision. The realised CVaR95 tables instead average the upper tail across cases using "
+             "one observed synthetic cost per case.", "",
              "| Rule | VaR level | Exceedances / scored | Expected | Observed | Kupiec p | Mean exceedance (USD) |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     for row in var:
@@ -340,6 +357,9 @@ def update_results(summary, components, shipments, influence, var, full, reduced
         body.append(f"| {row['rule']} | {row['confidence']:.0%} | {row['exceedances']}/{row['scored']} | "
                     f"{row['expectedExceedanceRate']:.0%} | {row['exceedanceRate']:.2%} | "
                     f"{row['kupiecPValue']:.4g} | " + (f"{mean:,.2f}" if mean is not None else "—") + " |")
+    if all(row["kupiecPValue"] >= .05 for row in var):
+        body += ["", "The Kupiec tests do not reject marginal coverage at the 5% test level on this "
+                 "synthetic corpus. They do not establish conditional calibration or predictive CVaR calibration."]
     body += ["", "[VaR backtest summary](../../paper/tables/e1-cargo-var.csv) · "
              "[Per-case predictive and realised costs](../../paper/data/e1-cargo-var-cases.csv)", "", ""]
     path.write_text(text[:start] + "\n".join(body).lstrip("\n") + text[end:], encoding="utf-8", newline="\n")
