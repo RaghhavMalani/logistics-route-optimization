@@ -1,0 +1,5 @@
+rule,threshold,reached,k,m,switches,switchFraction
+R1,0.01,False,,,,
+R1,0.05,False,,,,
+R3,0.01,True,3.0,1.0,2.0,0.01098901098901099
+R3,0.05,False,,,,
