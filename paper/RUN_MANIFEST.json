@@ -129,6 +129,7 @@
     "tables/v3-forecast-intervals.csv": "312f3a6fdedfa6bb41f3bdc5639eed5a2fb999b60d97f635481b22e1b6e569e3",
     "tables/v3-forecast-shift.csv": "3eb520e5c89559a9028ff9659f6000c2f668bf9f9be234f53614ee8c3e46a992",
     "tables/v3-margin-summary.csv": "1037317243ce40e2d5fb9c12eeadaffa89cb385f861158eafbea95327fe49032",
+    "tables/v3-protocol-settings.csv": "c56d1c250a2c648b27e74af0a170ab9cfe7b83e1ca276b6094659210bb55d039",
     "tables/v3-rolling-offsets.csv": "949c08540d84bcce7223a26e63809eee09f74280f5e7d905e5ed320e47395580",
     "tables/v3-sampler-comparisons.csv": "b5c95fb70cbee430382ff6c05d8ece43eff3defbb7fa2f4df8f5f0b8972a56b5",
     "tables/v3-sampler-tails.csv": "6ef6ecd972b7c7a946c01df150fdcdfa008333c2667e8636a3402a3e6ea54669",
