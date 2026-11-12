@@ -234,7 +234,12 @@ Abstain if there is no eligible option with a declared probability.
 \(v_j\le v_{j_k}\), and \(p_j\le\epsilon\), minimise \(\mu_j\).
 Keep if no intervention qualifies.
 \end{description}
-The cargo-blind comparator minimises expected delivery time. The tuning
+The robust incumbent minimises the worst-case time regret over four
+closure horizons: FIZZLE, SHORT, BASE and LONG (no closure, half the
+stated duration, the stated duration, and twice that duration). It
+compares each option to the quickest feasible option in each horizon
+and may keep or defer under its intervention and evidence checks.
+The time-only comparator minimises expected delivery time. The tuning
 grid fixed \(q=\claim{r5-q}\) and \(\epsilon=\claim{r5-epsilon}\) before
 evaluation. The preregistered gate requires coverage, vessel time-tail
 and capture thresholds, and a paired cargo cost-tail check on validation
