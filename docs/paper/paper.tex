@@ -149,9 +149,7 @@ bands. The adaptive ensemble combines persistence, boosting, and ridge.
 Histogram gradient boosting (GBM) learns the residual from the origin
 index for each quantile \(\tau\) with the pinball loss
 \(\rho_\tau(e)=\max(\tau e,(\tau-\claim{one})e)\).
-E7 freezes a new fit of the history-and-calendar specification before
-its validation period and keeps the fitted median fixed. The reporting
-benchmark used a later fit cutoff. For each lead and coverage level
+For each lead and coverage level
 \(\claim{one}-\alpha\), we compute
 \[
  s_i=\max(\ell_i-y_i,\ y_i-u_i,\ \claim{zero})
@@ -501,7 +499,10 @@ Compound adverse & \claim{e6-comp-g} & \claim{e6-comp-p} [\claim{e6-comp-l}, \cl
 \end{table}
 
 \subsection{E7: Calibration and Decision Sensitivity}
-The fixed pre-calibration GBM has median MAE \claim{e7-mae}. Recalibration
+Table~\ref{tab:forecast} reports the later-cutoff benchmark fit (MAE
+\claim{gbm-mae}). E7 refits the same GBM specification at an earlier
+cutoff to reserve a clean calibration block (MAE \claim{e7-mae}) and
+holds that refit's median fixed. Recalibration
 widens intervals and increases coverage at all nominal levels in the pooled
 test (Table~\ref{tab:e7}). The bands still under-cover. Base coverage fell between calibration and
 test at all three levels, from \claim{shift-cov-50}\%,
