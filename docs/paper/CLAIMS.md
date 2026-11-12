@@ -95,7 +95,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `vessel-capturable` | `paper/tables/r5-promotion.csv` | `split=test;metric=vesselCapture` | `eligible` | `number:0` | `10` |
 | `r5-capture-gate` | `paper/tables/r5-promotion.csv` | `split=test;metric=vesselCapture` | `threshold` | `percent:0` | `50` |
 | `r2-native-pairs` | `paper/tables/e1-r2-support.csv` | `policy=R2` | `pairedCases` | `number:0` | `111` |
-| `r2-fallbacks` | `paper/tables/e1-r2-support.csv` | `policy=R2_keep_current_plan` | `fallbackCases` | `number:0` | `71` |
 | `e4-extra-share` | `paper/tables/e4-cargo-blind.csv` | `metric=timeOnlyCostsMoreFraction` | `estimate` | `percent:2` | `22.53` |
 | `cargo-gain` | `paper/tables/e1-mechanism-paired.csv` | `domain=cargo;policy=time_only;metric=costUsdMean;reference=R1` | `differenceVsReference` | `number:2` | `9,120.66` |
 | `abl-time-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=time_only;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `0.00` |
@@ -116,12 +115,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `abl-r2-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `-14.95` |
 | `abl-r2-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=costUsdMean` | `lower95` | `thousands:2` | `-19.45` |
 | `abl-r2-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2;metric=costUsdMean` | `upper95` | `thousands:2` | `-10.73` |
-| `abl-r2f-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `70.75` |
-| `abl-r2f-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=hoursMean` | `lower95` | `number:2` | `51.07` |
-| `abl-r2f-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=hoursMean` | `upper95` | `number:2` | `91.07` |
-| `abl-r2f-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `-9.12` |
-| `abl-r2f-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=costUsdMean` | `lower95` | `thousands:2` | `-12.05` |
-| `abl-r2f-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R2_keep_current_plan;metric=costUsdMean` | `upper95` | `thousands:2` | `-6.37` |
 | `abl-r3-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `82.88` |
 | `abl-r3-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=hoursMean` | `lower95` | `number:2` | `62.17` |
 | `abl-r3-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R3;metric=hoursMean` | `upper95` | `number:2` | `104.63` |
@@ -134,12 +127,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `abl-r4-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `17.05` |
 | `abl-r4-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=costUsdMean` | `lower95` | `thousands:2` | `1.16` |
 | `abl-r4-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R4;metric=costUsdMean` | `upper95` | `thousands:2` | `35.70` |
-| `abl-r5-d` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=hoursMean` | `differenceVsIncumbent` | `number:2` | `70.75` |
-| `abl-r5-l` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=hoursMean` | `lower95` | `number:2` | `51.07` |
-| `abl-r5-u` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=hoursMean` | `upper95` | `number:2` | `91.07` |
-| `abl-r5-cd` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=costUsdMean` | `differenceVsIncumbent` | `thousands:2` | `-9.12` |
-| `abl-r5-cl` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=costUsdMean` | `lower95` | `thousands:2` | `-12.05` |
-| `abl-r5-cu` | `paper/tables/e1-ablation-paired.csv` | `domain=cargo;policy=R5;metric=costUsdMean` | `upper95` | `thousands:2` | `-6.37` |
 | `e2-independent` | `paper/tables/e2-stable-rank.csv` | `method=Independent PRNG` | `futuresPerOptionToStableRank` | `number:0` | `4,096` |
 | `e2-shared` | `paper/tables/e2-stable-rank.csv` | `method=CRN scrambled Sobol` | `futuresPerOptionToStableRank` | `number:0` | `512` |
 | `se-ratio` | `paper/tables/manuscript-derived.csv` | `metric=seRatio` | `value` | `number:1` | `11.7` |
@@ -343,3 +330,12 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `cal-rolling-90-cov` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=90` | `coverage` | `percent:2` | `86.88` |
 | `cal-rolling-90-width` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=90` | `meanWidth` | `number:2` | `25.18` |
 | `cal-rolling-90-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=90` | `meanIntervalScore` | `number:2` | `37.92` |
+| `cargo-agreement` | `paper/RUN_MANIFEST.json` | `cargoChoiceAgreement` | `matchingChoices` | `number:0` | `182` |
+| `vessel-inc-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=portwatch_robust` | `hoursMean` | `number:2` | `1.05` |
+| `vessel-inc-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=portwatch_robust` | `costUsdMean` | `thousands:2` | `0.26` |
+| `vessel-r1-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R1` | `hoursMean` | `number:2` | `1.05` |
+| `vessel-r1-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R1` | `costUsdMean` | `thousands:2` | `0.26` |
+| `vessel-r3-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R3` | `hoursMean` | `number:2` | `30.28` |
+| `vessel-r3-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R3` | `costUsdMean` | `thousands:2` | `7.57` |
+| `vessel-r4-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R4` | `hoursMean` | `number:2` | `22.17` |
+| `vessel-r4-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R4` | `costUsdMean` | `thousands:2` | `5.54` |

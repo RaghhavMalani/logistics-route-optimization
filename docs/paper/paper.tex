@@ -381,8 +381,9 @@ to USD~\claim{r1-cost}, a reduction of USD~\claim{cargo-gain}.
 Mean time regret increased by \claim{cargo-r1-hours-delta}~h.
 It captured \claim{cargo-captured} of \claim{cargo-capturable} beneficial
 cargo interventions. R2 chose an option in \claim{r2-native-pairs}
-cases and had zero cost regret on that subset. Its \claim{r2-fallbacks}
-abstentions had the same scored outcomes under both registered fallbacks.
+cases and had zero cost regret on that subset. With either fallback, R2 matched R1 and R5 on all
+\claim{cargo-agreement}/\claim{cargo-pairs} cargo choices. We report a
+single cost-objective result for those rules.
 On common support, the time-only rule cost more than R1 in
 \claim{e4-extra-share}\% of pairs. Fig.~\ref{fig:pareto} shows the
 mean time--cost frontier. Vessel R5 captured \claim{vessel-captured}
@@ -391,7 +392,7 @@ gate's \claim{r5-capture-gate}\% capture requirement. It failed the
 validation capture check as well.
 
 \begin{table*}[!t]
-\caption{E1 cargo ablation. Mean regret differences versus the robust
+\caption{Synthetic E1 cargo ablation. Mean regret differences versus the robust
 incumbent on the row's paired support. Brackets show paired
 \claim{ci-level}\% intervals. Lower is better.}
 \label{tab:ablation}
@@ -401,12 +402,10 @@ incumbent on the row's paired support. Brackets show paired
 Rule & Pairs & $\Delta$ time regret (h) & $\Delta$ cost regret (USD thousands)\\
 \midrule
 Time only & \claim{cargo-pairs} & \claim{abl-time-d} [\claim{abl-time-l}, \claim{abl-time-u}] & \claim{abl-time-cd} [\claim{abl-time-cl}, \claim{abl-time-cu}]\\
-R1 & \claim{cargo-pairs} & \claim{cargo-r1-hours-delta} [\claim{abl-r1-l}, \claim{abl-r1-u}] & \claim{abl-r1-cd} [\claim{abl-r1-cl}, \claim{abl-r1-cu}]\\
+R1 (= R2 with fallback = R5; identical choices \claim{cargo-agreement}/\claim{cargo-pairs}) & \claim{cargo-pairs} & \claim{cargo-r1-hours-delta} [\claim{abl-r1-l}, \claim{abl-r1-u}] & \claim{abl-r1-cd} [\claim{abl-r1-cl}, \claim{abl-r1-cu}]\\
 R2, conditional & \claim{r2-native-pairs} & \claim{abl-r2-d} [\claim{abl-r2-l}, \claim{abl-r2-u}] & \claim{abl-r2-cd} [\claim{abl-r2-cl}, \claim{abl-r2-cu}]\\
-R2, either fallback & \claim{cargo-pairs} & \claim{abl-r2f-d} [\claim{abl-r2f-l}, \claim{abl-r2f-u}] & \claim{abl-r2f-cd} [\claim{abl-r2f-cl}, \claim{abl-r2f-cu}]\\
 R3 & \claim{cargo-pairs} & \claim{abl-r3-d} [\claim{abl-r3-l}, \claim{abl-r3-u}] & \claim{abl-r3-cd} [\claim{abl-r3-cl}, \claim{abl-r3-cu}]\\
 R4 & \claim{cargo-pairs} & \claim{abl-r4-d} [\claim{abl-r4-l}, \claim{abl-r4-u}] & \claim{abl-r4-cd} [\claim{abl-r4-cl}, \claim{abl-r4-cu}]\\
-R5 & \claim{cargo-pairs} & \claim{abl-r5-d} [\claim{abl-r5-l}, \claim{abl-r5-u}] & \claim{abl-r5-cd} [\claim{abl-r5-cl}, \claim{abl-r5-cu}]\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -418,6 +417,23 @@ R5 & \claim{cargo-pairs} & \claim{abl-r5-d} [\claim{abl-r5-l}, \claim{abl-r5-u}]
 cases. Circles are non-dominated points. Coincident rules share a marker.}
 \label{fig:pareto}
 \end{figure}
+
+\begin{table}[!t]
+\caption{Mean regret on \claim{vessel-pairs} synthetic vessel cases.
+Monetary regret is the illustrative delay proxy.}
+\label{tab:vessel}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Time (h) & Cost (USD thousands)\\
+\midrule
+Incumbent & \claim{vessel-inc-time} & \claim{vessel-inc-cost}\\
+R1 & \claim{vessel-r1-time} & \claim{vessel-r1-cost}\\
+R3 & \claim{vessel-r3-time} & \claim{vessel-r3-cost}\\
+R4 & \claim{vessel-r4-time} & \claim{vessel-r4-cost}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{RQ2: Tail behaviour of the risk-averse rules}
 Predictive CVaR, the R3 objective, averages the upper tail of simulated
