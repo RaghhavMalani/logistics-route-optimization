@@ -378,7 +378,9 @@ Nominal & Method & Coverage (\%) & Width & Score\\
 Table~\ref{tab:ablation} compares decisions against the robust incumbent.
 R1 reduced mean synthetic cargo cost regret from USD~\claim{incumbent-cost}
 to USD~\claim{r1-cost}, a reduction of USD~\claim{cargo-gain}.
-Mean time regret increased by \claim{cargo-r1-hours-delta}~h.
+Mean time regret increased by \claim{cargo-r1-hours-delta}~h
+(Wilcoxon \(p=\)\claim{wilcoxon-time} for time and
+\(p=\)\claim{wilcoxon-cost} for cost).
 It captured \claim{cargo-captured} of \claim{cargo-capturable} beneficial
 cargo interventions. R2 chose an option in \claim{r2-native-pairs}
 cases and had zero cost regret on that subset. With either fallback, R2 matched R1 and R5 on all
