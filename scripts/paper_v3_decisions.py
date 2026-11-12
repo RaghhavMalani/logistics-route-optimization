@@ -54,7 +54,7 @@ def price_wait(study, world, waits):
 
 def pressure_study(study, row, *, calibrated, k=1, m=1):
     lo, hi = (row.afterLo, row.afterHi) if calibrated else (row.beforeLo, row.beforeHi)
-    median = row.median
+    median = row["median"]
     knots = (max(0, median - k * (median - lo)), median, min(100, median + k * (hi - median)))
     attached = attach_forecast(study, knots, "RESEARCH · frozen E7 synthetic forecast overlay")
     options = tuple(option.model_copy(update={
