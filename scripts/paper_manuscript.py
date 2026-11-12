@@ -78,8 +78,8 @@ def pareto():
     data = data[(data.domain == "cargo") & (data.support == "fallbacks")].set_index("policy")
     fig, ax = plt.subplots(figsize=(3.5, 2.23), layout="constrained")
     labels = {
-        "portwatch_robust": ("Incumbent / time-only", (4, 4)),
-        "R1": ("R1 / R2 fallbacks / R5", (-3, 6)),
+        "portwatch_robust": ("Incumbent / time-only", (4, -8)),
+        "R1": ("R1 / R2 fallbacks / R5", (-3, 20)),
         "portwatch_balanced": ("Balanced", (4, 4)),
         "R3": ("R3", (-14, -3)),
         "R4": ("R4", (4, 0)),
