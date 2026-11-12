@@ -63,26 +63,26 @@ interval widths and wait sensitivity.
 \end{itemize}
 
 \section{Related Work}
-Vessel-level Automatic Identification System (AIS) trajectories support
-measurement of anchorage waiting and service time \cite{kim}. Congestion
-classification at Busan has used tree-based models with temporal inputs
-\cite{ha}. Port and terminal planning also includes berth allocation and
-quay crane scheduling \cite{bierwirth}. We study forecasts of a continuous
-index of relative calls and then test their use in a voyage-level decision.
+AIS trajectories support measurement of anchorage and service time
+\cite{kim}. Tree-based models forecast congestion at Busan \cite{ha}, and
+terminal optimisation studies berth and crane allocation \cite{bierwirth}.
+We use a continuous relative-call index as an activity proxy.
 
-Gradient boosting supports non-linear forecasts under different loss
-functions \cite{friedman}. Conformalized quantile regression uses a reserved
-calibration set to adjust interval endpoints \cite{romano}. Temporal Fusion
-Transformers (TFTs) distinguish fixed, historical, and known-future
-covariates \cite{lim}. Hidden semi-Markov models include latent-state
-durations in their likelihood \cite{yu}.
+Gradient boosting supports quantile forecasts \cite{friedman}, while
+conformalized quantile regression adjusts interval endpoints on held-out
+data \cite{romano}. Adaptive conformal inference and EnbPI address
+time-dependent calibration in different ways \cite{gibbs,xu}. We compare
+static and monthly rolling corrections. Temporal Fusion Transformers and
+hidden semi-Markov models represent covariates and regime duration
+\cite{lim,yu}.
 
-Expected cost, chance constraints \cite{charnes}, conditional value-at-risk
-(CVaR) \cite{rockafellar}, and minimax regret \cite{savage} specify different
-ways to rank uncertain actions. CRN uses paired futures to estimate option
-differences \cite{glasserman}. Sobol nets cover the integration domain
-systematically \cite{sobol}, and independent scrambles support numerical
-error estimates \cite{owen}.
+Chance constraints, CVaR and minimax regret rank options under different
+risk criteria \cite{charnes,rockafellar,savage}. Common random numbers
+pair option outcomes \cite{glasserman}. Sobol nets distribute points
+across the integration domain and independent randomisations estimate
+numerical error \cite{sobol,owen,lecuyer}. Liner-shipping research studies
+routing, speed, fuel use, and the value of time \cite{meng,psaraftis,notteboom}.
+Here the ranking also prices delivery terms for individual consignments.
 
 \section{System Overview}
 Fig.~\ref{fig:architecture} shows the advisory workflow. A source receipt
