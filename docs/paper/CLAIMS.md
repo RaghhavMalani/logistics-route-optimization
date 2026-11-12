@@ -273,3 +273,10 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `worst-probability` | `paper/tables/e1-worst-cargo-cases.csv` | `case=cargo-5136` | `modelRegretGeObservedProbability` | `percent:2` | `29.86` |
 | `worst-share-r3` | `paper/tables/e1-worst-cargo-cvar-influence.csv` | `rule=R3;case=cargo-5136` | `fractionOfCvar` | `percent:2` | `17.27` |
 | `worst-share-r4` | `paper/tables/e1-worst-cargo-cvar-influence.csv` | `rule=R4;case=cargo-5136` | `fractionOfCvar` | `percent:2` | `15.93` |
+| `knot-low` | `paper/tables/v3-protocol-settings.csv` | `parameter=tailLowerProbability` | `value` | `percent:0` | `10` |
+| `knot-mid` | `paper/tables/v3-protocol-settings.csv` | `parameter=tailMedianProbability` | `value` | `percent:0` | `50` |
+| `knot-high` | `paper/tables/v3-protocol-settings.csv` | `parameter=tailUpperProbability` | `value` | `percent:0` | `90` |
+| `knot-h-low` | `paper/tables/v3-protocol-settings.csv` | `parameter=fallbackLowerHours` | `value` | `number:0` | `0` |
+| `knot-h-mid` | `paper/tables/v3-protocol-settings.csv` | `parameter=fallbackMedianHours` | `value` | `number:0` | `3` |
+| `knot-h-high` | `paper/tables/v3-protocol-settings.csv` | `parameter=fallbackUpperHours` | `value` | `number:0` | `12` |
+| `sampler-r3-switches` | `paper/tables/v3-sampler-comparisons.csv` | `comparison=E1 fallback tails;rule=R3` | `switches` | `number:0` | `1` |

@@ -201,8 +201,16 @@ apply across options. Cost rollups preserve the shared scenario draw.
 \subsection{Sampling and Stopping}
 Inverse CDF transforms and a declared Gaussian copula map shared uniforms
 to closure, weather, port pressure, handling, fuel, and available FX.
-The port sampler interpolates between the quantile endpoints and median
-with constant tails. The standard error (SE) of the mean cost gap is the standard deviation
+The main E1 sampler uses fallback wait knots of \claim{knot-h-low},
+\claim{knot-h-mid} and \claim{knot-h-high}~h at the \claim{knot-low}th,
+\claim{knot-mid}th and \claim{knot-high}th percentiles. E7 uses the
+pressure forecast quantiles at those probabilities. The inverse CDF
+interpolates between knots. Uniforms outside the knot probabilities map
+to the corresponding outer knot, putting probability mass at both
+endpoints. Both main analyses use this clamped sampler. In the
+preregistered sensitivity run we extend the adjacent segments linearly,
+floor wait at zero, and bound pressure to the index scale. The Sobol
+uniforms and realised outcomes are held fixed. The standard error (SE) of the mean cost gap is the standard deviation
 of independent scramble means divided by the square root of the number of
 scrambles. The adaptive run doubles complete prefixes until the top-two
 order persists and the paired SE meets the threshold, or until the cap.
@@ -387,6 +395,10 @@ case contributed \claim{worst-share-r3}\% and \claim{worst-share-r4}\% of
 R3's and R4's realised CVaR, respectively. Both still have higher realised
 CVaR than R1 when that case is excluded. Both also raised the frequency
 of regret above the threshold in the vessel corpus.
+
+Extending the E1 fallback tails changed \claim{sampler-r3-switches} R3
+choice and left R1 and R4 unchanged. Extending the E7 pressure tails
+left choices unchanged for all three rules in both forecast arms.
 
 A VaR exceedance occurs when realised cost exceeds the predicted quantile
 for the chosen option. The cargo Kupiec tests \cite{kupiec} did not reject
