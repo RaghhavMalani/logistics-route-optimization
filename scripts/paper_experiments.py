@@ -17,9 +17,11 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts import paper_figures as figs, paper_score as scoring
+from scripts import paper_e6 as robustness, paper_figures as figs, paper_score as scoring
 from src.portwatch_os.decision.commercial import digest
 from src.portwatch_os.decision.paper_corpus import PAPER_SEED
+
+FOLLOWUP_REGISTRATION = "5a4c1d8cfd86a5f79cd9e64af4ac3ef993e9aeb7"
 
 
 def canonical_bytes(path):
@@ -42,6 +44,11 @@ def locked_registration(seed, *, smoke):
         if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no",
                                     "--", "scripts", "src", "requirements-paper.txt"], cwd=ROOT).strip():
             raise RuntimeError("Commit experiment code before the confirmatory run")
+        subprocess.check_call(["git", "merge-base", "--is-ancestor", FOLLOWUP_REGISTRATION, "HEAD"], cwd=ROOT)
+        gate = "docs/DECISION_POLICY_GATE.md"
+        followup = subprocess.check_output(["git", "show", f"{FOLLOWUP_REGISTRATION}:{gate}"], cwd=ROOT)
+        if followup.replace(b"\r\n", b"\n") != canonical_bytes(ROOT / gate):
+            raise RuntimeError("The preregistered follow-up gate changed")
     return registration
 
 
@@ -159,7 +166,11 @@ def main():
     scores, offered = {}, {}
     for split in splits:
         now = perf_counter()
-        scores[split], failures = scoring.score_split(split, seed, settings, smoke)
+        if split == splits[-1]:
+            scores[split], e6_cases, failures = robustness.study_split(split, seed, settings, smoke)
+            table(data, "e6-case-scores", e6_cases, latex=False)
+        else:
+            scores[split], failures = scoring.score_split(split, seed, settings, smoke)
         offered[split] = 2 if smoke else registration["corpora"][split][1]
         table(data, f"{split}-case-scores", scores[split], latex=False)
         table(data, f"{split}-excluded", failures, ("id", "domain", "split", "error"), latex=False)
@@ -173,6 +184,12 @@ def main():
                        ("e4-cargo-blind", contrast), ("r5-promotion", checks)):
         table(tables, name, rows)
     runtimes["e1_e4_summary"] = perf_counter() - now
+    now = perf_counter()
+    e6_comparisons = robustness.regret_comparisons(e6_cases, seed, resamples, offered[splits[-1]])
+    e6_gain = robustness.cargo_gain(e6_cases, seed, resamples)
+    table(tables, "e6-policy", e6_comparisons)
+    table(tables, "e6-r5-gain", e6_gain)
+    runtimes["e6_summary"] = perf_counter() - now
     studies = list(figs.studies(seed))
     case = studies[1][0]
     now = perf_counter()
@@ -197,12 +214,14 @@ def main():
     manifest = {
         "gitSha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "seed": seed, "preregistrationHash": registration["registrationHash"],
+        "followupRegistrationCommit": FOLLOWUP_REGISTRATION,
         "mode": "tuning smoke" if smoke else "confirmatory", "evaluatedSplits": splits,
         "selected": settings, "bootstrapResamples": resamples,
         "seedDerivation": {
             "corpus": "vessel case seed; cargo case seed plus 100000; cargo mix [master,case,620]; hidden truth [master,case,1009]",
             "caseSobol": "[master,case,413]; Sobol replicate streams from [derived seed,stream]",
-            "bootstrap": "E1 [master,901,domainIndex]; E4 [master,904]",
+            "bootstrap": "E1 [master,901,domainIndex]; E4 [master,904]; E6 [master,906,domainIndex]",
+            "e6Truth": "[master,caseSeed,1007] conditional closure; original [master,caseSeed,1009] cargo draws",
             "figures": "E5 cargo [master,510..513], E2 [master,520], E3 [master,521..522], E5 [master,530..533], runtime [master,540..542]",
         },
         "packages": {name: version(name) for name in ("numpy", "scipy", "matplotlib", "pydantic", "pandas")},
