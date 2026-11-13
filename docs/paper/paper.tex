@@ -334,16 +334,16 @@ maps sampled pressure \(Y\) to hours before applying the option's berth
 exposure. This transfer is illustrative. The original decision runs assumed a berth-wait distribution. The overlay retains the original hidden outcomes for cargo and uses \claim{e5-reference-futures} independent
 reference futures per illustrative fixture. The Ever Given reference fixes reopening
 to the recorded timeline while retaining illustrative inputs.
-The overlay uses \claim{e1-scrambles} scrambles of \claim{e1-draws} futures each for each cargo case and \claim{e5-scrambles} of \claim{e5-draws}. per fixture. R2 resolves abstentions to keep in the overlay.
+The overlay uses \claim{e1-scrambles} scrambles of \claim{e1-draws} futures each for each cargo case and \claim{e5-scrambles} of \claim{e5-draws} per fixture. R2 resolves abstentions to keep in the overlay.
 
 \subsection{Reproducibility and Runtime}
 The experiments use seed \claim{seed}. Run \texttt{python} with
-\path{scripts/paper_experiments.py} and \texttt{--all} for the decision runs, then
-\path{--e7} with the pinned forecasting interpreter. The manifest records
+\path{scripts/paper_experiments.py} and \texttt{-{}-all} for the decision runs, then
+\texttt{-{}-e7} with the pinned forecasting interpreter. The manifest records
 inputs, outputs, and timings. The decision benchmark ran on Windows with
 an Intel CPU and \claim{cpu-threads} logical processors in
 \claim{e1e6-seconds}~s. The forecast overlay took \claim{e7-seconds}~s.
-The \path{--regime} mode reproduces the registered forecast ablation.
+The \texttt{-{}-regime} mode reproduces the registered forecast ablation.
 
 \section{Results}
 \subsection{RQ1: Forecast accuracy}
