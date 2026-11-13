@@ -1,0 +1,541 @@
+\documentclass[conference,onecolumn]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,graphicx,url}
+\graphicspath{{figures/}{../../paper/figures/}}
+\newcommand{\claim}[1]{\csname paperclaim@#1\endcsname}
+\newcommand{\suppfigurewidth}{.57\columnwidth}
+\input{supplement-values.tex}
+\title{Supplement: From Probabilistic Port-Pressure Forecasts to Cargo-Aware Decisions}
+\author{Ananya Prabhu, Preksha S Hiremath, Raghhav Malani, Raza Naqvi, and Nazmin Begum}
+\begin{document}
+\maketitle
+\section*{Forecast calibration by lead}
+Coverage, mean width and mean interval score. Width and score are in pressure index points.
+\subsubsection*{Nominal \claim{supp-1}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead (days) & Base: cov. / width / score & Static: cov. / width / score & Rolling: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-2} / \claim{supp-3} / \claim{supp-4} & \claim{supp-5} / \claim{supp-6} / \claim{supp-7} & \claim{supp-8} / \claim{supp-9} / \claim{supp-10}\\
+\claim{supp-11} & \claim{supp-12} / \claim{supp-13} / \claim{supp-14} & \claim{supp-15} / \claim{supp-16} / \claim{supp-17} & \claim{supp-18} / \claim{supp-19} / \claim{supp-20}\\
+\claim{supp-21} & \claim{supp-22} / \claim{supp-23} / \claim{supp-24} & \claim{supp-25} / \claim{supp-26} / \claim{supp-27} & \claim{supp-28} / \claim{supp-29} / \claim{supp-30}\\
+\claim{supp-31} & \claim{supp-32} / \claim{supp-33} / \claim{supp-34} & \claim{supp-35} / \claim{supp-36} / \claim{supp-37} & \claim{supp-38} / \claim{supp-39} / \claim{supp-40}\\
+\claim{supp-41} & \claim{supp-42} / \claim{supp-43} / \claim{supp-44} & \claim{supp-45} / \claim{supp-46} / \claim{supp-47} & \claim{supp-48} / \claim{supp-49} / \claim{supp-50}\\
+\claim{supp-51} & \claim{supp-52} / \claim{supp-53} / \claim{supp-54} & \claim{supp-55} / \claim{supp-56} / \claim{supp-57} & \claim{supp-58} / \claim{supp-59} / \claim{supp-60}\\
+\claim{supp-61} & \claim{supp-62} / \claim{supp-63} / \claim{supp-64} & \claim{supp-65} / \claim{supp-66} / \claim{supp-67} & \claim{supp-68} / \claim{supp-69} / \claim{supp-70}\\
+\claim{supp-71} & \claim{supp-72} / \claim{supp-73} / \claim{supp-74} & \claim{supp-75} / \claim{supp-76} / \claim{supp-77} & \claim{supp-78} / \claim{supp-79} / \claim{supp-80}\\
+\claim{supp-81} & \claim{supp-82} / \claim{supp-83} / \claim{supp-84} & \claim{supp-85} / \claim{supp-86} / \claim{supp-87} & \claim{supp-88} / \claim{supp-89} / \claim{supp-90}\\
+\claim{supp-91} & \claim{supp-92} / \claim{supp-93} / \claim{supp-94} & \claim{supp-95} / \claim{supp-96} / \claim{supp-97} & \claim{supp-98} / \claim{supp-99} / \claim{supp-100}\\
+\claim{supp-101} & \claim{supp-102} / \claim{supp-103} / \claim{supp-104} & \claim{supp-105} / \claim{supp-106} / \claim{supp-107} & \claim{supp-108} / \claim{supp-109} / \claim{supp-110}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Nominal \claim{supp-111}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead (days) & Base: cov. / width / score & Static: cov. / width / score & Rolling: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-112} / \claim{supp-113} / \claim{supp-114} & \claim{supp-115} / \claim{supp-116} / \claim{supp-117} & \claim{supp-118} / \claim{supp-119} / \claim{supp-120}\\
+\claim{supp-121} & \claim{supp-122} / \claim{supp-123} / \claim{supp-124} & \claim{supp-125} / \claim{supp-126} / \claim{supp-127} & \claim{supp-128} / \claim{supp-129} / \claim{supp-130}\\
+\claim{supp-131} & \claim{supp-132} / \claim{supp-133} / \claim{supp-134} & \claim{supp-135} / \claim{supp-136} / \claim{supp-137} & \claim{supp-138} / \claim{supp-139} / \claim{supp-140}\\
+\claim{supp-141} & \claim{supp-142} / \claim{supp-143} / \claim{supp-144} & \claim{supp-145} / \claim{supp-146} / \claim{supp-147} & \claim{supp-148} / \claim{supp-149} / \claim{supp-150}\\
+\claim{supp-151} & \claim{supp-152} / \claim{supp-153} / \claim{supp-154} & \claim{supp-155} / \claim{supp-156} / \claim{supp-157} & \claim{supp-158} / \claim{supp-159} / \claim{supp-160}\\
+\claim{supp-161} & \claim{supp-162} / \claim{supp-163} / \claim{supp-164} & \claim{supp-165} / \claim{supp-166} / \claim{supp-167} & \claim{supp-168} / \claim{supp-169} / \claim{supp-170}\\
+\claim{supp-171} & \claim{supp-172} / \claim{supp-173} / \claim{supp-174} & \claim{supp-175} / \claim{supp-176} / \claim{supp-177} & \claim{supp-178} / \claim{supp-179} / \claim{supp-180}\\
+\claim{supp-181} & \claim{supp-182} / \claim{supp-183} / \claim{supp-184} & \claim{supp-185} / \claim{supp-186} / \claim{supp-187} & \claim{supp-188} / \claim{supp-189} / \claim{supp-190}\\
+\claim{supp-191} & \claim{supp-192} / \claim{supp-193} / \claim{supp-194} & \claim{supp-195} / \claim{supp-196} / \claim{supp-197} & \claim{supp-198} / \claim{supp-199} / \claim{supp-200}\\
+\claim{supp-201} & \claim{supp-202} / \claim{supp-203} / \claim{supp-204} & \claim{supp-205} / \claim{supp-206} / \claim{supp-207} & \claim{supp-208} / \claim{supp-209} / \claim{supp-210}\\
+\claim{supp-211} & \claim{supp-212} / \claim{supp-213} / \claim{supp-214} & \claim{supp-215} / \claim{supp-216} / \claim{supp-217} & \claim{supp-218} / \claim{supp-219} / \claim{supp-220}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Nominal \claim{supp-221}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead (days) & Base: cov. / width / score & Static: cov. / width / score & Rolling: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-222} / \claim{supp-223} / \claim{supp-224} & \claim{supp-225} / \claim{supp-226} / \claim{supp-227} & \claim{supp-228} / \claim{supp-229} / \claim{supp-230}\\
+\claim{supp-231} & \claim{supp-232} / \claim{supp-233} / \claim{supp-234} & \claim{supp-235} / \claim{supp-236} / \claim{supp-237} & \claim{supp-238} / \claim{supp-239} / \claim{supp-240}\\
+\claim{supp-241} & \claim{supp-242} / \claim{supp-243} / \claim{supp-244} & \claim{supp-245} / \claim{supp-246} / \claim{supp-247} & \claim{supp-248} / \claim{supp-249} / \claim{supp-250}\\
+\claim{supp-251} & \claim{supp-252} / \claim{supp-253} / \claim{supp-254} & \claim{supp-255} / \claim{supp-256} / \claim{supp-257} & \claim{supp-258} / \claim{supp-259} / \claim{supp-260}\\
+\claim{supp-261} & \claim{supp-262} / \claim{supp-263} / \claim{supp-264} & \claim{supp-265} / \claim{supp-266} / \claim{supp-267} & \claim{supp-268} / \claim{supp-269} / \claim{supp-270}\\
+\claim{supp-271} & \claim{supp-272} / \claim{supp-273} / \claim{supp-274} & \claim{supp-275} / \claim{supp-276} / \claim{supp-277} & \claim{supp-278} / \claim{supp-279} / \claim{supp-280}\\
+\claim{supp-281} & \claim{supp-282} / \claim{supp-283} / \claim{supp-284} & \claim{supp-285} / \claim{supp-286} / \claim{supp-287} & \claim{supp-288} / \claim{supp-289} / \claim{supp-290}\\
+\claim{supp-291} & \claim{supp-292} / \claim{supp-293} / \claim{supp-294} & \claim{supp-295} / \claim{supp-296} / \claim{supp-297} & \claim{supp-298} / \claim{supp-299} / \claim{supp-300}\\
+\claim{supp-301} & \claim{supp-302} / \claim{supp-303} / \claim{supp-304} & \claim{supp-305} / \claim{supp-306} / \claim{supp-307} & \claim{supp-308} / \claim{supp-309} / \claim{supp-310}\\
+\claim{supp-311} & \claim{supp-312} / \claim{supp-313} / \claim{supp-314} & \claim{supp-315} / \claim{supp-316} / \claim{supp-317} & \claim{supp-318} / \claim{supp-319} / \claim{supp-320}\\
+\claim{supp-321} & \claim{supp-322} / \claim{supp-323} / \claim{supp-324} & \claim{supp-325} / \claim{supp-326} / \claim{supp-327} & \claim{supp-328} / \claim{supp-329} / \claim{supp-330}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Causal regime ablation}
+Paired differences are regime minus history/calendar baseline. Brackets are percentile block-bootstrap intervals. Coverage changes are percentage points. All other differences are in index points. Arm-level data for every lead are in \path{paper/tables/regime-ablation.csv}.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead & Baseline MAE & Regime MAE & $\Delta$ MAE [CI]\\
+\midrule
+Pooled & \claim{supp-331} & \claim{supp-332} & \claim{supp-333} [\claim{supp-334}, \claim{supp-335}]\\
+\claim{supp-336} & \claim{supp-337} & \claim{supp-338} & \claim{supp-339} [\claim{supp-340}, \claim{supp-341}]\\
+\claim{supp-342} & \claim{supp-343} & \claim{supp-344} & \claim{supp-345} [\claim{supp-346}, \claim{supp-347}]\\
+\claim{supp-348} & \claim{supp-349} & \claim{supp-350} & \claim{supp-351} [\claim{supp-352}, \claim{supp-353}]\\
+\claim{supp-354} & \claim{supp-355} & \claim{supp-356} & \claim{supp-357} [\claim{supp-358}, \claim{supp-359}]\\
+\claim{supp-360} & \claim{supp-361} & \claim{supp-362} & \claim{supp-363} [\claim{supp-364}, \claim{supp-365}]\\
+\claim{supp-366} & \claim{supp-367} & \claim{supp-368} & \claim{supp-369} [\claim{supp-370}, \claim{supp-371}]\\
+\claim{supp-372} & \claim{supp-373} & \claim{supp-374} & \claim{supp-375} [\claim{supp-376}, \claim{supp-377}]\\
+\claim{supp-378} & \claim{supp-379} & \claim{supp-380} & \claim{supp-381} [\claim{supp-382}, \claim{supp-383}]\\
+\claim{supp-384} & \claim{supp-385} & \claim{supp-386} & \claim{supp-387} [\claim{supp-388}, \claim{supp-389}]\\
+\claim{supp-390} & \claim{supp-391} & \claim{supp-392} & \claim{supp-393} [\claim{supp-394}, \claim{supp-395}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Static, nominal \claim{supp-396}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead & $\Delta$ coverage [CI] & $\Delta$ width [CI] & $\Delta$ interval score [CI]\\
+\midrule
+Pooled & \claim{supp-397} [\claim{supp-398}, \claim{supp-399}] & \claim{supp-400} [\claim{supp-401}, \claim{supp-402}] & \claim{supp-403} [\claim{supp-404}, \claim{supp-405}]\\
+\claim{supp-406} & \claim{supp-407} [\claim{supp-408}, \claim{supp-409}] & \claim{supp-410} [\claim{supp-411}, \claim{supp-412}] & \claim{supp-413} [\claim{supp-414}, \claim{supp-415}]\\
+\claim{supp-416} & \claim{supp-417} [\claim{supp-418}, \claim{supp-419}] & \claim{supp-420} [\claim{supp-421}, \claim{supp-422}] & \claim{supp-423} [\claim{supp-424}, \claim{supp-425}]\\
+\claim{supp-426} & \claim{supp-427} [\claim{supp-428}, \claim{supp-429}] & \claim{supp-430} [\claim{supp-431}, \claim{supp-432}] & \claim{supp-433} [\claim{supp-434}, \claim{supp-435}]\\
+\claim{supp-436} & \claim{supp-437} [\claim{supp-438}, \claim{supp-439}] & \claim{supp-440} [\claim{supp-441}, \claim{supp-442}] & \claim{supp-443} [\claim{supp-444}, \claim{supp-445}]\\
+\claim{supp-446} & \claim{supp-447} [\claim{supp-448}, \claim{supp-449}] & \claim{supp-450} [\claim{supp-451}, \claim{supp-452}] & \claim{supp-453} [\claim{supp-454}, \claim{supp-455}]\\
+\claim{supp-456} & \claim{supp-457} [\claim{supp-458}, \claim{supp-459}] & \claim{supp-460} [\claim{supp-461}, \claim{supp-462}] & \claim{supp-463} [\claim{supp-464}, \claim{supp-465}]\\
+\claim{supp-466} & \claim{supp-467} [\claim{supp-468}, \claim{supp-469}] & \claim{supp-470} [\claim{supp-471}, \claim{supp-472}] & \claim{supp-473} [\claim{supp-474}, \claim{supp-475}]\\
+\claim{supp-476} & \claim{supp-477} [\claim{supp-478}, \claim{supp-479}] & \claim{supp-480} [\claim{supp-481}, \claim{supp-482}] & \claim{supp-483} [\claim{supp-484}, \claim{supp-485}]\\
+\claim{supp-486} & \claim{supp-487} [\claim{supp-488}, \claim{supp-489}] & \claim{supp-490} [\claim{supp-491}, \claim{supp-492}] & \claim{supp-493} [\claim{supp-494}, \claim{supp-495}]\\
+\claim{supp-496} & \claim{supp-497} [\claim{supp-498}, \claim{supp-499}] & \claim{supp-500} [\claim{supp-501}, \claim{supp-502}] & \claim{supp-503} [\claim{supp-504}, \claim{supp-505}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Static, nominal \claim{supp-506}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead & $\Delta$ coverage [CI] & $\Delta$ width [CI] & $\Delta$ interval score [CI]\\
+\midrule
+Pooled & \claim{supp-507} [\claim{supp-508}, \claim{supp-509}] & \claim{supp-510} [\claim{supp-511}, \claim{supp-512}] & \claim{supp-513} [\claim{supp-514}, \claim{supp-515}]\\
+\claim{supp-516} & \claim{supp-517} [\claim{supp-518}, \claim{supp-519}] & \claim{supp-520} [\claim{supp-521}, \claim{supp-522}] & \claim{supp-523} [\claim{supp-524}, \claim{supp-525}]\\
+\claim{supp-526} & \claim{supp-527} [\claim{supp-528}, \claim{supp-529}] & \claim{supp-530} [\claim{supp-531}, \claim{supp-532}] & \claim{supp-533} [\claim{supp-534}, \claim{supp-535}]\\
+\claim{supp-536} & \claim{supp-537} [\claim{supp-538}, \claim{supp-539}] & \claim{supp-540} [\claim{supp-541}, \claim{supp-542}] & \claim{supp-543} [\claim{supp-544}, \claim{supp-545}]\\
+\claim{supp-546} & \claim{supp-547} [\claim{supp-548}, \claim{supp-549}] & \claim{supp-550} [\claim{supp-551}, \claim{supp-552}] & \claim{supp-553} [\claim{supp-554}, \claim{supp-555}]\\
+\claim{supp-556} & \claim{supp-557} [\claim{supp-558}, \claim{supp-559}] & \claim{supp-560} [\claim{supp-561}, \claim{supp-562}] & \claim{supp-563} [\claim{supp-564}, \claim{supp-565}]\\
+\claim{supp-566} & \claim{supp-567} [\claim{supp-568}, \claim{supp-569}] & \claim{supp-570} [\claim{supp-571}, \claim{supp-572}] & \claim{supp-573} [\claim{supp-574}, \claim{supp-575}]\\
+\claim{supp-576} & \claim{supp-577} [\claim{supp-578}, \claim{supp-579}] & \claim{supp-580} [\claim{supp-581}, \claim{supp-582}] & \claim{supp-583} [\claim{supp-584}, \claim{supp-585}]\\
+\claim{supp-586} & \claim{supp-587} [\claim{supp-588}, \claim{supp-589}] & \claim{supp-590} [\claim{supp-591}, \claim{supp-592}] & \claim{supp-593} [\claim{supp-594}, \claim{supp-595}]\\
+\claim{supp-596} & \claim{supp-597} [\claim{supp-598}, \claim{supp-599}] & \claim{supp-600} [\claim{supp-601}, \claim{supp-602}] & \claim{supp-603} [\claim{supp-604}, \claim{supp-605}]\\
+\claim{supp-606} & \claim{supp-607} [\claim{supp-608}, \claim{supp-609}] & \claim{supp-610} [\claim{supp-611}, \claim{supp-612}] & \claim{supp-613} [\claim{supp-614}, \claim{supp-615}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Static, nominal \claim{supp-616}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead & $\Delta$ coverage [CI] & $\Delta$ width [CI] & $\Delta$ interval score [CI]\\
+\midrule
+Pooled & \claim{supp-617} [\claim{supp-618}, \claim{supp-619}] & \claim{supp-620} [\claim{supp-621}, \claim{supp-622}] & \claim{supp-623} [\claim{supp-624}, \claim{supp-625}]\\
+\claim{supp-626} & \claim{supp-627} [\claim{supp-628}, \claim{supp-629}] & \claim{supp-630} [\claim{supp-631}, \claim{supp-632}] & \claim{supp-633} [\claim{supp-634}, \claim{supp-635}]\\
+\claim{supp-636} & \claim{supp-637} [\claim{supp-638}, \claim{supp-639}] & \claim{supp-640} [\claim{supp-641}, \claim{supp-642}] & \claim{supp-643} [\claim{supp-644}, \claim{supp-645}]\\
+\claim{supp-646} & \claim{supp-647} [\claim{supp-648}, \claim{supp-649}] & \claim{supp-650} [\claim{supp-651}, \claim{supp-652}] & \claim{supp-653} [\claim{supp-654}, \claim{supp-655}]\\
+\claim{supp-656} & \claim{supp-657} [\claim{supp-658}, \claim{supp-659}] & \claim{supp-660} [\claim{supp-661}, \claim{supp-662}] & \claim{supp-663} [\claim{supp-664}, \claim{supp-665}]\\
+\claim{supp-666} & \claim{supp-667} [\claim{supp-668}, \claim{supp-669}] & \claim{supp-670} [\claim{supp-671}, \claim{supp-672}] & \claim{supp-673} [\claim{supp-674}, \claim{supp-675}]\\
+\claim{supp-676} & \claim{supp-677} [\claim{supp-678}, \claim{supp-679}] & \claim{supp-680} [\claim{supp-681}, \claim{supp-682}] & \claim{supp-683} [\claim{supp-684}, \claim{supp-685}]\\
+\claim{supp-686} & \claim{supp-687} [\claim{supp-688}, \claim{supp-689}] & \claim{supp-690} [\claim{supp-691}, \claim{supp-692}] & \claim{supp-693} [\claim{supp-694}, \claim{supp-695}]\\
+\claim{supp-696} & \claim{supp-697} [\claim{supp-698}, \claim{supp-699}] & \claim{supp-700} [\claim{supp-701}, \claim{supp-702}] & \claim{supp-703} [\claim{supp-704}, \claim{supp-705}]\\
+\claim{supp-706} & \claim{supp-707} [\claim{supp-708}, \claim{supp-709}] & \claim{supp-710} [\claim{supp-711}, \claim{supp-712}] & \claim{supp-713} [\claim{supp-714}, \claim{supp-715}]\\
+\claim{supp-716} & \claim{supp-717} [\claim{supp-718}, \claim{supp-719}] & \claim{supp-720} [\claim{supp-721}, \claim{supp-722}] & \claim{supp-723} [\claim{supp-724}, \claim{supp-725}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Causal regime ablation, continued}
+
+\subsubsection*{Raw, nominal \claim{supp-726}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead & $\Delta$ coverage [CI] & $\Delta$ width [CI] & $\Delta$ interval score [CI]\\
+\midrule
+Pooled & \claim{supp-727} [\claim{supp-728}, \claim{supp-729}] & \claim{supp-730} [\claim{supp-731}, \claim{supp-732}] & \claim{supp-733} [\claim{supp-734}, \claim{supp-735}]\\
+\claim{supp-736} & \claim{supp-737} [\claim{supp-738}, \claim{supp-739}] & \claim{supp-740} [\claim{supp-741}, \claim{supp-742}] & \claim{supp-743} [\claim{supp-744}, \claim{supp-745}]\\
+\claim{supp-746} & \claim{supp-747} [\claim{supp-748}, \claim{supp-749}] & \claim{supp-750} [\claim{supp-751}, \claim{supp-752}] & \claim{supp-753} [\claim{supp-754}, \claim{supp-755}]\\
+\claim{supp-756} & \claim{supp-757} [\claim{supp-758}, \claim{supp-759}] & \claim{supp-760} [\claim{supp-761}, \claim{supp-762}] & \claim{supp-763} [\claim{supp-764}, \claim{supp-765}]\\
+\claim{supp-766} & \claim{supp-767} [\claim{supp-768}, \claim{supp-769}] & \claim{supp-770} [\claim{supp-771}, \claim{supp-772}] & \claim{supp-773} [\claim{supp-774}, \claim{supp-775}]\\
+\claim{supp-776} & \claim{supp-777} [\claim{supp-778}, \claim{supp-779}] & \claim{supp-780} [\claim{supp-781}, \claim{supp-782}] & \claim{supp-783} [\claim{supp-784}, \claim{supp-785}]\\
+\claim{supp-786} & \claim{supp-787} [\claim{supp-788}, \claim{supp-789}] & \claim{supp-790} [\claim{supp-791}, \claim{supp-792}] & \claim{supp-793} [\claim{supp-794}, \claim{supp-795}]\\
+\claim{supp-796} & \claim{supp-797} [\claim{supp-798}, \claim{supp-799}] & \claim{supp-800} [\claim{supp-801}, \claim{supp-802}] & \claim{supp-803} [\claim{supp-804}, \claim{supp-805}]\\
+\claim{supp-806} & \claim{supp-807} [\claim{supp-808}, \claim{supp-809}] & \claim{supp-810} [\claim{supp-811}, \claim{supp-812}] & \claim{supp-813} [\claim{supp-814}, \claim{supp-815}]\\
+\claim{supp-816} & \claim{supp-817} [\claim{supp-818}, \claim{supp-819}] & \claim{supp-820} [\claim{supp-821}, \claim{supp-822}] & \claim{supp-823} [\claim{supp-824}, \claim{supp-825}]\\
+\claim{supp-826} & \claim{supp-827} [\claim{supp-828}, \claim{supp-829}] & \claim{supp-830} [\claim{supp-831}, \claim{supp-832}] & \claim{supp-833} [\claim{supp-834}, \claim{supp-835}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Raw, nominal \claim{supp-836}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead & $\Delta$ coverage [CI] & $\Delta$ width [CI] & $\Delta$ interval score [CI]\\
+\midrule
+Pooled & \claim{supp-837} [\claim{supp-838}, \claim{supp-839}] & \claim{supp-840} [\claim{supp-841}, \claim{supp-842}] & \claim{supp-843} [\claim{supp-844}, \claim{supp-845}]\\
+\claim{supp-846} & \claim{supp-847} [\claim{supp-848}, \claim{supp-849}] & \claim{supp-850} [\claim{supp-851}, \claim{supp-852}] & \claim{supp-853} [\claim{supp-854}, \claim{supp-855}]\\
+\claim{supp-856} & \claim{supp-857} [\claim{supp-858}, \claim{supp-859}] & \claim{supp-860} [\claim{supp-861}, \claim{supp-862}] & \claim{supp-863} [\claim{supp-864}, \claim{supp-865}]\\
+\claim{supp-866} & \claim{supp-867} [\claim{supp-868}, \claim{supp-869}] & \claim{supp-870} [\claim{supp-871}, \claim{supp-872}] & \claim{supp-873} [\claim{supp-874}, \claim{supp-875}]\\
+\claim{supp-876} & \claim{supp-877} [\claim{supp-878}, \claim{supp-879}] & \claim{supp-880} [\claim{supp-881}, \claim{supp-882}] & \claim{supp-883} [\claim{supp-884}, \claim{supp-885}]\\
+\claim{supp-886} & \claim{supp-887} [\claim{supp-888}, \claim{supp-889}] & \claim{supp-890} [\claim{supp-891}, \claim{supp-892}] & \claim{supp-893} [\claim{supp-894}, \claim{supp-895}]\\
+\claim{supp-896} & \claim{supp-897} [\claim{supp-898}, \claim{supp-899}] & \claim{supp-900} [\claim{supp-901}, \claim{supp-902}] & \claim{supp-903} [\claim{supp-904}, \claim{supp-905}]\\
+\claim{supp-906} & \claim{supp-907} [\claim{supp-908}, \claim{supp-909}] & \claim{supp-910} [\claim{supp-911}, \claim{supp-912}] & \claim{supp-913} [\claim{supp-914}, \claim{supp-915}]\\
+\claim{supp-916} & \claim{supp-917} [\claim{supp-918}, \claim{supp-919}] & \claim{supp-920} [\claim{supp-921}, \claim{supp-922}] & \claim{supp-923} [\claim{supp-924}, \claim{supp-925}]\\
+\claim{supp-926} & \claim{supp-927} [\claim{supp-928}, \claim{supp-929}] & \claim{supp-930} [\claim{supp-931}, \claim{supp-932}] & \claim{supp-933} [\claim{supp-934}, \claim{supp-935}]\\
+\claim{supp-936} & \claim{supp-937} [\claim{supp-938}, \claim{supp-939}] & \claim{supp-940} [\claim{supp-941}, \claim{supp-942}] & \claim{supp-943} [\claim{supp-944}, \claim{supp-945}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Raw, nominal \claim{supp-946}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lead & $\Delta$ coverage [CI] & $\Delta$ width [CI] & $\Delta$ interval score [CI]\\
+\midrule
+Pooled & \claim{supp-947} [\claim{supp-948}, \claim{supp-949}] & \claim{supp-950} [\claim{supp-951}, \claim{supp-952}] & \claim{supp-953} [\claim{supp-954}, \claim{supp-955}]\\
+\claim{supp-956} & \claim{supp-957} [\claim{supp-958}, \claim{supp-959}] & \claim{supp-960} [\claim{supp-961}, \claim{supp-962}] & \claim{supp-963} [\claim{supp-964}, \claim{supp-965}]\\
+\claim{supp-966} & \claim{supp-967} [\claim{supp-968}, \claim{supp-969}] & \claim{supp-970} [\claim{supp-971}, \claim{supp-972}] & \claim{supp-973} [\claim{supp-974}, \claim{supp-975}]\\
+\claim{supp-976} & \claim{supp-977} [\claim{supp-978}, \claim{supp-979}] & \claim{supp-980} [\claim{supp-981}, \claim{supp-982}] & \claim{supp-983} [\claim{supp-984}, \claim{supp-985}]\\
+\claim{supp-986} & \claim{supp-987} [\claim{supp-988}, \claim{supp-989}] & \claim{supp-990} [\claim{supp-991}, \claim{supp-992}] & \claim{supp-993} [\claim{supp-994}, \claim{supp-995}]\\
+\claim{supp-996} & \claim{supp-997} [\claim{supp-998}, \claim{supp-999}] & \claim{supp-1000} [\claim{supp-1001}, \claim{supp-1002}] & \claim{supp-1003} [\claim{supp-1004}, \claim{supp-1005}]\\
+\claim{supp-1006} & \claim{supp-1007} [\claim{supp-1008}, \claim{supp-1009}] & \claim{supp-1010} [\claim{supp-1011}, \claim{supp-1012}] & \claim{supp-1013} [\claim{supp-1014}, \claim{supp-1015}]\\
+\claim{supp-1016} & \claim{supp-1017} [\claim{supp-1018}, \claim{supp-1019}] & \claim{supp-1020} [\claim{supp-1021}, \claim{supp-1022}] & \claim{supp-1023} [\claim{supp-1024}, \claim{supp-1025}]\\
+\claim{supp-1026} & \claim{supp-1027} [\claim{supp-1028}, \claim{supp-1029}] & \claim{supp-1030} [\claim{supp-1031}, \claim{supp-1032}] & \claim{supp-1033} [\claim{supp-1034}, \claim{supp-1035}]\\
+\claim{supp-1036} & \claim{supp-1037} [\claim{supp-1038}, \claim{supp-1039}] & \claim{supp-1040} [\claim{supp-1041}, \claim{supp-1042}] & \claim{supp-1043} [\claim{supp-1044}, \claim{supp-1045}]\\
+\claim{supp-1046} & \claim{supp-1047} [\claim{supp-1048}, \claim{supp-1049}] & \claim{supp-1050} [\claim{supp-1051}, \claim{supp-1052}] & \claim{supp-1053} [\claim{supp-1054}, \claim{supp-1055}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Static regime-ablation arm metrics}
+Coverage in percent, then mean width and interval score in index points.
+\subsubsection*{Nominal \claim{supp-1056}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Lead & History/calendar: cov. / width / score & Causal regimes: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-1057} / \claim{supp-1058} / \claim{supp-1059} & \claim{supp-1060} / \claim{supp-1061} / \claim{supp-1062}\\
+\claim{supp-1063} & \claim{supp-1064} / \claim{supp-1065} / \claim{supp-1066} & \claim{supp-1067} / \claim{supp-1068} / \claim{supp-1069}\\
+\claim{supp-1070} & \claim{supp-1071} / \claim{supp-1072} / \claim{supp-1073} & \claim{supp-1074} / \claim{supp-1075} / \claim{supp-1076}\\
+\claim{supp-1077} & \claim{supp-1078} / \claim{supp-1079} / \claim{supp-1080} & \claim{supp-1081} / \claim{supp-1082} / \claim{supp-1083}\\
+\claim{supp-1084} & \claim{supp-1085} / \claim{supp-1086} / \claim{supp-1087} & \claim{supp-1088} / \claim{supp-1089} / \claim{supp-1090}\\
+\claim{supp-1091} & \claim{supp-1092} / \claim{supp-1093} / \claim{supp-1094} & \claim{supp-1095} / \claim{supp-1096} / \claim{supp-1097}\\
+\claim{supp-1098} & \claim{supp-1099} / \claim{supp-1100} / \claim{supp-1101} & \claim{supp-1102} / \claim{supp-1103} / \claim{supp-1104}\\
+\claim{supp-1105} & \claim{supp-1106} / \claim{supp-1107} / \claim{supp-1108} & \claim{supp-1109} / \claim{supp-1110} / \claim{supp-1111}\\
+\claim{supp-1112} & \claim{supp-1113} / \claim{supp-1114} / \claim{supp-1115} & \claim{supp-1116} / \claim{supp-1117} / \claim{supp-1118}\\
+\claim{supp-1119} & \claim{supp-1120} / \claim{supp-1121} / \claim{supp-1122} & \claim{supp-1123} / \claim{supp-1124} / \claim{supp-1125}\\
+\claim{supp-1126} & \claim{supp-1127} / \claim{supp-1128} / \claim{supp-1129} & \claim{supp-1130} / \claim{supp-1131} / \claim{supp-1132}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Nominal \claim{supp-1133}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Lead & History/calendar: cov. / width / score & Causal regimes: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-1134} / \claim{supp-1135} / \claim{supp-1136} & \claim{supp-1137} / \claim{supp-1138} / \claim{supp-1139}\\
+\claim{supp-1140} & \claim{supp-1141} / \claim{supp-1142} / \claim{supp-1143} & \claim{supp-1144} / \claim{supp-1145} / \claim{supp-1146}\\
+\claim{supp-1147} & \claim{supp-1148} / \claim{supp-1149} / \claim{supp-1150} & \claim{supp-1151} / \claim{supp-1152} / \claim{supp-1153}\\
+\claim{supp-1154} & \claim{supp-1155} / \claim{supp-1156} / \claim{supp-1157} & \claim{supp-1158} / \claim{supp-1159} / \claim{supp-1160}\\
+\claim{supp-1161} & \claim{supp-1162} / \claim{supp-1163} / \claim{supp-1164} & \claim{supp-1165} / \claim{supp-1166} / \claim{supp-1167}\\
+\claim{supp-1168} & \claim{supp-1169} / \claim{supp-1170} / \claim{supp-1171} & \claim{supp-1172} / \claim{supp-1173} / \claim{supp-1174}\\
+\claim{supp-1175} & \claim{supp-1176} / \claim{supp-1177} / \claim{supp-1178} & \claim{supp-1179} / \claim{supp-1180} / \claim{supp-1181}\\
+\claim{supp-1182} & \claim{supp-1183} / \claim{supp-1184} / \claim{supp-1185} & \claim{supp-1186} / \claim{supp-1187} / \claim{supp-1188}\\
+\claim{supp-1189} & \claim{supp-1190} / \claim{supp-1191} / \claim{supp-1192} & \claim{supp-1193} / \claim{supp-1194} / \claim{supp-1195}\\
+\claim{supp-1196} & \claim{supp-1197} / \claim{supp-1198} / \claim{supp-1199} & \claim{supp-1200} / \claim{supp-1201} / \claim{supp-1202}\\
+\claim{supp-1203} & \claim{supp-1204} / \claim{supp-1205} / \claim{supp-1206} & \claim{supp-1207} / \claim{supp-1208} / \claim{supp-1209}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Nominal \claim{supp-1210}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Lead & History/calendar: cov. / width / score & Causal regimes: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-1211} / \claim{supp-1212} / \claim{supp-1213} & \claim{supp-1214} / \claim{supp-1215} / \claim{supp-1216}\\
+\claim{supp-1217} & \claim{supp-1218} / \claim{supp-1219} / \claim{supp-1220} & \claim{supp-1221} / \claim{supp-1222} / \claim{supp-1223}\\
+\claim{supp-1224} & \claim{supp-1225} / \claim{supp-1226} / \claim{supp-1227} & \claim{supp-1228} / \claim{supp-1229} / \claim{supp-1230}\\
+\claim{supp-1231} & \claim{supp-1232} / \claim{supp-1233} / \claim{supp-1234} & \claim{supp-1235} / \claim{supp-1236} / \claim{supp-1237}\\
+\claim{supp-1238} & \claim{supp-1239} / \claim{supp-1240} / \claim{supp-1241} & \claim{supp-1242} / \claim{supp-1243} / \claim{supp-1244}\\
+\claim{supp-1245} & \claim{supp-1246} / \claim{supp-1247} / \claim{supp-1248} & \claim{supp-1249} / \claim{supp-1250} / \claim{supp-1251}\\
+\claim{supp-1252} & \claim{supp-1253} / \claim{supp-1254} / \claim{supp-1255} & \claim{supp-1256} / \claim{supp-1257} / \claim{supp-1258}\\
+\claim{supp-1259} & \claim{supp-1260} / \claim{supp-1261} / \claim{supp-1262} & \claim{supp-1263} / \claim{supp-1264} / \claim{supp-1265}\\
+\claim{supp-1266} & \claim{supp-1267} / \claim{supp-1268} / \claim{supp-1269} & \claim{supp-1270} / \claim{supp-1271} / \claim{supp-1272}\\
+\claim{supp-1273} & \claim{supp-1274} / \claim{supp-1275} / \claim{supp-1276} & \claim{supp-1277} / \claim{supp-1278} / \claim{supp-1279}\\
+\claim{supp-1280} & \claim{supp-1281} / \claim{supp-1282} / \claim{supp-1283} & \claim{supp-1284} / \claim{supp-1285} / \claim{supp-1286}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Raw regime-ablation arm metrics}
+Coverage in percent, then mean width and interval score in index points.
+\subsubsection*{Nominal \claim{supp-1287}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Lead & History/calendar: cov. / width / score & Causal regimes: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-1288} / \claim{supp-1289} / \claim{supp-1290} & \claim{supp-1291} / \claim{supp-1292} / \claim{supp-1293}\\
+\claim{supp-1294} & \claim{supp-1295} / \claim{supp-1296} / \claim{supp-1297} & \claim{supp-1298} / \claim{supp-1299} / \claim{supp-1300}\\
+\claim{supp-1301} & \claim{supp-1302} / \claim{supp-1303} / \claim{supp-1304} & \claim{supp-1305} / \claim{supp-1306} / \claim{supp-1307}\\
+\claim{supp-1308} & \claim{supp-1309} / \claim{supp-1310} / \claim{supp-1311} & \claim{supp-1312} / \claim{supp-1313} / \claim{supp-1314}\\
+\claim{supp-1315} & \claim{supp-1316} / \claim{supp-1317} / \claim{supp-1318} & \claim{supp-1319} / \claim{supp-1320} / \claim{supp-1321}\\
+\claim{supp-1322} & \claim{supp-1323} / \claim{supp-1324} / \claim{supp-1325} & \claim{supp-1326} / \claim{supp-1327} / \claim{supp-1328}\\
+\claim{supp-1329} & \claim{supp-1330} / \claim{supp-1331} / \claim{supp-1332} & \claim{supp-1333} / \claim{supp-1334} / \claim{supp-1335}\\
+\claim{supp-1336} & \claim{supp-1337} / \claim{supp-1338} / \claim{supp-1339} & \claim{supp-1340} / \claim{supp-1341} / \claim{supp-1342}\\
+\claim{supp-1343} & \claim{supp-1344} / \claim{supp-1345} / \claim{supp-1346} & \claim{supp-1347} / \claim{supp-1348} / \claim{supp-1349}\\
+\claim{supp-1350} & \claim{supp-1351} / \claim{supp-1352} / \claim{supp-1353} & \claim{supp-1354} / \claim{supp-1355} / \claim{supp-1356}\\
+\claim{supp-1357} & \claim{supp-1358} / \claim{supp-1359} / \claim{supp-1360} & \claim{supp-1361} / \claim{supp-1362} / \claim{supp-1363}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Nominal \claim{supp-1364}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Lead & History/calendar: cov. / width / score & Causal regimes: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-1365} / \claim{supp-1366} / \claim{supp-1367} & \claim{supp-1368} / \claim{supp-1369} / \claim{supp-1370}\\
+\claim{supp-1371} & \claim{supp-1372} / \claim{supp-1373} / \claim{supp-1374} & \claim{supp-1375} / \claim{supp-1376} / \claim{supp-1377}\\
+\claim{supp-1378} & \claim{supp-1379} / \claim{supp-1380} / \claim{supp-1381} & \claim{supp-1382} / \claim{supp-1383} / \claim{supp-1384}\\
+\claim{supp-1385} & \claim{supp-1386} / \claim{supp-1387} / \claim{supp-1388} & \claim{supp-1389} / \claim{supp-1390} / \claim{supp-1391}\\
+\claim{supp-1392} & \claim{supp-1393} / \claim{supp-1394} / \claim{supp-1395} & \claim{supp-1396} / \claim{supp-1397} / \claim{supp-1398}\\
+\claim{supp-1399} & \claim{supp-1400} / \claim{supp-1401} / \claim{supp-1402} & \claim{supp-1403} / \claim{supp-1404} / \claim{supp-1405}\\
+\claim{supp-1406} & \claim{supp-1407} / \claim{supp-1408} / \claim{supp-1409} & \claim{supp-1410} / \claim{supp-1411} / \claim{supp-1412}\\
+\claim{supp-1413} & \claim{supp-1414} / \claim{supp-1415} / \claim{supp-1416} & \claim{supp-1417} / \claim{supp-1418} / \claim{supp-1419}\\
+\claim{supp-1420} & \claim{supp-1421} / \claim{supp-1422} / \claim{supp-1423} & \claim{supp-1424} / \claim{supp-1425} / \claim{supp-1426}\\
+\claim{supp-1427} & \claim{supp-1428} / \claim{supp-1429} / \claim{supp-1430} & \claim{supp-1431} / \claim{supp-1432} / \claim{supp-1433}\\
+\claim{supp-1434} & \claim{supp-1435} / \claim{supp-1436} / \claim{supp-1437} & \claim{supp-1438} / \claim{supp-1439} / \claim{supp-1440}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Nominal \claim{supp-1441}\%}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Lead & History/calendar: cov. / width / score & Causal regimes: cov. / width / score\\
+\midrule
+Pooled & \claim{supp-1442} / \claim{supp-1443} / \claim{supp-1444} & \claim{supp-1445} / \claim{supp-1446} / \claim{supp-1447}\\
+\claim{supp-1448} & \claim{supp-1449} / \claim{supp-1450} / \claim{supp-1451} & \claim{supp-1452} / \claim{supp-1453} / \claim{supp-1454}\\
+\claim{supp-1455} & \claim{supp-1456} / \claim{supp-1457} / \claim{supp-1458} & \claim{supp-1459} / \claim{supp-1460} / \claim{supp-1461}\\
+\claim{supp-1462} & \claim{supp-1463} / \claim{supp-1464} / \claim{supp-1465} & \claim{supp-1466} / \claim{supp-1467} / \claim{supp-1468}\\
+\claim{supp-1469} & \claim{supp-1470} / \claim{supp-1471} / \claim{supp-1472} & \claim{supp-1473} / \claim{supp-1474} / \claim{supp-1475}\\
+\claim{supp-1476} & \claim{supp-1477} / \claim{supp-1478} / \claim{supp-1479} & \claim{supp-1480} / \claim{supp-1481} / \claim{supp-1482}\\
+\claim{supp-1483} & \claim{supp-1484} / \claim{supp-1485} / \claim{supp-1486} & \claim{supp-1487} / \claim{supp-1488} / \claim{supp-1489}\\
+\claim{supp-1490} & \claim{supp-1491} / \claim{supp-1492} / \claim{supp-1493} & \claim{supp-1494} / \claim{supp-1495} / \claim{supp-1496}\\
+\claim{supp-1497} & \claim{supp-1498} / \claim{supp-1499} / \claim{supp-1500} & \claim{supp-1501} / \claim{supp-1502} / \claim{supp-1503}\\
+\claim{supp-1504} & \claim{supp-1505} / \claim{supp-1506} / \claim{supp-1507} & \claim{supp-1508} / \claim{supp-1509} / \claim{supp-1510}\\
+\claim{supp-1511} & \claim{supp-1512} / \claim{supp-1513} / \claim{supp-1514} & \claim{supp-1515} / \claim{supp-1516} / \claim{supp-1517}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Regime threshold and duration diagnostics}
+The threshold is fixed per port using the training block. Duration errors use completed spells and count right-censoring separately.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Lead & Forecasts & Events & Brier & Log loss\\
+\midrule
+Persistence & \claim{supp-1518} & \claim{supp-1519} & \claim{supp-1520} & \claim{supp-1521} & \claim{supp-1522}\\
+Climatology & \claim{supp-1523} & \claim{supp-1524} & \claim{supp-1525} & \claim{supp-1526} & \claim{supp-1527}\\
+Geometric HMM & \claim{supp-1528} & \claim{supp-1529} & \claim{supp-1530} & \claim{supp-1531} & \claim{supp-1532}\\
+Empirical-dwell HMM & \claim{supp-1533} & \claim{supp-1534} & \claim{supp-1535} & \claim{supp-1536} & \claim{supp-1537}\\
+Persistence & \claim{supp-1538} & \claim{supp-1539} & \claim{supp-1540} & \claim{supp-1541} & \claim{supp-1542}\\
+Climatology & \claim{supp-1543} & \claim{supp-1544} & \claim{supp-1545} & \claim{supp-1546} & \claim{supp-1547}\\
+Geometric HMM & \claim{supp-1548} & \claim{supp-1549} & \claim{supp-1550} & \claim{supp-1551} & \claim{supp-1552}\\
+Empirical-dwell HMM & \claim{supp-1553} & \claim{supp-1554} & \claim{supp-1555} & \claim{supp-1556} & \claim{supp-1557}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cohort and model & Spells & Completed & Censored & MAE (days) & Bias (days)\\
+\midrule
+all / Geometric HMM & \claim{supp-1558} & \claim{supp-1559} & \claim{supp-1560} & \claim{supp-1561} & \claim{supp-1562}\\
+all / Empirical-dwell HMM & \claim{supp-1563} & \claim{supp-1564} & \claim{supp-1565} & \claim{supp-1566} & \claim{supp-1567}\\
+carryIn / Geometric HMM & \claim{supp-1568} & \claim{supp-1569} & \claim{supp-1570} & -- & --\\
+carryIn / Empirical-dwell HMM & \claim{supp-1571} & \claim{supp-1572} & \claim{supp-1573} & -- & --\\
+new / Geometric HMM & \claim{supp-1574} & \claim{supp-1575} & \claim{supp-1576} & \claim{supp-1577} & \claim{supp-1578}\\
+new / Empirical-dwell HMM & \claim{supp-1579} & \claim{supp-1580} & \claim{supp-1581} & \claim{supp-1582} & \claim{supp-1583}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Predictive VaR backtests}
+An exceedance means realised cost above the predicted quantile of the chosen option. Mean excess is conditional on exceedance. The test is for unconditional coverage.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Rule & VaR (\%) & Cases & Expected & Observed & Rate (\%) & Kupiec p & Mean excess (USD)\\
+\midrule
+R1 & \claim{supp-1584} & \claim{supp-1585} & \claim{supp-1590} & \claim{supp-1586} & \claim{supp-1587} & \claim{supp-1588} & \claim{supp-1589}\\
+R1 & \claim{supp-1591} & \claim{supp-1592} & \claim{supp-1597} & \claim{supp-1593} & \claim{supp-1594} & \claim{supp-1595} & \claim{supp-1596}\\
+R2 conditional & \claim{supp-1598} & \claim{supp-1599} & \claim{supp-1604} & \claim{supp-1600} & \claim{supp-1601} & \claim{supp-1602} & \claim{supp-1603}\\
+R2 conditional & \claim{supp-1605} & \claim{supp-1606} & \claim{supp-1611} & \claim{supp-1607} & \claim{supp-1608} & \claim{supp-1609} & \claim{supp-1610}\\
+R3 & \claim{supp-1612} & \claim{supp-1613} & \claim{supp-1618} & \claim{supp-1614} & \claim{supp-1615} & \claim{supp-1616} & \claim{supp-1617}\\
+R3 & \claim{supp-1619} & \claim{supp-1620} & \claim{supp-1625} & \claim{supp-1621} & \claim{supp-1622} & \claim{supp-1623} & \claim{supp-1624}\\
+R4 & \claim{supp-1626} & \claim{supp-1627} & \claim{supp-1632} & \claim{supp-1628} & \claim{supp-1629} & \claim{supp-1630} & \claim{supp-1631}\\
+R4 & \claim{supp-1633} & \claim{supp-1634} & \claim{supp-1639} & \claim{supp-1635} & \claim{supp-1636} & \claim{supp-1637} & \claim{supp-1638}\\
+R5 & \claim{supp-1640} & \claim{supp-1641} & \claim{supp-1646} & \claim{supp-1642} & \claim{supp-1643} & \claim{supp-1644} & \claim{supp-1645}\\
+R5 & \claim{supp-1647} & \claim{supp-1648} & \claim{supp-1653} & \claim{supp-1649} & \claim{supp-1650} & \claim{supp-1651} & \claim{supp-1652}\\
+Time only & \claim{supp-1654} & \claim{supp-1655} & \claim{supp-1660} & \claim{supp-1656} & \claim{supp-1657} & \claim{supp-1658} & \claim{supp-1659}\\
+Time only & \claim{supp-1661} & \claim{supp-1662} & \claim{supp-1667} & \claim{supp-1663} & \claim{supp-1664} & \claim{supp-1665} & \claim{supp-1666}\\
+R2 fallback: keep & \claim{supp-1668} & \claim{supp-1669} & \claim{supp-1674} & \claim{supp-1670} & \claim{supp-1671} & \claim{supp-1672} & \claim{supp-1673}\\
+R2 fallback: keep & \claim{supp-1675} & \claim{supp-1676} & \claim{supp-1681} & \claim{supp-1677} & \claim{supp-1678} & \claim{supp-1679} & \claim{supp-1680}\\
+R2 fallback: incumbent & \claim{supp-1682} & \claim{supp-1683} & \claim{supp-1688} & \claim{supp-1684} & \claim{supp-1685} & \claim{supp-1686} & \claim{supp-1687}\\
+R2 fallback: incumbent & \claim{supp-1689} & \claim{supp-1690} & \claim{supp-1695} & \claim{supp-1691} & \claim{supp-1692} & \claim{supp-1693} & \claim{supp-1694}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Realised regret and total-cost tails}
+Synthetic cases. Brackets are case-bootstrap intervals. Maxima are observed point values. Vessel monetary regret uses an illustrative delay proxy. Conditional R2 had zero cost regret for every case it scored.
+Exceedance means cost regret above USD \claim{supp-1696}. The realised total-cost CVaR uses nominal \claim{supp-1697}\%.
+\subsubsection*{Cargo, all cases}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & Cases & Exceedance (\%) & p\claim{supp-1769} regret (USD) & Realised CVaR (USD) & Worst (USD, case)\\
+\midrule
+Incumbent & \claim{supp-1707} & \claim{supp-1698} [\claim{supp-1699}, \claim{supp-1700}] & \claim{supp-1701} [\claim{supp-1702}, \claim{supp-1703}] & \claim{supp-1704} [\claim{supp-1705}, \claim{supp-1706}] & \claim{supp-1708} (\claim{supp-1709})\\
+Time only & \claim{supp-1719} & \claim{supp-1710} [\claim{supp-1711}, \claim{supp-1712}] & \claim{supp-1713} [\claim{supp-1714}, \claim{supp-1715}] & \claim{supp-1716} [\claim{supp-1717}, \claim{supp-1718}] & \claim{supp-1720} (\claim{supp-1721})\\
+R1 & \claim{supp-1731} & \claim{supp-1722} [\claim{supp-1723}, \claim{supp-1724}] & \claim{supp-1725} [\claim{supp-1726}, \claim{supp-1727}] & \claim{supp-1728} [\claim{supp-1729}, \claim{supp-1730}] & \claim{supp-1732} (\claim{supp-1733})\\
+R2 conditional & \claim{supp-1743} & \claim{supp-1734} [\claim{supp-1735}, \claim{supp-1736}] & \claim{supp-1737} [\claim{supp-1738}, \claim{supp-1739}] & \claim{supp-1740} [\claim{supp-1741}, \claim{supp-1742}] & \claim{supp-1744} (--)\\
+R3 & \claim{supp-1754} & \claim{supp-1745} [\claim{supp-1746}, \claim{supp-1747}] & \claim{supp-1748} [\claim{supp-1749}, \claim{supp-1750}] & \claim{supp-1751} [\claim{supp-1752}, \claim{supp-1753}] & \claim{supp-1755} (\claim{supp-1756})\\
+R4 & \claim{supp-1766} & \claim{supp-1757} [\claim{supp-1758}, \claim{supp-1759}] & \claim{supp-1760} [\claim{supp-1761}, \claim{supp-1762}] & \claim{supp-1763} [\claim{supp-1764}, \claim{supp-1765}] & \claim{supp-1767} (\claim{supp-1768})\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Cargo, excluding the shared maximum}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & Cases & Exceedance (\%) & p\claim{supp-1841} regret (USD) & Realised CVaR (USD) & Worst (USD, case)\\
+\midrule
+Incumbent & \claim{supp-1779} & \claim{supp-1770} [\claim{supp-1771}, \claim{supp-1772}] & \claim{supp-1773} [\claim{supp-1774}, \claim{supp-1775}] & \claim{supp-1776} [\claim{supp-1777}, \claim{supp-1778}] & \claim{supp-1780} (\claim{supp-1781})\\
+Time only & \claim{supp-1791} & \claim{supp-1782} [\claim{supp-1783}, \claim{supp-1784}] & \claim{supp-1785} [\claim{supp-1786}, \claim{supp-1787}] & \claim{supp-1788} [\claim{supp-1789}, \claim{supp-1790}] & \claim{supp-1792} (\claim{supp-1793})\\
+R1 & \claim{supp-1803} & \claim{supp-1794} [\claim{supp-1795}, \claim{supp-1796}] & \claim{supp-1797} [\claim{supp-1798}, \claim{supp-1799}] & \claim{supp-1800} [\claim{supp-1801}, \claim{supp-1802}] & \claim{supp-1804} (\claim{supp-1805})\\
+R2 conditional & \claim{supp-1815} & \claim{supp-1806} [\claim{supp-1807}, \claim{supp-1808}] & \claim{supp-1809} [\claim{supp-1810}, \claim{supp-1811}] & \claim{supp-1812} [\claim{supp-1813}, \claim{supp-1814}] & \claim{supp-1816} (--)\\
+R3 & \claim{supp-1826} & \claim{supp-1817} [\claim{supp-1818}, \claim{supp-1819}] & \claim{supp-1820} [\claim{supp-1821}, \claim{supp-1822}] & \claim{supp-1823} [\claim{supp-1824}, \claim{supp-1825}] & \claim{supp-1827} (\claim{supp-1828})\\
+R4 & \claim{supp-1838} & \claim{supp-1829} [\claim{supp-1830}, \claim{supp-1831}] & \claim{supp-1832} [\claim{supp-1833}, \claim{supp-1834}] & \claim{supp-1835} [\claim{supp-1836}, \claim{supp-1837}] & \claim{supp-1839} (\claim{supp-1840})\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection*{Vessel}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & Cases & Exceedance (\%) & p\claim{supp-1890} regret (USD) & Realised CVaR (USD) & Worst (USD, case)\\
+\midrule
+Incumbent & \claim{supp-1851} & \claim{supp-1842} [\claim{supp-1843}, \claim{supp-1844}] & \claim{supp-1845} [\claim{supp-1846}, \claim{supp-1847}] & \claim{supp-1848} [\claim{supp-1849}, \claim{supp-1850}] & \claim{supp-1852} (\claim{supp-1853})\\
+R1 & \claim{supp-1863} & \claim{supp-1854} [\claim{supp-1855}, \claim{supp-1856}] & \claim{supp-1857} [\claim{supp-1858}, \claim{supp-1859}] & \claim{supp-1860} [\claim{supp-1861}, \claim{supp-1862}] & \claim{supp-1864} (\claim{supp-1865})\\
+R3 & \claim{supp-1875} & \claim{supp-1866} [\claim{supp-1867}, \claim{supp-1868}] & \claim{supp-1869} [\claim{supp-1870}, \claim{supp-1871}] & \claim{supp-1872} [\claim{supp-1873}, \claim{supp-1874}] & \claim{supp-1876} (\claim{supp-1877})\\
+R4 & \claim{supp-1887} & \claim{supp-1878} [\claim{supp-1879}, \claim{supp-1880}] & \claim{supp-1881} [\claim{supp-1882}, \claim{supp-1883}] & \claim{supp-1884} [\claim{supp-1885}, \claim{supp-1886}] & \claim{supp-1888} (\claim{supp-1889})\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Pressure-width and wait-slope stress grid}
+Synthetic cargo. The paired difference is mean regret minus the calibrated baseline. The baseline uses the original width and wait slope.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Width & Slope & Pairs & R1 switches & R1 $\Delta$ (USD) & R3 switches & R3 $\Delta$ (USD)\\
+\midrule
+\claim{supp-1891} & \claim{supp-1892} & \claim{supp-1893} & \claim{supp-1894} & \claim{supp-1895} [\claim{supp-1896}, \claim{supp-1897}] & \claim{supp-1898} & \claim{supp-1899} [\claim{supp-1900}, \claim{supp-1901}]\\
+\claim{supp-1902} & \claim{supp-1903} & \claim{supp-1904} & \claim{supp-1905} & \claim{supp-1906} [\claim{supp-1907}, \claim{supp-1908}] & \claim{supp-1909} & \claim{supp-1910} [\claim{supp-1911}, \claim{supp-1912}]\\
+\claim{supp-1913} & \claim{supp-1914} & \claim{supp-1915} & \claim{supp-1916} & \claim{supp-1917} [\claim{supp-1918}, \claim{supp-1919}] & \claim{supp-1920} & \claim{supp-1921} [\claim{supp-1922}, \claim{supp-1923}]\\
+\claim{supp-1924} & \claim{supp-1925} & \claim{supp-1926} & \claim{supp-1927} & \claim{supp-1928} [\claim{supp-1929}, \claim{supp-1930}] & \claim{supp-1931} & \claim{supp-1932} [\claim{supp-1933}, \claim{supp-1934}]\\
+\claim{supp-1935} & \claim{supp-1936} & \claim{supp-1937} & \claim{supp-1938} & \claim{supp-1939} [\claim{supp-1940}, \claim{supp-1941}] & \claim{supp-1942} & \claim{supp-1943} [\claim{supp-1944}, \claim{supp-1945}]\\
+\claim{supp-1946} & \claim{supp-1947} & \claim{supp-1948} & \claim{supp-1949} & \claim{supp-1950} [\claim{supp-1951}, \claim{supp-1952}] & \claim{supp-1953} & \claim{supp-1954} [\claim{supp-1955}, \claim{supp-1956}]\\
+\claim{supp-1957} & \claim{supp-1958} & \claim{supp-1959} & \claim{supp-1960} & \claim{supp-1961} [\claim{supp-1962}, \claim{supp-1963}] & \claim{supp-1964} & \claim{supp-1965} [\claim{supp-1966}, \claim{supp-1967}]\\
+\claim{supp-1968} & \claim{supp-1969} & \claim{supp-1970} & \claim{supp-1971} & \claim{supp-1972} [\claim{supp-1973}, \claim{supp-1974}] & \claim{supp-1975} & \claim{supp-1976} [\claim{supp-1977}, \claim{supp-1978}]\\
+\claim{supp-1979} & \claim{supp-1980} & \claim{supp-1981} & \claim{supp-1982} & \claim{supp-1983} [\claim{supp-1984}, \claim{supp-1985}] & \claim{supp-1986} & \claim{supp-1987} [\claim{supp-1988}, \claim{supp-1989}]\\
+\claim{supp-1990} & \claim{supp-1991} & \claim{supp-1992} & \claim{supp-1993} & \claim{supp-1994} [\claim{supp-1995}, \claim{supp-1996}] & \claim{supp-1997} & \claim{supp-1998} [\claim{supp-1999}, \claim{supp-2000}]\\
+\claim{supp-2001} & \claim{supp-2002} & \claim{supp-2003} & \claim{supp-2004} & \claim{supp-2005} [\claim{supp-2006}, \claim{supp-2007}] & \claim{supp-2008} & \claim{supp-2009} [\claim{supp-2010}, \claim{supp-2011}]\\
+\claim{supp-2012} & \claim{supp-2013} & \claim{supp-2014} & \claim{supp-2015} & \claim{supp-2016} [\claim{supp-2017}, \claim{supp-2018}] & \claim{supp-2019} & \claim{supp-2020} [\claim{supp-2021}, \claim{supp-2022}]\\
+\claim{supp-2023} & \claim{supp-2024} & \claim{supp-2025} & \claim{supp-2026} & \claim{supp-2027} [\claim{supp-2028}, \claim{supp-2029}] & \claim{supp-2030} & \claim{supp-2031} [\claim{supp-2032}, \claim{supp-2033}]\\
+\claim{supp-2034} & \claim{supp-2035} & \claim{supp-2036} & \claim{supp-2037} & \claim{supp-2038} [\claim{supp-2039}, \claim{supp-2040}] & \claim{supp-2041} & \claim{supp-2042} [\claim{supp-2043}, \claim{supp-2044}]\\
+\claim{supp-2045} & \claim{supp-2046} & \claim{supp-2047} & \claim{supp-2048} & \claim{supp-2049} [\claim{supp-2050}, \claim{supp-2051}] & \claim{supp-2052} & \claim{supp-2053} [\claim{supp-2054}, \claim{supp-2055}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Wait-cost mechanism}
+Median absolute changes across options versus the calibrated baseline. Cost components are isolated by paired repricing with berth exposure removed. Tail wait is the upper-tail mean of the attributed cost. Total CVaR is the marginal contribution to the total-cost objective.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Width & Slope & Options & Mean wait cost & Tail wait cost & Total CVaR & Raw wait (h) & Floor (h)\\
+\midrule
+\claim{supp-2056} & \claim{supp-2057} & \claim{supp-2058} & \claim{supp-2059} & \claim{supp-2060} & \claim{supp-2061} & \claim{supp-2062} & \claim{supp-2063}\\
+\claim{supp-2064} & \claim{supp-2065} & \claim{supp-2066} & \claim{supp-2067} & \claim{supp-2068} & \claim{supp-2069} & \claim{supp-2070} & \claim{supp-2071}\\
+\claim{supp-2072} & \claim{supp-2073} & \claim{supp-2074} & \claim{supp-2075} & \claim{supp-2076} & \claim{supp-2077} & \claim{supp-2078} & \claim{supp-2079}\\
+\claim{supp-2080} & \claim{supp-2081} & \claim{supp-2082} & \claim{supp-2083} & \claim{supp-2084} & \claim{supp-2085} & \claim{supp-2086} & \claim{supp-2087}\\
+\claim{supp-2088} & \claim{supp-2089} & \claim{supp-2090} & \claim{supp-2091} & \claim{supp-2092} & \claim{supp-2093} & \claim{supp-2094} & \claim{supp-2095}\\
+\claim{supp-2096} & \claim{supp-2097} & \claim{supp-2098} & \claim{supp-2099} & \claim{supp-2100} & \claim{supp-2101} & \claim{supp-2102} & \claim{supp-2103}\\
+\claim{supp-2104} & \claim{supp-2105} & \claim{supp-2106} & \claim{supp-2107} & \claim{supp-2108} & \claim{supp-2109} & \claim{supp-2110} & \claim{supp-2111}\\
+\claim{supp-2112} & \claim{supp-2113} & \claim{supp-2114} & \claim{supp-2115} & \claim{supp-2116} & \claim{supp-2117} & \claim{supp-2118} & \claim{supp-2119}\\
+\claim{supp-2120} & \claim{supp-2121} & \claim{supp-2122} & \claim{supp-2123} & \claim{supp-2124} & \claim{supp-2125} & \claim{supp-2126} & \claim{supp-2127}\\
+\claim{supp-2128} & \claim{supp-2129} & \claim{supp-2130} & \claim{supp-2131} & \claim{supp-2132} & \claim{supp-2133} & \claim{supp-2134} & \claim{supp-2135}\\
+\claim{supp-2136} & \claim{supp-2137} & \claim{supp-2138} & \claim{supp-2139} & \claim{supp-2140} & \claim{supp-2141} & \claim{supp-2142} & \claim{supp-2143}\\
+\claim{supp-2144} & \claim{supp-2145} & \claim{supp-2146} & \claim{supp-2147} & \claim{supp-2148} & \claim{supp-2149} & \claim{supp-2150} & \claim{supp-2151}\\
+\claim{supp-2152} & \claim{supp-2153} & \claim{supp-2154} & \claim{supp-2155} & \claim{supp-2156} & \claim{supp-2157} & \claim{supp-2158} & \claim{supp-2159}\\
+\claim{supp-2160} & \claim{supp-2161} & \claim{supp-2162} & \claim{supp-2163} & \claim{supp-2164} & \claim{supp-2165} & \claim{supp-2166} & \claim{supp-2167}\\
+\claim{supp-2168} & \claim{supp-2169} & \claim{supp-2170} & \claim{supp-2171} & \claim{supp-2172} & \claim{supp-2173} & \claim{supp-2174} & \claim{supp-2175}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Hidden-outcome robustness}
+Synthetic mean cargo cost-regret gain of R1 against the robust incumbent. Brackets give paired case-bootstrap intervals. The archived source uses the choice-identical R5 label.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scenario & Cases & Gain (USD) & Retained (\%)\\
+\midrule
+Nominal & \claim{supp-2176} & \claim{supp-2177} [\claim{supp-2178}, \claim{supp-2179}] & \claim{supp-2180} [\claim{supp-2181}, \claim{supp-2182}]\\
+Heavy tail & \claim{supp-2183} & \claim{supp-2184} [\claim{supp-2185}, \claim{supp-2186}] & \claim{supp-2187} [\claim{supp-2188}, \claim{supp-2189}]\\
+Shorter closure & \claim{supp-2190} & \claim{supp-2191} [\claim{supp-2192}, \claim{supp-2193}] & \claim{supp-2194} [\claim{supp-2195}, \claim{supp-2196}]\\
+Longer closure & \claim{supp-2197} & \claim{supp-2198} [\claim{supp-2199}, \claim{supp-2200}] & \claim{supp-2201} [\claim{supp-2202}, \claim{supp-2203}]\\
+Correlated delays & \claim{supp-2204} & \claim{supp-2205} [\claim{supp-2206}, \claim{supp-2207}] & \claim{supp-2208} [\claim{supp-2209}, \claim{supp-2210}]\\
+Fuel shock & \claim{supp-2211} & \claim{supp-2212} [\claim{supp-2213}, \claim{supp-2214}] & \claim{supp-2215} [\claim{supp-2216}, \claim{supp-2217}]\\
+Compound adverse & \claim{supp-2218} & \claim{supp-2219} [\claim{supp-2220}, \claim{supp-2221}] & \claim{supp-2222} [\claim{supp-2223}, \claim{supp-2224}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Suez case sensitivity}
+The synthetic keep-minus-Cape cost gap changes when one declared input is varied at a time. The bars show the gap relative to the baseline scenario.
+\begin{center}
+\includegraphics[width=\suppfigurewidth]{manuscript-tornado.pdf}
+\end{center}
+\clearpage
+\section*{Forecast and decision figures}
+
+\begin{center}
+Forecast MAE by lead for the main variants and persistence.\par\smallskip
+\includegraphics[width=\suppfigurewidth]{manuscript-forecast-mae.pdf}
+\end{center}
+\begin{center}
+Synthetic cargo time--cost frontier. Coincident rules share a marker.\par\smallskip
+\includegraphics[width=\suppfigurewidth]{manuscript-cargo-pareto.pdf}
+\end{center}
+\begin{center}
+Cost-gap standard error versus futures per option for the synthetic Suez case.\par\smallskip
+\includegraphics[width=\suppfigurewidth]{manuscript-variance.pdf}
+\end{center}
+\end{document}
