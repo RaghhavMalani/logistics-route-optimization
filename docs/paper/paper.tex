@@ -585,6 +585,8 @@ margin was USD~\claim{margin-median}. The ratio's median, p\claim{level90}
 and maximum were \claim{margin-ratio-med}, \claim{margin-ratio-p90}
 and \claim{margin-ratio-max} basis points. Median original wait and cargo shares
 were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
+The corpus centres on chokepoint closures that can delay voyages by days,
+while the illustrative berth-wait mapping changes arrivals by hours.
 
 For a symmetric, unclipped pressure band, widening around a fixed
 median leaves mean wait unchanged under the linear mapping. The zero
@@ -645,8 +647,10 @@ Both rules reduced regrets above USD~\claim{tail-threshold}
 which the model had assigned \claim{worst-probability}\% probability
 of reaching or exceeding.
 
-Recalibration changed wait costs by small fractions of the original
-choice margins. Widening the pressure band around a fixed median had
+In this closure-centred corpus, delays can span days, while the wait
+map moves arrivals by hours. Median wait and cargo shares were
+\claim{margin-wait}\% and \claim{margin-cargo}\%. Recalibration changed
+wait costs by small fractions of the original choice margins. Widening the pressure band around a fixed median had
 more effect on upper-tail wait costs than on mean wait costs.
 Tail-sensitive rules can respond when those tails move, as R3 did in
 the stress grid. Steeper wait slopes can amplify the cost effect, and
@@ -667,7 +671,10 @@ split uses target dates as an availability proxy.
 The decision corpora use synthetic voyages and illustrative cargo terms.
 The overlay attaches forecasts to voyages by lead time. Their ports and dates
 are unrelated, so this comparison measures how pressure uncertainty propagates under
-an assumed wait mapping. The vessel study prices delay at an illustrative
+an assumed wait mapping. Days of closure delay and hours of mapped berth
+wait leave berth wait a small cost term in this corpus. The zero-switch
+result is specific to these cases and this mapping. The vessel study
+prices delay at an illustrative
 USD~\claim{time-price} per hour. That conversion drives its monetary results.
 
 The simulation and scoring outcomes share a model family. The hidden-outcome check stresses
