@@ -33,25 +33,26 @@ def save(fig, folder, stem):
 
 
 def architecture():
-    fig, ax = plt.subplots(figsize=(3.5, 2.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.5, 2.38), layout="constrained")
     ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis("off")
     stages = (
-        ("Source receipts and freshness", "AIS aggregates, source times, scenario declarations"),
-        ("Probabilistic port-pressure forecast", "Traffic history + calendar; calibrated intervals"),
-        ("Cargo-aware Monte Carlo", "Shared futures, arrival clocks and declared costs"),
-        ("Company → Port → Vessel", "Review assumptions, compare options, record provenance"),
+        ("Source receipts and freshness", "Implemented: satellite-AIS aggregates, source specialists", "#eef4f7"),
+        ("Port-pressure forecasts", "Evaluated: GBM, conformal, HMM features · Implemented: TFT", "#e9f3ec"),
+        ("Cargo Monte Carlo and rule comparison", "Evaluated: cost model, rules, incumbent · Implemented: WAIT", "#e9f3ec"),
+        ("Company → Port → Vessel review", "Port twin: berth Q-learning evaluated in simulation", "#eef4f7"),
+        ("Future work", "Proposed: scene detection, HMM sampler, voyage RL", "#f5f1e9"),
     )
-    for i, (title, detail) in enumerate(stages):
-        y = .83 - i * .245
-        box = FancyBboxPatch((.055, y), .89, .16, boxstyle="round,pad=0.006,rounding_size=.025",
-                             facecolor="#eef4f7", edgecolor=PALETTE[0], linewidth=.8)
+    for i, (title, detail, color) in enumerate(stages):
+        y = .84 - i * .205
+        box = FancyBboxPatch((.025, y), .95, .15, boxstyle="round,pad=0.006,rounding_size=.021",
+                             facecolor=color, edgecolor=PALETTE[0], linewidth=.75)
         ax.add_patch(box)
-        ax.text(.5, y + .108, title, ha="center", va="center", fontsize=9, fontweight="bold")
-        ax.text(.5, y + .045, detail, ha="center", va="center", fontsize=7.1)
-        if i:
-            ax.annotate("", xy=(.5, y + .17), xytext=(.5, y + .235),
-                        arrowprops={"arrowstyle": "->", "linewidth": .9, "color": PALETTE[0]})
+        ax.text(.5, y + .105, title, ha="center", va="center", fontsize=8.6, fontweight="bold")
+        ax.text(.5, y + .045, detail, ha="center", va="center", fontsize=6.65)
+        if i < 3:
+            ax.annotate("", xy=(.5, y - .043), xytext=(.5, y - .007),
+                        arrowprops={"arrowstyle": "->", "linewidth": .8, "color": PALETTE[0]})
     save(fig, FIGURES, "manuscript-architecture")
 
 
