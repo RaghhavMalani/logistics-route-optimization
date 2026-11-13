@@ -73,7 +73,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `lag-rmse` | `paper/tables/forecast-v1-models.csv` | `model=Seasonal naive (7d)` | `rmse` | `number:4` | `11.2921` |
 | `r5-q` | `paper/RUN_MANIFEST.json` | `selected` | `q` | `number:2` | `0.90` |
 | `r5-epsilon` | `paper/RUN_MANIFEST.json` | `selected` | `epsilon` | `number:2` | `0.10` |
-| `r1r5-cargo` | `paper/RUN_MANIFEST.json` | `r1R5ChoiceAgreement.1` | `matchingChoices` | `number:0` | `182` |
 | `r1r5-vessel` | `paper/RUN_MANIFEST.json` | `r1R5ChoiceAgreement.0` | `matchingChoices` | `number:0` | `190` |
 | `seed` | `paper/RUN_MANIFEST.json` |  | `seed` | `literal` | `20261112` |
 | `cpu-threads` | `paper/RUN_MANIFEST.json` |  | `logicalCpus` | `number:0` | `24` |

@@ -44,7 +44,7 @@ common random numbers, quasi-Monte Carlo.
 \section{Introduction}
 Suez and Red Sea disruptions can force longer voyages, and the Strait
 of Hormuz matters for cargo flows through the Persian Gulf \cite{unctad}.
-Port calls provide a proxy for activity when verified berth and anchorage
+Automatic Identification System (AIS) port calls provide a proxy for activity when verified berth and anchorage
 outcomes are unavailable \cite{imf}. Route planning also requires
 assumptions about how that uncertainty affects arrival times, delivery
 penalties, and insured exposures. We study whether improving forecast
@@ -64,7 +64,7 @@ interval widths and wait sensitivity.
 
 \section{Related Work}
 AIS trajectories support measurement of anchorage and service time
-\cite{kim}. Tree-based models forecast congestion at Busan \cite{ha}, and
+\cite{kim}. Tree-based models classify congestion at Busan \cite{ha}, and
 terminal optimisation studies berth and crane allocation \cite{bierwirth}.
 We use a continuous relative-call index as an activity proxy.
 
@@ -76,7 +76,7 @@ static and monthly rolling corrections. Temporal Fusion Transformers and
 hidden semi-Markov models represent covariates and regime duration
 \cite{lim,yu}.
 
-Chance constraints, CVaR and minimax regret rank options under different
+Chance constraints, conditional value-at-risk (CVaR) and minimax regret rank options under different
 risk criteria \cite{charnes,rockafellar,savage}. Common random numbers
 pair option outcomes \cite{glasserman}. Sobol nets distribute points
 across the integration domain and independent randomisations estimate
@@ -235,7 +235,7 @@ Keep if no intervention qualifies.
 \end{description}
 The robust incumbent minimises the worst-case time regret over four
 closure horizons: FIZZLE, SHORT, BASE and LONG (no closure, half the
-stated duration, the stated duration, and twice that duration). It
+remaining claimed duration, that duration, and twice that duration). It
 compares each option to the quickest feasible option in each horizon
 and may keep or defer under its intervention and evidence checks.
 The time-only comparator minimises expected delivery time. Before evaluating R5, we set \(q=\claim{r5-q}\) and \(\epsilon=\claim{r5-epsilon}\) in the tuning grid. The promotion test required sufficient case coverage,
@@ -349,28 +349,6 @@ distance outside the band to its width. Static calibration had the
 lowest pooled score at all levels (Table~\ref{tab:e7}). Rolling improved
 on the base score at each level.
 
-\begin{table}[!t]
-\caption{E7 pooled interval performance on \claim{test-rows} forecasts.
-Width and score are in index points.}
-\label{tab:e7}
-\centering\footnotesize
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Nominal & Method & Coverage (\%) & Width & Score\\
-\midrule
-\claim{level50}\% & Base & \claim{cal-base-50-cov} & \claim{cal-base-50-width} & \claim{cal-base-50-score}\\
- & Static & \claim{cal-static-50-cov} & \claim{cal-static-50-width} & \claim{cal-static-50-score}\\
- & Rolling & \claim{cal-rolling-50-cov} & \claim{cal-rolling-50-width} & \claim{cal-rolling-50-score}\\
-\claim{level80}\% & Base & \claim{cal-base-80-cov} & \claim{cal-base-80-width} & \claim{cal-base-80-score}\\
- & Static & \claim{cal-static-80-cov} & \claim{cal-static-80-width} & \claim{cal-static-80-score}\\
- & Rolling & \claim{cal-rolling-80-cov} & \claim{cal-rolling-80-width} & \claim{cal-rolling-80-score}\\
-\claim{level90}\% & Base & \claim{cal-base-90-cov} & \claim{cal-base-90-width} & \claim{cal-base-90-score}\\
- & Static & \claim{cal-static-90-cov} & \claim{cal-static-90-width} & \claim{cal-static-90-score}\\
- & Rolling & \claim{cal-rolling-90-cov} & \claim{cal-rolling-90-width} & \claim{cal-rolling-90-score}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \subsection{RQ2: Policy choice and the cargo objective}
 Table~\ref{tab:ablation} compares decisions against the robust incumbent.
 R1 reduced mean synthetic cargo cost regret from USD~\claim{incumbent-cost}
@@ -411,6 +389,28 @@ R4 & \claim{cargo-pairs} & \claim{abl-r4-d} [\claim{abl-r4-l}, \claim{abl-r4-u}]
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\begin{table}[!t]
+\caption{E7 pooled interval performance on \claim{test-rows} forecasts.
+Width and score are in index points.}
+\label{tab:e7}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Nominal & Method & Coverage (\%) & Width & Score\\
+\midrule
+\claim{level50}\% & Base & \claim{cal-base-50-cov} & \claim{cal-base-50-width} & \claim{cal-base-50-score}\\
+ & Static & \claim{cal-static-50-cov} & \claim{cal-static-50-width} & \claim{cal-static-50-score}\\
+ & Rolling & \claim{cal-rolling-50-cov} & \claim{cal-rolling-50-width} & \claim{cal-rolling-50-score}\\
+\claim{level80}\% & Base & \claim{cal-base-80-cov} & \claim{cal-base-80-width} & \claim{cal-base-80-score}\\
+ & Static & \claim{cal-static-80-cov} & \claim{cal-static-80-width} & \claim{cal-static-80-score}\\
+ & Rolling & \claim{cal-rolling-80-cov} & \claim{cal-rolling-80-width} & \claim{cal-rolling-80-score}\\
+\claim{level90}\% & Base & \claim{cal-base-90-cov} & \claim{cal-base-90-width} & \claim{cal-base-90-score}\\
+ & Static & \claim{cal-static-90-cov} & \claim{cal-static-90-width} & \claim{cal-static-90-score}\\
+ & Rolling & \claim{cal-rolling-90-cov} & \claim{cal-rolling-90-width} & \claim{cal-rolling-90-score}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[!t]
 \centering
@@ -472,9 +472,9 @@ group on cargo. Dashes indicate no VaR backtest.}
 \centering\small
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Rule & $P(\mathrm{regret}>\claim{tail-threshold})$ (\%) &
+Rule & Regret above \claim{tail-threshold} (\%) &
 p\claim{level90} regret & Worst regret (case) & Realised CVaR &
-VaR exceed. (\%) & Kupiec $p$\\
+VaR exceed. (\%) & Kupiec p\\
 \midrule
 \multicolumn{7}{@{}l}{\textit{Cargo}}\\
 Incumbent & \claim{tbl-cargo-portwatch-robust-over} & \claim{tbl-cargo-portwatch-robust-p90} & \claim{tbl-cargo-portwatch-robust-worst} (\claim{tbl-cargo-portwatch-robust-case}) & \claim{tbl-cargo-portwatch-robust-cvar} & -- & --\\
@@ -558,12 +558,11 @@ Compound adverse & \claim{e6-comp-g} & \claim{e6-comp-p} [\claim{e6-comp-l}, \cl
 \end{table}
 
 \subsection{RQ3: Do forecast changes reach decisions?}
-R1 switches \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
+R1 switched \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
 cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
-fixture choices. The paired mean-regret difference is zero on each
-sample. The other decision rules also retain their choices, including R2 with
-its keep fallback. These degenerate bootstrap intervals follow from the
-identical paired choices and the fixed scoring outcomes.
+fixture choices. Mean cost regret stayed the same because all pairs retained their choices
+and shared the same scoring outcomes. The other tested rules also kept
+their choices, including R2 with its keep fallback.
 
 We isolate each option's expected wait cost by removing berth exposure
 and repricing the same futures. We divide the largest absolute change
@@ -605,8 +604,8 @@ Width \(k\) & $m=$\claim{grid-m-base} & $m=$\claim{grid-m-double} & $m=$\claim{g
 \end{table}
 
 \section{Discussion}
-R1 and R5 picked identical options in \claim{r1r5-cargo}/\claim{cargo-pairs}
-cargo cases and \claim{r1r5-vessel}/\claim{vessel-pairs} vessel cases.
+R1 and R5 also picked identical options in
+\claim{r1r5-vessel}/\claim{vessel-pairs} vessel cases.
 The observed cost gain is attributable to the cost objective in the
 expected-value comparison. The hybrid gate added zero gain on this corpus
 and failed the required share of beneficial vessel interventions.
@@ -639,26 +638,29 @@ Historical fixtures use illustrative hull, cargo and cost inputs.
 Chronological forecasting and a cargo-aware cost model can be tested
 together by varying the uncertainty supplied to paired decision runs.
 Conformal expansion improved empirical coverage. Berth wait had little
-influence relative to closure and cargo terms on these synthetic choices.
+influence on these synthetic choices. Cargo accounted for most expected
+cost across options at the median, and closure mattered where it added
+cost.
 Recalibration alone left choices fixed. R3 first switched at least
 \claim{grid-one}\% of choices at triple width with the original wait
-slope. R1 stayed fixed throughout the tested grid. Cost-aware selection lowered synthetic cost
-regret at the expense of time. Prospective work will retain forecasts in
+slope. R1 stayed fixed throughout the tested grid. Cost-aware selection
+lowered synthetic cost regret at the expense of time. Prospective work will retain forecasts in
 an issue-time ledger, collect verified arrivals, berth and cargo outcomes,
 incorporate real contract terms, integrate live AIS when licensed, and
 evaluate a regime-aware Temporal Fusion Transformer against the traffic baselines.
 
 \section*{Data and Code Availability}
 % TODO: Confirm the venue's review policy and anonymise this link if required.
-The repository includes the frozen panel, case and analysis tables,
-preregistered sensitivity protocol, and reproducibility manifest.
-The supplement and source ledger are under \path{docs/paper/}.
-\url{https://github.com/RaghhavMalani/logistics-route-optimization}
+The repository contains the frozen panel, code, manifest, supplement,
+and numeric ledger.\par
+{\footnotesize\raggedright\noindent
+\url{https://github.com/RaghhavMalani/logistics-route-optimization}\par}
 
 \section*{Acknowledgment}
 The authors thank PES University for supporting the capstone project.
 
-\IEEEtriggeratref{5}
+\clearpage
+\IEEEtriggeratref{11}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 \end{document}
