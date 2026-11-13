@@ -308,3 +308,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `cost-sign-pos` | `paper/tables/v33-cargo-verification.csv` | `metric=costPositive` | `value` | `number:0` | `0` |
 | `cost-sign-neg` | `paper/tables/v33-cargo-verification.csv` | `metric=costNegative` | `value` | `number:0` | `41` |
 | `shared-tail-cases` | `paper/tables/v33-cargo-verification.csv` | `metric=sharedTailCases` | `value` | `number:0` | `10` |
+| `r1-unnecessary-n` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `unnecessaryInterventions` | `number:0` | `0` |
+| `r1-assessable-n` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `assessableInterventions` | `number:0` | `41` |
+| `r1-unnecessary` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `unnecessary` | `percent:1` | `0.0` |
