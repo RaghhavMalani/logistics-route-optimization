@@ -477,7 +477,7 @@ gives both backtests and exceedance sizes.
 \begin{table*}[!t]
 \caption{Synthetic cost tails in USD. CVaR and VaR use
 \claim{var-confidence}\%. R1, R2 with either fallback and R5 share the R1
-group on cargo. Dashes indicate no VaR backtest.}
+group on cargo. Dashes in the VaR columns indicate no backtest.}
 \label{tab:tails}
 \centering\small
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -490,7 +490,7 @@ VaR exceed. (\%) & Kupiec p\\
 Incumbent & \claim{tbl-cargo-portwatch-robust-over} & \claim{tbl-cargo-portwatch-robust-p90} & \claim{tbl-cargo-portwatch-robust-worst} (\claim{tbl-cargo-portwatch-robust-case}) & \claim{tbl-cargo-portwatch-robust-cvar} & -- & --\\
 Time only & \claim{tbl-cargo-time-only-over} & \claim{tbl-cargo-time-only-p90} & \claim{tbl-cargo-time-only-worst} (\claim{tbl-cargo-time-only-case}) & \claim{tbl-cargo-time-only-cvar} & \claim{tbl-cargo-time-only-var} & \claim{tbl-cargo-time-only-kupiec}\\
 R1 group & \claim{tbl-cargo-r1-over} & \claim{tbl-cargo-r1-p90} & \claim{tbl-cargo-r1-worst} (\claim{tbl-cargo-r1-case}) & \claim{tbl-cargo-r1-cvar} & \claim{tbl-cargo-r1-var} & \claim{tbl-cargo-r1-kupiec}\\
-R2 conditional & \claim{tbl-cargo-r2-over} & \claim{tbl-cargo-r2-p90} & \claim{tbl-cargo-r2-worst} (all tied) & \claim{tbl-cargo-r2-cvar} & \claim{tbl-cargo-r2-var} & \claim{tbl-cargo-r2-kupiec}\\
+R2 conditional\textsuperscript{a} & \claim{tbl-cargo-r2-over} & \claim{tbl-cargo-r2-p90} & \claim{tbl-cargo-r2-worst} (---) & \claim{tbl-cargo-r2-cvar} & \claim{tbl-cargo-r2-var} & \claim{tbl-cargo-r2-kupiec}\\
 R3 & \claim{tbl-cargo-r3-over} & \claim{tbl-cargo-r3-p90} & \claim{tbl-cargo-r3-worst} (\claim{tbl-cargo-r3-case}) & \claim{tbl-cargo-r3-cvar} & \claim{tbl-cargo-r3-var} & \claim{tbl-cargo-r3-kupiec}\\
 R4 & \claim{tbl-cargo-r4-over} & \claim{tbl-cargo-r4-p90} & \claim{tbl-cargo-r4-worst} (\claim{tbl-cargo-r4-case}) & \claim{tbl-cargo-r4-cvar} & \claim{tbl-cargo-r4-var} & \claim{tbl-cargo-r4-kupiec}\\
 \multicolumn{7}{@{}l}{\textit{Vessel}}\\
@@ -499,7 +499,9 @@ R1 & \claim{tbl-vessel-r1-over} & \claim{tbl-vessel-r1-p90} & \claim{tbl-vessel-
 R3 & \claim{tbl-vessel-r3-over} & \claim{tbl-vessel-r3-p90} & \claim{tbl-vessel-r3-worst} (\claim{tbl-vessel-r3-case}) & \claim{tbl-vessel-r3-cvar} & -- & --\\
 R4 & \claim{tbl-vessel-r4-over} & \claim{tbl-vessel-r4-p90} & \claim{tbl-vessel-r4-worst} (\claim{tbl-vessel-r4-case}) & \claim{tbl-vessel-r4-cvar} & -- & --\\
 \bottomrule
-\end{tabular}
+\end{tabular}\par\smallskip
+{\footnotesize\textsuperscript{a} Conditional R2 had zero regret on its
+native subset of cases where it selected an option.}
 \end{table*}
 
 \subsection{RQ3: Do forecast changes reach decisions?}
