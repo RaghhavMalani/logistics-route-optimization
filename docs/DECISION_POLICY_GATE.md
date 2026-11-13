@@ -290,3 +290,89 @@ reopen the promotion gate or estimate operational benefits.
   distance from the interval when missed. Report raw interval performance
   by calibration and test block as a descriptive check for distribution
   shift. Overlapping targets and delayed publication limit inference.
+
+## Port-approach value-of-forecast protocol
+
+**Registration before outcomes.** On the branch from paper/v2 v3.4, use
+master seed 20261112. Retain the existing tuning (1–40), validation
+(1001–1100), and test (5001–5200) case seed ranges and the cargo offset
+of 100,000 for cost and Sobol streams. No tuning is needed; the first
+two ranges are reserved and will not be scored. Score the 200 test
+cases once with this fixed specification. Abort for incomplete common
+support, unknown costs, or abstention; no post-outcome exclusions.
+
+**Cases and linkage.** There is no chokepoint or closure and no war-zone
+exposure. The existing cargo_mix generator and cargo cost engine carry
+over the consignment families, deadlines, shelf life, penalties and
+other declared terms. Weather and downstream handling delays are zero;
+berth wait is the only uncertain clock input. Use the existing
+USD 450–650/t fuel range and the same cost declarations for every arm.
+Each case uses a decision origin at noon UTC from 2026-08-23 through
+2026-09-29 inclusive. Cycle through a permutation of the 38 origins
+(stream [master, 810, firstSplitSeed]); assign one of eight directed
+port pairs and the 58 or 62 h keep duration with independent per-case
+draws from [master, cargoCaseSeed, 811]. The directed pairs, in order,
+are Chennai–Kamarajar, Cochin–New Mangalore, JNPT–Mormugao,
+Paradip–Vizag, then their reverses. The vessel archetype strata are
+balanced within each split by a permutation from
+[master, 812, firstSplitSeed]. Both carry illustrative consignments.
+The four options are keep, slow (+8 h), speed up (−8 h) on the same
+900 nm approach, or divert (+4 h sailing on a 920 nm approach and
++6 h onward to the original delivery area). Diversion assumes a
+compatible berth, cargo handling, and onward connection at the paired
+port, with USD 1,500 extra fixed cost. These are conditional synthetic
+feasibility assumptions, not confirmed slots or route distances.
+Fuel is 45 t at 900 nm in 60 h, scaled by hours/60 times (speed/15)^3.
+Dwell/detention/unpowered bases are 14/18/2 h. The booked delivery clock
+is the clean keep duration. Each option's nautical arrival date is the
+UTC day of origin plus its sailing duration, before berth or onward
+time. Use the frozen E7 row matching its port, origin, target and lead;
+the linked target pressure comes from the dated frozen PortWatch
+panel. All target dates stay within the held-out forecast block.
+
+**Wait map.** The Ministry of Ports, Shipping and Waterways,
+[Basic Port Statistics of India 2024–25](https://shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf),
+Table 11 (printed p. 21, all major ports) and Table 2.1.16 (printed
+p. 120, total container vessels), reports mean total pre-berthing
+detention of 23.55 h and 8.35 h, respectively. Use these as the two
+archetype anchors. For pressure p at port j, use
+wait(p,j) = anchor × clip(p,0,100) / mean(training pressure at j),
+with the denominator estimated only through 2026-07-05 using the frozen
+panel. Thus each port's training mean wait equals its anchor. The shape
+is linear, monotone, bounded by physical index limits, has zero
+intercept, and has no additional residual variation, capacity feedback,
+or seasonal rescaling. The published means anchor the level; neither
+this shape nor the generated waits are measured vessel detention.
+
+**Information arms.** (a) No forecast: unchanged engine fallback
+p10/p50/p90 wait knots of 0/3/12 h. (b) Frozen base forecast p10/p50/p90
+pressure mapped to wait for each option. (c) Frozen static-conformal
+p10/p90 and the same p50 mapped the same way. (d) Wait oracle: use a
+point mass at each option's mapped realised target pressure; no future
+fuel price or cargo shocks are disclosed. All quantile arms use linear
+interpolation and clamping outside the outer knots. Use the same 2,048
+Sobol futures (four scrambles of 512; existing [master, cargoCaseSeed,
+413] sampling seed) across options, arms and rules. Hidden ancillary
+inputs are one independent shared draw per case from
+[master, cargoCaseSeed, 1009]. The forecast-vs-fallback contrast tests
+replacing the operational fallback with the mapped forecast, including
+a scale change; static vs base isolates changing interval endpoints.
+
+**Scoring and criterion.** Report R1 (minimum expected cost) and R3
+(minimum predictive cost CVaR95) action counts, switch counts, and mean
+and p90 realised USD and time regrets, each relative to its own
+casewise hindsight minimum across feasible options. Report value as
+(a) minus (b) and (a) minus (c); residual gaps as (b) minus (d) and (c)
+minus (d); report (b) minus (c) separately to isolate recalibration.
+These differences are between arm-specific means or arm-specific
+empirical p90s (linear interpolation). Form paired 95% percentile
+intervals using 10,000 common circular moving-block bootstrap draws
+(stream [master, 813]): sort occupied planned keep-arrival dates, draw
+blocks of three consecutive date groups with replacement, truncate to
+the original number of date groups, and take all cases of sampled
+groups. This keeps cases sharing arrival dates together and allows
+nearby option dates to overlap. The primary criterion for forecast
+usefulness is positive mean R1 USD regret reduction for (c) versus (a)
+with the 95% CI wholly above zero. The other rule, base forecast,
+recalibration contrast, p90 and time effects are secondary; report
+them and any tradeoff without reclassifying the primary criterion.
