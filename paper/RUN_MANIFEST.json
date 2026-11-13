@@ -146,7 +146,8 @@
     "tables/v3-stress-grid.csv": "889b7d2326f2d56aee3343d6b694290199477b4e7f16e66c58522f60b8c567bc",
     "tables/v3-stress-thresholds.csv": "c714496829aa7aaa0f4652d5a7ceb5a3c932fca3b482925bd7ecb21d863b08b8",
     "tables/v31-var-expected.csv": "03ca14672fa7eec8f2024c3b69ccbe5c328c056458de27b933807e8629c59816",
-    "tables/v31-wait-mechanism.csv": "e4671907821366c1c47204788ebd4bf02b74e26b51d6b12283b5691322296a2a"
+    "tables/v31-wait-mechanism.csv": "e4671907821366c1c47204788ebd4bf02b74e26b51d6b12283b5691322296a2a",
+    "tables/v33-cargo-verification.csv": "77313c9cb3750f0f8ab9f2f9f116dcd4bead9323d576bc883bd82bab8a867777"
   },
   "bootstrapResamples": 10000,
   "cargoChoiceAgreement": {

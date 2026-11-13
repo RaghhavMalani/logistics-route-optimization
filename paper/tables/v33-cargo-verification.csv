@@ -1,0 +1,13 @@
+metric,value
+cargoPairs,182
+timeOnlyIncumbentMatches,182
+r1ChangedChoices,41
+timePositive,41
+timeNegative,0
+timeZero,141
+costPositive,0
+costNegative,41
+costZero,141
+sharedTailCases,10
+sharedTailKeepChoices,10
+sharedTailCvarUsd,346464.1215553649
