@@ -10,7 +10,7 @@
 
 ## Title options for author approval
 
-The manuscript now uses option 1. It was recommended because it states the main research question, identifies the decision study and leaves room for the observed null.
+The authors later restored the original manuscript title, **Real-Time Predictive Analysis Model for Global Supply Chain Resilience**. Option 1 below was used in v3.4.
 
 1. **Do Better Port-Pressure Intervals Change Cargo-Aware Voyage Decisions? A Monte Carlo Study for Indian Ports**
 2. **When Port-Pressure Recalibration Leaves Voyage Choices Unchanged: A Cargo-Aware Monte Carlo Study**
