@@ -124,10 +124,9 @@ For port \(p\) and date \(t\), let \(a_{p,t}\) be the trailing
  \label{eq:pressure}
 \end{equation}
 A value of \claim{pressure-baseline} represents the port's own historical
-baseline. The pipeline requires \claim{baseline-days} prior values to
-initialize the denominator. The early panel uses the first defined index
-where the denominator is unavailable. The study's scored targets are
-well after this initialization.
+baseline. The denominator requires \claim{baseline-days} prior values. For
+earlier dates the pipeline fills the index with the first available
+index value. All scored targets occur after that initial period.
 
 Traffic inputs include the index, estimated throughput, and a delay proxy.
 They use origin-day values, lags at \claim{lag-one}, \claim{lag-three},
@@ -203,22 +202,24 @@ A known subtotal is comparable only when the same components and basis
 apply across options. Cost rollups preserve the shared scenario draw.
 
 \subsection{Sampling and Stopping}
-Inverse CDF transforms and a declared Gaussian copula map shared uniforms
-to closure, weather, port pressure, handling, fuel, and available FX.
-The main comparison sampler uses fallback wait knots of \claim{knot-h-low},
-\claim{knot-h-mid} and \claim{knot-h-high}~h at the \claim{knot-low}th,
-\claim{knot-mid}th and \claim{knot-high}th percentiles. The forecast overlay uses the
-pressure forecast quantiles at those probabilities. The inverse CDF
-interpolates between knots. Uniforms outside the knot probabilities map
-to the corresponding outer knot, putting probability mass at both
-endpoints. Both main analyses use this clamped sampler. In the
-preregistered sensitivity run we extend the adjacent segments linearly,
-floor wait at zero, and bound pressure to the index scale. The Sobol
-uniforms and realised outcomes are held fixed. The standard error (SE) of the mean cost gap is the standard deviation
-of independent scramble means divided by the square root of the number of
-scrambles. The adaptive run doubles complete prefixes until the top-two
-order persists and the paired SE meets the threshold, or until the cap.
-The stopping criterion concerns the mean gap.
+We transform shared uniforms into closure, weather, port pressure,
+handling, fuel and available exchange rates using inverse CDFs and a
+declared Gaussian copula. The main comparison uses fallback wait knots
+of \claim{knot-h-low}, \claim{knot-h-mid} and \claim{knot-h-high}~h at
+the \claim{knot-low}th, \claim{knot-mid}th and \claim{knot-high}th
+percentiles. The forecast overlay substitutes the pressure quantiles at
+the same probabilities. Both inverse CDFs interpolate between knots
+and hold draws outside the outer probabilities at the nearest endpoint,
+creating mass at both ends. The sensitivity run extends the adjacent
+segments linearly, floors wait at zero and bounds pressure to the index
+scale, keeping Sobol uniforms and realised outcomes fixed.
+
+We estimate the standard error (SE) of the mean cost gap by dividing
+the standard deviation of independent scramble means by the square
+root of the number of scrambles. The adaptive run doubles complete
+prefixes until the top-two order persists and the paired SE meets the
+threshold, or it reaches the cap. This criterion controls precision
+for the mean gap.
 
 \subsection{Decision Rules and Promotion}
 Let \(j_k\) be keep, \(\mu_j=\mathbb{E}L_j\), \(p_j\) the probability of
