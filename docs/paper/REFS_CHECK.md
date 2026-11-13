@@ -35,3 +35,7 @@ Original references verified 2026-11-12. New entries verified 2026-11-13. The li
 | watkins | Q-learning | Machine Learning | 1992 | [Springer](https://link.springer.com/article/10.1007/BF00992698) | Yes |
 
 The bibliography retains all 17 v2 references and adds twelve, for 29 total after the regime ablation. Vovk, Gammerman and Shafer (2005) was verified and omitted to keep the bibliography focused on interval calibration under shift. V3.1 verifies Efron and Tibshirani against the original book front matter and preface hosted by Harvard. Bickel and Freedman remains the reference for maxima. [Vovk et al., Springer](https://doi.org/10.1007/b106715).
+
+## v3.3 study-planning source
+
+- Ministry of Ports, Shipping and Waterways, *Basic Port Statistics of India 2024–25*. Verified 2026-11-13 from the official publication and report. Table 11 (printed p. 21) gives total average pre-berthing detention by major port in hours. Tables 2.1.16 and 2.1.24 distinguish vessel types and port-account detention. Cited in the v3.3 review notes for a proposed experiment. [Ministry catalogue](https://shipmin.gov.in/en/transport-reseach/basic-port-statistics), [report PDF](https://shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf).
