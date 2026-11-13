@@ -60,3 +60,20 @@ contains the figures and tables moved from the manuscript.
 | Regime 3 | Optional TFT omitted. |
 | Regime 4–8 | Added the status diagram and table, causal HMM terminology, paired Table I rows and result, verified HMM and Q-learning references, and proposed follow-up work. |
 | Regime 9 | Verified the IEEE page target and compiled both PDFs. The main and supplemental ledgers verify all displayed table and prose numbers against committed evidence. |
+
+## v3.1 to v3.3
+
+| Item | Change |
+| --- | --- |
+| 1 | Verified case-level time-only agreement, Wilcoxon sign counts and shared realised CVaR support. Explained all three patterns in the paper and table notes. |
+| 2 | Made the risk-rule trade-off explicit. The observed means rose, fewer cases crossed the regret threshold, and the shared maximum was an anticipated tail outcome under the model. |
+| 3 | Reported the cargo R1 unnecessary-intervention rate and denominator. |
+| 4 | Standardised displayed precision and retained exact source values in both numeric ledgers. |
+| 5 | Stated the direction of the regime ablation and added the outcome to the abstract. |
+| 6 | Numbered the system-components table and updated table references. |
+| 7 | Fixed the CLI typography, removed the stray period and protected bibliography capitalisation. |
+| 8 | Bounded the null to the closure-centred corpus and illustrative wait map. Offered three titles for approval. |
+| 9 | Estimated the port-only follow-up using official detention statistics. No new experiment was run. |
+| 10–11 | Tested the Pareto figure in the main paper and kept it in the supplement to meet the page target. Verified manuscript and reference page counts separately. |
+
+[Full v3.3 review](V33_REVIEW.md).
