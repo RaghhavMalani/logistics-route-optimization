@@ -561,9 +561,6 @@ S10 passage fixture favours slower steaming at the same conditional
 approach time. Both synthetic Suez mixes and the illustrative Ever Given
 fixture favour keep in expected cost. The latter uses a recorded
 reopening only in conditional scoring \cite{boskalis}.
-In the Suez stress test, meeting the USD~\claim{mc-threshold} paired
-SE threshold took \claim{suez-n-min}--\claim{suez-n-max} futures
-and \claim{suez-s-min}--\claim{suez-s-max}~s across the recorded runs.
 
 \begin{figure}[!t]
 \centering
@@ -574,16 +571,24 @@ synthetic Suez reefer fixture. Both axes are logarithmic.}
 \end{figure}
 
 \section{Discussion}
-R1 and R5 also picked identical options in
-\claim{r1r5-vessel}/\claim{vessel-pairs} vessel cases.
-The observed cost gain is attributable to the cost objective in the
-expected-value comparison. The hybrid gate added zero gain on this corpus
-and failed the required share of beneficial vessel interventions.
+The cargo cost gain came from pricing the cargo objective. R1 and R5
+chose identical options, and the hybrid failed the vessel promotion
+test. The lower cargo regret came with more time regret. A planner can
+use the cost ranking to identify which delivery or insurance terms
+justify extra sailing time and review that trade-off for each option.
 
-Among the \claim{hindsight-count} vessel cases where an intervention beat keep in hindsight, the ex-ante
-probability that any represented intervention beat keep was
-\claim{hindsight-min}--\claim{hindsight-max}\%, and even the best fixed
-intervention had negative expected time savings in every case. This check asks whether the model would have supported acting before the outcome was known.
+Recalibration changed wait costs by small fractions of the original
+choice margins. Widening the pressure band around a fixed median had
+more effect on upper-tail wait costs than on mean wait costs.
+Tail-sensitive rules can respond when those tails move, as R3 did in
+the stress grid. Steeper wait slopes can amplify the cost effect, and
+a biased median could move the expected-cost ranking.
+
+Interactive sampling can resolve large gaps quickly. For the synthetic
+Suez stress case, reaching the USD~\claim{mc-threshold} paired
+standard-error target took \claim{suez-n-min}--\claim{suez-n-max}
+futures and \claim{suez-s-min}--\claim{suez-s-max}~s. A close ranking
+or a tail-sensitive choice can warrant a longer offline run.
 
 \section{Threats to Validity}
 The final reporting period reuses dates examined in earlier work. IMF

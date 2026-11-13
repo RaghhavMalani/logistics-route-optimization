@@ -73,7 +73,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `lag-rmse` | `paper/tables/forecast-v1-models.csv` | `model=Seasonal naive (7d)` | `rmse` | `number:4` | `11.2921` |
 | `r5-q` | `paper/RUN_MANIFEST.json` | `selected` | `q` | `number:2` | `0.90` |
 | `r5-epsilon` | `paper/RUN_MANIFEST.json` | `selected` | `epsilon` | `number:2` | `0.10` |
-| `r1r5-vessel` | `paper/RUN_MANIFEST.json` | `r1R5ChoiceAgreement.0` | `matchingChoices` | `number:0` | `190` |
 | `seed` | `paper/RUN_MANIFEST.json` |  | `seed` | `literal` | `20261112` |
 | `cpu-threads` | `paper/RUN_MANIFEST.json` |  | `logicalCpus` | `number:0` | `24` |
 | `bootstrap-count` | `paper/RUN_MANIFEST.json` |  | `bootstrapResamples` | `number:0` | `10,000` |
@@ -127,9 +126,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `e2-shared` | `paper/tables/e2-stable-rank.csv` | `method=CRN scrambled Sobol` | `futuresPerOptionToStableRank` | `number:0` | `512` |
 | `se-ratio` | `paper/tables/manuscript-derived.csv` | `metric=seRatio` | `value` | `number:1` | `11.7` |
 | `se-ratio-futures` | `paper/tables/manuscript-derived.csv` | `metric=seRatioFutures` | `value` | `number:0` | `65,536` |
-| `hindsight-count` | `paper/tables/manuscript-derived.csv` | `metric=hindsightCount` | `value` | `number:0` | `10` |
-| `hindsight-min` | `paper/tables/manuscript-derived.csv` | `metric=hindsightPAnyMin` | `value` | `percent:1` | `2.9` |
-| `hindsight-max` | `paper/tables/manuscript-derived.csv` | `metric=hindsightPAnyMax` | `value` | `percent:1` | `20.5` |
 | `suez-s-min` | `paper/tables/manuscript-derived.csv` | `metric=suezSecondsMin` | `value` | `number:1` | `4.4` |
 | `suez-s-max` | `paper/tables/manuscript-derived.csv` | `metric=suezSecondsMax` | `value` | `number:1` | `7.9` |
 | `suez-n-min` | `paper/tables/manuscript-derived.csv` | `metric=suezFuturesMin` | `value` | `number:0` | `524,288` |
