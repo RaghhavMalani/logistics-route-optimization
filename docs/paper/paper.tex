@@ -195,9 +195,9 @@ apply across options. Cost rollups preserve the shared scenario draw.
 \subsection{Sampling and Stopping}
 Inverse CDF transforms and a declared Gaussian copula map shared uniforms
 to closure, weather, port pressure, handling, fuel, and available FX.
-The main E1 sampler uses fallback wait knots of \claim{knot-h-low},
+The main comparison sampler uses fallback wait knots of \claim{knot-h-low},
 \claim{knot-h-mid} and \claim{knot-h-high}~h at the \claim{knot-low}th,
-\claim{knot-mid}th and \claim{knot-high}th percentiles. E7 uses the
+\claim{knot-mid}th and \claim{knot-high}th percentiles. The forecast overlay uses the
 pressure forecast quantiles at those probabilities. The inverse CDF
 interpolates between knots. Uniforms outside the knot probabilities map
 to the corresponding outer knot, putting probability mass at both
@@ -247,7 +247,7 @@ offered cases, including cases without a comparable realised outcome.
 \subsection{Forecast and Decision Samples}
 The frozen PortWatch panel contains \claim{panel-rows} port-days at
 \claim{ports} Indian ports from \claim{panel-start} to \claim{panel-end}.
-We test \claim{one}--\claim{horizons}-day leads. E7 trains through
+We test \claim{one}--\claim{horizons}-day leads. The forecast overlay uses a GBM trained through
 \claim{e7-train-end}. Calibration origins start \claim{e7-cal-start} and
 their retained targets end \claim{e7-cal-end}. Test origins span
 \claim{e7-test-start} to \claim{e7-test-end} with targets through
@@ -269,7 +269,7 @@ could do so. We measure unnecessary interventions among interventions with a com
 the Pratt zero convention and are descriptive.
 
 \subsection{Forecast-to-Decision Experiment}
-E7 assigns forecast rows without replacement by lead time to frozen cargo
+The forecast overlay assigns rows without replacement by lead time to frozen cargo
 cases and illustrative fixtures. Forecast ports and dates are unrelated
 to the synthetic voyages. Each pair uses the original and calibrated
 nominal \claim{level80}\% endpoints and the same median, option set,
@@ -279,22 +279,18 @@ cargo terms, and Sobol uniforms. A declared local wait function
  \max\{0,\ \claim{wait-median}+\claim{wait-slope}(Y-\hat q_{\rm med})\}
 \]
 maps sampled pressure \(Y\) to hours before applying the option's berth
-exposure. This transfer is illustrative. The original E1/E5 studies used
-an assumed berth distribution. E7 retains the original hidden cargo
-outcomes for E1 and uses \claim{e5-reference-futures} independent
-reference futures per E5 case. The Ever Given reference fixes reopening
+exposure. This transfer is illustrative. The original decision runs assumed a berth-wait distribution. The overlay retains the original hidden outcomes for cargo and uses \claim{e5-reference-futures} independent
+reference futures per illustrative fixture. The Ever Given reference fixes reopening
 to the recorded timeline while retaining illustrative inputs.
-E1 uses \claim{e1-scrambles} scrambles of \claim{e1-draws} futures each and
-E5 uses \claim{e5-scrambles} of \claim{e5-draws}. R2 abstentions resolve
-to keep for the paired E7 comparison.
+The overlay uses \claim{e1-scrambles} scrambles of \claim{e1-draws} futures each for each cargo case and \claim{e5-scrambles} of \claim{e5-draws}. per fixture. R2 resolves abstentions to keep in the overlay.
 
 \subsection{Reproducibility and Runtime}
 The experiments use seed \claim{seed}. Run \texttt{python} with
-\path{scripts/paper_experiments.py} and \texttt{--all} for E1--E6, then
+\path{scripts/paper_experiments.py} and \texttt{--all} for the decision runs, then
 \path{--e7} with the pinned forecasting interpreter. The manifest records
 inputs, outputs, and timings. The decision benchmark ran on Windows with
 an Intel CPU and \claim{cpu-threads} logical processors in
-\claim{e1e6-seconds}~s. E7 took \claim{e7-seconds}~s.
+\claim{e1e6-seconds}~s. The forecast overlay took \claim{e7-seconds}~s.
 
 \section{Results}
 \subsection{RQ1: Forecast accuracy}
@@ -332,7 +328,7 @@ Weekly lag & \claim{lag-mae} & \claim{lag-rmse} & -- & --\\
 
 \subsection{RQ1: Forecast interval calibration}
 Table~\ref{tab:forecast} reports the later-cutoff benchmark fit (MAE
-\claim{gbm-mae}). E7 refits the same GBM specification at an earlier
+\claim{gbm-mae}). The forecast overlay refits the same GBM specification at an earlier
 cutoff to reserve a clean calibration block (MAE \claim{e7-mae}) and
 holds that refit's median fixed. Recalibration
 widens intervals and increases coverage at all nominal levels in the pooled
@@ -372,7 +368,7 @@ gate's \claim{r5-capture-gate}\% capture requirement. It failed the
 validation capture check as well.
 
 \begin{table*}[!t]
-\caption{Synthetic E1 cargo ablation. Mean regret differences versus the robust
+\caption{Synthetic cargo ablation. Mean regret differences versus the robust
 incumbent on cases with outcomes for both the rule and the incumbent. Brackets show paired
 \claim{ci-level}\% intervals. Lower is better.}
 \label{tab:ablation}
@@ -391,7 +387,7 @@ R4 & \claim{cargo-pairs} & \claim{abl-r4-d} [\claim{abl-r4-l}, \claim{abl-r4-u}]
 \end{table*}
 
 \begin{table}[!t]
-\caption{E7 pooled interval performance on \claim{test-rows} forecasts.
+\caption{Pooled forecast interval performance on \claim{test-rows} forecasts.
 Width and score are in index points.}
 \label{tab:e7}
 \centering\footnotesize
@@ -420,6 +416,11 @@ cases. Circles are non-dominated points. Coincident rules share a marker.}
 \label{fig:pareto}
 \end{figure}
 
+\subsection{RQ2: Robustness to hidden outcomes}
+With decisions held fixed, R1 retained \claim{e6-retain-min}--\claim{e6-retain-max}\%
+of its nominal mean cargo gain under the closure, dependence and fuel
+perturbations detailed in the supplement.
+
 \subsection{RQ2: Tail behaviour of the risk-averse rules}
 Predictive CVaR, the R3 objective, averages the upper tail of simulated
 total costs for one option in one decision. Realised CVaR in
@@ -440,8 +441,8 @@ of regret above the threshold in the vessel corpus. Mean vessel time regret
 was \claim{vessel-inc-time}~h for the incumbent and R1,
 \claim{vessel-r3-time}~h for R3 and \claim{vessel-r4-time}~h for R4.
 
-Extending the E1 fallback tails changed \claim{sampler-r3-switches} R3
-choice and left R1 and R4 unchanged. Extending the E7 pressure tails
+Extending the fallback tails changed \claim{sampler-r3-switches} R3
+choice and left R1 and R4 unchanged. Extending the forecast pressure tails
 left choices unchanged for all three rules in both forecast arms.
 
 A VaR exceedance occurs when realised cost exceeds the predicted quantile
@@ -450,7 +451,7 @@ nominal coverage at either tested level. They measure exceedance frequency.
 The supplement gives exceedance sizes and both backtests.
 
 \begin{table*}[!t]
-\caption{Synthetic E1 cost tails in USD. CVaR and VaR use
+\caption{Synthetic cost tails in USD. CVaR and VaR use
 \claim{var-confidence}\%. R1, R2 with either fallback and R5 share the R1
 group on cargo. Dashes indicate no VaR backtest.}
 \label{tab:tails}
@@ -477,7 +478,32 @@ R4 & \claim{tbl-vessel-r4-over} & \claim{tbl-vessel-r4-p90} & \claim{tbl-vessel-
 \end{tabular}
 \end{table*}
 
-\subsection{E2, E3, and E5: Numerical Precision and Cases}
+\subsection{RQ3: Do forecast changes reach decisions?}
+R1 switched \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
+cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
+fixture choices. Mean cost regret stayed the same because all pairs retained their choices
+and shared the same scoring outcomes. The other tested rules also kept
+their choices, including R2 with its keep fallback.
+
+We isolate each option's expected wait cost by removing berth exposure
+and repricing the same futures. We divide the largest absolute change
+in this cost across options by the original R1 gap to the runner-up.
+Across the \claim{margin-positive} cases with positive margins, the median
+margin was USD~\claim{margin-median}. The ratio's median, p\claim{level90}
+and maximum were \claim{margin-ratio-med}\%, \claim{margin-ratio-p90}\%
+and \claim{margin-ratio-max}\%. Median original wait and cargo shares
+were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
+
+We multiply the calibrated half-widths by \(k\) around the fixed median
+and the wait slope by \(m\), bound pressure to its scale and retain the
+same uniforms and outcomes. R1 stayed fixed throughout the grid. By
+increasing \(km\) and breaking ties by smaller \(m\), R3 first reached
+\claim{grid-one}\% switches at \(k=\claim{grid-first-k}\),
+\(m=\claim{grid-first-m}\) (\claim{grid-first-count}/\claim{e7-cargo-pairs}).
+Neither rule reached \claim{grid-five}\%. The supplement gives the full
+grid and paired mean cost-regret intervals.
+
+\subsection{Engine precision and case studies}
 For the Suez reefer fixture, the first stable tier required
 \claim{e2-independent} futures per option with independent pseudorandom
 draws and \claim{e2-shared} with shared pseudorandom or shared scrambled
@@ -506,36 +532,6 @@ synthetic Suez reefer fixture. Both axes are logarithmic.}
 \label{fig:variance}
 \end{figure}
 
-\subsection{E6: Hidden-Outcome Stress Tests}
-With decisions held fixed, R1 retained \claim{e6-retain-min}--\claim{e6-retain-max}\%
-of its nominal mean cargo gain under the closure, dependence and fuel
-perturbations detailed in the supplement.
-
-\subsection{RQ3: Do forecast changes reach decisions?}
-R1 switched \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
-cargo choices and \claim{e7-fixture-switches}/\claim{e7-fixture-count}
-fixture choices. Mean cost regret stayed the same because all pairs retained their choices
-and shared the same scoring outcomes. The other tested rules also kept
-their choices, including R2 with its keep fallback.
-
-We isolate each option's expected wait cost by removing berth exposure
-and repricing the same futures. We divide the largest absolute change
-in this cost across options by the original R1 gap to the runner-up.
-Across the \claim{margin-positive} cases with positive margins, the median
-margin was USD~\claim{margin-median}. The ratio's median, p\claim{level90}
-and maximum were \claim{margin-ratio-med}\%, \claim{margin-ratio-p90}\%
-and \claim{margin-ratio-max}\%. Median original wait and cargo shares
-were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
-
-We multiply the calibrated half-widths by \(k\) around the fixed median
-and the wait slope by \(m\), bound pressure to its scale and retain the
-same uniforms and outcomes. R1 stayed fixed throughout the grid. By
-increasing \(km\) and breaking ties by smaller \(m\), R3 first reached
-\claim{grid-one}\% switches at \(k=\claim{grid-first-k}\),
-\(m=\claim{grid-first-m}\) (\claim{grid-first-count}/\claim{e7-cargo-pairs}).
-Neither rule reached \claim{grid-five}\%. The supplement gives the full
-grid and paired mean cost-regret intervals.
-
 \section{Discussion}
 R1 and R5 also picked identical options in
 \claim{r1r5-vessel}/\claim{vessel-pairs} vessel cases.
@@ -555,12 +551,12 @@ panel lacks a complete publication-vintage archive. The chronological
 split uses target dates as an availability proxy.
 
 The decision corpora use synthetic voyages and illustrative cargo terms.
-E7 attaches forecasts to voyages by lead time. Their ports and dates
-are unrelated, so E7 measures how pressure uncertainty propagates under
+The overlay attaches forecasts to voyages by lead time. Their ports and dates
+are unrelated, so this comparison measures how pressure uncertainty propagates under
 an assumed wait mapping. The vessel study prices delay at an illustrative
 USD~\claim{time-price} per hour. That conversion drives its monetary results.
 
-The simulation and scoring outcomes share a model family. E6 stresses
+The simulation and scoring outcomes share a model family. The hidden-outcome check stresses
 selected parameters and dependencies within that family. The main
 sampler puts mass at the outer quantile endpoints, which can affect
 predictive VaR and CVaR. The sensitivity run tests one extrapolation.
