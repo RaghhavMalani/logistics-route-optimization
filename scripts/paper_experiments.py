@@ -332,16 +332,14 @@ def main():
     modes.add_argument("--e7", action="store_true")
     parser.add_argument("--seed", type=int, default=PAPER_SEED)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--regime", action="store_true", help="Run only the preregistered causal regime ablation")
+    modes.add_argument("--regime", action="store_true", help="Run only the preregistered causal regime ablation")
     parser.add_argument("--forecast-python", default=sys.executable,
                         help="Interpreter for the E7 forecast environment")
     args = parser.parse_args()
     seed, smoke = args.seed, args.smoke
     if args.regime:
-        if args.e7 or args.smoke:
-            parser.error("--regime runs the full frozen forecast ablation alone")
         subprocess.check_call([args.forecast_python, "-m", "scripts.paper_regime",
-                               "--output", str(args.output or ROOT / "paper"), "--seed", str(seed)], cwd=ROOT)
+                               "--output", str(args.output.resolve() if args.output else ROOT / "paper"), "--seed", str(seed)], cwd=ROOT)
         return
     if args.e7:
         run_e7(args.output or ROOT / "paper", seed, args.forecast_python)
