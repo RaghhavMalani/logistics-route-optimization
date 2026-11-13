@@ -2,6 +2,11 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,cite,graphicx,url}
 \urlstyle{same}
+\newcommand{\statuswidthA}{.24\columnwidth}
+\newcommand{\statuswidthB}{.14\columnwidth}
+\newcommand{\statuswidthC}{.19\columnwidth}
+\newcommand{\statuswidthD}{.33\columnwidth}
+
 \graphicspath{{figures/}{../../paper/figures/}}
 \newcommand{\claim}[1]{\csname paperclaim@#1\endcsname}
 \input{claims-values.tex}
@@ -95,22 +100,43 @@ routing, speed, fuel use, and the value of time \cite{meng,psaraftis,notteboom}.
 Here the ranking also prices delivery terms for individual consignments.
 
 \section{System Overview}
-Fig.~\ref{fig:architecture} shows the advisory workflow. A source receipt
-records observation and availability times. The workflow flags stale or
-unavailable inputs and labels declared assumptions and simulated outcomes.
-The forecast supplies a pressure distribution. The decision engine
-propagates it through delivery clocks and applicable cargo terms. Company
-reviews route and cost options, Port reviews local constraints, and Vessel
-receives the advisory with the underlying provenance. Operational clearance
-and execution remain with the authorised roles.
+Fig.~\ref{fig:architecture} and Table~\ref{tab:status} show the system and
+its evidence. Source receipts preserve observation and availability times.
+Company reviews route and cost options, Port reviews local constraints,
+and Vessel receives the advisory and its provenance. Authorised roles
+retain clearance and execution.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{manuscript-architecture.pdf}
-\caption{System overview. The retrospective forecast overlay is evaluated
-in the Monte Carlo comparison. Role handoffs are advisory.}
+\caption{Evaluated, implemented and proposed components in the advisory workflow.}
 \label{fig:architecture}
 \end{figure}
+
+\begin{table}[!t]
+\caption{System components and evidence.}
+\label{tab:status}
+\centering\scriptsize
+\begin{tabular}{@{}p{\statuswidthA}p{\statuswidthB}p{\statuswidthC}p{\statuswidthD}@{}}
+\toprule
+Component & Role & Status & Evidence\\
+\midrule
+GBM, conformal & Forecast & Evaluated & Chronological holdout\\
+HMM regimes & Features & Evaluated & Matched forecast ablation\\
+TFT & Forecast & Implemented & Optional training path\\
+Cost, R1--R5, incumbent & Decisions & Evaluated & Synthetic case splits\\
+WAIT diagnostic & Decisions & Implemented & Value of information\\
+Masked tabular Q-learning & Berths & Evaluated in simulation &
+\claim{twin-q-test} vs.\ \claim{twin-lookahead-test} test reward
+(lookahead, \claim{twin-test-n} episodes). Rejected.\\
+Source specialists & Evidence & Implemented & Rule routing, scoped tools and provenance\\
+Satellite-AIS aggregates & Activity & Implemented & Daily port calls\\
+Scene SAR/optical & Detection & Proposed & Future work\\
+HMM-driven Monte Carlo & Futures & Proposed & Future work\\
+Voyage RL & Decisions & Proposed & Future work\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Forecasting Method}
 \subsection{Target, Features, and Split}

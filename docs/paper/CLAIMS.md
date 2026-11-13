@@ -283,3 +283,6 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `var-count-r2-95-expected` | `paper/tables/v31-var-expected.csv` | `rule=R2;confidence=0.95` | `expectedCount` | `number:0` | `6` |
 | `var-count-r3-90-expected` | `paper/tables/v31-var-expected.csv` | `rule=R3;confidence=0.9` | `expectedCount` | `number:0` | `18` |
 | `var-count-r3-95-expected` | `paper/tables/v31-var-expected.csv` | `rule=R3;confidence=0.95` | `expectedCount` | `number:0` | `9` |
+| `twin-q-test` | `data/research_release/capabilities/constrained_rl_report.json` | `test.3` | `meanReward` | `number:2` | `-211.99` |
+| `twin-lookahead-test` | `data/research_release/capabilities/constrained_rl_report.json` | `test.2` | `meanReward` | `number:2` | `-179.31` |
+| `twin-test-n` | `data/research_release/capabilities/constrained_rl_report.json` | `test.3` | `episodes` | `number:0` | `100` |
