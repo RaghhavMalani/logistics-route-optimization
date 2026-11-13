@@ -489,12 +489,23 @@ realised total costs across cases, with fractional weight at the cutoff.
 We report maximum regret as a point value with its case identifier
 \cite{bickel}. The supplement gives intervals for the other tail metrics.
 
+Against the incumbent, R3 and R4 were worse on both observed means.
+Mean time regret rose by \claim{abl-r3-d} and \claim{abl-r4-d}~h,
+and mean cost regret rose by USD~\claim{abl-r3-cd}k and
+USD~\claim{abl-r4-cd}k. The \claim{ci-level}\% cost interval includes
+zero for R3 [\claim{abl-r3-cl}, \claim{abl-r3-cu}] and excludes zero for
+R4 [\claim{abl-r4-cl}, \claim{abl-r4-cu}], in USD thousands.
+Their benefit was fewer regrets above USD~\claim{tail-threshold}
+(\claim{tbl-cargo-r3-over}\% and \claim{tbl-cargo-r4-over}\% versus
+\claim{tbl-cargo-portwatch-robust-over}\%), with the largest single losses.
+
 One synthetic case, \claim{tbl-cargo-r3-case}, gave R3 and R4 the same
 USD~\claim{tbl-cargo-r3-worst} maximum regret. Both diverted via the Cape
 and incurred large late penalties. The model assigned
 \claim{worst-probability}\% probability to at least that much regret for
-the diversion against the cheapest action in each simulated future. The
-case contributed \claim{worst-share-r3}\% and \claim{worst-share-r4}\% of
+the diversion against the cheapest action in each simulated future.
+The model anticipated an outcome of this size, and the realised chosen
+cost stayed below both predicted VaRs. The case contributed \claim{worst-share-r3}\% and \claim{worst-share-r4}\% of
 R3's and R4's realised CVaR, respectively. Both still have higher realised
 CVaR than R1 when that case is excluded. Both also raised the frequency
 of regret above the threshold in the vessel corpus. Mean vessel time regret
@@ -621,6 +632,16 @@ chose identical options, and the hybrid failed the vessel promotion
 test. The lower cargo regret came with more time regret. A planner can
 use the cost ranking to identify which delivery or insurance terms
 justify extra sailing time and review that trade-off for each option.
+
+R3 and R4 were worse on both observed means than the incumbent
+(+\claim{abl-r3-d} and +\claim{abl-r4-d}~h, and
++USD~\claim{abl-r3-cd}k and +USD~\claim{abl-r4-cd}k).
+The cost interval spans zero for R3 and excludes it for R4.
+Both rules reduced regrets above USD~\claim{tail-threshold}
+(\claim{tbl-cargo-r3-over}\% and \claim{tbl-cargo-r4-over}\% versus
+\claim{tbl-cargo-portwatch-robust-over}\%) and shared the largest loss,
+which the model had assigned \claim{worst-probability}\% probability
+of reaching or exceeding.
 
 Recalibration changed wait costs by small fractions of the original
 choice margins. Widening the pressure band around a fixed median had
