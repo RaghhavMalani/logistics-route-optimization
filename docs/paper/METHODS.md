@@ -120,17 +120,45 @@ share a case resample across rules. In the vessel corpus the USD proxy is a
 constant multiple of time, so the frontier degenerates to the minimum delay
 point. [Ablation and Pareto tables](RESULTS.md#cargo-rule-ablation)
 
-The realised tail table uses the intersection of each rule's scoreable cases
-with the incumbent. It reports the linearly interpolated p90 and observed
-maximum of cost regret, the empirical upper 5% expected shortfall of total
-realised cost, and the fraction whose cost regret strictly exceeds USD
-10,000. Expected shortfall uses fractional mass at the empirical VaR
-boundary. R3 optimises modelled cost CVaR within each case. R4 optimises the
-worst modelled cost regret within each case. The realised metrics summarise
-one scored outcome per case across the corpus. Estimate intervals and
-differences versus the incumbent use 10,000 percentile bootstrap resamples
-of matched case IDs, with the same draw used for both policies. The vessel
-costs retain the USD 250/h proxy. [Realised cost tails](RESULTS.md#realised-cost-tails)
+The realised tail table compares cases where both the rule and incumbent
+have a realised cost. It reports linearly interpolated p90 and the observed
+maximum of cost regret, the fraction whose regret strictly exceeds USD
+10,000, and realised CVaR95 of total cost. Realised CVaR95 averages the
+upper 5% of realised chosen-option costs across cases, including fractional
+mass at the cutoff. R3 uses predictive CVaR95, the mean of the upper 5%
+of modelled costs for a given option in a given case. R4 minimises the
+maximum modelled regret within each case. Each rule supplies one outcome
+per case to the realised table.
+
+We use 10,000 paired percentile bootstrap resamples for p90, realised
+CVaR95 and threshold exceedance, using the same case draw for both rules.
+We report maxima as observed values with all tied case IDs. Vessel cost
+uses the USD 250/h delay proxy. The leave-one-case-out analysis removes
+cargo-5136 for every rule and rebuilds each tail. The VaR replay compares
+each chosen option's realised total cost to its own predicted VaR90 and
+VaR95, counts strict exceedances and reports the Kupiec proportion-of-
+failures p-value and mean positive excess. [Tail protocol](../../paper/TAIL_FOLLOWUP_PROTOCOL.md),
+[Results](RESULTS.md#realised-cost-tails).
+
+In E1, the inverse CDF holds waits at 0 h below the 10th percentile and
+12 h above the 90th percentile, interpolating through a 3 h median. E7
+attaches forecast quantiles instead. It clamps pressure at its outer
+forecast quantiles and maps it to an illustrative wait. The v3 sensitivity
+extrapolates the nearest segment past both ends, flooring waits at zero
+and clipping pressure to [0, 100]. Each arm uses the same underlying
+Sobol uniforms and realised outcomes. For E7, we price each option with
+berth exposure removed to isolate expected wait cost. We compare the
+resulting recalibration change with the original R1 runner-up margin.
+A separate stress grid changes calibrated interval width and wait slope
+while keeping the median, draws and scoring outcomes fixed.
+
+For the rolling conformal check, the earlier E7 GBM fit stays fixed.
+We use the static offsets in August, then update monthly by lead and
+nominal level using the preceding 48 calendar days of forecast origins
+and only targets dated before the update. The frozen panel has dates as
+a proxy for publication time. The interval score adds the interval width
+and 2 divided by the nominal miss probability times the distance outside
+the interval. [V3 preregistration](../DECISION_POLICY_GATE.md#paper-v3-follow-up-protocol).
 
 For the ten vessel hindsight cases, report $P(\min_{j\ne j_0} A_j < A_{j_0})$
 and $\max_{j\ne j_0}P(A_j<A_{j_0})$. The first probability permits a

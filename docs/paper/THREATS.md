@@ -20,12 +20,25 @@
 - Conditional R2 results select cases where its chance constraint yields an
   option. The two fallback comparisons cover the full scoreable cargo support
   and measure two fixed operational assumptions for abstention.
-- Realised CVaR95 relies on a small upper tail. The empirical maximum's
-  bootstrap interval is bounded by the largest observed value. A zero-width
-  interval for an unobserved exceedance reflects the resampling support.
-  Neither interval establishes a bound on losses in unseen cases. Realised
-  total cost also varies with the underlying case and declared terms, including
-  costs shared by every option. Cost regret subtracts each case's oracle cost.
+- Realised CVaR95 relies on a small upper tail. The observed maximum is
+  a point value, with its case ID. Zero-width intervals for an unobserved
+  exceedance reflect the resampling support. Realised total costs also
+  vary with the underlying cases and terms, including costs common to
+  all options. The regret metrics subtract each case's oracle cost.
+- The final reporting period reuses dates examined during earlier work.
+  Overlapping multi-day targets and serial dependence limit exchangeability,
+  and target dates approximate publication times in the rolling update.
+- E7 assigns observed forecast rows to unrelated synthetic voyages by
+  lead time. It measures propagation under an assumed wait function.
+  Real port-voyage linkage and operational berth times require independent
+  matching and validation.
+- Vessel dollar results are an illustrative USD 250 per delay-hour
+  conversion. They do not include commercial loss, fuel or cargo terms.
+- The main inverse CDF places mass at the outer knots. This can affect
+  predictive tails and risk-sensitive ranks. The v3 sensitivity checks
+  one alternate tail shape. The synthetic VaR replay tests the marginal
+  frequency of exceedance with limited power. It does not measure
+  conditional calibration or the accuracy of predictive CVaR.
 
 ## Observed sensitivity under E6
 

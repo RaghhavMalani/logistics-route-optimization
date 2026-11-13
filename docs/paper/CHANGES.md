@@ -1,36 +1,43 @@
-# IEEE paper v2 change log
+# IEEE paper v2 to v3 changes
 
-Version 1 asked how accurately a call-pressure index could be forecast. Version 2 follows that forecast into a cargo-aware Monte Carlo decision comparison. A fixed-fit conformal experiment improves empirical coverage but leaves the synthetic option rankings unchanged. The largest observed decision effect comes from pricing cargo exposure, with higher time regret as the trade-off.
+The title and author list carry forward from v2. The paper now gives the time cost beside the synthetic cargo cost gain, distinguishes predictive and realised tails, and tests how much forecast changes can move decisions. The [full v3 report](V3_RESULTS.md) contains the numerical tables and the final abstract.
 
-| Section | Changes from v1 |
+| Brief item | Revision |
 |---|---|
-| Title, abstract, keywords | Adopted the broader requested title and kept all five authors, their order and affiliation. Added the forecasting and conformal results, paired synthetic cargo result, E6 stress retention, E2 numerical comparison and the zero-switch E7 result. |
-| Introduction and related work | Added Suez, Red Sea and Hormuz motivation and four specific contributions. Expanded the bibliography to cover AIS and berth analytics, conformal intervals, decision rules and randomized quasi-Monte Carlo. |
-| System overview | Added a vector architecture diagram tracing timestamped source inputs through forecasting, simulation and Company → Port → Vessel review. |
-| Forecasting | Preserved the seven-model comparison and call-pressure definition. Identified `weather_forward_load` as a look-ahead feature. Added horizon-wise split conformal calibration with a model fitted before validation. Distinguished the v1 reporting fit from the fixed E7 fit. |
-| Decisions | Added consignment and voyage loss equations, cost-completeness rules, shared Sobol sampling, stopping, all five rules, and the registered promotion criteria. The wait mapping in E7 is an explicitly illustrative overlay. |
-| Setup | Added corpus sizes, shared support, paired bootstrap, Wilcoxon convention, seed, reproduction, hardware and runtimes. Documented the difference between E1 hidden outcomes and E5 simulated reference futures. |
-| Results | Added E1 time and cost ablations, full-support R2 fallback evidence, the E2 variance comparison, E3 break-even, E4 cargo-blind comparison, E5 fixtures and Suez convergence, E6 retention and E7 coverage and decision comparisons. Added vector figures for the main forecasts, E7 coverage, the E1 frontier, E2 precision and E3 sensitivity. Detailed per-port, horizon, case and tail results are in the committed CSV supplement. |
-| Discussion and limitations | Reported exact R1/R5 option agreement, the failed R5 capture gate, the selected vessel cases' weak ex-ante support, the realised tails of R3 and R4, the time–cost trade-off, source publication lag, synthetic truth circularity, and the limited scope of the E6/E7 results. |
-| Conclusion and availability | Added prospective forecast logging and verification, independent berth and cargo outcomes, contract data, live AIS licensing, and testing of the proposed regime-aware TFT. Mapped manuscript values to committed evidence and checked bibliography entries. |
+| A1 | Reused the audited worst-case replay and leave-one-out comparison from feat/paper-analysis at 69f3357. Added options, component costs, consignment penalties, ex-ante probabilities and the case's contribution to both realised CVaRs. |
+| A2 | Reused the chosen-option VaR90 and VaR95 replays, including both R2 fallbacks, the time-only rule, counts, Kupiec p-values and conditional mean excess. |
+| A3 | Reused the point-only maxima and case IDs. Retained intervals on p90, realised CVaR95 and the regret exceedance probability. Updated the supplementary Methods, Results and Threats. |
+| A4 | Added a Results subsection and compact cargo/vessel table. Defined predictive CVaR within an option and case and realised CVaR across cases. |
+| B5 | Specified exactly how the inverse CDF clamps. Preregistered and replayed linear extrapolation on the original E1 futures and both E7 forecast arms. |
+| C6 | Measured R1 runner-up margins and option-level wait shares. Reported the absolute and relative wait-cost changes divided by each margin. |
+| C7 | Preregistered the width and wait-slope multipliers and tie-break order. Added the switch grid, threshold results and paired regret intervals. |
+| C8 | Replaced the unexplained null with the observed scale of wait costs and the threshold at which R3 changes choices. Scoped closure to exposed options. |
+| D9 | Compared the calibration and test blocks and added a past-only monthly rolling variant. Recorded each update's eligible dates and all lead-level widths and coverage. |
+| D10 | Added the interval score by lead and nominal level for base, static and rolling calibration. The rolling variant improved on base and trailed static on pooled scores. |
+| D11 | Put the later benchmark GBM MAE alongside the earlier E7 refit MAE. Used only the E7 coverage comparison in the abstract. |
+| E12 | Rewrote the abstract in 162 words. Paired time and cost regret, identified the late-penalty outlier and reported the E7 threshold. |
+| E13 | Added a single gap paragraph and mapped the contribution and Results text to RQ1 through RQ3. |
+| E14 | Defined the robust incumbent as time-minimax regret over FIZZLE, SHORT, BASE and LONG with intervention and evidence checks. |
+| E15 | Applied the positive-part operator to lateness in the cargo loss equation. |
+| E16 | Collapsed R1, R2 with either fallback and R5 into one cargo row based on exact choice agreement. Retained R2 conditional. Added synthetic vessel regret rows for incumbent, R1, R3 and R4. |
+| E17 | Renamed the E6 paper result R1 and gave fuel-shock retention its own numeric key. The archived E6 CSV retains its original name. |
+| E18 | Reported the two-sided paired Wilcoxon p-values for cargo time and cost regret. |
+| E19 | Reported the conditional extra time-only cost with its 95% case-bootstrap interval. |
+| E20 | Added examined-date reuse, synthetic forecast assignment, the vessel conversion and sampler-tail assumptions to Threats. |
+| E21 | Rewrote internal terminology in terms of eligible cases, comparable outcomes, evidence checks and matched rule choices. |
+| E22 | Retained the 17 verified v2 references and added nine across the five strands. The [reference audit](REFS_CHECK.md) records the omitted candidates. |
+| E23 | Linked the repository. Added a source TODO to confirm review policy and anonymise if needed. |
+| E24 | Exempted whitelisted algebraic constants inside equations. Outcome numbers, protocol values and displayed case IDs keep numeric ledger entries. |
+| Build | Verified six body pages plus a reference-only page, vector figures, bibliography resolution and no overfull boxes. Kept the tornado and case details in the main PDF because it fits. |
 
-## Claims adjusted to match the evidence
+## Claims narrowed, replaced or removed
 
-- The v1 reporting fit covered 70.07% at nominal 80%. E7 uses an earlier fit to leave a separate calibration period, so its paired comparison is 72.14% to 75.12%. The recalibrated interval still under-covers.
-- The E1 and E5 inputs originally used assumed berth waits. E7 overlays historical pressure quantiles by lead time and keeps the scoring outcomes fixed. It measures sensitivity of synthetic decisions and provides no validation of real berth-wait probabilities.
-- The paired E7 regret change is USD 0 [0, 0] for R1 on the frozen cargo cases and for each case study. The point-mass interval follows from identical choices on these pairs.
-- The retained Suez stress runs took 4.4–7.9 seconds on the recorded machine. These replace the approximate 6–10 second range in the brief.
-- R1 and R5 make identical decisions in the held-out E1 comparisons. The hybrid gate failed the vessel capture requirement. The estimated cost reduction is a synthetic result from the cargo objective.
-
-## Reproduction
-
-Run the commands from the `paper/v2` worktree. Use Python 3.12 with `requirements-paper.txt` for decision experiments. Set up a separate forecast interpreter with the core dependencies and NumPy 2.4.6, pandas 3.0.3 and scikit-learn 1.9.0. Replace the forecast interpreter path below with its full path.
-
-```powershell
-$env:OMP_NUM_THREADS = '4'
-python scripts/paper_experiments.py --all --seed 20261112 --output work/paper-reproduction
-python scripts/paper_experiments.py --e7 --seed 20261112 --output work/paper-reproduction --forecast-python '<forecast Python path>'
-python docs/paper/check_claims.py
-```
-
-The output directory contains the rebuilt evidence and manifest. The checked manuscript uses the committed results, including their original machine timings. The conference source uses `refs.bib`, `claims-values.tex`, and the vector PDFs in `paper/figures`. The LaTeX editor’s local mirror includes the same figure files.
+- The abstract drops the benchmark's 70.07% coverage and uses E7's 72.14% to 75.12% comparison on the fixed refit. The 6.2494 and 6.3985 MAEs have separate fit cutoffs. The abstract also drops the 6.35% relative MAE improvement over persistence to focus on the calibration question. The paper retains the underlying benchmark table.
+- The abstract no longer leads with E6 stress retention or the Suez stable-ranking and standard-error ratios. The E6 table retains the stress results and the numerical-precision subsection retains the Suez sample counts and standard-error ratio. The abstract moves the cargo gain confidence interval to the detailed results and pairs the gain with the time penalty.
+- The zero-switch finding now refers to ordinary recalibration on the frozen E7 pairs. R1 stayed fixed in the entire stress grid. R3 crossed 1% at the stated perturbation, and some smaller tested perturbations switched fewer than 1%. These are tested grid cells rather than a general sensitivity threshold.
+- The revised interpretation attributes the E7 result to small changes in expected wait cost relative to the original margins. Cargo dominates the median option cost. Closure adds cost on exposed options. The median closure share across all options is zero, so the study does not support a blanket statement that closure dominates every option.
+- Conformal coverage claims are empirical. The static and rolling variants still under-cover. Rolling coverage and scores trail static at every pooled level. Shift between blocks, overlapping outcomes and publication timing limit the coverage interpretation.
+- The original discussion of the R3 and R4 realised tail becomes a cross-case comparison, with a leave-one-out check. A larger realised CVaR describes outcomes across cases and cannot by itself diagnose predictive CVaR. The VaR backtest measures marginal exceedance frequency and has limited power for rare events.
+- Maxima no longer carry ordinary bootstrap intervals. The remaining tail summaries retain intervals. Identical R1, R2-with-fallback and R5 choices count as one cargo cost-objective result. The failed vessel promotion remains reported.
+- Endpoint clamping can affect predictive risk estimates. The paper tests one alternative and reports one E1 R3 switch and the E7 null. No directional claim about bias in every VaR or CVaR estimate is made.
+- E7 is a synthetic propagation experiment, using unrelated ports and dates and an assumed wait function. The vessel dollar values use a time proxy. Neither supports an operational savings estimate or a real port-to-voyage linkage claim.
