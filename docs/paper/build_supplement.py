@@ -295,7 +295,8 @@ class Supplement:
 \newcommand{\claim}[1]{\csname paperclaim@#1\endcsname}
 \newcommand{\suppfigurewidth}{.57\columnwidth}
 \input{supplement-values.tex}
-\title{Supplement: From Probabilistic Port-Pressure Forecasts to Cargo-Aware Decisions}
+\title{Supplement: Do Better Port-Pressure Intervals Change Cargo-Aware Voyage Decisions? A Monte Carlo Study for Indian Ports}
+\AtBeginDocument{\special{pdf:docinfo << /Title (Supplement: Do Better Port-Pressure Intervals Change Cargo-Aware Voyage Decisions? A Monte Carlo Study for Indian Ports) >>}}
 \author{Ananya Prabhu, Preksha S Hiremath, Raghhav Malani, Raza Naqvi, and Nazmin Begum}
 \begin{document}
 \maketitle

@@ -10,7 +10,7 @@
 
 ## Title options for author approval
 
-The current title remains in the manuscript. Option 1 is my recommendation because it states the main research question, identifies the decision study and leaves room for the observed null.
+The manuscript now uses option 1. It was recommended because it states the main research question, identifies the decision study and leaves room for the observed null.
 
 1. **Do Better Port-Pressure Intervals Change Cargo-Aware Voyage Decisions? A Monte Carlo Study for Indian Ports**
 2. **When Port-Pressure Recalibration Leaves Voyage Choices Unchanged: A Cargo-Aware Monte Carlo Study**
