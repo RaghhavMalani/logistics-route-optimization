@@ -104,7 +104,7 @@ The separate berth-allocation simulator tests masked tabular Q-learning
 \cite{watkins}.
 
 \section{System Overview}
-Fig.~\ref{fig:architecture} and the status table below show the system and
+Fig.~\ref{fig:architecture} and Table~\ref{tab:status} show the system and
 its evidence. Source receipts preserve observation and availability times.
 Company reviews route and cost options, Port reviews local constraints,
 and Vessel receives the advisory and its provenance. Authorised roles
@@ -118,10 +118,10 @@ to deterministic, permission-scoped tools. They call no language model.
 \label{fig:architecture}
 \end{figure}
 
-\begin{center}
-\begin{minipage}{\columnwidth}\centering
-\textbf{System components and evidence}\par\smallskip
-\scriptsize\setlength{\tabcolsep}{\statusgap}
+\begin{table}[!t]
+\caption{System components and evidence.}
+\label{tab:status}
+\centering\scriptsize\setlength{\tabcolsep}{\statusgap}
 \begin{tabular}{@{}L{\statuswidthA}L{\statuswidthB}L{\statuswidthC}L{\statuswidthD}@{}}
 \toprule
 Component & Role & Status & Evidence\\
@@ -141,9 +141,7 @@ HMM-driven Monte Carlo & Futures & Proposed & Future work\\
 Voyage RL & Decisions & Proposed & Future work\\
 \bottomrule
 \end{tabular}
-\end{minipage}
-\end{center}
-
+\end{table}
 \section{Forecasting Method}
 \subsection{Target, Features, and Split}
 For port \(p\) and date \(t\), let \(a_{p,t}\) be the trailing
