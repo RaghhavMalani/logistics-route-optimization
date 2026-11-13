@@ -518,22 +518,20 @@ Extending the fallback tails changed \claim{sampler-r3-switches} R3
 choice and left R1 and R4 unchanged. Extending the forecast pressure tails
 left choices unchanged for all three rules in both forecast arms.
 
-A VaR exceedance occurs when realised cost exceeds the chosen option's
-predicted quantile. Under nominal coverage, the expected count is
-\(N(1-\alpha)\) at level \(\alpha\). In the \claim{cargo-pairs} full-support
-cargo cases, that is about \claim{var-count-r3-90-expected} at
-\claim{level90}\% and \claim{var-count-r3-95-expected} at
-\claim{var-confidence}\%. Observed counts at those levels were
-\claim{var-count-r1-90}/\claim{var-count-r1-95} for the R1 group,
-\claim{var-count-r3-90}/\claim{var-count-r3-95} for R3,
-\claim{var-count-r4-90}/\claim{var-count-r4-95} for R4 and
-\claim{var-count-time-only-90}/\claim{var-count-time-only-95} for time only.
-Conditional R2 had \claim{var-count-r2-90}/\claim{var-count-r2-95}
-against about \claim{var-count-r2-90-expected}/\claim{var-count-r2-95-expected}
+VaR exceedance means realised cost above the chosen option's predicted
+quantile. Expected counts \(N(1-\alpha)\) at \claim{level90}\% and
+\claim{var-confidence}\% are about
+\claim{var-count-r3-90-expected}/\claim{var-count-r3-95-expected}
+for \claim{cargo-pairs} cases. Observed counts were
+\claim{var-count-r1-90}/\claim{var-count-r1-95} (R1 group),
+\claim{var-count-r3-90}/\claim{var-count-r3-95} (R3),
+\claim{var-count-r4-90}/\claim{var-count-r4-95} (R4), and
+\claim{var-count-time-only-90}/\claim{var-count-time-only-95} (time only).
+Conditional R2 had \claim{var-count-r2-90}/\claim{var-count-r2-95} against
+about \claim{var-count-r2-90-expected}/\claim{var-count-r2-95-expected}
 expected in \claim{r2-native-pairs} cases. The Kupiec tests \cite{kupiec}
-did not reject nominal coverage. With few expected violations, power is
-low and non-rejection gives weak evidence of calibration. The supplement
-gives both backtests and exceedance sizes.
+have low power at these counts, so non-rejection is weak evidence of
+calibration. Both backtests and exceedance sizes are in the supplement.
 
 \begin{table*}[!t]
 \caption{Synthetic cost tails in USD. CVaR and VaR use
@@ -588,20 +586,15 @@ were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
 The corpus centres on chokepoint closures that can delay voyages by days,
 while the illustrative berth-wait mapping changes arrivals by hours.
 
-For a symmetric, unclipped pressure band, widening around a fixed
-median leaves mean wait unchanged under the linear mapping. The zero
-floor lifts the mean when it clips negative waits. Asymmetric bands
-and clipping to the pressure scale can also move the mean. At triple
-width and the original wait slope, the raw mean wait changed by
-\claim{wait-mechanism-raw-hours}~h before option exposure and the floor
-added another \claim{wait-mechanism-floor-hours}~h. Across
-\claim{wait-mechanism-options} options, the median absolute change was
-USD~\claim{wait-mechanism-mean} for expected wait-attributed cost and
-USD~\claim{wait-mechanism-tail} for its upper-tail mean. The median absolute
-change in wait's marginal effect on total-cost CVaR was
-USD~\claim{wait-mechanism-total}. We obtain all three cost measures by
-repricing the same draws with berth exposure removed. The supplement
-reports the decomposition by width and slope.
+Symmetric widening about a fixed median preserves the unclipped linear
+wait mean. Asymmetry, pressure bounds and the zero floor can shift it.
+At triple width, raw mean wait changed by \claim{wait-mechanism-raw-hours}~h
+and the floor added \claim{wait-mechanism-floor-hours}~h before exposure.
+Removing exposure on matched draws showed median absolute changes across
+\claim{wait-mechanism-options} options of USD~\claim{wait-mechanism-mean}
+in expected wait cost, USD~\claim{wait-mechanism-tail} in its upper-tail
+mean and USD~\claim{wait-mechanism-total} in wait's contribution to
+total-cost CVaR. The supplement gives all cells.
 
 We multiply the calibrated half-widths by \(k\) around the fixed median
 and the wait slope by \(m\), bound pressure to its scale and retain the
@@ -663,29 +656,21 @@ futures and \claim{suez-s-min}--\claim{suez-s-max}~s. A close ranking
 or a tail-sensitive choice can warrant a longer offline run.
 
 \section{Threats to Validity}
-The final reporting period reuses dates examined in earlier work. IMF
-PortWatch data arrive with a lag and can be revised \cite{imf}. The frozen
-panel lacks a complete publication-vintage archive. The chronological
-split uses target dates as an availability proxy.
+The reporting period reuses previously examined dates. PortWatch
+reports arrive with a lag and can be revised \cite{imf}. Target dates
+approximate availability because publication vintages are incomplete.
 
-The decision corpora use synthetic voyages and illustrative cargo terms.
-The overlay attaches forecasts to voyages by lead time. Their ports and dates
-are unrelated, so this comparison measures how pressure uncertainty propagates under
-an assumed wait mapping. Days of closure delay and hours of mapped berth
-wait leave berth wait a small cost term in this corpus. The zero-switch
-result is specific to these cases and this mapping. The vessel study
-prices delay at an illustrative
-USD~\claim{time-price} per hour. That conversion drives its monetary results.
+The overlay pairs forecast rows with unrelated synthetic voyage ports
+and dates. Days of closure delay and hours of mapped berth wait make
+wait a small cost term. The zero-switch finding applies to this corpus
+and mapping. The vessel corpus uses an illustrative USD~\claim{time-price}
+per delay-hour. Historical fixtures use illustrative hull and cargo inputs.
 
-The simulation and scoring outcomes share a model family. The hidden-outcome check stresses
-selected parameters and dependencies within that family. The main
-sampler puts mass at the outer quantile endpoints, which can affect
-predictive VaR and CVaR. The sensitivity run tests one extrapolation.
-Realised extremes and exceedances have limited empirical support.
-Historical fixtures use illustrative hull, cargo and cost inputs.
-The grid holds the forecast median fixed and tests sensitivity to
-interval width and the wait slope. Median bias could shift expected
-wait and change R1 rankings. We did not test median bias.
+The hidden outcomes share assumptions with the simulator. Stress tests
+vary selected parameters, dependence and one alternative to clamping,
+which puts mass at the endpoints and can affect predicted tails. Extreme
+outcomes have limited empirical support. The grid holds the median fixed.
+A biased median could change expected wait and R1 rankings.
 
 \section{Conclusion and Future Work}
 Static conformal recalibration improved empirical coverage, though bands
