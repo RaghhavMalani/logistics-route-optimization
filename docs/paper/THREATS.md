@@ -47,3 +47,17 @@
 ## Observed sensitivity under E6
 
 The compound stress yielded a paired cargo gain of USD 8,000.06 [5,431.44, 10,742.71] (estimate and 95% interval). The stress cases share the nominal options, delay and cost equations and closure fizzle assumptions. This measures sensitivity to specified changes in the hidden distribution. Prospective fleet performance requires separately observed cases. The vessel scorecard does not price fuel or include port congestion. [Compound result](../../paper/tables/e6-r5-gain.csv#L8)
+
+## Port-approach value of forecast
+
+The wait model is linear in a retrospective pressure proxy. Official
+detention means set its scale but do not validate the mapping, its
+tails, or wait estimates for individual vessels. The alternate port
+and onward movement are feasible by construction. The forecast
+comparison against the fallback also changes the wait scale and cannot
+isolate the informational contribution relative to a scale-matched
+no-forecast prior. Base and static share the same median. The same
+frozen forecast block was used in the earlier overlay, so this is a
+held-out forecast replay with separately preregistered synthetic
+decisions, not a new prospective validation. Date blocks address
+nearby target overlap; the 38 dates limit precision and generalisation.

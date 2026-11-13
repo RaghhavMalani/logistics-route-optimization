@@ -182,3 +182,24 @@ replicate SE as the original adaptive sampler. A qualifying prefix needs
 the same top-two order at the preceding tier and SE at most USD 25. The
 paper's extended cap does not change the application's sampling budget.
 [SciPy Sobol prefix documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html)
+
+## Port-approach value of forecast
+
+See the [locked protocol](../DECISION_POLICY_GATE.md#port-approach-value-of-forecast-protocol)
+and [run manifest](../../paper/RUN_MANIFEST.json). The test removes
+closure and links each synthetic option to the pressure forecast and
+realised pressure for its own port-date. Both forecast arms use the
+same pressure median and wait map. Training mean pressure normalises
+the linear map to the official means, 23.55 h for all major ports or
+8.35 h for container vessels ([Basic Port Statistics of India
+2024–25](https://shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf),
+Tables 11 and 2.1.16). The no-forecast arm retains the engine's 0/3/12 h
+wait knots. The wait oracle sees the mapped wait for each option;
+it does not know future fuel prices or cargo shocks. Predictive
+CVaR95 is used only to choose options under R3. The reported mean
+and p90 regrets summarise scored outcomes across the test cases.
+The same Sobol uniforms support all policies. The paired percentile
+bootstrap resamples consecutive planned arrival-date groups, keeping
+all cases from each drawn group together. The preset primary outcome
+is the reduction in R1 mean cost regret under static conformal
+relative to fallback.

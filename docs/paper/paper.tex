@@ -40,12 +40,11 @@ above USD~\claim{tail-threshold} from \claim{tbl-cargo-portwatch-robust-over}\%
 to \claim{abstract-tail-low}--\claim{abstract-tail-high}\%, with one shared
 USD~\claim{tbl-cargo-r3-worst} loss. In a synthetic Suez case,
 shared scrambled Sobol draws reduced the cost-gap standard error by a
-factor of \claim{abstract-se-ratio} versus independent draws. Choices were insensitive to
-recalibration because changes in expected berth-wait cost were small
-relative to the decision margins. In the stress grid, the predictive
-CVaR rule first switched at least \claim{grid-one}\% of choices at triple
-interval width with the original wait slope. The expected-cost rule
-stayed fixed across the grid.
+factor of \claim{abstract-se-ratio} versus independent draws.
+Recalibration did not change choices in either corpus. On closure-free
+port approaches, both mapped forecasts cut expected-cost selection's
+mean regret by USD~\claim{port-value-r1-gain-est} versus a fallback
+wait distribution.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -75,8 +74,8 @@ reduced the cost-gap standard error by a factor of \claim{se-ratio}
 in a synthetic Suez fixture.
 \item A cargo-aware objective evaluated against time-based choices,
 with a paired tail audit.
-\item A forecast-to-decision test in which improved empirical coverage
-left the synthetic route and speed choices unchanged.
+\item Forecast-to-decision tests separating the benefit of replacing a
+fallback wait distribution from the effect of recalibration.
 \end{itemize}
 
 We review related work, describe the forecast and decision methods, and
@@ -588,24 +587,42 @@ were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
 The corpus centres on chokepoint closures that can delay voyages by days,
 while the illustrative berth-wait mapping changes arrivals by hours.
 
-Symmetric widening about a fixed median preserves the unclipped linear
-wait mean. Asymmetry, pressure bounds and the zero floor can shift it.
-At triple width, raw mean wait changed by \claim{wait-mechanism-raw-hours}~h
-and the floor added \claim{wait-mechanism-floor-hours}~h before exposure.
-Removing exposure on matched draws showed median absolute changes across
-\claim{wait-mechanism-options} options of USD~\claim{wait-mechanism-mean}
-in expected wait cost, USD~\claim{wait-mechanism-tail} in its upper-tail
-mean and USD~\claim{wait-mechanism-total} in wait's contribution to
-total-cost CVaR. The supplement gives all cells.
+Symmetric widening around a fixed median barely changes mean wait
+unless clipping or the zero floor binds. At triple width the median
+change was USD~\claim{wait-mechanism-mean} in mean wait cost and
+USD~\claim{wait-mechanism-tail} in tail wait cost. R1 never switched in
+the stress grid. R3 first reached \claim{grid-one}\% switches at triple
+width with the original slope; the supplement gives all cells.
 
-We multiply the calibrated half-widths by \(k\) around the fixed median
-and the wait slope by \(m\), bound pressure to its scale and retain the
-same uniforms and outcomes. R1 stayed fixed throughout the grid. By
-increasing \(km\) and breaking ties by smaller \(m\), R3 first reached
-\claim{grid-one}\% switches at \(k=\claim{grid-first-k}\),
-\(m=\claim{grid-first-m}\) (\claim{grid-first-count}/\claim{e7-cargo-pairs}).
-Neither rule reached \claim{grid-five}\%. The supplement gives the full
-grid and paired mean cost-regret intervals.
+In a preregistered closure-free test, \claim{port-value-n} synthetic
+approaches link each option to its actual port-date pressure, with
+linear waits scaled to official means of \claim{port-value-major}~h
+for major ports and \claim{port-value-container}~h for container
+vessels \cite{bps202425}. Relative to fallback knots, either forecast
+reduced mean cost and time regret; R1 met the prespecified cost
+criterion (Table~\ref{tab:port-value}). They switched
+\claim{port-value-r1-switch} R1 and \claim{port-value-r3-switch} R3
+choices from fallback, but base and static conformal agreed on every
+choice. Gains include replacing the fallback wait scale. The supplement
+reports all four arms and paired intervals by arrival date.
+
+\begin{table}[!t]
+\caption{Port approaches: mean cost regret differences (USD).
+Brackets are paired arrival-date block bootstrap intervals. Base and
+static conformal results coincide.}
+\label{tab:port-value}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Fallback minus forecast & Forecast minus wait oracle\\
+\midrule
+R1 & \claim{port-value-r1-gain-est} [\claim{port-value-r1-gain-lo}, \claim{port-value-r1-gain-hi}]
+   & \claim{port-value-r1-gap-est} [\claim{port-value-r1-gap-lo}, \claim{port-value-r1-gap-hi}]\\
+R3 & \claim{port-value-r3-gain-est} [\claim{port-value-r3-gain-lo}, \claim{port-value-r3-gain-hi}]
+   & \claim{port-value-r3-gap-est} [\claim{port-value-r3-gap-lo}, \claim{port-value-r3-gap-hi}]\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Engine precision and case studies}
 For the Suez reefer fixture, the first stable tier required
@@ -642,14 +659,10 @@ Both rules reduced regrets above USD~\claim{tail-threshold}
 which the model had assigned \claim{worst-probability}\% probability
 of reaching or exceeding.
 
-In this closure-centred corpus, delays can span days, while the wait
-map moves arrivals by hours. Median wait and cargo shares were
-\claim{margin-wait}\% and \claim{margin-cargo}\%. Recalibration changed
-wait costs by small fractions of the original choice margins. Widening the pressure band around a fixed median had
-more effect on upper-tail wait costs than on mean wait costs.
-Tail-sensitive rules can respond when those tails move, as R3 did in
-the stress grid. Steeper wait slopes can amplify the cost effect, and
-a biased median could move the expected-cost ranking.
+Closure delays span days and mapped waits span hours, so changes in
+mean wait cost barely moved the choice margins. Wider intervals had
+more effect on upper-tail wait costs, as R3's switches show. Steeper
+wait slopes or a biased median could move expected-cost rankings.
 
 Interactive sampling can resolve large gaps quickly. For the synthetic
 Suez stress case, reaching the USD~\claim{mc-threshold} paired
@@ -662,11 +675,10 @@ The reporting period reuses previously examined dates. PortWatch
 reports arrive with a lag and can be revised \cite{imf}. Target dates
 approximate availability because publication vintages are incomplete.
 
-The overlay pairs forecast rows with unrelated synthetic voyage ports
-and dates. Days of closure delay and hours of mapped berth wait make
-wait a small cost term. The zero-switch finding applies to this corpus
-and mapping. The vessel corpus uses an illustrative USD~\claim{time-price}
-per delay-hour. Historical fixtures use illustrative hull and cargo inputs.
+The closure overlay pairs unrelated port-dates with synthetic voyages.
+The port-approach study links port-dates, but the waits are modelled,
+not measured, and diversion feasibility is assumed. The vessel corpus
+uses an illustrative USD~\claim{time-price} per delay-hour.
 
 The hidden outcomes share assumptions with the simulator. Stress tests
 vary selected parameters, dependence and one alternative to clamping,
@@ -677,9 +689,10 @@ A biased median could change expected wait and R1 rankings.
 \section{Conclusion and Future Work}
 Static conformal recalibration improved empirical coverage, though bands
 still under-covered. Causal regime features did not improve the two
-prespecified forecast metrics jointly. Ordinary recalibration left the
-synthetic choices unchanged. Expected-cost selection lowered synthetic
-cost regret and increased time regret.
+prespecified forecast metrics jointly. Mapped forecasts improved on
+fallback waits in the port-approach test; recalibration did not change
+choices in either corpus. Expected-cost selection reduced cost regret
+at a time cost in the closure corpus.
 
 Future work includes regime-driven Monte Carlo, a sequential voyage
 reinforcement-learning environment, scene-based SAR and optical ship
@@ -697,7 +710,7 @@ ledgers. The companion supplement is \path{docs/paper/supplement.pdf}.\par
 \section*{Acknowledgment}
 The authors thank PES University for supporting the capstone project.
 
-\IEEEtriggeratref{18}
+\IEEEtriggeratref{16}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 \end{document}

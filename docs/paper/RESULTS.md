@@ -243,3 +243,66 @@ Positive USD gain favours R1 over the incumbent. The archived filename uses R5, 
 | Compound adverse [row](../../paper/tables/e6-r5-gain.csv#L8) | 182 | 8,000.06 [5,431.44, 10,742.71] | 9,120.66 | 87.7% [81.2%, 94.0%] |
 
 The [E6 rule table](../../paper/tables/e6-policy.csv) reports mean and p90 regret for both objectives and corpora, plus paired intervals, captures and coverage. Fuel and congestion are outside the vessel scorecard. [Case scores](../../paper/data/e6-case-scores.csv)
+
+## Port-approach forecast value (RQ3)
+
+[Preregistered protocol](../DECISION_POLICY_GATE.md#port-approach-value-of-forecast-protocol)
+(commit `d4005d795a5b480abb35044a487cd9bfa75930e8`). The single test run used seed
+20261112 and scored 200 cases in 38 arrival-date
+groups. Base and static conformal made identical choices in each rule.
+The prespecified R1 primary criterion passed: replacing the fallback
+with static conformal reduced mean cost regret by USD 985 (paired 95%
+CI 174–1,913). This comparison changes the wait scale as well as supplying
+information. The direct base-to-static comparison detects no decision
+benefit from recalibration in this corpus. Wait is a synthetic outcome
+linked to observed pressure, and the oracle has wait information only.
+
+### Arm levels
+
+Brackets are percentile intervals from the common arrival-date block
+resamples. Regret is measured against the casewise hindsight minimum
+for each objective. R1 and R3 optimise costs, so the wait oracle is
+not a time-minimising policy.
+
+| Rule | Comparison | Mean USD | p90 USD | Mean h | p90 h |
+|---|---|---:|---:|---:|---:|
+| R1 | No forecast | 1,038 [246, 1,945] | 0 [0, 0] | 16.09 [15.83, 16.35] | 18.28 [17.25, 19.11] |
+| R1 | Base | 53 [0, 149] | 0 [0, 0] | 15.73 [15.42, 16.05] | 18.28 [17.25, 19.11] |
+| R1 | Static conformal | 53 [0, 149] | 0 [0, 0] | 15.73 [15.42, 16.05] | 18.28 [17.25, 19.11] |
+| R1 | Wait oracle | 0 [0, 0] | 0 [0, 0] | 15.78 [15.49, 16.07] | 18.28 [17.25, 19.11] |
+| R3 | No forecast | 1,038 [246, 1,945] | 0 [0, 0] | 16.09 [15.83, 16.35] | 18.28 [17.25, 19.11] |
+| R3 | Base | 269 [1, 723] | 0 [0, 0] | 15.80 [15.52, 16.10] | 18.28 [17.25, 19.11] |
+| R3 | Static conformal | 269 [1, 723] | 0 [0, 0] | 15.80 [15.52, 16.10] | 18.28 [17.25, 19.11] |
+| R3 | Wait oracle | 0 [0, 0] | 0 [0, 0] | 15.78 [15.49, 16.07] | 18.28 [17.25, 19.11] |
+
+### Paired contrasts
+
+Positive value favours the forecast; a positive gap favours the wait oracle. Base minus static isolates interval recalibration.
+
+| Rule | Comparison | Mean USD | p90 USD | Mean h | p90 h |
+|---|---|---:|---:|---:|---:|
+| R1 | Fallback − base | 985 [174, 1,913] | 0 [0, 0] | 0.35 [0.14, 0.59] | 0.00 [0.00, 0.00] |
+| R1 | Fallback − static | 985 [174, 1,913] | 0 [0, 0] | 0.35 [0.14, 0.59] | 0.00 [0.00, 0.00] |
+| R1 | Base − oracle | 53 [0, 149] | 0 [0, 0] | -0.04 [-0.12, 0.02] | 0.00 [0.00, 0.00] |
+| R1 | Static − oracle | 53 [0, 149] | 0 [0, 0] | -0.04 [-0.12, 0.02] | 0.00 [0.00, 0.00] |
+| R1 | Base − static | 0 [0, 0] | 0 [0, 0] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| R3 | Fallback − base | 770 [102, 1,556] | 0 [0, 0] | 0.28 [0.11, 0.47] | 0.00 [0.00, 0.00] |
+| R3 | Fallback − static | 770 [102, 1,556] | 0 [0, 0] | 0.28 [0.11, 0.47] | 0.00 [0.00, 0.00] |
+| R3 | Base − oracle | 269 [1, 723] | 0 [0, 0] | 0.03 [-0.10, 0.21] | 0.00 [0.00, 0.00] |
+| R3 | Static − oracle | 269 [1, 723] | 0 [0, 0] | 0.03 [-0.10, 0.21] | 0.00 [0.00, 0.00] |
+| R3 | Base − static | 0 [0, 0] | 0 [0, 0] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+
+### Choices
+
+| Rule | Arm | Keep | Slow | Speed up | Divert | Switched vs fallback | Switched vs base |
+|---|---|---:|---:|---:|---:|---:|---:|
+| R1 | fallback | 0 | 200 | 0 | 0 | 0 | 8 |
+| R1 | base | 5 | 192 | 3 | 0 | 8 | 0 |
+| R1 | static | 5 | 192 | 3 | 0 | 8 | 0 |
+| R1 | oracle | 4 | 194 | 2 | 0 | 6 | 3 |
+| R3 | fallback | 0 | 200 | 0 | 0 | 0 | 7 |
+| R3 | base | 5 | 193 | 2 | 0 | 7 | 0 |
+| R3 | static | 5 | 193 | 2 | 0 | 7 | 0 |
+| R3 | oracle | 4 | 194 | 2 | 0 | 6 | 4 |
+
+[Manifest](../../paper/RUN_MANIFEST.json) · [Exact levels](../../paper/tables/port-value-levels.csv) · [Exact contrasts](../../paper/tables/port-value-contrasts.csv) · [Case scores](../../paper/data/port-value-scores.csv) · [Option inputs and outcomes](../../paper/data/port-value-options.csv)

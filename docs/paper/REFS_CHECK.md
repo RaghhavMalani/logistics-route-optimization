@@ -39,3 +39,9 @@ The bibliography retains all 17 v2 references and adds twelve, for 29 total afte
 ## v3.3 study-planning source
 
 - Ministry of Ports, Shipping and Waterways, *Basic Port Statistics of India 2024–25*. Verified 2026-11-13 from the official publication and report. Table 11 (printed p. 21) gives total average pre-berthing detention by major port in hours. Tables 2.1.16 and 2.1.24 distinguish vessel types and port-account detention. Cited in the v3.3 review notes for a proposed experiment. [Ministry catalogue](https://shipmin.gov.in/en/transport-reseach/basic-port-statistics), [report PDF](https://shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf).
+
+## Port-approach study
+
+| Key | Title | Publisher | Edition | Primary source and checked cells | Verified |
+|---|---|---|---|---|---|
+| bps202425 | Basic Port Statistics of India 2024–25 | Transport Research Wing, Ministry of Ports, Shipping and Waterways, Government of India | 2024–25 | [Official PDF](https://shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf): Table 11, printed p. 21, All Ports, 23.55 h; Table 2.1.16, printed p. 120, All Ports / Container, 8.35 h | Yes; cited as the source of the two scale anchors |

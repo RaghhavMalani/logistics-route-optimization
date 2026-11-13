@@ -539,4 +539,61 @@ Synthetic cargo time--cost frontier. Coincident rules share a marker.\par\smalls
 Cost-gap standard error versus futures per option for the synthetic Suez case.\par\smallskip
 \includegraphics[width=\suppfigurewidth]{manuscript-variance.pdf}
 \end{center}
+\clearpage
+\section*{Port-approach value of forecast}
+The preregistered test scored \claim{supp-2225} synthetic cases at \claim{supp-2226} ports in \claim{supp-2227} planned arrival dates. The closure-free options were keep, slow down, speed up and divert to an assumed compatible port. The mapped wait was proportional to the option's realised port-date pressure, with its slope set by the training mean pressure and the official scale anchors: \claim{supp-2228} h (all major ports) or \claim{supp-2229} h (container vessels). The wait oracle knew each option's mapped wait; other inputs were still uncertain. Regret uses the hindsight minimum separately for cost and time. Intervals use \claim{supp-2230} paired circular bootstrap resamples in blocks of \claim{supp-2231} arrival dates.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rule and arm & Mean USD & p\claim{supp-2232} USD & Mean h & p\claim{supp-2232} h\\
+\midrule
+R1 fallback & \claim{supp-2233} [\claim{supp-2234}, \claim{supp-2235}] & \claim{supp-2236} [\claim{supp-2237}, \claim{supp-2238}] & \claim{supp-2239} [\claim{supp-2240}, \claim{supp-2241}] & \claim{supp-2242} [\claim{supp-2243}, \claim{supp-2244}]\\
+R1 base & \claim{supp-2245} [\claim{supp-2246}, \claim{supp-2247}] & \claim{supp-2248} [\claim{supp-2249}, \claim{supp-2250}] & \claim{supp-2251} [\claim{supp-2252}, \claim{supp-2253}] & \claim{supp-2254} [\claim{supp-2255}, \claim{supp-2256}]\\
+R1 static & \claim{supp-2257} [\claim{supp-2258}, \claim{supp-2259}] & \claim{supp-2260} [\claim{supp-2261}, \claim{supp-2262}] & \claim{supp-2263} [\claim{supp-2264}, \claim{supp-2265}] & \claim{supp-2266} [\claim{supp-2267}, \claim{supp-2268}]\\
+R1 wait oracle & \claim{supp-2269} [\claim{supp-2270}, \claim{supp-2271}] & \claim{supp-2272} [\claim{supp-2273}, \claim{supp-2274}] & \claim{supp-2275} [\claim{supp-2276}, \claim{supp-2277}] & \claim{supp-2278} [\claim{supp-2279}, \claim{supp-2280}]\\
+R3 fallback & \claim{supp-2281} [\claim{supp-2282}, \claim{supp-2283}] & \claim{supp-2284} [\claim{supp-2285}, \claim{supp-2286}] & \claim{supp-2287} [\claim{supp-2288}, \claim{supp-2289}] & \claim{supp-2290} [\claim{supp-2291}, \claim{supp-2292}]\\
+R3 base & \claim{supp-2293} [\claim{supp-2294}, \claim{supp-2295}] & \claim{supp-2296} [\claim{supp-2297}, \claim{supp-2298}] & \claim{supp-2299} [\claim{supp-2300}, \claim{supp-2301}] & \claim{supp-2302} [\claim{supp-2303}, \claim{supp-2304}]\\
+R3 static & \claim{supp-2305} [\claim{supp-2306}, \claim{supp-2307}] & \claim{supp-2308} [\claim{supp-2309}, \claim{supp-2310}] & \claim{supp-2311} [\claim{supp-2312}, \claim{supp-2313}] & \claim{supp-2314} [\claim{supp-2315}, \claim{supp-2316}]\\
+R3 wait oracle & \claim{supp-2317} [\claim{supp-2318}, \claim{supp-2319}] & \claim{supp-2320} [\claim{supp-2321}, \claim{supp-2322}] & \claim{supp-2323} [\claim{supp-2324}, \claim{supp-2325}] & \claim{supp-2326} [\claim{supp-2327}, \claim{supp-2328}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Port-approach choices}
+Counts on the same cases. No fallback choice was based on a port forecast.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rule and arm & Keep & Slow & Speed & Divert & Switched vs fallback & Switched vs base\\
+\midrule
+R1 fallback & \claim{supp-2329} & \claim{supp-2330} & \claim{supp-2331} & \claim{supp-2332} & \claim{supp-2333} & \claim{supp-2334}\\
+R1 base & \claim{supp-2335} & \claim{supp-2336} & \claim{supp-2337} & \claim{supp-2338} & \claim{supp-2339} & \claim{supp-2340}\\
+R1 static & \claim{supp-2341} & \claim{supp-2342} & \claim{supp-2343} & \claim{supp-2344} & \claim{supp-2345} & \claim{supp-2346}\\
+R1 oracle & \claim{supp-2347} & \claim{supp-2348} & \claim{supp-2349} & \claim{supp-2350} & \claim{supp-2351} & \claim{supp-2352}\\
+R3 fallback & \claim{supp-2353} & \claim{supp-2354} & \claim{supp-2355} & \claim{supp-2356} & \claim{supp-2357} & \claim{supp-2358}\\
+R3 base & \claim{supp-2359} & \claim{supp-2360} & \claim{supp-2361} & \claim{supp-2362} & \claim{supp-2363} & \claim{supp-2364}\\
+R3 static & \claim{supp-2365} & \claim{supp-2366} & \claim{supp-2367} & \claim{supp-2368} & \claim{supp-2369} & \claim{supp-2370}\\
+R3 oracle & \claim{supp-2371} & \claim{supp-2372} & \claim{supp-2373} & \claim{supp-2374} & \claim{supp-2375} & \claim{supp-2376}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Port-approach paired contrasts}
+Positive values in the fallback contrasts favour the forecast. Positive oracle gaps mean the forecast had higher regret. Changing the fallback also changes the wait scale. Base minus static isolates the interval change. Quantile contrasts subtract the two arm-specific empirical quantiles. Brackets give paired percentile intervals.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rule and contrast & Mean USD & p\claim{supp-2232} USD & Mean h & p\claim{supp-2232} h\\
+\midrule
+R1 fallback minus base & \claim{supp-2377} [\claim{supp-2378}, \claim{supp-2379}] & \claim{supp-2380} [\claim{supp-2381}, \claim{supp-2382}] & \claim{supp-2383} [\claim{supp-2384}, \claim{supp-2385}] & \claim{supp-2386} [\claim{supp-2387}, \claim{supp-2388}]\\
+R1 fallback minus static & \claim{supp-2389} [\claim{supp-2390}, \claim{supp-2391}] & \claim{supp-2392} [\claim{supp-2393}, \claim{supp-2394}] & \claim{supp-2395} [\claim{supp-2396}, \claim{supp-2397}] & \claim{supp-2398} [\claim{supp-2399}, \claim{supp-2400}]\\
+R1 base minus oracle & \claim{supp-2401} [\claim{supp-2402}, \claim{supp-2403}] & \claim{supp-2404} [\claim{supp-2405}, \claim{supp-2406}] & \claim{supp-2407} [\claim{supp-2408}, \claim{supp-2409}] & \claim{supp-2410} [\claim{supp-2411}, \claim{supp-2412}]\\
+R1 static minus oracle & \claim{supp-2413} [\claim{supp-2414}, \claim{supp-2415}] & \claim{supp-2416} [\claim{supp-2417}, \claim{supp-2418}] & \claim{supp-2419} [\claim{supp-2420}, \claim{supp-2421}] & \claim{supp-2422} [\claim{supp-2423}, \claim{supp-2424}]\\
+R1 base minus static & \claim{supp-2425} [\claim{supp-2426}, \claim{supp-2427}] & \claim{supp-2428} [\claim{supp-2429}, \claim{supp-2430}] & \claim{supp-2431} [\claim{supp-2432}, \claim{supp-2433}] & \claim{supp-2434} [\claim{supp-2435}, \claim{supp-2436}]\\
+R3 fallback minus base & \claim{supp-2437} [\claim{supp-2438}, \claim{supp-2439}] & \claim{supp-2440} [\claim{supp-2441}, \claim{supp-2442}] & \claim{supp-2443} [\claim{supp-2444}, \claim{supp-2445}] & \claim{supp-2446} [\claim{supp-2447}, \claim{supp-2448}]\\
+R3 fallback minus static & \claim{supp-2449} [\claim{supp-2450}, \claim{supp-2451}] & \claim{supp-2452} [\claim{supp-2453}, \claim{supp-2454}] & \claim{supp-2455} [\claim{supp-2456}, \claim{supp-2457}] & \claim{supp-2458} [\claim{supp-2459}, \claim{supp-2460}]\\
+R3 base minus oracle & \claim{supp-2461} [\claim{supp-2462}, \claim{supp-2463}] & \claim{supp-2464} [\claim{supp-2465}, \claim{supp-2466}] & \claim{supp-2467} [\claim{supp-2468}, \claim{supp-2469}] & \claim{supp-2470} [\claim{supp-2471}, \claim{supp-2472}]\\
+R3 static minus oracle & \claim{supp-2473} [\claim{supp-2474}, \claim{supp-2475}] & \claim{supp-2476} [\claim{supp-2477}, \claim{supp-2478}] & \claim{supp-2479} [\claim{supp-2480}, \claim{supp-2481}] & \claim{supp-2482} [\claim{supp-2483}, \claim{supp-2484}]\\
+R3 base minus static & \claim{supp-2485} [\claim{supp-2486}, \claim{supp-2487}] & \claim{supp-2488} [\claim{supp-2489}, \claim{supp-2490}] & \claim{supp-2491} [\claim{supp-2492}, \claim{supp-2493}] & \claim{supp-2494} [\claim{supp-2495}, \claim{supp-2496}]\\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{document}

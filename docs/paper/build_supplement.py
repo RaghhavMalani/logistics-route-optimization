@@ -187,7 +187,7 @@ class Supplement:
                      "Vessel monetary regret uses an illustrative delay proxy. Conditional R2 had zero cost regret for every case it scored.")
         settings = {r["parameter"]: r for r in self.table("manuscript-settings")}
         threshold = self.number("manuscript-settings", settings["tailThreshold"], ("parameter",), "value")
-        level = self.number("manuscript-settings", settings["alphaCvar"], ("parameter",), "value", "percent:0")
+        level = self.number("manuscript-settings", settings["alphaCvar"], ("parameter",), "value", "number:0")
         self.rows.append(r"Exceedance means cost regret above USD " + threshold +
                          r". The realised total-cost CVaR uses nominal " + level + r"\%.")
         for title, name, domain, policies in (
@@ -281,8 +281,67 @@ class Supplement:
             self.rows.extend([r"\begin{center}", description + r"\par\smallskip",
                               r"\includegraphics[width=\suppfigurewidth]{" + figure + "}", r"\end{center}"])
 
+
+    def port_forecast_value(self):
+        settings = "port-value-settings"
+        read = {row["parameter"]: row for row in self.table(settings)}
+
+        def setting(key, spec="number:0"):
+            return self.number(settings, read[key], ("parameter",), "value", spec)
+
+        self.heading("Port-approach value of forecast",
+                     "The preregistered test scored " + setting("cases") + " synthetic cases at " +
+                     setting("ports") + " ports in " + setting("arrivalDates") + " planned arrival dates. "
+                     "The closure-free options were keep, slow down, speed up and divert to an assumed compatible port. "
+                     "The mapped wait was proportional to the option's realised port-date pressure, with its slope set by "
+                     "the training mean pressure and the official scale anchors: " + setting("allMajorHours", "number:2") +
+                     " h (all major ports) or " + setting("containerHours", "number:2") + " h (container vessels). "
+                     "The wait oracle knew each option's mapped wait; other inputs were still uncertain. "
+                     "Regret uses the hindsight minimum separately for cost and time. Intervals use " + setting("resamples") +
+                     " paired circular bootstrap resamples in blocks of " + setting("blockLength") + " arrival dates.")
+        metrics = ("costMean", "costP90", "hoursMean", "hoursP90")
+        tail = "p" + self.number("manuscript-settings",
+                                 next(r for r in self.table("manuscript-settings") if r["parameter"] == "nominal90"),
+                                 ("parameter",), "value", "number:0")
+        headers = ["Rule and arm", "Mean USD", tail + " USD", "Mean h", tail + " h"]
+
+        def intervals(filename, axis, labels):
+            rows = {(r["rule"], r[axis], r["metric"]): r for r in self.table(filename)}
+            lines = []
+            for rule in ("R1", "R3"):
+                for code, name in labels:
+                    cells = []
+                    for metric in metrics:
+                        spec = "usd" if metric.startswith("cost") else "number:2"
+                        e, lo, hi = self.fields(filename, rows[rule, code, metric], ("rule", axis, "metric"),
+                                               [(k, spec) for k in ("estimate", "lower95", "upper95")])
+                        cells.append(f"{e} [{lo}, {hi}]")
+                    lines.append([f"{rule} {name}", *cells])
+            return lines
+
+        self.grid(headers, intervals("port-value-levels", "arm", (
+            ("fallback", "fallback"), ("base", "base"), ("static", "static"), ("oracle", "wait oracle"),
+        )))
+        self.heading("Port-approach choices", "Counts on the same cases. No fallback choice was based on a port forecast.")
+        name = "port-value-choices"
+        self.grid(["Rule and arm", "Keep", "Slow", "Speed", "Divert", "Switched vs fallback", "Switched vs base"], [
+            [f"{r['rule']} {r['arm']}", *self.fields(name, r, ("rule", "arm"), [(k, "number:0") for k in
+             ("keep", "slow", "speed", "divert", "switchVsFallback", "switchVsBase")])]
+            for r in self.table(name)
+        ])
+        self.heading("Port-approach paired contrasts",
+                     "Positive values in the fallback contrasts favour the forecast. "
+                     "Positive oracle gaps mean the forecast had higher regret. "
+                     "Changing the fallback also changes the wait scale. Base minus static isolates the interval change. "
+                     "Quantile contrasts subtract the two arm-specific empirical quantiles. Brackets give paired percentile intervals.")
+        self.grid(["Rule and contrast", *headers[1:]], intervals("port-value-contrasts", "contrast", (
+            ("value-base", "fallback minus base"), ("value-static", "fallback minus static"),
+            ("gap-base", "base minus oracle"), ("gap-static", "static minus oracle"),
+            ("base-minus-static", "base minus static"),
+        )))
+
     def generate(self):
-        for position, section in enumerate((self.forecast, self.regime, self.skill, self.var, self.tails, self.stress, self.robustness, self.additional_figures)):
+        for position, section in enumerate((self.forecast, self.regime, self.skill, self.var, self.tails, self.stress, self.robustness, self.additional_figures, self.port_forecast_value)):
             if position:
                 self.page()
             section()
