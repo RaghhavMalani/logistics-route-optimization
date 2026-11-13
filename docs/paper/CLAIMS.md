@@ -2,7 +2,7 @@
 
 Each row supplies a displayed value in the manuscript. Repeated uses of the same claim use the same identifier.
 CSV rows use unique equality selectors. JSON rows use dotted paths and zero-based array positions.
-The last column preserves the exact committed source value. Displayed values use decimal half-even rounding. MAE and RMSE use two decimals, estimated percentages use one decimal, and unscaled USD in prose and the abstract uses whole dollars. Nominal protocol levels and counts retain their integer form. Small margin ratios are displayed in basis points. Tables labelled USD thousands retain two decimals.
+The last column preserves the exact committed source value. Displayed values use decimal half-even rounding. MAE and RMSE use two decimals, estimated percentages use one decimal, and unscaled USD in prose and the abstract uses whole dollars. Nominal protocol levels and counts retain their integer form. The median and p90 wait-cost-to-margin ratios use two decimal places in percent so small differences remain visible. Tables labelled USD thousands retain two decimals.
 Whitelisted mathematical constants are exempt only in equations. Protocol settings and case identifiers retain committed sources.
 Run python docs/paper/check_claims.py from this checkout to verify the ledger and TeX values. The Exact source value column is checked alongside the rounded display.
 
@@ -211,9 +211,9 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `knot-h-high` | `paper/tables/v3-protocol-settings.csv` | `parameter=fallbackUpperHours` | `value` | `number:0` | `12` | `12` |
 | `sampler-r3-switches` | `paper/tables/v3-sampler-comparisons.csv` | `comparison=E1 fallback tails;rule=R3` | `switches` | `number:0` | `1` | `1` |
 | `margin-median` | `paper/tables/v3-margin-summary.csv` | `metric=marginUsdMedian` | `value` | `number:0` | `21,371` | `21371.38475391169` |
-| `margin-ratio-med` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioMedian` | `value` | `basis-points` | `3.7` | `0.00037234001598657294` |
-| `margin-ratio-p90` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioP90` | `value` | `basis-points` | `64.7` | `0.006472225577447973` |
-| `margin-ratio-max` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioMax` | `value` | `basis-points` | `2,334.0` | `0.2333954242515527` |
+| `margin-ratio-med` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioMedian` | `value` | `percent:2` | `0.04` | `0.00037234001598657294` |
+| `margin-ratio-p90` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioP90` | `value` | `percent:2` | `0.65` | `0.006472225577447973` |
+| `margin-ratio-max` | `paper/tables/v3-margin-summary.csv` | `metric=absoluteRatioMax` | `value` | `percent` | `23.3` | `0.2333954242515527` |
 | `margin-positive` | `paper/tables/v3-margin-summary.csv` | `metric=positiveMargins` | `value` | `number:0` | `181` | `181.0` |
 | `margin-wait` | `paper/tables/v3-margin-summary.csv` | `metric=originalWaitShareMedian` | `value` | `percent` | `0.3` | `0.003039491040943545` |
 | `margin-cargo` | `paper/tables/v3-margin-summary.csv` | `metric=originalCargoShareMedian` | `value` | `percent` | `67.8` | `0.6779829495542846` |
