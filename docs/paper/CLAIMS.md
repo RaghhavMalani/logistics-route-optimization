@@ -2,7 +2,7 @@
 
 Each row supplies a displayed value in the manuscript. Repeated uses of the same claim use the same identifier.
 CSV rows use unique equality selectors. JSON rows use dotted paths and zero-based array positions.
-The last column preserves the exact committed source value. Displayed values use decimal half-even rounding. MAE and RMSE use two decimals, estimated percentages use one decimal, and unscaled USD in prose and the abstract uses whole dollars. Nominal protocol levels and counts retain their integer form. The median and p90 wait-cost-to-margin ratios use two decimal places in percent so small differences remain visible. Tables labelled USD thousands retain two decimals.
+The last column preserves the exact committed source value. Displayed values use decimal half-even rounding. MAE and RMSE use two decimals, estimated percentages use one decimal, and unscaled USD in prose and the abstract uses whole dollars. Nominal protocol levels and counts retain their integer form. The median and p90 wait-cost-to-margin ratios use two decimal places in percent so small differences remain visible. The abstract's whole-percent range uses outward rounding of the smaller and larger observed rates. Tables labelled USD thousands retain two decimals.
 Whitelisted mathematical constants are exempt only in equations. Protocol settings and case identifiers retain committed sources.
 Run python docs/paper/check_claims.py from this checkout to verify the ledger and TeX values. The Exact source value column is checked alongside the rounded display.
 
@@ -311,3 +311,5 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `r1-unnecessary-n` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `unnecessaryInterventions` | `number:0` | `0` | `0` |
 | `r1-assessable-n` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `assessableInterventions` | `number:0` | `41` | `41` |
 | `r1-unnecessary` | `paper/tables/e1-policy.csv` | `domain=cargo;policy=R1` | `unnecessary` | `percent` | `0.0` | `0.0` |
+| `abstract-tail-low` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=R3;metric=probabilityCostRegretOver10000` | `estimate` | `percent-floor` | `4` | `0.04395604395604396` |
+| `abstract-tail-high` | `paper/tables/e1-cost-tails.csv` | `domain=cargo;policy=R4;metric=probabilityCostRegretOver10000` | `estimate` | `percent-ceil` | `6` | `0.054945054945054944` |

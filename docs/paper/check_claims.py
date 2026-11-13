@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-from decimal import Decimal, ROUND_HALF_EVEN, localcontext
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN, localcontext
 from functools import cache
 import io
 import json
@@ -64,7 +64,10 @@ def present(value, spec):
     with localcontext() as context:
         context.rounding = ROUND_HALF_EVEN
         number = Decimal(str(value))
-        if spec in DISPLAY_FORMATS:
+        if spec in {"percent-floor", "percent-ceil"}:
+            context.rounding = ROUND_FLOOR if spec == "percent-floor" else ROUND_CEILING
+            scale, precision = Decimal("100"), 0
+        elif spec in DISPLAY_FORMATS:
             scale, precision = DISPLAY_FORMATS[spec]
         else:
             kind, places = spec.split(":", 1)
