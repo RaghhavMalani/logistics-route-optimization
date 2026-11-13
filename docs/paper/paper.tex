@@ -420,23 +420,6 @@ cases. Circles are non-dominated points. Coincident rules share a marker.}
 \label{fig:pareto}
 \end{figure}
 
-\begin{table}[!t]
-\caption{Mean regret on \claim{vessel-pairs} synthetic vessel cases.
-Monetary regret is the illustrative delay proxy.}
-\label{tab:vessel}
-\centering\footnotesize
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Rule & Time (h) & Cost (USD thousands)\\
-\midrule
-Incumbent & \claim{vessel-inc-time} & \claim{vessel-inc-cost}\\
-R1 & \claim{vessel-r1-time} & \claim{vessel-r1-cost}\\
-R3 & \claim{vessel-r3-time} & \claim{vessel-r3-cost}\\
-R4 & \claim{vessel-r4-time} & \claim{vessel-r4-cost}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \subsection{RQ2: Tail behaviour of the risk-averse rules}
 Predictive CVaR, the R3 objective, averages the upper tail of simulated
 total costs for one option in one decision. Realised CVaR in
@@ -453,7 +436,9 @@ the diversion against the cheapest action in each simulated future. The
 case contributed \claim{worst-share-r3}\% and \claim{worst-share-r4}\% of
 R3's and R4's realised CVaR, respectively. Both still have higher realised
 CVaR than R1 when that case is excluded. Both also raised the frequency
-of regret above the threshold in the vessel corpus.
+of regret above the threshold in the vessel corpus. Mean vessel time regret
+was \claim{vessel-inc-time}~h for the incumbent and R1,
+\claim{vessel-r3-time}~h for R3 and \claim{vessel-r4-time}~h for R4.
 
 Extending the E1 fallback tails changed \claim{sampler-r3-switches} R3
 choice and left R1 and R4 unchanged. Extending the E7 pressure tails
@@ -501,8 +486,8 @@ Sobol draws. Stability required two consecutive same-sign
 pair. At \claim{se-ratio-futures} draws, the independent SE was
 \claim{se-ratio} times the shared Sobol SE (Fig.~\ref{fig:variance}).
 
-The E3 tornado shows large changes in the keep--Cape cost gap when the
-closure median and remaining shelf life vary (Fig.~\ref{fig:tornado}).
+The supplement shows how the keep--Cape cost gap varies with closure
+duration and remaining shelf life.
 The time-critical Suez fixture flips from keep to Cape in the
 \claim{suez-flip-low}--\claim{suez-flip-high}~h closure bracket. The
 S10 passage fixture favours slower steaming at the same conditional
@@ -521,41 +506,10 @@ synthetic Suez reefer fixture. Both axes are logarithmic.}
 \label{fig:variance}
 \end{figure}
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{manuscript-tornado.pdf}
-\caption{E3 sensitivity of the illustrative keep-minus-Cape cost gap to
-low and high values of one declared input at a time.}
-\label{fig:tornado}
-\end{figure}
-
 \subsection{E6: Hidden-Outcome Stress Tests}
-With frozen decisions, the mean cargo gain retains
-\claim{e6-retain-min}--\claim{e6-retain-max}\% of nominal across the
-declared perturbations (Table~\ref{tab:stress}). The compound scenario
-combines adverse closure, dependence, and fuel changes. Each denominator
-is the nominal gain on the same cases as the stressed run.
-
-\begin{table}[!t]
-\caption{E6 synthetic mean cost-regret gain of R1 versus incumbent
-on \claim{cargo-pairs} pairs. Retention includes the paired
-\claim{ci-level}\% interval.}
-\label{tab:stress}
-\centering\footnotesize
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Hidden outcome & Gain (USD k) & Retained (\%)\\
-\midrule
-Nominal & \claim{e6-nom-g} & \claim{e6-nom-p} [\claim{e6-nom-l}, \claim{e6-nom-u}]\\
-Heavy tail & \claim{e6-tail-g} & \claim{e6-tail-p} [\claim{e6-tail-l}, \claim{e6-tail-u}]\\
-Shorter closure & \claim{e6-short-g} & \claim{e6-short-p} [\claim{e6-short-l}, \claim{e6-short-u}]\\
-Longer closure & \claim{e6-long-g} & \claim{e6-long-p} [\claim{e6-long-l}, \claim{e6-long-u}]\\
-Correlated delays & \claim{e6-corr-g} & \claim{e6-corr-p} [\claim{e6-corr-l}, \claim{e6-corr-u}]\\
-Fuel shock & \claim{e6-fuel-g} & \claim{e6-fuel-p} [\claim{e6-fuel-l}, \claim{e6-fuel-u}]\\
-Compound adverse & \claim{e6-comp-g} & \claim{e6-comp-p} [\claim{e6-comp-l}, \claim{e6-comp-u}]\\
-\bottomrule
-\end{tabular}
-\end{table}
+With decisions held fixed, R1 retained \claim{e6-retain-min}--\claim{e6-retain-max}\%
+of its nominal mean cargo gain under the closure, dependence and fuel
+perturbations detailed in the supplement.
 
 \subsection{RQ3: Do forecast changes reach decisions?}
 R1 switched \claim{e7-r1-switches}/\claim{e7-cargo-pairs}
@@ -575,33 +529,12 @@ were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
 
 We multiply the calibrated half-widths by \(k\) around the fixed median
 and the wait slope by \(m\), bound pressure to its scale and retain the
-same uniforms and outcomes. R1 stayed fixed throughout
-Table~\ref{tab:choice-grid}. In order of increasing \(km\), breaking ties
-by smaller \(m\), R3 first met the \claim{grid-one}\% threshold at
-\(k=\claim{grid-first-k}\), \(m=\claim{grid-first-m}\)
-(\claim{grid-first-count}/\claim{e7-cargo-pairs}, \claim{grid-first-rate}\%).
-The paired mean cost-regret change was USD~\claim{grid-first-delta}
-[\claim{grid-first-lo}, \claim{grid-first-hi}]. Neither rule met the
-\claim{grid-five}\% threshold. The supplement gives each cell's paired
-cost-regret interval.
-
-\begin{table}[!t]
-\caption{E7 stress grid. R1/R3 switches out of \claim{e7-cargo-pairs}
-synthetic decisions, relative to the calibrated baseline.}
-\label{tab:choice-grid}
-\centering\footnotesize
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Width \(k\) & $m=$\claim{grid-m-base} & $m=$\claim{grid-m-double} & $m=$\claim{grid-m-four}\\
-\midrule
-\claim{grid-k-base} & \claim{grid-base-1-r1}/\claim{grid-base-1-r3} & \claim{grid-base-2-r1}/\claim{grid-base-2-r3} & \claim{grid-base-4-r1}/\claim{grid-base-4-r3}\\
-\claim{grid-k-small} & \claim{grid-small-1-r1}/\claim{grid-small-1-r3} & \claim{grid-small-2-r1}/\claim{grid-small-2-r3} & \claim{grid-small-4-r1}/\claim{grid-small-4-r3}\\
-\claim{grid-k-double} & \claim{grid-double-1-r1}/\claim{grid-double-1-r3} & \claim{grid-double-2-r1}/\claim{grid-double-2-r3} & \claim{grid-double-4-r1}/\claim{grid-double-4-r3}\\
-\claim{grid-k-triple} & \claim{grid-triple-1-r1}/\claim{grid-triple-1-r3} & \claim{grid-triple-2-r1}/\claim{grid-triple-2-r3} & \claim{grid-triple-4-r1}/\claim{grid-triple-4-r3}\\
-\claim{grid-k-five} & \claim{grid-five-1-r1}/\claim{grid-five-1-r3} & \claim{grid-five-2-r1}/\claim{grid-five-2-r3} & \claim{grid-five-4-r1}/\claim{grid-five-4-r3}\\
-\bottomrule
-\end{tabular}
-\end{table}
+same uniforms and outcomes. R1 stayed fixed throughout the grid. By
+increasing \(km\) and breaking ties by smaller \(m\), R3 first reached
+\claim{grid-one}\% switches at \(k=\claim{grid-first-k}\),
+\(m=\claim{grid-first-m}\) (\claim{grid-first-count}/\claim{e7-cargo-pairs}).
+Neither rule reached \claim{grid-five}\%. The supplement gives the full
+grid and paired mean cost-regret intervals.
 
 \section{Discussion}
 R1 and R5 also picked identical options in
@@ -659,7 +592,6 @@ and numeric ledger.\par
 \section*{Acknowledgment}
 The authors thank PES University for supporting the capstone project.
 
-\clearpage
 \IEEEtriggeratref{11}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

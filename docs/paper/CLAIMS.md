@@ -138,34 +138,7 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `e7-fixture-switches` | `paper/tables/manuscript-derived.csv` | `metric=e7CaseSwitches` | `value` | `number:0` | `0` |
 | `suez-flip-low` | `paper/tables/e3-break-even.csv` | `case=suez-time-critical;fromOptionId=keep;toOptionId=cape` | `lowerHours` | `number:1` | `229.5` |
 | `suez-flip-high` | `paper/tables/e3-break-even.csv` | `case=suez-time-critical;fromOptionId=keep;toOptionId=cape` | `upperHours` | `number:1` | `243.0` |
-| `e6-nom-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `gainUsd` | `thousands:2` | `9.12` |
-| `e6-nom-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `retainedFraction` | `percent:1` | `100.0` |
-| `e6-nom-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `retainedLower95` | `percent:1` | `100.0` |
-| `e6-nom-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Nominal` | `retainedUpper95` | `percent:1` | `100.0` |
-| `e6-tail-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `gainUsd` | `thousands:2` | `9.41` |
-| `e6-tail-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `retainedFraction` | `percent:1` | `103.2` |
-| `e6-tail-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `retainedLower95` | `percent:1` | `100.7` |
-| `e6-tail-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Heavy tail` | `retainedUpper95` | `percent:1` | `106.9` |
-| `e6-short-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `gainUsd` | `thousands:2` | `8.82` |
-| `e6-short-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `retainedFraction` | `percent:1` | `96.7` |
-| `e6-short-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `retainedLower95` | `percent:1` | `94.7` |
-| `e6-short-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Shorter closure` | `retainedUpper95` | `percent:1` | `98.1` |
-| `e6-long-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `gainUsd` | `thousands:2` | `9.49` |
-| `e6-long-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedFraction` | `percent:1` | `104.1` |
-| `e6-long-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedLower95` | `percent:1` | `102.6` |
-| `e6-long-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedUpper95` | `percent:1` | `106.0` |
-| `e6-corr-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `gainUsd` | `thousands:2` | `9.12` |
-| `e6-corr-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `retainedFraction` | `percent:1` | `100.0` |
-| `e6-corr-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `retainedLower95` | `percent:1` | `99.9` |
-| `e6-corr-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Correlated delays` | `retainedUpper95` | `percent:1` | `100.1` |
-| `e6-fuel-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `gainUsd` | `thousands:2` | `7.25` |
 | `e6-retain-min` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedFraction` | `percent:1` | `79.4` |
-| `e6-fuel-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedLower95` | `percent:1` | `74.3` |
-| `e6-fuel-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedUpper95` | `percent:1` | `83.3` |
-| `e6-comp-g` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `gainUsd` | `thousands:2` | `8.00` |
-| `e6-comp-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedFraction` | `percent:1` | `87.7` |
-| `e6-comp-l` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedLower95` | `percent:1` | `81.2` |
-| `e6-comp-u` | `paper/tables/e6-r5-gain.csv` | `scenario=Compound adverse` | `retainedUpper95` | `percent:1` | `94.0` |
 | `e6-retain-max` | `paper/tables/e6-r5-gain.csv` | `scenario=Longer closure` | `retainedFraction` | `percent:1` | `104.1` |
 | `e7-mae` | `paper/tables/e7-coverage.csv` | `horizon=all;nominalPercent=80` | `medianMae` | `number:4` | `6.3985` |
 | `e5-reference-futures` | `paper/tables/e7-case-studies.csv` | `case=s10-meridian` | `referenceFutures` | `number:0` | `4,096` |
@@ -248,51 +221,9 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `margin-positive` | `paper/tables/v3-margin-summary.csv` | `metric=positiveMargins` | `value` | `number:0` | `181` |
 | `margin-wait` | `paper/tables/v3-margin-summary.csv` | `metric=originalWaitShareMedian` | `value` | `percent:2` | `0.30` |
 | `margin-cargo` | `paper/tables/v3-margin-summary.csv` | `metric=originalCargoShareMedian` | `value` | `percent:2` | `67.80` |
-| `grid-k-base` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressWidthBase` | `value` | `number:0` | `1` |
-| `grid-base-1-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=1.0;m=1` | `switches` | `number:0` | `0` |
-| `grid-base-1-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=1.0;m=1` | `switches` | `number:0` | `0` |
-| `grid-base-2-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=1.0;m=2` | `switches` | `number:0` | `0` |
-| `grid-base-2-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=1.0;m=2` | `switches` | `number:0` | `1` |
-| `grid-base-4-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=1.0;m=4` | `switches` | `number:0` | `0` |
-| `grid-base-4-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=1.0;m=4` | `switches` | `number:0` | `2` |
-| `grid-k-small` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressWidthSmall` | `value` | `number:1` | `1.5` |
-| `grid-small-1-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=1.5;m=1` | `switches` | `number:0` | `0` |
-| `grid-small-1-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=1.5;m=1` | `switches` | `number:0` | `0` |
-| `grid-small-2-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=1.5;m=2` | `switches` | `number:0` | `0` |
-| `grid-small-2-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=1.5;m=2` | `switches` | `number:0` | `2` |
-| `grid-small-4-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=1.5;m=4` | `switches` | `number:0` | `0` |
-| `grid-small-4-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=1.5;m=4` | `switches` | `number:0` | `3` |
-| `grid-k-double` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressWidthDouble` | `value` | `number:0` | `2` |
-| `grid-double-1-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=2.0;m=1` | `switches` | `number:0` | `0` |
-| `grid-double-1-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=2.0;m=1` | `switches` | `number:0` | `1` |
-| `grid-double-2-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=2.0;m=2` | `switches` | `number:0` | `0` |
-| `grid-double-2-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=2.0;m=2` | `switches` | `number:0` | `2` |
-| `grid-double-4-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=2.0;m=4` | `switches` | `number:0` | `0` |
-| `grid-double-4-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=2.0;m=4` | `switches` | `number:0` | `4` |
-| `grid-k-triple` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressWidthTriple` | `value` | `number:0` | `3` |
-| `grid-triple-1-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=3.0;m=1` | `switches` | `number:0` | `0` |
-| `grid-triple-1-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=3.0;m=1` | `switches` | `number:0` | `2` |
-| `grid-triple-2-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=3.0;m=2` | `switches` | `number:0` | `0` |
-| `grid-triple-2-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=3.0;m=2` | `switches` | `number:0` | `3` |
-| `grid-triple-4-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=3.0;m=4` | `switches` | `number:0` | `0` |
-| `grid-triple-4-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=3.0;m=4` | `switches` | `number:0` | `4` |
-| `grid-k-five` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressWidthFive` | `value` | `number:0` | `5` |
-| `grid-five-1-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=5.0;m=1` | `switches` | `number:0` | `0` |
-| `grid-five-1-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=5.0;m=1` | `switches` | `number:0` | `2` |
-| `grid-five-2-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=5.0;m=2` | `switches` | `number:0` | `0` |
-| `grid-five-2-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=5.0;m=2` | `switches` | `number:0` | `3` |
-| `grid-five-4-r1` | `paper/tables/v3-stress-grid.csv` | `rule=R1;k=5.0;m=4` | `switches` | `number:0` | `0` |
-| `grid-five-4-r3` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=5.0;m=4` | `switches` | `number:0` | `4` |
-| `grid-m-base` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressSlopeBase` | `value` | `number:0` | `1` |
-| `grid-m-double` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressSlopeDouble` | `value` | `number:0` | `2` |
-| `grid-m-four` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressSlopeFour` | `value` | `number:0` | `4` |
 | `grid-first-k` | `paper/tables/v3-stress-thresholds.csv` | `rule=R3;threshold=0.01` | `k` | `number:0` | `3` |
 | `grid-first-m` | `paper/tables/v3-stress-thresholds.csv` | `rule=R3;threshold=0.01` | `m` | `number:0` | `1` |
 | `grid-first-count` | `paper/tables/v3-stress-thresholds.csv` | `rule=R3;threshold=0.01` | `switches` | `number:0` | `2` |
-| `grid-first-rate` | `paper/tables/v3-stress-thresholds.csv` | `rule=R3;threshold=0.01` | `switchFraction` | `percent:2` | `1.10` |
-| `grid-first-delta` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=3.0;m=1` | `deltaRegretUsd` | `number:0` | `-1,587` |
-| `grid-first-lo` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=3.0;m=1` | `deltaLower95Usd` | `number:0` | `-6,207` |
-| `grid-first-hi` | `paper/tables/v3-stress-grid.csv` | `rule=R3;k=3.0;m=1` | `deltaUpper95Usd` | `number:0` | `1,446` |
 | `grid-one` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressOnePct` | `value` | `percent:0` | `1` |
 | `grid-five` | `paper/tables/v3-protocol-settings.csv` | `parameter=stressFivePct` | `value` | `percent:0` | `5` |
 | `rolling-days` | `paper/tables/v3-protocol-settings.csv` | `parameter=rollingLookbackDays` | `value` | `number:0` | `48` |
@@ -328,14 +259,8 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `cal-rolling-90-score` | `paper/tables/v3-forecast-intervals.csv` | `variant=rolling;lead=all;nominalPercent=90` | `meanIntervalScore` | `number:2` | `37.92` |
 | `cargo-agreement` | `paper/RUN_MANIFEST.json` | `cargoChoiceAgreement` | `matchingChoices` | `number:0` | `182` |
 | `vessel-inc-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=portwatch_robust` | `hoursMean` | `number:2` | `1.05` |
-| `vessel-inc-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=portwatch_robust` | `costUsdMean` | `thousands:2` | `0.26` |
-| `vessel-r1-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R1` | `hoursMean` | `number:2` | `1.05` |
-| `vessel-r1-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R1` | `costUsdMean` | `thousands:2` | `0.26` |
 | `vessel-r3-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R3` | `hoursMean` | `number:2` | `30.28` |
-| `vessel-r3-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R3` | `costUsdMean` | `thousands:2` | `7.57` |
 | `vessel-r4-time` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R4` | `hoursMean` | `number:2` | `22.17` |
-| `vessel-r4-cost` | `paper/tables/e1-policy.csv` | `domain=vessel;policy=R4` | `costUsdMean` | `thousands:2` | `5.54` |
-| `e6-fuel-p` | `paper/tables/e6-r5-gain.csv` | `scenario=Fuel shock` | `retainedFraction` | `percent:1` | `79.4` |
 | `wilcoxon-time` | `paper/tables/e1-signed-rank.csv` | `domain=cargo;policy=R1;regret=hours` | `pTwoSided` | `scientific:2` | `1.70e-10` |
 | `wilcoxon-cost` | `paper/tables/e1-signed-rank.csv` | `domain=cargo;policy=R1;regret=costUsd` | `pTwoSided` | `scientific:2` | `1.70e-10` |
 | `e4-extra-mean` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `estimate` | `number:0` | `40,487` |
