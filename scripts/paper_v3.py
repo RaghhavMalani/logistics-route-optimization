@@ -29,7 +29,8 @@ def registered(mode, output):
     subprocess.check_call(["git", "merge-base", "--is-ancestor", REGISTRATION, "HEAD"], cwd=ROOT)
     subprocess.check_call(["git", "diff", "--quiet", "HEAD", "--", "scripts", "src"], cwd=ROOT)
     protocol = stable((ROOT / PROTOCOL).read_bytes())
-    if protocol != show(REGISTRATION, PROTOCOL):
+    protocol = protocol.split(b"\n## Port-approach value-of-forecast protocol", 1)[0].rstrip(b"\n") + b"\n"
+    if protocol != show(REGISTRATION, PROTOCOL).rstrip(b"\n") + b"\n":
         raise ValueError("V3 preregistration has changed")
     names = ("data/e7-forecast-predictions.csv", "data/e7-forecast-metadata.json")
     if mode == "decisions":

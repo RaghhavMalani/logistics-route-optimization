@@ -329,6 +329,7 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--all", action="store_true")
     modes.add_argument("--smoke", action="store_true")
+    modes.add_argument("--port-forecast", action="store_true", help="Run the registered port-approach test")
     modes.add_argument("--e7", action="store_true")
     parser.add_argument("--seed", type=int, default=PAPER_SEED)
     parser.add_argument("--output", type=Path)
@@ -337,6 +338,11 @@ def main():
                         help="Interpreter for the E7 forecast environment")
     args = parser.parse_args()
     seed, smoke = args.seed, args.smoke
+    if args.port_forecast:
+        from scripts import paper_value_forecast
+
+        paper_value_forecast.run((args.output or ROOT / "paper").resolve(), seed)
+        return
     if args.regime:
         subprocess.check_call([args.forecast_python, "-m", "scripts.paper_regime",
                                "--output", str(args.output.resolve() if args.output else ROOT / "paper"), "--seed", str(seed)], cwd=ROOT)
