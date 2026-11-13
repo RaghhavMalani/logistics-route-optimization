@@ -87,9 +87,9 @@ Gradient boosting supports quantile forecasts \cite{friedman}, while
 conformalized quantile regression adjusts interval endpoints on held-out
 data \cite{romano}. Adaptive conformal inference and EnbPI address
 time-dependent calibration in different ways \cite{gibbs,xu}. We compare
-static and monthly rolling corrections. Temporal Fusion Transformers and
-hidden semi-Markov models represent covariates and regime duration
-\cite{lim,yu}.
+static and monthly rolling corrections. Temporal Fusion Transformers can encode covariates \cite{lim}.
+We test an HMM with empirical dwell-time estimates, a simpler use of
+duration information than an explicit-duration model \cite{yu}.
 
 Chance constraints, conditional value-at-risk (CVaR) and minimax regret rank options under different
 risk criteria \cite{charnes,rockafellar,savage}. Common random numbers
@@ -104,7 +104,8 @@ Fig.~\ref{fig:architecture} and Table~\ref{tab:status} show the system and
 its evidence. Source receipts preserve observation and availability times.
 Company reviews route and cost options, Port reviews local constraints,
 and Vessel receives the advisory and its provenance. Authorised roles
-retain clearance and execution.
+retain clearance and execution. Source specialists route requests by rules
+to deterministic, permission-scoped tools. They call no language model.
 
 \begin{figure}[!t]
 \centering
