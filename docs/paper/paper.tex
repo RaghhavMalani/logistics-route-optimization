@@ -27,6 +27,7 @@ Voyage planners need to know whether better uncertainty estimates change
 route and speed choices when delays carry cargo costs. Across \claim{ports}
 Indian ports, gradient boosting with traffic history and calendar features
 had the lowest benchmark mean absolute error (\claim{gbm-mae} index points).
+Causal HMM regime features did not improve the GBM.
 At nominal \claim{level80}\% in the forecast-to-decision experiment, static
 conformal recalibration increased coverage from \claim{cal-base-80-cov}\%
 to \claim{cal-static-80-cov}\%. Monthly rolling calibration improved on the
@@ -377,11 +378,12 @@ GBM + causal regimes & \claim{reg-mae} & \claim{reg-hmm-rmse} & \claim{reg-hmm-c
 \end{tabular}
 \end{table}
 
-On the matched earlier-cutoff rows, adding regime features changed MAE
-by \claim{reg-mae-delta} points [\claim{reg-mae-lo}, \claim{reg-mae-hi}]
-and worsened the static \claim{level80}\% interval score by
-\claim{reg-is-delta} [\claim{reg-is-lo}, \claim{reg-is-hi}].
-The ablation missed the joint success criterion. The supplement reports
+On the matched earlier-cutoff rows, regime features worsened MAE by
+\claim{reg-mae-delta} points (\claim{ci-level}\% CI
+\claim{reg-mae-lo} to \claim{reg-mae-hi}) and the static
+\claim{level80}\% interval score by \claim{reg-is-delta}
+(\claim{reg-is-lo} to \claim{reg-is-hi}). The MAE interval includes
+zero, and the ablation missed the joint success criterion. The supplement reports
 all leads, threshold-exceedance scores and the spell-duration diagnostic.
 
 \subsection{RQ1: Forecast interval calibration}
