@@ -266,3 +266,4 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `e4-extra-mean` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `estimate` | `number:0` | `40,487` |
 | `e4-extra-lo` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `lower95` | `number:0` | `33,841` |
 | `e4-extra-hi` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `upper95` | `number:0` | `47,057` |
+| `abstract-se-ratio` | `paper/tables/manuscript-derived.csv` | `metric=seRatio` | `value` | `number:1` | `11.7` |

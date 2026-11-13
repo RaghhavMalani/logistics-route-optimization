@@ -28,7 +28,9 @@ voyages with illustrative cargo contracts, expected-cost selection cut
 mean cost regret by USD~\claim{cargo-gain} versus the time-based incumbent
 while increasing mean time regret by \claim{cargo-r1-hours-delta}~h.
 Two risk-averse rules shared one USD~\claim{tbl-cargo-r3-worst} regret
-outlier driven by late-delivery penalties. Choices were insensitive to
+outlier driven by late-delivery penalties. In a synthetic Suez case,
+shared scrambled Sobol draws reduced the cost-gap standard error by a
+factor of \claim{abstract-se-ratio} versus independent draws. Choices were insensitive to
 recalibration because changes in expected berth-wait cost were small
 relative to the decision margins. In the stress grid, the predictive
 CVaR rule first switched at least \claim{grid-one}\% of choices at triple
@@ -50,17 +52,25 @@ assumptions about how that uncertainty affects arrival times, delivery
 penalties, and insured exposures. We study whether improving forecast
 intervals changes a decision once these cargo costs are priced.
 
+Our research questions are whether port-pressure forecasts are calibrated
+and recalibration helps (RQ1), whether cargo-aware objectives change
+choices and at what time and tail cost (RQ2), and whether better
+calibration propagates to decisions (RQ3).
+
 \begin{itemize}
-\item RQ1. Are port-pressure forecasts calibrated, and how much does
-recalibration help? We compare chronological traffic benchmarks and
-evaluate static and rolling interval corrections.
-\item RQ2. Does a cargo-aware objective change decisions, and at what
-time and tail cost? We compare paired Monte Carlo decisions and audit
-their tails and the failed hybrid-rule promotion.
-\item RQ3. Does forecast recalibration propagate to decisions? We trace
-changes in berth wait through the cost model and vary the pressure
-interval widths and wait sensitivity.
+\item A chronological forecast benchmark that removes a look-ahead
+feature and compares static and rolling calibration.
+\item A common-random-numbers engine with scrambled Sobol sampling
+that reduced the cost-gap standard error by a factor of \claim{se-ratio}
+in a synthetic Suez fixture.
+\item A cargo-aware objective evaluated against time-based choices,
+with a paired tail audit.
+\item A forecast-to-decision test in which improved empirical coverage
+left the synthetic route and speed choices unchanged.
 \end{itemize}
+
+We review related work, describe the forecast and decision methods, and
+report the results by research question before discussing their use.
 
 \section{Related Work}
 AIS trajectories support measurement of anchorage and service time
