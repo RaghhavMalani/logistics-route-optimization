@@ -273,3 +273,17 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `wait-mechanism-total` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `totalCvarWaitDeltaMedianAbsUsd` | `number:0` | `270` |
 | `wait-mechanism-raw-hours` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `rawWaitDeltaMeanHours` | `number:2` | `-0.30` |
 | `wait-mechanism-floor-hours` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `floorCorrectionDeltaMeanHours` | `number:2` | `1.99` |
+| `var-count-r1-90` | `paper/tables/e1-cargo-var.csv` | `rule=R1;confidence=0.9` | `exceedances` | `number:0` | `15` |
+| `var-count-r1-95` | `paper/tables/e1-cargo-var.csv` | `rule=R1;confidence=0.95` | `exceedances` | `number:0` | `9` |
+| `var-count-r2-90` | `paper/tables/e1-cargo-var.csv` | `rule=R2;confidence=0.9` | `exceedances` | `number:0` | `7` |
+| `var-count-r2-95` | `paper/tables/e1-cargo-var.csv` | `rule=R2;confidence=0.95` | `exceedances` | `number:0` | `4` |
+| `var-count-r3-90` | `paper/tables/e1-cargo-var.csv` | `rule=R3;confidence=0.9` | `exceedances` | `number:0` | `16` |
+| `var-count-r3-95` | `paper/tables/e1-cargo-var.csv` | `rule=R3;confidence=0.95` | `exceedances` | `number:0` | `9` |
+| `var-count-r4-90` | `paper/tables/e1-cargo-var.csv` | `rule=R4;confidence=0.9` | `exceedances` | `number:0` | `15` |
+| `var-count-r4-95` | `paper/tables/e1-cargo-var.csv` | `rule=R4;confidence=0.95` | `exceedances` | `number:0` | `8` |
+| `var-count-time-only-90` | `paper/tables/e1-cargo-var.csv` | `rule=time_only;confidence=0.9` | `exceedances` | `number:0` | `17` |
+| `var-count-time-only-95` | `paper/tables/e1-cargo-var.csv` | `rule=time_only;confidence=0.95` | `exceedances` | `number:0` | `9` |
+| `var-count-r2-90-expected` | `paper/tables/v31-var-expected.csv` | `rule=R2;confidence=0.9` | `expectedCount` | `number:0` | `11` |
+| `var-count-r2-95-expected` | `paper/tables/v31-var-expected.csv` | `rule=R2;confidence=0.95` | `expectedCount` | `number:0` | `6` |
+| `var-count-r3-90-expected` | `paper/tables/v31-var-expected.csv` | `rule=R3;confidence=0.9` | `expectedCount` | `number:0` | `18` |
+| `var-count-r3-95-expected` | `paper/tables/v31-var-expected.csv` | `rule=R3;confidence=0.95` | `expectedCount` | `number:0` | `9` |

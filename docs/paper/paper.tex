@@ -457,10 +457,22 @@ Extending the fallback tails changed \claim{sampler-r3-switches} R3
 choice and left R1 and R4 unchanged. Extending the forecast pressure tails
 left choices unchanged for all three rules in both forecast arms.
 
-A VaR exceedance occurs when realised cost exceeds the predicted quantile
-for the chosen option. The cargo Kupiec tests \cite{kupiec} did not reject
-nominal coverage at either tested level. They measure exceedance frequency.
-The supplement gives exceedance sizes and both backtests.
+A VaR exceedance occurs when realised cost exceeds the chosen option's
+predicted quantile. Under nominal coverage, the expected count is
+\(N(1-\alpha)\) at level \(\alpha\). In the \claim{cargo-pairs} full-support
+cargo cases, that is about \claim{var-count-r3-90-expected} at
+\claim{level90}\% and \claim{var-count-r3-95-expected} at
+\claim{var-confidence}\%. Observed counts at those levels were
+\claim{var-count-r1-90}/\claim{var-count-r1-95} for the R1 group,
+\claim{var-count-r3-90}/\claim{var-count-r3-95} for R3,
+\claim{var-count-r4-90}/\claim{var-count-r4-95} for R4 and
+\claim{var-count-time-only-90}/\claim{var-count-time-only-95} for time only.
+Conditional R2 had \claim{var-count-r2-90}/\claim{var-count-r2-95}
+against about \claim{var-count-r2-90-expected}/\claim{var-count-r2-95-expected}
+expected in \claim{r2-native-pairs} cases. The Kupiec tests \cite{kupiec}
+did not reject nominal coverage. With few expected violations, power is
+low and non-rejection gives weak evidence of calibration. The supplement
+gives both backtests and exceedance sizes.
 
 \begin{table*}[!t]
 \caption{Synthetic cost tails in USD. CVaR and VaR use
