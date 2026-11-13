@@ -194,6 +194,17 @@ recomputes them by lead and nominal level using the preceding
 before each update. It freezes offsets within each month and keeps the
 GBM fixed.
 
+\subsection{Causal regime ablation}
+We fit an HMM with empirical dwell-time estimates to daily pressure in
+the earlier training block. Forward filtering uses each port's history
+through the origin. The ablation adds state probabilities, days in the
+most probable state, expected remaining days and escalation risk to the
+same GBM. Both arms use the same rows and split conformal procedure.
+We resample paired \claim{reg-block-days}-day blocks of origin dates,
+keeping all ports and leads together. Success requires both pooled MAE
+and static \claim{level80}\% interval score to improve with
+\claim{ci-level}\% intervals excluding zero.
+
 \section{Decision Method}
 \subsection{Consignments and Cost}
 Each consignment declares a deadline, priority, dwell and detention free
@@ -338,8 +349,8 @@ has lower day-\claim{one} MAE, and the GBM is better at subsequent horizons
 (Fig.~\ref{fig:horizon}). Adding lagged weather increases MAE slightly.
 
 \begin{table}[!t]
-\caption{Forecast comparison. Errors and width are in index points. Coverage
-is for the nominal \claim{level80}\% interval.}
+\caption{Forecast comparison. Raw nominal \claim{level80}\% coverage.
+Errors and width are in index points. The ablation uses the earlier fit.}
 \label{tab:forecast}
 \centering\footnotesize
 \begin{tabular}{@{}lrrrr@{}}
@@ -353,6 +364,10 @@ GBM history only & \claim{hist-mae} & \claim{hist-rmse} & \claim{hist-cov} & \cl
 Ridge & \claim{ridge-mae} & \claim{ridge-rmse} & \claim{ridge-cov} & \claim{ridge-width}\\
 Persistence & \claim{pers-mae} & \claim{pers-rmse} & \claim{pers-cov} & \claim{pers-width}\\
 Weekly lag & \claim{lag-mae} & \claim{lag-rmse} & -- & --\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Matched earlier-cutoff ablation}}\\
+GBM history + calendar & \claim{reg-mae-base} & \claim{reg-base-rmse} & \claim{reg-base-coverage} & \claim{reg-base-width}\\
+GBM + causal regimes & \claim{reg-mae} & \claim{reg-hmm-rmse} & \claim{reg-hmm-coverage} & \claim{reg-hmm-width}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -363,6 +378,13 @@ Weekly lag & \claim{lag-mae} & \claim{lag-rmse} & -- & --\\
 \caption{MAE by lead for the main forecast variants and persistence.}
 \label{fig:horizon}
 \end{figure}
+
+On the matched earlier-cutoff rows, adding regime features changed MAE
+by \claim{reg-mae-delta} points [\claim{reg-mae-lo}, \claim{reg-mae-hi}]
+and worsened the static \claim{level80}\% interval score by
+\claim{reg-is-delta} [\claim{reg-is-lo}, \claim{reg-is-hi}].
+The ablation missed the joint success criterion. The supplement reports
+all leads, threshold-exceedance scores and the spell-duration diagnostic.
 
 \subsection{RQ1: Forecast interval calibration}
 Table~\ref{tab:forecast} reports the later-cutoff benchmark fit (MAE
