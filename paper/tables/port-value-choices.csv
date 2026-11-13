@@ -1,0 +1,9 @@
+rule,arm,keep,slow,speed,divert,switchVsFallback,switchVsBase
+R1,fallback,0,200,0,0,0,8
+R1,base,5,192,3,0,8,0
+R1,static,5,192,3,0,8,0
+R1,oracle,4,194,2,0,6,3
+R3,fallback,0,200,0,0,0,7
+R3,base,5,193,2,0,7,0
+R3,static,5,193,2,0,7,0
+R3,oracle,4,194,2,0,6,4

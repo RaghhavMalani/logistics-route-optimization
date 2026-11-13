@@ -1,0 +1,9 @@
+parameter,value
+cases,200
+arrivalDates,38
+ports,8
+allMajorHours,23.55
+containerHours,8.35
+resamples,10000
+blockLength,3
+confidencePercent,95

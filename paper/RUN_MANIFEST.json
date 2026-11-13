@@ -7,6 +7,8 @@
     "data/e7-forecast-metadata.json": "d1c4958ec3dab23cb0017d07ad034991a0d4e59d5e253cf90622f79945d2942f",
     "data/e7-forecast-predictions.csv": "f005bae629e12e209325ed702d3e0a1627c44e216d91bd6af5f9a5731cb949ba",
     "data/forecast-v1-summary.json": "0f437dfba2195b245b9d09b5df8c05e3ac089953b8f318856bf9280e4c0f9d5c",
+    "data/port-value-options.csv": "f9c0a7cf254ef8651a55c1bd95d4e690f54a7df0b6cea903ce45deda83ddcb76",
+    "data/port-value-scores.csv": "a2861c61a768736f2692fa9e94d60d57bdf52b862503855f1e0194513f421923",
     "data/regime-exceedance-predictions.csv": "73f103ca7d1eaf03609349e2ed9fa7fabca71f182a2de2a820c92394771a3301",
     "data/regime-forecast-predictions.csv": "7f59a920116d60a02cfe75b82c406584a9fc9af824e04e03f84d11bf7eda178e",
     "data/regime-origin-features.csv": "013c5aa1739ccfd853df250a8623c6a9b8840d7a279db0afb4ced5e78172e71a",
@@ -127,6 +129,10 @@
     "tables/forecast-v1-ports.csv": "679ac38eab40c650fb8e56721a1f1351bcf30d916521cd3d0de5ab595b052cdf",
     "tables/manuscript-derived.csv": "c21b0974208b36827ac47787e99ba5f53033e0a9a0d7522c4b4cd450ffcb86d6",
     "tables/manuscript-settings.csv": "8606ee4cf03e9dc1bc5ff85a170d26b17da0defe8dd1b60335cf6a8e72e79954",
+    "tables/port-value-choices.csv": "19b2b618248d3e56689cdb49c741aa784e68cac43e77f39d5b5dc7a910c849e9",
+    "tables/port-value-contrasts.csv": "77f301dca7a9b98247ef8d9d7d341b61da60c57535a780ec7dd84daffb73300b",
+    "tables/port-value-levels.csv": "5f3a822daecc2d87b3525cddbfcc558707feeacaed0dc36c2dc6b28c8c84c39b",
+    "tables/port-value-settings.csv": "6796347b55a0500fafbb961888a92a4592c5cb13f33dea150b80e8d22c32a7bd",
     "tables/r5-promotion.csv": "48c3a696dbd18a900ba0ddb30e46edc13de3d92d485d8c435eac31bf0b8d1262",
     "tables/r5-promotion.tex": "196b145d53789142fae2097a660282311d4853d4aa652c811278577e2e3bb727",
     "tables/regime-ablation.csv": "5b4a9f1c955970fcd26d6408f27e8c0b24cdc096a2972b0fe1590a0f1d0549d2",
@@ -234,6 +240,126 @@
     "scipy": "1.16.3"
   },
   "platform": "Windows-11-10.0.26300-SP0",
+  "portForecastValue": {
+    "arrivalBlockLength": 3,
+    "arrivalBlocks": [
+      "2026-08-25",
+      "2026-08-26",
+      "2026-08-27",
+      "2026-08-28",
+      "2026-08-29",
+      "2026-08-30",
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-05",
+      "2026-09-06",
+      "2026-09-07",
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-12",
+      "2026-09-13",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-19",
+      "2026-09-20",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-26",
+      "2026-09-27",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01"
+    ],
+    "bootstrapResamples": 10000,
+    "cases": 200,
+    "codeCommit": "8294fa7515238d8657fce94022a7ad8560ab8ce5",
+    "dependencies": {
+      "numpy": "2.3.4",
+      "pydantic": "2.13.4",
+      "scipy": "1.16.3"
+    },
+    "evaluatedSplit": "test",
+    "forecastOriginFirst": "2026-08-23",
+    "forecastOriginLast": "2026-09-29",
+    "frozenCommit": "92567c527a424c57cc392bc86b175a9a7903299d",
+    "frozenInputHashesLF": {
+      "data/e7-forecast-metadata.json": "d1c4958ec3dab23cb0017d07ad034991a0d4e59d5e253cf90622f79945d2942f",
+      "data/e7-forecast-predictions.csv": "f005bae629e12e209325ed702d3e0a1627c44e216d91bd6af5f9a5731cb949ba",
+      "data/research_release/research-5479e694ecfc40df/dataset.csv": "446728ec95ca6547296bb991f755bc233109ec6a81d2429c656ff819f1c22a61"
+    },
+    "futuresPerCase": 2048,
+    "outputs": {
+      "data/port-value-options.csv": "f9c0a7cf254ef8651a55c1bd95d4e690f54a7df0b6cea903ce45deda83ddcb76",
+      "data/port-value-scores.csv": "a2861c61a768736f2692fa9e94d60d57bdf52b862503855f1e0194513f421923",
+      "tables/port-value-choices.csv": "19b2b618248d3e56689cdb49c741aa784e68cac43e77f39d5b5dc7a910c849e9",
+      "tables/port-value-contrasts.csv": "77f301dca7a9b98247ef8d9d7d341b61da60c57535a780ec7dd84daffb73300b",
+      "tables/port-value-levels.csv": "5f3a822daecc2d87b3525cddbfcc558707feeacaed0dc36c2dc6b28c8c84c39b",
+      "tables/port-value-settings.csv": "6796347b55a0500fafbb961888a92a4592c5cb13f33dea150b80e8d22c32a7bd"
+    },
+    "portTrainingMeans": {
+      "CHENNAI": 48.58686274509803,
+      "COCHIN": 52.47503267973856,
+      "JNPT": 58.226339869281055,
+      "KAMARAJAR": 54.466274509803924,
+      "MORMUGAO": 49.32287581699347,
+      "NEW_MANGALORE": 47.749673202614375,
+      "PARADIP": 58.41843137254902,
+      "VIZAG": 57.42630718954248
+    },
+    "ports": [
+      "CHENNAI",
+      "COCHIN",
+      "JNPT",
+      "KAMARAJAR",
+      "MORMUGAO",
+      "NEW_MANGALORE",
+      "PARADIP",
+      "VIZAG"
+    ],
+    "preregistrationCommit": "d4005d795a5b480abb35044a487cd9bfa75930e8",
+    "primary": {
+      "contrast": "value-static",
+      "estimate": 985.2138333588254,
+      "lower95": 174.35757478933255,
+      "metric": "costMean",
+      "rule": "R1",
+      "upper95": 1913.4891402807386
+    },
+    "primaryPassed": true,
+    "protocolSha256": "85c081e68a115ebe94d9bfc9a21a5743f398a1b0d80fae66051acc0aa27d1ff4",
+    "runtimeSeconds": 29.564873199997237,
+    "seed": 20261112,
+    "splits": {
+      "test": [
+        5001,
+        200
+      ],
+      "tuning": [
+        1,
+        40
+      ],
+      "validation": [
+        1001,
+        100
+      ]
+    },
+    "waitAnchorsHours": {
+      "all-major-port": 23.55,
+      "container": 8.35
+    }
+  },
   "preregistrationHash": "47f4dcdc1b98cdce2d1ff25ed3d4a6baac49db6639c28c7cc442428c5c5f72dd",
   "python": "3.12.0",
   "r1R5ChoiceAgreement": [
