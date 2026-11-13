@@ -1,2228 +1,2230 @@
 # Supplemental numeric claims ledger
 
-| Claim | Source | Row | Column | Format | Value |
-|---|---|---|---|---|---|
-| supp-1 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | nominalPercent | number:0 | 50 |
-| supp-2 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | coverage | percent:2 | 37.79 |
-| supp-3 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | meanWidth | number:2 | 7.58 |
-| supp-4 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | meanIntervalScore | number:2 | 21.74 |
-| supp-5 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=50 | coverage | percent:2 | 38.87 |
-| supp-6 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=50 | meanWidth | number:2 | 7.96 |
-| supp-7 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=50 | meanIntervalScore | number:2 | 21.64 |
-| supp-8 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=50 | coverage | percent:2 | 38.57 |
-| supp-9 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=50 | meanWidth | number:2 | 7.84 |
-| supp-10 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=50 | meanIntervalScore | number:2 | 21.67 |
-| supp-11 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | lead | number:0 | 1 |
-| supp-12 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | coverage | percent:2 | 39.58 |
-| supp-13 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | meanWidth | number:2 | 4.96 |
-| supp-14 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | meanIntervalScore | number:2 | 12.57 |
-| supp-15 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=50 | coverage | percent:2 | 39.58 |
-| supp-16 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=50 | meanWidth | number:2 | 4.96 |
-| supp-17 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=50 | meanIntervalScore | number:2 | 12.57 |
-| supp-18 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=50 | coverage | percent:2 | 39.79 |
-| supp-19 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=50 | meanWidth | number:2 | 4.99 |
-| supp-20 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=50 | meanIntervalScore | number:2 | 12.57 |
-| supp-21 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | lead | number:0 | 2 |
-| supp-22 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | coverage | percent:2 | 40.60 |
-| supp-23 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | meanWidth | number:2 | 6.13 |
-| supp-24 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | meanIntervalScore | number:2 | 15.82 |
-| supp-25 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=50 | coverage | percent:2 | 40.60 |
-| supp-26 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=50 | meanWidth | number:2 | 6.13 |
-| supp-27 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=50 | meanIntervalScore | number:2 | 15.82 |
-| supp-28 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=50 | coverage | percent:2 | 40.60 |
-| supp-29 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=50 | meanWidth | number:2 | 6.13 |
-| supp-30 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=50 | meanIntervalScore | number:2 | 15.82 |
-| supp-31 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | lead | number:0 | 3 |
-| supp-32 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | coverage | percent:2 | 38.60 |
-| supp-33 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | meanWidth | number:2 | 7.13 |
-| supp-34 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | meanIntervalScore | number:2 | 18.90 |
-| supp-35 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=50 | coverage | percent:2 | 39.25 |
-| supp-36 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=50 | meanWidth | number:2 | 7.33 |
-| supp-37 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=50 | meanIntervalScore | number:2 | 18.86 |
-| supp-38 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=50 | coverage | percent:2 | 38.82 |
-| supp-39 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=50 | meanWidth | number:2 | 7.18 |
-| supp-40 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=50 | meanIntervalScore | number:2 | 18.90 |
-| supp-41 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | lead | number:0 | 4 |
-| supp-42 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | coverage | percent:2 | 39.86 |
-| supp-43 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | meanWidth | number:2 | 7.68 |
-| supp-44 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | meanIntervalScore | number:2 | 20.63 |
-| supp-45 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=50 | coverage | percent:2 | 39.86 |
-| supp-46 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=50 | meanWidth | number:2 | 7.68 |
-| supp-47 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=50 | meanIntervalScore | number:2 | 20.63 |
-| supp-48 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=50 | coverage | percent:2 | 39.86 |
-| supp-49 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=50 | meanWidth | number:2 | 7.68 |
-| supp-50 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=50 | meanIntervalScore | number:2 | 20.63 |
-| supp-51 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | lead | number:0 | 5 |
-| supp-52 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | coverage | percent:2 | 38.43 |
-| supp-53 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | meanWidth | number:2 | 8.02 |
-| supp-54 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | meanIntervalScore | number:2 | 22.88 |
-| supp-55 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=50 | coverage | percent:2 | 40.97 |
-| supp-56 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=50 | meanWidth | number:2 | 8.51 |
-| supp-57 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=50 | meanIntervalScore | number:2 | 22.78 |
-| supp-58 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=50 | coverage | percent:2 | 39.12 |
-| supp-59 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=50 | meanWidth | number:2 | 8.14 |
-| supp-60 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=50 | meanIntervalScore | number:2 | 22.87 |
-| supp-61 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | lead | number:0 | 6 |
-| supp-62 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | coverage | percent:2 | 34.76 |
-| supp-63 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | meanWidth | number:2 | 8.44 |
-| supp-64 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | meanIntervalScore | number:2 | 24.86 |
-| supp-65 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=50 | coverage | percent:2 | 35.71 |
-| supp-66 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=50 | meanWidth | number:2 | 8.78 |
-| supp-67 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=50 | meanIntervalScore | number:2 | 24.76 |
-| supp-68 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=50 | coverage | percent:2 | 35.24 |
-| supp-69 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=50 | meanWidth | number:2 | 8.53 |
-| supp-70 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=50 | meanIntervalScore | number:2 | 24.84 |
-| supp-71 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | lead | number:0 | 7 |
-| supp-72 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | coverage | percent:2 | 36.27 |
-| supp-73 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | meanWidth | number:2 | 8.69 |
-| supp-74 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | meanIntervalScore | number:2 | 26.64 |
-| supp-75 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=50 | coverage | percent:2 | 37.50 |
-| supp-76 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=50 | meanWidth | number:2 | 9.32 |
-| supp-77 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=50 | meanIntervalScore | number:2 | 26.48 |
-| supp-78 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=50 | coverage | percent:2 | 37.50 |
-| supp-79 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=50 | meanWidth | number:2 | 9.24 |
-| supp-80 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=50 | meanIntervalScore | number:2 | 26.50 |
-| supp-81 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | lead | number:0 | 8 |
-| supp-82 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | coverage | percent:2 | 34.85 |
-| supp-83 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | meanWidth | number:2 | 8.59 |
-| supp-84 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | meanIntervalScore | number:2 | 26.46 |
-| supp-85 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=50 | coverage | percent:2 | 36.87 |
-| supp-86 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=50 | meanWidth | number:2 | 9.44 |
-| supp-87 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=50 | meanIntervalScore | number:2 | 26.22 |
-| supp-88 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=50 | coverage | percent:2 | 36.36 |
-| supp-89 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=50 | meanWidth | number:2 | 9.27 |
-| supp-90 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=50 | meanIntervalScore | number:2 | 26.26 |
-| supp-91 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | lead | number:0 | 9 |
-| supp-92 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | coverage | percent:2 | 36.20 |
-| supp-93 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | meanWidth | number:2 | 8.47 |
-| supp-94 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | meanIntervalScore | number:2 | 26.17 |
-| supp-95 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=50 | coverage | percent:2 | 38.80 |
-| supp-96 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=50 | meanWidth | number:2 | 9.36 |
-| supp-97 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=50 | meanIntervalScore | number:2 | 25.95 |
-| supp-98 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=50 | coverage | percent:2 | 39.06 |
-| supp-99 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=50 | meanWidth | number:2 | 9.40 |
-| supp-100 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=50 | meanIntervalScore | number:2 | 25.94 |
-| supp-101 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | lead | number:0 | 10 |
-| supp-102 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | coverage | percent:2 | 37.63 |
-| supp-103 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | meanWidth | number:2 | 8.52 |
-| supp-104 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | meanIntervalScore | number:2 | 25.97 |
-| supp-105 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=50 | coverage | percent:2 | 38.98 |
-| supp-106 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=50 | meanWidth | number:2 | 9.11 |
-| supp-107 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=50 | meanIntervalScore | number:2 | 25.83 |
-| supp-108 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=50 | coverage | percent:2 | 38.71 |
-| supp-109 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=50 | meanWidth | number:2 | 8.90 |
-| supp-110 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=50 | meanIntervalScore | number:2 | 25.88 |
-| supp-111 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | nominalPercent | number:0 | 80 |
-| supp-112 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | coverage | percent:2 | 72.14 |
-| supp-113 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | meanWidth | number:2 | 18.03 |
-| supp-114 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | meanIntervalScore | number:2 | 31.53 |
-| supp-115 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=80 | coverage | percent:2 | 75.12 |
-| supp-116 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=80 | meanWidth | number:2 | 19.32 |
-| supp-117 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=80 | meanIntervalScore | number:2 | 31.05 |
-| supp-118 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=80 | coverage | percent:2 | 73.80 |
-| supp-119 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=80 | meanWidth | number:2 | 18.76 |
-| supp-120 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=80 | meanIntervalScore | number:2 | 31.27 |
-| supp-121 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | lead | number:0 | 1 |
-| supp-122 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | coverage | percent:2 | 74.79 |
-| supp-123 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | meanWidth | number:2 | 11.80 |
-| supp-124 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | meanIntervalScore | number:2 | 18.09 |
-| supp-125 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=80 | coverage | percent:2 | 74.79 |
-| supp-126 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=80 | meanWidth | number:2 | 11.80 |
-| supp-127 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=80 | meanIntervalScore | number:2 | 18.09 |
-| supp-128 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=80 | coverage | percent:2 | 75.00 |
-| supp-129 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=80 | meanWidth | number:2 | 11.82 |
-| supp-130 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=80 | meanIntervalScore | number:2 | 18.10 |
-| supp-131 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | lead | number:0 | 2 |
-| supp-132 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | coverage | percent:2 | 75.64 |
-| supp-133 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | meanWidth | number:2 | 13.95 |
-| supp-134 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | meanIntervalScore | number:2 | 22.98 |
-| supp-135 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=80 | coverage | percent:2 | 75.64 |
-| supp-136 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=80 | meanWidth | number:2 | 13.95 |
-| supp-137 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=80 | meanIntervalScore | number:2 | 22.98 |
-| supp-138 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=80 | coverage | percent:2 | 75.64 |
-| supp-139 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=80 | meanWidth | number:2 | 13.95 |
-| supp-140 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=80 | meanIntervalScore | number:2 | 22.98 |
-| supp-141 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | lead | number:0 | 3 |
-| supp-142 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | coverage | percent:2 | 75.66 |
-| supp-143 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | meanWidth | number:2 | 16.69 |
-| supp-144 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | meanIntervalScore | number:2 | 26.83 |
-| supp-145 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=80 | coverage | percent:2 | 75.66 |
-| supp-146 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=80 | meanWidth | number:2 | 16.69 |
-| supp-147 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=80 | meanIntervalScore | number:2 | 26.83 |
-| supp-148 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=80 | coverage | percent:2 | 75.66 |
-| supp-149 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=80 | meanWidth | number:2 | 16.69 |
-| supp-150 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=80 | meanIntervalScore | number:2 | 26.83 |
-| supp-151 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | lead | number:0 | 4 |
-| supp-152 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | coverage | percent:2 | 75.00 |
-| supp-153 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | meanWidth | number:2 | 18.01 |
-| supp-154 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | meanIntervalScore | number:2 | 29.96 |
-| supp-155 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=80 | coverage | percent:2 | 77.25 |
-| supp-156 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=80 | meanWidth | number:2 | 19.18 |
-| supp-157 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=80 | meanIntervalScore | number:2 | 29.73 |
-| supp-158 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=80 | coverage | percent:2 | 76.13 |
-| supp-159 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=80 | meanWidth | number:2 | 18.64 |
-| supp-160 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=80 | meanIntervalScore | number:2 | 29.88 |
-| supp-161 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | lead | number:0 | 5 |
-| supp-162 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | coverage | percent:2 | 73.15 |
-| supp-163 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | meanWidth | number:2 | 19.24 |
-| supp-164 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | meanIntervalScore | number:2 | 33.02 |
-| supp-165 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=80 | coverage | percent:2 | 77.55 |
-| supp-166 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=80 | meanWidth | number:2 | 20.88 |
-| supp-167 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=80 | meanIntervalScore | number:2 | 32.59 |
-| supp-168 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=80 | coverage | percent:2 | 74.07 |
-| supp-169 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=80 | meanWidth | number:2 | 19.65 |
-| supp-170 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=80 | meanIntervalScore | number:2 | 33.05 |
-| supp-171 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | lead | number:0 | 6 |
-| supp-172 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | coverage | percent:2 | 69.76 |
-| supp-173 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | meanWidth | number:2 | 20.09 |
-| supp-174 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | meanIntervalScore | number:2 | 35.95 |
-| supp-175 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=80 | coverage | percent:2 | 72.38 |
-| supp-176 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=80 | meanWidth | number:2 | 21.48 |
-| supp-177 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=80 | meanIntervalScore | number:2 | 35.32 |
-| supp-178 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=80 | coverage | percent:2 | 70.71 |
-| supp-179 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=80 | meanWidth | number:2 | 20.68 |
-| supp-180 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=80 | meanIntervalScore | number:2 | 35.69 |
-| supp-181 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | lead | number:0 | 7 |
-| supp-182 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | coverage | percent:2 | 67.65 |
-| supp-183 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | meanWidth | number:2 | 20.85 |
-| supp-184 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | meanIntervalScore | number:2 | 39.32 |
-| supp-185 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=80 | coverage | percent:2 | 74.02 |
-| supp-186 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=80 | meanWidth | number:2 | 23.19 |
-| supp-187 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=80 | meanIntervalScore | number:2 | 38.17 |
-| supp-188 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=80 | coverage | percent:2 | 71.32 |
-| supp-189 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=80 | meanWidth | number:2 | 22.36 |
-| supp-190 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=80 | meanIntervalScore | number:2 | 38.57 |
-| supp-191 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | lead | number:0 | 8 |
-| supp-192 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | coverage | percent:2 | 67.93 |
-| supp-193 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | meanWidth | number:2 | 20.72 |
-| supp-194 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | meanIntervalScore | number:2 | 38.52 |
-| supp-195 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=80 | coverage | percent:2 | 73.48 |
-| supp-196 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=80 | meanWidth | number:2 | 22.46 |
-| supp-197 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=80 | meanIntervalScore | number:2 | 37.72 |
-| supp-198 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=80 | coverage | percent:2 | 71.97 |
-| supp-199 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=80 | meanWidth | number:2 | 22.03 |
-| supp-200 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=80 | meanIntervalScore | number:2 | 37.91 |
-| supp-201 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | lead | number:0 | 9 |
-| supp-202 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | coverage | percent:2 | 68.49 |
-| supp-203 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | meanWidth | number:2 | 20.57 |
-| supp-204 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | meanIntervalScore | number:2 | 37.87 |
-| supp-205 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=80 | coverage | percent:2 | 76.30 |
-| supp-206 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=80 | meanWidth | number:2 | 23.95 |
-| supp-207 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=80 | meanIntervalScore | number:2 | 36.73 |
-| supp-208 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=80 | coverage | percent:2 | 73.96 |
-| supp-209 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=80 | meanWidth | number:2 | 22.64 |
-| supp-210 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=80 | meanIntervalScore | number:2 | 37.21 |
-| supp-211 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | lead | number:0 | 10 |
-| supp-212 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | coverage | percent:2 | 71.24 |
-| supp-213 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | meanWidth | number:2 | 20.57 |
-| supp-214 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | meanIntervalScore | number:2 | 38.06 |
-| supp-215 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=80 | coverage | percent:2 | 73.66 |
-| supp-216 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=80 | meanWidth | number:2 | 22.51 |
-| supp-217 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=80 | meanIntervalScore | number:2 | 37.31 |
-| supp-218 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=80 | coverage | percent:2 | 72.58 |
-| supp-219 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=80 | meanWidth | number:2 | 21.84 |
-| supp-220 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=80 | meanIntervalScore | number:2 | 37.57 |
-| supp-221 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | nominalPercent | number:0 | 90 |
-| supp-222 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | coverage | percent:2 | 84.60 |
-| supp-223 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | meanWidth | number:2 | 23.88 |
-| supp-224 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | meanIntervalScore | number:2 | 38.12 |
-| supp-225 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=90 | coverage | percent:2 | 89.37 |
-| supp-226 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=90 | meanWidth | number:2 | 26.82 |
-| supp-227 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=90 | meanIntervalScore | number:2 | 37.23 |
-| supp-228 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=90 | coverage | percent:2 | 86.88 |
-| supp-229 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=90 | meanWidth | number:2 | 25.18 |
-| supp-230 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=90 | meanIntervalScore | number:2 | 37.92 |
-| supp-231 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | lead | number:0 | 1 |
-| supp-232 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | coverage | percent:2 | 86.04 |
-| supp-233 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | meanWidth | number:2 | 15.53 |
-| supp-234 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | meanIntervalScore | number:2 | 21.96 |
-| supp-235 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=90 | coverage | percent:2 | 86.04 |
-| supp-236 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=90 | meanWidth | number:2 | 15.53 |
-| supp-237 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=90 | meanIntervalScore | number:2 | 21.96 |
-| supp-238 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=90 | coverage | percent:2 | 86.04 |
-| supp-239 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=90 | meanWidth | number:2 | 15.56 |
-| supp-240 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=90 | meanIntervalScore | number:2 | 21.99 |
-| supp-241 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | lead | number:0 | 2 |
-| supp-242 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | coverage | percent:2 | 84.62 |
-| supp-243 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | meanWidth | number:2 | 18.10 |
-| supp-244 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | meanIntervalScore | number:2 | 27.93 |
-| supp-245 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=90 | coverage | percent:2 | 88.68 |
-| supp-246 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=90 | meanWidth | number:2 | 20.27 |
-| supp-247 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=90 | meanIntervalScore | number:2 | 27.20 |
-| supp-248 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=90 | coverage | percent:2 | 86.32 |
-| supp-249 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=90 | meanWidth | number:2 | 18.80 |
-| supp-250 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=90 | meanIntervalScore | number:2 | 27.96 |
-| supp-251 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | lead | number:0 | 3 |
-| supp-252 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | coverage | percent:2 | 87.50 |
-| supp-253 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | meanWidth | number:2 | 21.68 |
-| supp-254 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | meanIntervalScore | number:2 | 33.33 |
-| supp-255 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=90 | coverage | percent:2 | 89.25 |
-| supp-256 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=90 | meanWidth | number:2 | 22.93 |
-| supp-257 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=90 | meanIntervalScore | number:2 | 33.12 |
-| supp-258 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=90 | coverage | percent:2 | 88.16 |
-| supp-259 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=90 | meanWidth | number:2 | 21.98 |
-| supp-260 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=90 | meanIntervalScore | number:2 | 33.43 |
-| supp-261 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | lead | number:0 | 4 |
-| supp-262 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | coverage | percent:2 | 86.26 |
-| supp-263 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | meanWidth | number:2 | 23.97 |
-| supp-264 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | meanIntervalScore | number:2 | 36.91 |
-| supp-265 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=90 | coverage | percent:2 | 88.96 |
-| supp-266 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=90 | meanWidth | number:2 | 26.38 |
-| supp-267 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=90 | meanIntervalScore | number:2 | 36.31 |
-| supp-268 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=90 | coverage | percent:2 | 86.71 |
-| supp-269 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=90 | meanWidth | number:2 | 24.55 |
-| supp-270 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=90 | meanIntervalScore | number:2 | 37.16 |
-| supp-271 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | lead | number:0 | 5 |
-| supp-272 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | coverage | percent:2 | 85.19 |
-| supp-273 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | meanWidth | number:2 | 25.50 |
-| supp-274 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | meanIntervalScore | number:2 | 40.65 |
-| supp-275 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=90 | coverage | percent:2 | 89.35 |
-| supp-276 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=90 | meanWidth | number:2 | 29.18 |
-| supp-277 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=90 | meanIntervalScore | number:2 | 39.54 |
-| supp-278 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=90 | coverage | percent:2 | 86.11 |
-| supp-279 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=90 | meanWidth | number:2 | 26.67 |
-| supp-280 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=90 | meanIntervalScore | number:2 | 40.76 |
-| supp-281 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | lead | number:0 | 6 |
-| supp-282 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | coverage | percent:2 | 84.52 |
-| supp-283 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | meanWidth | number:2 | 26.98 |
-| supp-284 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | meanIntervalScore | number:2 | 42.38 |
-| supp-285 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=90 | coverage | percent:2 | 92.14 |
-| supp-286 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=90 | meanWidth | number:2 | 31.58 |
-| supp-287 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=90 | meanIntervalScore | number:2 | 41.31 |
-| supp-288 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=90 | coverage | percent:2 | 86.43 |
-| supp-289 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=90 | meanWidth | number:2 | 28.61 |
-| supp-290 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=90 | meanIntervalScore | number:2 | 42.43 |
-| supp-291 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | lead | number:0 | 7 |
-| supp-292 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | coverage | percent:2 | 82.35 |
-| supp-293 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | meanWidth | number:2 | 27.72 |
-| supp-294 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | meanIntervalScore | number:2 | 47.40 |
-| supp-295 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=90 | coverage | percent:2 | 88.48 |
-| supp-296 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=90 | meanWidth | number:2 | 31.53 |
-| supp-297 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=90 | meanIntervalScore | number:2 | 45.66 |
-| supp-298 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=90 | coverage | percent:2 | 86.03 |
-| supp-299 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=90 | meanWidth | number:2 | 29.98 |
-| supp-300 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=90 | meanIntervalScore | number:2 | 46.34 |
-| supp-301 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | lead | number:0 | 8 |
-| supp-302 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | coverage | percent:2 | 83.08 |
-| supp-303 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | meanWidth | number:2 | 27.54 |
-| supp-304 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | meanIntervalScore | number:2 | 46.12 |
-| supp-305 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=90 | coverage | percent:2 | 90.15 |
-| supp-306 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=90 | meanWidth | number:2 | 31.71 |
-| supp-307 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=90 | meanIntervalScore | number:2 | 44.54 |
-| supp-308 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=90 | coverage | percent:2 | 85.86 |
-| supp-309 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=90 | meanWidth | number:2 | 29.48 |
-| supp-310 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=90 | meanIntervalScore | number:2 | 45.53 |
-| supp-311 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | lead | number:0 | 9 |
-| supp-312 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | coverage | percent:2 | 83.85 |
-| supp-313 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | meanWidth | number:2 | 27.40 |
-| supp-314 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | meanIntervalScore | number:2 | 45.42 |
-| supp-315 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=90 | coverage | percent:2 | 90.36 |
-| supp-316 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=90 | meanWidth | number:2 | 31.26 |
-| supp-317 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=90 | meanIntervalScore | number:2 | 44.50 |
-| supp-318 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=90 | coverage | percent:2 | 90.10 |
-| supp-319 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=90 | meanWidth | number:2 | 30.06 |
-| supp-320 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=90 | meanIntervalScore | number:2 | 44.81 |
-| supp-321 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | lead | number:0 | 10 |
-| supp-322 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | coverage | percent:2 | 81.45 |
-| supp-323 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | meanWidth | number:2 | 27.41 |
-| supp-324 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | meanIntervalScore | number:2 | 45.13 |
-| supp-325 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=90 | coverage | percent:2 | 91.13 |
-| supp-326 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=90 | meanWidth | number:2 | 31.84 |
-| supp-327 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=90 | meanIntervalScore | number:2 | 43.82 |
-| supp-328 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=90 | coverage | percent:2 | 87.37 |
-| supp-329 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=90 | meanWidth | number:2 | 29.84 |
-| supp-330 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=90 | meanIntervalScore | number:2 | 44.52 |
-| supp-331 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 6.399 |
-| supp-332 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 6.427 |
-| supp-333 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | delta | number:3 | 0.029 |
-| supp-334 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.034 |
-| supp-335 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.119 |
-| supp-336 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 1 |
-| supp-337 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 3.821 |
-| supp-338 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 3.981 |
-| supp-339 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | delta | number:3 | 0.160 |
-| supp-340 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | 0.113 |
-| supp-341 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.208 |
-| supp-342 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 2 |
-| supp-343 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 4.737 |
-| supp-344 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 4.834 |
-| supp-345 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | delta | number:3 | 0.098 |
-| supp-346 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | 0.036 |
-| supp-347 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.161 |
-| supp-348 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 3 |
-| supp-349 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 5.650 |
-| supp-350 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 5.684 |
-| supp-351 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | delta | number:3 | 0.033 |
-| supp-352 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.063 |
-| supp-353 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.131 |
-| supp-354 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 4 |
-| supp-355 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 6.102 |
-| supp-356 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 6.116 |
-| supp-357 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | delta | number:3 | 0.014 |
-| supp-358 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.087 |
-| supp-359 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.128 |
-| supp-360 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 5 |
-| supp-361 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 6.682 |
-| supp-362 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 6.700 |
-| supp-363 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | delta | number:3 | 0.018 |
-| supp-364 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.082 |
-| supp-365 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.144 |
-| supp-366 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 6 |
-| supp-367 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 7.269 |
-| supp-368 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 7.289 |
-| supp-369 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | delta | number:3 | 0.020 |
-| supp-370 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.093 |
-| supp-371 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.150 |
-| supp-372 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 7 |
-| supp-373 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 7.801 |
-| supp-374 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 7.780 |
-| supp-375 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | delta | number:3 | -0.021 |
-| supp-376 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.133 |
-| supp-377 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.088 |
-| supp-378 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 8 |
-| supp-379 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 7.745 |
-| supp-380 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 7.745 |
-| supp-381 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | delta | number:3 | -0.001 |
-| supp-382 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.146 |
-| supp-383 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.156 |
-| supp-384 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 9 |
-| supp-385 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 7.660 |
-| supp-386 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 7.615 |
-| supp-387 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | delta | number:3 | -0.045 |
-| supp-388 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.166 |
-| supp-389 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.133 |
-| supp-390 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 10 |
-| supp-391 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | baseline | number:3 | 7.501 |
-| supp-392 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | regime | number:3 | 7.468 |
-| supp-393 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | delta | number:3 | -0.033 |
-| supp-394 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | lower95 | number:3 | -0.160 |
-| supp-395 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | upper95 | number:3 | 0.138 |
-| supp-396 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 |
-| supp-397 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 1.69 |
-| supp-398 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | 0.13 |
-| supp-399 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.35 |
-| supp-400 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.44 |
-| supp-401 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.04 |
-| supp-402 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.75 |
-| supp-403 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.22 |
-| supp-404 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.61 |
-| supp-405 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.15 |
-| supp-406 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 1 |
-| supp-407 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 1.04 |
-| supp-408 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | -2.71 |
-| supp-409 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 5.62 |
-| supp-410 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.09 |
-| supp-411 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.23 |
-| supp-412 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.43 |
-| supp-413 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.00 |
-| supp-414 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.07 |
-| supp-415 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.06 |
-| supp-416 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 2 |
-| supp-417 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | -0.21 |
-| supp-418 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | -2.41 |
-| supp-419 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 2.29 |
-| supp-420 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.04 |
-| supp-421 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.29 |
-| supp-422 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.37 |
-| supp-423 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.10 |
-| supp-424 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.26 |
-| supp-425 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.07 |
-| supp-426 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 3 |
-| supp-427 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 2.85 |
-| supp-428 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | 0.88 |
-| supp-429 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 5.26 |
-| supp-430 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.14 |
-| supp-431 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.20 |
-| supp-432 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.48 |
-| supp-433 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.14 |
-| supp-434 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.39 |
-| supp-435 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.09 |
-| supp-436 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 4 |
-| supp-437 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 0.90 |
-| supp-438 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | -2.21 |
-| supp-439 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.85 |
-| supp-440 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.39 |
-| supp-441 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.00 |
-| supp-442 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.74 |
-| supp-443 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.17 |
-| supp-444 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.62 |
-| supp-445 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.28 |
-| supp-446 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 5 |
-| supp-447 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 3.24 |
-| supp-448 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | 0.30 |
-| supp-449 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 6.53 |
-| supp-450 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.73 |
-| supp-451 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.37 |
-| supp-452 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 1.04 |
-| supp-453 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.30 |
-| supp-454 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.76 |
-| supp-455 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.16 |
-| supp-456 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 6 |
-| supp-457 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 1.67 |
-| supp-458 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | -0.51 |
-| supp-459 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.33 |
-| supp-460 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.36 |
-| supp-461 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.09 |
-| supp-462 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.71 |
-| supp-463 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.21 |
-| supp-464 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.83 |
-| supp-465 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.37 |
-| supp-466 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 7 |
-| supp-467 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 2.21 |
-| supp-468 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | 0.83 |
-| supp-469 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.33 |
-| supp-470 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.55 |
-| supp-471 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.10 |
-| supp-472 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.89 |
-| supp-473 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.31 |
-| supp-474 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.02 |
-| supp-475 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.34 |
-| supp-476 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 8 |
-| supp-477 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 2.53 |
-| supp-478 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | 1.39 |
-| supp-479 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.74 |
-| supp-480 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.71 |
-| supp-481 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.25 |
-| supp-482 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 1.04 |
-| supp-483 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.37 |
-| supp-484 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.99 |
-| supp-485 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.21 |
-| supp-486 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 9 |
-| supp-487 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | -0.26 |
-| supp-488 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | -1.56 |
-| supp-489 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 1.15 |
-| supp-490 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.58 |
-| supp-491 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.10 |
-| supp-492 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.92 |
-| supp-493 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.31 |
-| supp-494 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.06 |
-| supp-495 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.36 |
-| supp-496 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 10 |
-| supp-497 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | delta | percent:2 | 3.23 |
-| supp-498 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | lower95 | percent:2 | 1.96 |
-| supp-499 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | upper95 | percent:2 | 4.17 |
-| supp-500 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.99 |
-| supp-501 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.49 |
-| supp-502 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 1.33 |
-| supp-503 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.34 |
-| supp-504 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.05 |
-| supp-505 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.38 |
-| supp-506 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 |
-| supp-507 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | -0.14 |
-| supp-508 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.80 |
-| supp-509 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 0.69 |
-| supp-510 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.03 |
-| supp-511 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.17 |
-| supp-512 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.18 |
-| supp-513 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.63 |
-| supp-514 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.20 |
-| supp-515 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.14 |
-| supp-516 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 1 |
-| supp-517 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | 1.25 |
-| supp-518 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.83 |
-| supp-519 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 3.75 |
-| supp-520 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.26 |
-| supp-521 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | 0.20 |
-| supp-522 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.34 |
-| supp-523 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.38 |
-| supp-524 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.09 |
-| supp-525 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.72 |
-| supp-526 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 2 |
-| supp-527 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | -1.50 |
-| supp-528 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -3.42 |
-| supp-529 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 0.44 |
-| supp-530 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.20 |
-| supp-531 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 |
-| supp-532 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | -0.01 |
-| supp-533 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.35 |
-| supp-534 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.22 |
-| supp-535 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.08 |
-| supp-536 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 3 |
-| supp-537 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | 0.44 |
-| supp-538 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -1.25 |
-| supp-539 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 2.21 |
-| supp-540 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.13 |
-| supp-541 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.11 |
-| supp-542 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.42 |
-| supp-543 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.63 |
-| supp-544 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.00 |
-| supp-545 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.32 |
-| supp-546 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 4 |
-| supp-547 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | -0.68 |
-| supp-548 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -2.50 |
-| supp-549 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.62 |
-| supp-550 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.11 |
-| supp-551 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 |
-| supp-552 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.20 |
-| supp-553 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.97 |
-| supp-554 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.23 |
-| supp-555 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.63 |
-| supp-556 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 5 |
-| supp-557 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | 0.23 |
-| supp-558 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.83 |
-| supp-559 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.52 |
-| supp-560 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.16 |
-| supp-561 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.04 |
-| supp-562 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.47 |
-| supp-563 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.78 |
-| supp-564 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.23 |
-| supp-565 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.20 |
-| supp-566 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 6 |
-| supp-567 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | 1.43 |
-| supp-568 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.42 |
-| supp-569 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 3.87 |
-| supp-570 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.20 |
-| supp-571 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | 0.03 |
-| supp-572 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.47 |
-| supp-573 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.36 |
-| supp-574 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.22 |
-| supp-575 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.92 |
-| supp-576 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 7 |
-| supp-577 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | 0.49 |
-| supp-578 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.98 |
-| supp-579 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 2.08 |
-| supp-580 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.46 |
-| supp-581 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | 0.32 |
-| supp-582 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.71 |
-| supp-583 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.41 |
-| supp-584 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.10 |
-| supp-585 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.93 |
-| supp-586 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 8 |
-| supp-587 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | -2.53 |
-| supp-588 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -3.42 |
-| supp-589 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | -1.00 |
-| supp-590 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.22 |
-| supp-591 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 |
-| supp-592 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.03 |
-| supp-593 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.71 |
-| supp-594 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.04 |
-| supp-595 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.37 |
-| supp-596 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 9 |
-| supp-597 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | -1.56 |
-| supp-598 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -3.03 |
-| supp-599 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 0.42 |
-| supp-600 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.83 |
-| supp-601 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.99 |
-| supp-602 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | -0.57 |
-| supp-603 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 1.10 |
-| supp-604 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.45 |
-| supp-605 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.85 |
-| supp-606 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 10 |
-| supp-607 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | delta | percent:2 | 0.81 |
-| supp-608 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.28 |
-| supp-609 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.88 |
-| supp-610 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.29 |
-| supp-611 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.48 |
-| supp-612 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | -0.03 |
-| supp-613 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.72 |
-| supp-614 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.21 |
-| supp-615 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.22 |
-| supp-616 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 |
-| supp-617 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -1.74 |
-| supp-618 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -2.88 |
-| supp-619 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.64 |
-| supp-620 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.79 |
-| supp-621 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.13 |
-| supp-622 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.36 |
-| supp-623 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.51 |
-| supp-624 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.07 |
-| supp-625 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.86 |
-| supp-626 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 1 |
-| supp-627 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -2.08 |
-| supp-628 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -3.96 |
-| supp-629 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.42 |
-| supp-630 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.62 |
-| supp-631 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.03 |
-| supp-632 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.19 |
-| supp-633 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.07 |
-| supp-634 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.31 |
-| supp-635 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.47 |
-| supp-636 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 2 |
-| supp-637 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -2.14 |
-| supp-638 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -3.54 |
-| supp-639 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.64 |
-| supp-640 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.96 |
-| supp-641 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.42 |
-| supp-642 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.43 |
-| supp-643 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.20 |
-| supp-644 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.18 |
-| supp-645 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.57 |
-| supp-646 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 3 |
-| supp-647 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -1.32 |
-| supp-648 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -3.75 |
-| supp-649 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | 0.46 |
-| supp-650 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.64 |
-| supp-651 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.15 |
-| supp-652 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.04 |
-| supp-653 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | -0.39 |
-| supp-654 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.86 |
-| supp-655 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.02 |
-| supp-656 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 4 |
-| supp-657 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -0.90 |
-| supp-658 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -2.14 |
-| supp-659 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | 0.69 |
-| supp-660 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.96 |
-| supp-661 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.45 |
-| supp-662 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.31 |
-| supp-663 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | -0.05 |
-| supp-664 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.71 |
-| supp-665 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.73 |
-| supp-666 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 5 |
-| supp-667 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -3.01 |
-| supp-668 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.52 |
-| supp-669 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | -1.30 |
-| supp-670 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | delta | number:2 | -2.32 |
-| supp-671 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -2.79 |
-| supp-672 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -1.70 |
-| supp-673 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.55 |
-| supp-674 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.41 |
-| supp-675 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.66 |
-| supp-676 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 6 |
-| supp-677 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -2.14 |
-| supp-678 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -2.99 |
-| supp-679 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | -1.04 |
-| supp-680 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.79 |
-| supp-681 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.22 |
-| supp-682 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.23 |
-| supp-683 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.39 |
-| supp-684 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.01 |
-| supp-685 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.80 |
-| supp-686 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 7 |
-| supp-687 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -1.72 |
-| supp-688 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -3.12 |
-| supp-689 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.42 |
-| supp-690 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | delta | number:2 | -1.29 |
-| supp-691 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.72 |
-| supp-692 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.75 |
-| supp-693 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.91 |
-| supp-694 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.25 |
-| supp-695 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.49 |
-| supp-696 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 8 |
-| supp-697 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | 0.25 |
-| supp-698 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -1.90 |
-| supp-699 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | 2.27 |
-| supp-700 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | delta | number:2 | 0.12 |
-| supp-701 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -0.34 |
-| supp-702 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | 0.72 |
-| supp-703 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.19 |
-| supp-704 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.33 |
-| supp-705 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.04 |
-| supp-706 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 9 |
-| supp-707 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -2.08 |
-| supp-708 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -5.38 |
-| supp-709 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | 0.95 |
-| supp-710 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.02 |
-| supp-711 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -0.54 |
-| supp-712 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | 0.60 |
-| supp-713 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.30 |
-| supp-714 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.39 |
-| supp-715 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.09 |
-| supp-716 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 10 |
-| supp-717 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | delta | percent:2 | -2.15 |
-| supp-718 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | lower95 | percent:2 | -3.81 |
-| supp-719 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.23 |
-| supp-720 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.16 |
-| supp-721 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -0.69 |
-| supp-722 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | 0.51 |
-| supp-723 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.34 |
-| supp-724 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.45 |
-| supp-725 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.15 |
-| supp-726 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 |
-| supp-727 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 1.08 |
-| supp-728 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | -0.20 |
-| supp-729 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 2.42 |
-| supp-730 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.34 |
-| supp-731 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.05 |
-| supp-732 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.65 |
-| supp-733 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.21 |
-| supp-734 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.61 |
-| supp-735 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.15 |
-| supp-736 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 1 |
-| supp-737 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 1.04 |
-| supp-738 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | -2.71 |
-| supp-739 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 5.62 |
-| supp-740 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.09 |
-| supp-741 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.23 |
-| supp-742 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.43 |
-| supp-743 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.00 |
-| supp-744 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.07 |
-| supp-745 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.06 |
-| supp-746 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 2 |
-| supp-747 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | -0.21 |
-| supp-748 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | -2.41 |
-| supp-749 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 2.29 |
-| supp-750 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.04 |
-| supp-751 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.29 |
-| supp-752 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.37 |
-| supp-753 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.10 |
-| supp-754 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.26 |
-| supp-755 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.07 |
-| supp-756 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 3 |
-| supp-757 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 1.97 |
-| supp-758 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | 0.42 |
-| supp-759 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.96 |
-| supp-760 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.01 |
-| supp-761 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.33 |
-| supp-762 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.35 |
-| supp-763 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.12 |
-| supp-764 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.38 |
-| supp-765 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.11 |
-| supp-766 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 4 |
-| supp-767 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 0.90 |
-| supp-768 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | -2.21 |
-| supp-769 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.85 |
-| supp-770 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.38 |
-| supp-771 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.01 |
-| supp-772 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.73 |
-| supp-773 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.17 |
-| supp-774 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.62 |
-| supp-775 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.28 |
-| supp-776 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 5 |
-| supp-777 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 0.00 |
-| supp-778 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | -1.62 |
-| supp-779 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 1.97 |
-| supp-780 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.13 |
-| supp-781 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.23 |
-| supp-782 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.44 |
-| supp-783 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.22 |
-| supp-784 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.72 |
-| supp-785 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.27 |
-| supp-786 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 6 |
-| supp-787 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 1.43 |
-| supp-788 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | 0.00 |
-| supp-789 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 2.50 |
-| supp-790 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.36 |
-| supp-791 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.10 |
-| supp-792 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.71 |
-| supp-793 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.22 |
-| supp-794 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.84 |
-| supp-795 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.35 |
-| supp-796 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 7 |
-| supp-797 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 2.21 |
-| supp-798 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | 1.39 |
-| supp-799 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 2.94 |
-| supp-800 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.64 |
-| supp-801 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.19 |
-| supp-802 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.98 |
-| supp-803 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.36 |
-| supp-804 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.07 |
-| supp-805 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.29 |
-| supp-806 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 8 |
-| supp-807 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 1.77 |
-| supp-808 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | -0.76 |
-| supp-809 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.12 |
-| supp-810 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.65 |
-| supp-811 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.20 |
-| supp-812 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.99 |
-| supp-813 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.39 |
-| supp-814 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.01 |
-| supp-815 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.20 |
-| supp-816 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 9 |
-| supp-817 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 0.26 |
-| supp-818 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | -1.33 |
-| supp-819 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 1.67 |
-| supp-820 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.66 |
-| supp-821 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.18 |
-| supp-822 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.99 |
-| supp-823 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.33 |
-| supp-824 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.07 |
-| supp-825 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.35 |
-| supp-826 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 10 |
-| supp-827 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | delta | percent:2 | 1.61 |
-| supp-828 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent:2 | 0.24 |
-| supp-829 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent:2 | 3.27 |
-| supp-830 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.66 |
-| supp-831 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.16 |
-| supp-832 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 1.00 |
-| supp-833 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.31 |
-| supp-834 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.02 |
-| supp-835 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.41 |
-| supp-836 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 |
-| supp-837 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | -0.02 |
-| supp-838 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -1.08 |
-| supp-839 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.19 |
-| supp-840 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.07 |
-| supp-841 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.05 |
-| supp-842 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.25 |
-| supp-843 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.60 |
-| supp-844 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.14 |
-| supp-845 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.10 |
-| supp-846 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 1 |
-| supp-847 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | 1.25 |
-| supp-848 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.83 |
-| supp-849 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 3.75 |
-| supp-850 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.26 |
-| supp-851 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | 0.20 |
-| supp-852 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.34 |
-| supp-853 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.38 |
-| supp-854 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.09 |
-| supp-855 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.72 |
-| supp-856 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 2 |
-| supp-857 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | -1.50 |
-| supp-858 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -3.42 |
-| supp-859 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 0.44 |
-| supp-860 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | delta | number:2 | -0.20 |
-| supp-861 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 |
-| supp-862 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | -0.01 |
-| supp-863 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.35 |
-| supp-864 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.22 |
-| supp-865 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.08 |
-| supp-866 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 3 |
-| supp-867 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | -0.44 |
-| supp-868 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -2.08 |
-| supp-869 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.43 |
-| supp-870 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | delta | number:2 | -0.13 |
-| supp-871 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.37 |
-| supp-872 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.16 |
-| supp-873 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.68 |
-| supp-874 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.02 |
-| supp-875 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.43 |
-| supp-876 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 4 |
-| supp-877 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | -0.90 |
-| supp-878 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -2.92 |
-| supp-879 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.35 |
-| supp-880 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.21 |
-| supp-881 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.03 |
-| supp-882 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.52 |
-| supp-883 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.94 |
-| supp-884 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.20 |
-| supp-885 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.53 |
-| supp-886 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 5 |
-| supp-887 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | 0.23 |
-| supp-888 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.62 |
-| supp-889 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.30 |
-| supp-890 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.14 |
-| supp-891 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.06 |
-| supp-892 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.45 |
-| supp-893 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.73 |
-| supp-894 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.04 |
-| supp-895 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.23 |
-| supp-896 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 6 |
-| supp-897 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | 1.19 |
-| supp-898 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.83 |
-| supp-899 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 3.45 |
-| supp-900 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.13 |
-| supp-901 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.04 |
-| supp-902 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.41 |
-| supp-903 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.31 |
-| supp-904 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.41 |
-| supp-905 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.97 |
-| supp-906 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 7 |
-| supp-907 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | 1.47 |
-| supp-908 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -0.83 |
-| supp-909 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 4.71 |
-| supp-910 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.10 |
-| supp-911 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.04 |
-| supp-912 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.35 |
-| supp-913 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.39 |
-| supp-914 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.38 |
-| supp-915 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.99 |
-| supp-916 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 8 |
-| supp-917 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | -0.25 |
-| supp-918 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -1.67 |
-| supp-919 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.28 |
-| supp-920 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.08 |
-| supp-921 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.06 |
-| supp-922 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.33 |
-| supp-923 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.70 |
-| supp-924 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.07 |
-| supp-925 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.34 |
-| supp-926 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 9 |
-| supp-927 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | -0.26 |
-| supp-928 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -2.21 |
-| supp-929 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 1.82 |
-| supp-930 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.08 |
-| supp-931 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.08 |
-| supp-932 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.34 |
-| supp-933 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 1.01 |
-| supp-934 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.35 |
-| supp-935 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.66 |
-| supp-936 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 10 |
-| supp-937 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | delta | percent:2 | -1.08 |
-| supp-938 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent:2 | -3.33 |
-| supp-939 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent:2 | 0.71 |
-| supp-940 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.07 |
-| supp-941 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.12 |
-| supp-942 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.33 |
-| supp-943 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.58 |
-| supp-944 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.02 |
-| supp-945 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.17 |
-| supp-946 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 |
-| supp-947 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.63 |
-| supp-948 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -3.96 |
-| supp-949 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -1.20 |
-| supp-950 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.43 |
-| supp-951 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.81 |
-| supp-952 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.94 |
-| supp-953 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.45 |
-| supp-954 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.62 |
-| supp-955 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.14 |
-| supp-956 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 1 |
-| supp-957 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.08 |
-| supp-958 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -3.96 |
-| supp-959 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.42 |
-| supp-960 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -0.62 |
-| supp-961 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.03 |
-| supp-962 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.19 |
-| supp-963 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.07 |
-| supp-964 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.31 |
-| supp-965 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.47 |
-| supp-966 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 2 |
-| supp-967 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.14 |
-| supp-968 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.91 |
-| supp-969 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | 0.66 |
-| supp-970 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.04 |
-| supp-971 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.50 |
-| supp-972 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.52 |
-| supp-973 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.77 |
-| supp-974 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.06 |
-| supp-975 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.41 |
-| supp-976 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 3 |
-| supp-977 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.19 |
-| supp-978 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.39 |
-| supp-979 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.25 |
-| supp-980 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.43 |
-| supp-981 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.94 |
-| supp-982 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.83 |
-| supp-983 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.05 |
-| supp-984 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.65 |
-| supp-985 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.60 |
-| supp-986 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 4 |
-| supp-987 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.48 |
-| supp-988 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.50 |
-| supp-989 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.71 |
-| supp-990 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.54 |
-| supp-991 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.03 |
-| supp-992 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.90 |
-| supp-993 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.48 |
-| supp-994 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.49 |
-| supp-995 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.48 |
-| supp-996 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 5 |
-| supp-997 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -1.62 |
-| supp-998 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.61 |
-| supp-999 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | 1.32 |
-| supp-1000 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.47 |
-| supp-1001 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.92 |
-| supp-1002 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.87 |
-| supp-1003 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.98 |
-| supp-1004 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.03 |
-| supp-1005 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.78 |
-| supp-1006 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 6 |
-| supp-1007 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -5.00 |
-| supp-1008 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -6.80 |
-| supp-1009 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -2.78 |
-| supp-1010 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.85 |
-| supp-1011 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.27 |
-| supp-1012 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.30 |
-| supp-1013 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 2.27 |
-| supp-1014 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 1.34 |
-| supp-1015 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.89 |
-| supp-1016 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 7 |
-| supp-1017 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -3.43 |
-| supp-1018 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.52 |
-| supp-1019 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -2.27 |
-| supp-1020 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.60 |
-| supp-1021 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.02 |
-| supp-1022 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.06 |
-| supp-1023 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.86 |
-| supp-1024 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.90 |
-| supp-1025 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.61 |
-| supp-1026 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 8 |
-| supp-1027 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.78 |
-| supp-1028 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.38 |
-| supp-1029 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.83 |
-| supp-1030 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.62 |
-| supp-1031 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.08 |
-| supp-1032 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.02 |
-| supp-1033 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 2.19 |
-| supp-1034 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.78 |
-| supp-1035 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 3.54 |
-| supp-1036 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 9 |
-| supp-1037 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.60 |
-| supp-1038 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.49 |
-| supp-1039 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | -0.83 |
-| supp-1040 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.67 |
-| supp-1041 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.17 |
-| supp-1042 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.05 |
-| supp-1043 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 3.10 |
-| supp-1044 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 1.31 |
-| supp-1045 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 4.89 |
-| supp-1046 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 10 |
-| supp-1047 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | delta | percent:2 | -2.15 |
-| supp-1048 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent:2 | -4.81 |
-| supp-1049 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent:2 | 0.78 |
-| supp-1050 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.64 |
-| supp-1051 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.16 |
-| supp-1052 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.00 |
-| supp-1053 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 3.65 |
-| supp-1054 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 1.47 |
-| supp-1055 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 5.76 |
-| supp-1056 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 |
-| supp-1057 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 38.87 |
-| supp-1058 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 7.96 |
-| supp-1059 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 21.64 |
-| supp-1060 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 40.56 |
-| supp-1061 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | regime | number:2 | 8.39 |
-| supp-1062 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 21.43 |
-| supp-1063 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 1 |
-| supp-1064 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 39.58 |
-| supp-1065 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 4.96 |
-| supp-1066 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 12.57 |
-| supp-1067 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 40.62 |
-| supp-1068 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | regime | number:2 | 5.06 |
-| supp-1069 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 12.57 |
-| supp-1070 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 2 |
-| supp-1071 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 40.60 |
-| supp-1072 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 6.13 |
-| supp-1073 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 15.82 |
-| supp-1074 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 40.38 |
-| supp-1075 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | regime | number:2 | 6.16 |
-| supp-1076 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 15.72 |
-| supp-1077 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 3 |
-| supp-1078 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 39.25 |
-| supp-1079 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 7.33 |
-| supp-1080 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 18.86 |
-| supp-1081 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 42.11 |
-| supp-1082 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | regime | number:2 | 7.47 |
-| supp-1083 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 18.72 |
-| supp-1084 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 4 |
-| supp-1085 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 39.86 |
-| supp-1086 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 7.68 |
-| supp-1087 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 20.63 |
-| supp-1088 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 40.77 |
-| supp-1089 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | regime | number:2 | 8.07 |
-| supp-1090 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 20.46 |
-| supp-1091 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 5 |
-| supp-1092 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 40.97 |
-| supp-1093 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 8.51 |
-| supp-1094 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 22.78 |
-| supp-1095 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 44.21 |
-| supp-1096 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.24 |
-| supp-1097 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 22.48 |
-| supp-1098 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 6 |
-| supp-1099 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 35.71 |
-| supp-1100 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 8.78 |
-| supp-1101 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 24.76 |
-| supp-1102 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 37.38 |
-| supp-1103 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.13 |
-| supp-1104 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 24.55 |
-| supp-1105 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 7 |
-| supp-1106 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 37.50 |
-| supp-1107 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.32 |
-| supp-1108 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.48 |
-| supp-1109 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 39.71 |
-| supp-1110 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.87 |
-| supp-1111 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 26.17 |
-| supp-1112 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 8 |
-| supp-1113 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 36.87 |
-| supp-1114 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.44 |
-| supp-1115 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.22 |
-| supp-1116 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 39.39 |
-| supp-1117 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | regime | number:2 | 10.15 |
-| supp-1118 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.85 |
-| supp-1119 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 9 |
-| supp-1120 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 38.80 |
-| supp-1121 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.36 |
-| supp-1122 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 25.95 |
-| supp-1123 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 38.54 |
-| supp-1124 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.94 |
-| supp-1125 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.64 |
-| supp-1126 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 10 |
-| supp-1127 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | baseline | percent:2 | 38.98 |
-| supp-1128 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.11 |
-| supp-1129 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 25.83 |
-| supp-1130 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | regime | percent:2 | 42.20 |
-| supp-1131 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | regime | number:2 | 10.10 |
-| supp-1132 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.50 |
-| supp-1133 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 |
-| supp-1134 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 75.12 |
-| supp-1135 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 19.32 |
-| supp-1136 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 31.05 |
-| supp-1137 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 74.98 |
-| supp-1138 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | regime | number:2 | 19.29 |
-| supp-1139 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 31.68 |
-| supp-1140 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 1 |
-| supp-1141 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 74.79 |
-| supp-1142 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 11.80 |
-| supp-1143 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 18.09 |
-| supp-1144 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 76.04 |
-| supp-1145 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | regime | number:2 | 12.07 |
-| supp-1146 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 18.47 |
-| supp-1147 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 2 |
-| supp-1148 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 75.64 |
-| supp-1149 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 13.95 |
-| supp-1150 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 22.98 |
-| supp-1151 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 74.15 |
-| supp-1152 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | regime | number:2 | 13.75 |
-| supp-1153 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 23.33 |
-| supp-1154 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 3 |
-| supp-1155 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 75.66 |
-| supp-1156 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 16.69 |
-| supp-1157 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 26.83 |
-| supp-1158 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 76.10 |
-| supp-1159 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | regime | number:2 | 16.82 |
-| supp-1160 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 27.45 |
-| supp-1161 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 4 |
-| supp-1162 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 77.25 |
-| supp-1163 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 19.18 |
-| supp-1164 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 29.73 |
-| supp-1165 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 76.58 |
-| supp-1166 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | regime | number:2 | 19.07 |
-| supp-1167 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 30.70 |
-| supp-1168 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 5 |
-| supp-1169 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 77.55 |
-| supp-1170 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 20.88 |
-| supp-1171 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 32.59 |
-| supp-1172 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 77.78 |
-| supp-1173 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | regime | number:2 | 21.04 |
-| supp-1174 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 33.37 |
-| supp-1175 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 6 |
-| supp-1176 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 72.38 |
-| supp-1177 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 21.48 |
-| supp-1178 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 35.32 |
-| supp-1179 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 73.81 |
-| supp-1180 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | regime | number:2 | 21.68 |
-| supp-1181 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 35.68 |
-| supp-1182 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 7 |
-| supp-1183 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 74.02 |
-| supp-1184 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 23.19 |
-| supp-1185 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 38.17 |
-| supp-1186 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 74.51 |
-| supp-1187 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | regime | number:2 | 23.65 |
-| supp-1188 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.58 |
-| supp-1189 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 8 |
-| supp-1190 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 73.48 |
-| supp-1191 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 22.46 |
-| supp-1192 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 37.72 |
-| supp-1193 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 70.96 |
-| supp-1194 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | regime | number:2 | 22.25 |
-| supp-1195 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.42 |
-| supp-1196 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 9 |
-| supp-1197 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 76.30 |
-| supp-1198 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 23.95 |
-| supp-1199 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 36.73 |
-| supp-1200 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 74.74 |
-| supp-1201 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | regime | number:2 | 23.12 |
-| supp-1202 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 37.83 |
-| supp-1203 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 10 |
-| supp-1204 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | baseline | percent:2 | 73.66 |
-| supp-1205 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 22.51 |
-| supp-1206 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 37.31 |
-| supp-1207 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | regime | percent:2 | 74.46 |
-| supp-1208 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | regime | number:2 | 22.22 |
-| supp-1209 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.03 |
-| supp-1210 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 |
-| supp-1211 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 89.37 |
-| supp-1212 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 26.82 |
-| supp-1213 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 37.23 |
-| supp-1214 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 87.63 |
-| supp-1215 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | regime | number:2 | 26.04 |
-| supp-1216 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 37.73 |
-| supp-1217 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 1 |
-| supp-1218 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 86.04 |
-| supp-1219 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 15.53 |
-| supp-1220 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 21.96 |
-| supp-1221 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 83.96 |
-| supp-1222 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | regime | number:2 | 14.91 |
-| supp-1223 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 22.03 |
-| supp-1224 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 2 |
-| supp-1225 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 88.68 |
-| supp-1226 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 20.27 |
-| supp-1227 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 27.20 |
-| supp-1228 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 86.54 |
-| supp-1229 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | regime | number:2 | 19.31 |
-| supp-1230 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 27.40 |
-| supp-1231 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 3 |
-| supp-1232 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 89.25 |
-| supp-1233 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 22.93 |
-| supp-1234 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 33.12 |
-| supp-1235 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 87.94 |
-| supp-1236 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | regime | number:2 | 22.29 |
-| supp-1237 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 32.73 |
-| supp-1238 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 4 |
-| supp-1239 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 88.96 |
-| supp-1240 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 26.38 |
-| supp-1241 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 36.31 |
-| supp-1242 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 88.06 |
-| supp-1243 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | regime | number:2 | 25.43 |
-| supp-1244 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 36.25 |
-| supp-1245 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 5 |
-| supp-1246 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 89.35 |
-| supp-1247 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 29.18 |
-| supp-1248 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 39.54 |
-| supp-1249 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 86.34 |
-| supp-1250 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | regime | number:2 | 26.86 |
-| supp-1251 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 40.09 |
-| supp-1252 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 6 |
-| supp-1253 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 92.14 |
-| supp-1254 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.58 |
-| supp-1255 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 41.31 |
-| supp-1256 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 90.00 |
-| supp-1257 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | regime | number:2 | 30.79 |
-| supp-1258 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 41.69 |
-| supp-1259 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 7 |
-| supp-1260 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 88.48 |
-| supp-1261 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.53 |
-| supp-1262 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 45.66 |
-| supp-1263 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 86.76 |
-| supp-1264 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | regime | number:2 | 30.24 |
-| supp-1265 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 46.58 |
-| supp-1266 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 8 |
-| supp-1267 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 90.15 |
-| supp-1268 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.71 |
-| supp-1269 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 44.54 |
-| supp-1270 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 90.40 |
-| supp-1271 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | regime | number:2 | 31.83 |
-| supp-1272 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 45.73 |
-| supp-1273 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 9 |
-| supp-1274 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 90.36 |
-| supp-1275 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.26 |
-| supp-1276 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 44.50 |
-| supp-1277 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 88.28 |
-| supp-1278 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | regime | number:2 | 31.23 |
-| supp-1279 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 45.80 |
-| supp-1280 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 10 |
-| supp-1281 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | baseline | percent:2 | 91.13 |
-| supp-1282 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.84 |
-| supp-1283 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 43.82 |
-| supp-1284 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | regime | percent:2 | 88.98 |
-| supp-1285 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | regime | number:2 | 31.69 |
-| supp-1286 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 45.16 |
-| supp-1287 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 |
-| supp-1288 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 37.79 |
-| supp-1289 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 7.58 |
-| supp-1290 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 21.74 |
-| supp-1291 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 38.87 |
-| supp-1292 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 7.92 |
-| supp-1293 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 21.52 |
-| supp-1294 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 1 |
-| supp-1295 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 39.58 |
-| supp-1296 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 4.96 |
-| supp-1297 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 12.57 |
-| supp-1298 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 40.62 |
-| supp-1299 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 5.06 |
-| supp-1300 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 12.57 |
-| supp-1301 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 2 |
-| supp-1302 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 40.60 |
-| supp-1303 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 6.13 |
-| supp-1304 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 15.82 |
-| supp-1305 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 40.38 |
-| supp-1306 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 6.16 |
-| supp-1307 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 15.72 |
-| supp-1308 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 3 |
-| supp-1309 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 38.60 |
-| supp-1310 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 7.13 |
-| supp-1311 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 18.90 |
-| supp-1312 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 40.57 |
-| supp-1313 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 7.14 |
-| supp-1314 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 18.78 |
-| supp-1315 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 4 |
-| supp-1316 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 39.86 |
-| supp-1317 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 7.68 |
-| supp-1318 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 20.63 |
-| supp-1319 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 40.77 |
-| supp-1320 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 8.07 |
-| supp-1321 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 20.46 |
-| supp-1322 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 5 |
-| supp-1323 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 38.43 |
-| supp-1324 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.02 |
-| supp-1325 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 22.88 |
-| supp-1326 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 38.43 |
-| supp-1327 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 8.15 |
-| supp-1328 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 22.66 |
-| supp-1329 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 6 |
-| supp-1330 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 34.76 |
-| supp-1331 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.44 |
-| supp-1332 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 24.86 |
-| supp-1333 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 36.19 |
-| supp-1334 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 8.80 |
-| supp-1335 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 24.63 |
-| supp-1336 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 7 |
-| supp-1337 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 36.27 |
-| supp-1338 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.69 |
-| supp-1339 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.64 |
-| supp-1340 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 38.48 |
-| supp-1341 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.33 |
-| supp-1342 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 26.29 |
-| supp-1343 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 8 |
-| supp-1344 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 34.85 |
-| supp-1345 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.59 |
-| supp-1346 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.46 |
-| supp-1347 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 36.62 |
-| supp-1348 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.24 |
-| supp-1349 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 26.07 |
-| supp-1350 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 9 |
-| supp-1351 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 36.20 |
-| supp-1352 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.47 |
-| supp-1353 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.17 |
-| supp-1354 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 36.46 |
-| supp-1355 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.13 |
-| supp-1356 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.84 |
-| supp-1357 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 10 |
-| supp-1358 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | baseline | percent:2 | 37.63 |
-| supp-1359 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.52 |
-| supp-1360 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 25.97 |
-| supp-1361 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | regime | percent:2 | 39.25 |
-| supp-1362 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.18 |
-| supp-1363 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.66 |
-| supp-1364 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 |
-| supp-1365 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 72.14 |
-| supp-1366 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 18.03 |
-| supp-1367 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 31.53 |
-| supp-1368 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 72.11 |
-| supp-1369 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 18.11 |
-| supp-1370 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 32.13 |
-| supp-1371 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 1 |
-| supp-1372 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 74.79 |
-| supp-1373 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 11.80 |
-| supp-1374 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 18.09 |
-| supp-1375 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 76.04 |
-| supp-1376 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 12.07 |
-| supp-1377 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 18.47 |
-| supp-1378 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 2 |
-| supp-1379 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 75.64 |
-| supp-1380 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 13.95 |
-| supp-1381 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 22.98 |
-| supp-1382 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 74.15 |
-| supp-1383 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 13.75 |
-| supp-1384 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 23.33 |
-| supp-1385 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 3 |
-| supp-1386 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 75.66 |
-| supp-1387 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 16.69 |
-| supp-1388 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 26.83 |
-| supp-1389 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 75.22 |
-| supp-1390 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 16.56 |
-| supp-1391 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 27.51 |
-| supp-1392 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 4 |
-| supp-1393 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 75.00 |
-| supp-1394 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 18.01 |
-| supp-1395 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 29.96 |
-| supp-1396 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 74.10 |
-| supp-1397 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 18.22 |
-| supp-1398 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 30.90 |
-| supp-1399 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 5 |
-| supp-1400 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 73.15 |
-| supp-1401 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 19.24 |
-| supp-1402 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 33.02 |
-| supp-1403 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 73.38 |
-| supp-1404 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 19.39 |
-| supp-1405 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 33.74 |
-| supp-1406 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 6 |
-| supp-1407 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 69.76 |
-| supp-1408 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.09 |
-| supp-1409 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 35.95 |
-| supp-1410 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 70.95 |
-| supp-1411 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.22 |
-| supp-1412 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 36.26 |
-| supp-1413 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 7 |
-| supp-1414 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 67.65 |
-| supp-1415 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.85 |
-| supp-1416 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 39.32 |
-| supp-1417 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 69.12 |
-| supp-1418 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.96 |
-| supp-1419 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 39.71 |
-| supp-1420 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 8 |
-| supp-1421 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 67.93 |
-| supp-1422 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.72 |
-| supp-1423 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 38.52 |
-| supp-1424 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 67.68 |
-| supp-1425 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.80 |
-| supp-1426 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 39.23 |
-| supp-1427 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 9 |
-| supp-1428 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 68.49 |
-| supp-1429 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.57 |
-| supp-1430 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 37.87 |
-| supp-1431 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 68.23 |
-| supp-1432 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.65 |
-| supp-1433 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.88 |
-| supp-1434 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 10 |
-| supp-1435 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | baseline | percent:2 | 71.24 |
-| supp-1436 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.57 |
-| supp-1437 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 38.06 |
-| supp-1438 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | regime | percent:2 | 70.16 |
-| supp-1439 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.64 |
-| supp-1440 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.64 |
-| supp-1441 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 |
-| supp-1442 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 84.60 |
-| supp-1443 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 23.88 |
-| supp-1444 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 38.12 |
-| supp-1445 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 81.97 |
-| supp-1446 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 22.46 |
-| supp-1447 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 39.57 |
-| supp-1448 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 1 |
-| supp-1449 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 86.04 |
-| supp-1450 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 15.53 |
-| supp-1451 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 21.96 |
-| supp-1452 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 83.96 |
-| supp-1453 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 14.91 |
-| supp-1454 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 22.03 |
-| supp-1455 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 2 |
-| supp-1456 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 84.62 |
-| supp-1457 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 18.10 |
-| supp-1458 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 27.93 |
-| supp-1459 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 82.48 |
-| supp-1460 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 17.06 |
-| supp-1461 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 28.70 |
-| supp-1462 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 3 |
-| supp-1463 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 87.50 |
-| supp-1464 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 21.68 |
-| supp-1465 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 33.33 |
-| supp-1466 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 85.31 |
-| supp-1467 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 20.26 |
-| supp-1468 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 33.39 |
-| supp-1469 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 4 |
-| supp-1470 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 86.26 |
-| supp-1471 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 23.97 |
-| supp-1472 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 36.91 |
-| supp-1473 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 83.78 |
-| supp-1474 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 22.43 |
-| supp-1475 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 37.40 |
-| supp-1476 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 5 |
-| supp-1477 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 85.19 |
-| supp-1478 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 25.50 |
-| supp-1479 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 40.65 |
-| supp-1480 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 83.56 |
-| supp-1481 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 24.03 |
-| supp-1482 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 41.62 |
-| supp-1483 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 6 |
-| supp-1484 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 84.52 |
-| supp-1485 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 26.98 |
-| supp-1486 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 42.38 |
-| supp-1487 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 79.52 |
-| supp-1488 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.12 |
-| supp-1489 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 44.65 |
-| supp-1490 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 7 |
-| supp-1491 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 82.35 |
-| supp-1492 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.72 |
-| supp-1493 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 47.40 |
-| supp-1494 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 78.92 |
-| supp-1495 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 26.12 |
-| supp-1496 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 49.26 |
-| supp-1497 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 8 |
-| supp-1498 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 83.08 |
-| supp-1499 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.54 |
-| supp-1500 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 46.12 |
-| supp-1501 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 80.30 |
-| supp-1502 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.92 |
-| supp-1503 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 48.31 |
-| supp-1504 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 9 |
-| supp-1505 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 83.85 |
-| supp-1506 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.40 |
-| supp-1507 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 45.42 |
-| supp-1508 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 81.25 |
-| supp-1509 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.74 |
-| supp-1510 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 48.52 |
-| supp-1511 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 10 |
-| supp-1512 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | baseline | percent:2 | 81.45 |
-| supp-1513 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.41 |
-| supp-1514 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 45.13 |
-| supp-1515 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | regime | percent:2 | 79.30 |
-| supp-1516 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.77 |
-| supp-1517 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 48.78 |
-| supp-1518 | paper/tables/regime-skill.csv | lead=1;model=persistence | lead | number:0 | 1 |
-| supp-1519 | paper/tables/regime-skill.csv | lead=1;model=persistence | rows | number:0 | 480 |
-| supp-1520 | paper/tables/regime-skill.csv | lead=1;model=persistence | events | number:0 | 14 |
-| supp-1521 | paper/tables/regime-skill.csv | lead=1;model=persistence | brier | number:4 | 0.0266 |
-| supp-1522 | paper/tables/regime-skill.csv | lead=1;model=persistence | logLoss | number:4 | 0.1345 |
-| supp-1523 | paper/tables/regime-skill.csv | lead=1;model=climatology | lead | number:0 | 1 |
-| supp-1524 | paper/tables/regime-skill.csv | lead=1;model=climatology | rows | number:0 | 480 |
-| supp-1525 | paper/tables/regime-skill.csv | lead=1;model=climatology | events | number:0 | 14 |
-| supp-1526 | paper/tables/regime-skill.csv | lead=1;model=climatology | brier | number:4 | 0.0327 |
-| supp-1527 | paper/tables/regime-skill.csv | lead=1;model=climatology | logLoss | number:4 | 0.1624 |
-| supp-1528 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | lead | number:0 | 1 |
-| supp-1529 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | rows | number:0 | 480 |
-| supp-1530 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | events | number:0 | 14 |
-| supp-1531 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | brier | number:4 | 0.0488 |
-| supp-1532 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | logLoss | number:4 | 0.1913 |
-| supp-1533 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | lead | number:0 | 1 |
-| supp-1534 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | rows | number:0 | 480 |
-| supp-1535 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | events | number:0 | 14 |
-| supp-1536 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | brier | number:4 | 0.0449 |
-| supp-1537 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | logLoss | number:4 | 0.1828 |
-| supp-1538 | paper/tables/regime-skill.csv | lead=7;model=persistence | lead | number:0 | 7 |
-| supp-1539 | paper/tables/regime-skill.csv | lead=7;model=persistence | rows | number:0 | 408 |
-| supp-1540 | paper/tables/regime-skill.csv | lead=7;model=persistence | events | number:0 | 13 |
-| supp-1541 | paper/tables/regime-skill.csv | lead=7;model=persistence | brier | number:4 | 0.0457 |
-| supp-1542 | paper/tables/regime-skill.csv | lead=7;model=persistence | logLoss | number:4 | 0.2240 |
-| supp-1543 | paper/tables/regime-skill.csv | lead=7;model=climatology | lead | number:0 | 7 |
-| supp-1544 | paper/tables/regime-skill.csv | lead=7;model=climatology | rows | number:0 | 408 |
-| supp-1545 | paper/tables/regime-skill.csv | lead=7;model=climatology | events | number:0 | 13 |
-| supp-1546 | paper/tables/regime-skill.csv | lead=7;model=climatology | brier | number:4 | 0.0348 |
-| supp-1547 | paper/tables/regime-skill.csv | lead=7;model=climatology | logLoss | number:4 | 0.1683 |
-| supp-1548 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | lead | number:0 | 7 |
-| supp-1549 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | rows | number:0 | 408 |
-| supp-1550 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | events | number:0 | 13 |
-| supp-1551 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | brier | number:4 | 0.0482 |
-| supp-1552 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | logLoss | number:4 | 0.2041 |
-| supp-1553 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | lead | number:0 | 7 |
-| supp-1554 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | rows | number:0 | 408 |
-| supp-1555 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | events | number:0 | 13 |
-| supp-1556 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | brier | number:4 | 0.0407 |
-| supp-1557 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | logLoss | number:4 | 0.1841 |
-| supp-1558 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | spells | number:0 | 7 |
-| supp-1559 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | completed | number:0 | 6 |
-| supp-1560 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | censored | number:0 | 1 |
-| supp-1561 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | maeDays | number:3 | 1.484 |
-| supp-1562 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | biasDays | number:3 | 1.035 |
-| supp-1563 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | spells | number:0 | 7 |
-| supp-1564 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | completed | number:0 | 6 |
-| supp-1565 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | censored | number:0 | 1 |
-| supp-1566 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | maeDays | number:3 | 0.644 |
-| supp-1567 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | biasDays | number:3 | 0.096 |
-| supp-1568 | paper/tables/regime-duration.csv | stratum=carryIn;model=plainHMM | spells | number:0 | 0 |
-| supp-1569 | paper/tables/regime-duration.csv | stratum=carryIn;model=plainHMM | completed | number:0 | 0 |
-| supp-1570 | paper/tables/regime-duration.csv | stratum=carryIn;model=plainHMM | censored | number:0 | 0 |
-| supp-1571 | paper/tables/regime-duration.csv | stratum=carryIn;model=dwellHMM | spells | number:0 | 0 |
-| supp-1572 | paper/tables/regime-duration.csv | stratum=carryIn;model=dwellHMM | completed | number:0 | 0 |
-| supp-1573 | paper/tables/regime-duration.csv | stratum=carryIn;model=dwellHMM | censored | number:0 | 0 |
-| supp-1574 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | spells | number:0 | 7 |
-| supp-1575 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | completed | number:0 | 6 |
-| supp-1576 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | censored | number:0 | 1 |
-| supp-1577 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | maeDays | number:3 | 1.484 |
-| supp-1578 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | biasDays | number:3 | 1.035 |
-| supp-1579 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | spells | number:0 | 7 |
-| supp-1580 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | completed | number:0 | 6 |
-| supp-1581 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | censored | number:0 | 1 |
-| supp-1582 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | maeDays | number:3 | 0.644 |
-| supp-1583 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | biasDays | number:3 | 0.096 |
-| supp-1584 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1585 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | scored | number:0 | 182 |
-| supp-1586 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | exceedances | number:0 | 15 |
-| supp-1587 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | exceedanceRate | percent:2 | 8.24 |
-| supp-1588 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | kupiecPValue | number:3 | 0.416 |
-| supp-1589 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 |
-| supp-1590 | paper/tables/v31-var-expected.csv | rule=R1;confidence=0.9 | expectedCount | number:2 | 18.20 |
-| supp-1591 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1592 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | scored | number:0 | 182 |
-| supp-1593 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | exceedances | number:0 | 9 |
-| supp-1594 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | exceedanceRate | percent:2 | 4.95 |
-| supp-1595 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | kupiecPValue | number:3 | 0.973 |
-| supp-1596 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 |
-| supp-1597 | paper/tables/v31-var-expected.csv | rule=R1;confidence=0.95 | expectedCount | number:2 | 9.10 |
-| supp-1598 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1599 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | scored | number:0 | 111 |
-| supp-1600 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | exceedances | number:0 | 7 |
-| supp-1601 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | exceedanceRate | percent:2 | 6.31 |
-| supp-1602 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | kupiecPValue | number:3 | 0.167 |
-| supp-1603 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | meanExceedanceUsd | number:2 | 3,917.83 |
-| supp-1604 | paper/tables/v31-var-expected.csv | rule=R2;confidence=0.9 | expectedCount | number:2 | 11.10 |
-| supp-1605 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1606 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | scored | number:0 | 111 |
-| supp-1607 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | exceedances | number:0 | 4 |
-| supp-1608 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | exceedanceRate | percent:2 | 3.60 |
-| supp-1609 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | kupiecPValue | number:3 | 0.478 |
-| supp-1610 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | meanExceedanceUsd | number:2 | 5,724.89 |
-| supp-1611 | paper/tables/v31-var-expected.csv | rule=R2;confidence=0.95 | expectedCount | number:2 | 5.55 |
-| supp-1612 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1613 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | scored | number:0 | 182 |
-| supp-1614 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | exceedances | number:0 | 16 |
-| supp-1615 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | exceedanceRate | percent:2 | 8.79 |
-| supp-1616 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | kupiecPValue | number:3 | 0.580 |
-| supp-1617 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | meanExceedanceUsd | number:2 | 44,347.48 |
-| supp-1618 | paper/tables/v31-var-expected.csv | rule=R3;confidence=0.9 | expectedCount | number:2 | 18.20 |
-| supp-1619 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1620 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | scored | number:0 | 182 |
-| supp-1621 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | exceedances | number:0 | 9 |
-| supp-1622 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | exceedanceRate | percent:2 | 4.95 |
-| supp-1623 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | kupiecPValue | number:3 | 0.973 |
-| supp-1624 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 |
-| supp-1625 | paper/tables/v31-var-expected.csv | rule=R3;confidence=0.95 | expectedCount | number:2 | 9.10 |
-| supp-1626 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1627 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | scored | number:0 | 182 |
-| supp-1628 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | exceedances | number:0 | 15 |
-| supp-1629 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | exceedanceRate | percent:2 | 8.24 |
-| supp-1630 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | kupiecPValue | number:3 | 0.416 |
-| supp-1631 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | meanExceedanceUsd | number:2 | 28,816.72 |
-| supp-1632 | paper/tables/v31-var-expected.csv | rule=R4;confidence=0.9 | expectedCount | number:2 | 18.20 |
-| supp-1633 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1634 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | scored | number:0 | 182 |
-| supp-1635 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | exceedances | number:0 | 8 |
-| supp-1636 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | exceedanceRate | percent:2 | 4.40 |
-| supp-1637 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | kupiecPValue | number:3 | 0.703 |
-| supp-1638 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | meanExceedanceUsd | number:2 | 27,242.14 |
-| supp-1639 | paper/tables/v31-var-expected.csv | rule=R4;confidence=0.95 | expectedCount | number:2 | 9.10 |
-| supp-1640 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1641 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | scored | number:0 | 182 |
-| supp-1642 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | exceedances | number:0 | 15 |
-| supp-1643 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | exceedanceRate | percent:2 | 8.24 |
-| supp-1644 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | kupiecPValue | number:3 | 0.416 |
-| supp-1645 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 |
-| supp-1646 | paper/tables/v31-var-expected.csv | rule=R5;confidence=0.9 | expectedCount | number:2 | 18.20 |
-| supp-1647 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1648 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | scored | number:0 | 182 |
-| supp-1649 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | exceedances | number:0 | 9 |
-| supp-1650 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | exceedanceRate | percent:2 | 4.95 |
-| supp-1651 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | kupiecPValue | number:3 | 0.973 |
-| supp-1652 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 |
-| supp-1653 | paper/tables/v31-var-expected.csv | rule=R5;confidence=0.95 | expectedCount | number:2 | 9.10 |
-| supp-1654 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1655 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | scored | number:0 | 182 |
-| supp-1656 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | exceedances | number:0 | 17 |
-| supp-1657 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | exceedanceRate | percent:2 | 9.34 |
-| supp-1658 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | kupiecPValue | number:3 | 0.765 |
-| supp-1659 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | meanExceedanceUsd | number:2 | 42,213.72 |
-| supp-1660 | paper/tables/v31-var-expected.csv | rule=time_only;confidence=0.9 | expectedCount | number:2 | 18.20 |
-| supp-1661 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1662 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | scored | number:0 | 182 |
-| supp-1663 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | exceedances | number:0 | 9 |
-| supp-1664 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | exceedanceRate | percent:2 | 4.95 |
-| supp-1665 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | kupiecPValue | number:3 | 0.973 |
-| supp-1666 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | meanExceedanceUsd | number:2 | 45,935.90 |
-| supp-1667 | paper/tables/v31-var-expected.csv | rule=time_only;confidence=0.95 | expectedCount | number:2 | 9.10 |
-| supp-1668 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1669 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | scored | number:0 | 182 |
-| supp-1670 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | exceedances | number:0 | 15 |
-| supp-1671 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | exceedanceRate | percent:2 | 8.24 |
-| supp-1672 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | kupiecPValue | number:3 | 0.416 |
-| supp-1673 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 |
-| supp-1674 | paper/tables/v31-var-expected.csv | rule=R2_keep_current_plan;confidence=0.9 | expectedCount | number:2 | 18.20 |
-| supp-1675 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1676 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | scored | number:0 | 182 |
-| supp-1677 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | exceedances | number:0 | 9 |
-| supp-1678 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | exceedanceRate | percent:2 | 4.95 |
-| supp-1679 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | kupiecPValue | number:3 | 0.973 |
-| supp-1680 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 |
-| supp-1681 | paper/tables/v31-var-expected.csv | rule=R2_keep_current_plan;confidence=0.95 | expectedCount | number:2 | 9.10 |
-| supp-1682 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | confidence | percent:0 | 90 |
-| supp-1683 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | scored | number:0 | 182 |
-| supp-1684 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | exceedances | number:0 | 15 |
-| supp-1685 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | exceedanceRate | percent:2 | 8.24 |
-| supp-1686 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | kupiecPValue | number:3 | 0.416 |
-| supp-1687 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 |
-| supp-1688 | paper/tables/v31-var-expected.csv | rule=R2_defer_to_incumbent;confidence=0.9 | expectedCount | number:2 | 18.20 |
-| supp-1689 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | confidence | percent:0 | 95 |
-| supp-1690 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | scored | number:0 | 182 |
-| supp-1691 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | exceedances | number:0 | 9 |
-| supp-1692 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | exceedanceRate | percent:2 | 4.95 |
-| supp-1693 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | kupiecPValue | number:3 | 0.973 |
-| supp-1694 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 |
-| supp-1695 | paper/tables/v31-var-expected.csv | rule=R2_defer_to_incumbent;confidence=0.95 | expectedCount | number:2 | 9.10 |
-| supp-1696 | paper/tables/manuscript-settings.csv | parameter=tailThreshold | value | number:0 | 10,000 |
-| supp-1697 | paper/tables/manuscript-settings.csv | parameter=alphaCvar | value | percent:0 | 95 |
-| supp-1698 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 20.88 |
-| supp-1699 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 14.84 |
-| supp-1700 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 26.92 |
-| supp-1701 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | estimate | number:0 | 44,395 |
-| supp-1702 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | lower95 | number:0 | 29,725 |
-| supp-1703 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | upper95 | number:0 | 52,470 |
-| supp-1704 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | estimate | number:0 | 346,464 |
-| supp-1705 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | lower95 | number:0 | 252,932 |
-| supp-1706 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | upper95 | number:0 | 422,922 |
-| supp-1707 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | pairedCases | number:0 | 182 |
-| supp-1708 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | estimate | number:0 | 89,251 |
-| supp-1709 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 |
-| supp-1710 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 20.88 |
-| supp-1711 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 14.84 |
-| supp-1712 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 26.92 |
-| supp-1713 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | estimate | number:0 | 44,395 |
-| supp-1714 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | lower95 | number:0 | 29,725 |
-| supp-1715 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | upper95 | number:0 | 52,470 |
-| supp-1716 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | estimate | number:0 | 346,464 |
-| supp-1717 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | lower95 | number:0 | 252,932 |
-| supp-1718 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | upper95 | number:0 | 422,922 |
-| supp-1719 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | pairedCases | number:0 | 182 |
-| supp-1720 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | estimate | number:0 | 89,251 |
-| supp-1721 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 |
-| supp-1722 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 0.55 |
-| supp-1723 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 0.00 |
-| supp-1724 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 1.65 |
-| supp-1725 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1726 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1727 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1728 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | estimate | number:0 | 346,464 |
-| supp-1729 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | lower95 | number:0 | 252,704 |
-| supp-1730 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | upper95 | number:0 | 422,922 |
-| supp-1731 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | pairedCases | number:0 | 182 |
-| supp-1732 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | estimate | number:0 | 87,741 |
-| supp-1733 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5198 |
-| supp-1734 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 0.00 |
-| supp-1735 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 0.00 |
-| supp-1736 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 0.00 |
-| supp-1737 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1738 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1739 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1740 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | estimate | number:0 | 128,526 |
-| supp-1741 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | lower95 | number:0 | 98,563 |
-| supp-1742 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | upper95 | number:0 | 168,053 |
-| supp-1743 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | pairedCases | number:0 | 111 |
-| supp-1744 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | estimate | number:0 | 0 |
-| supp-1745 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 4.40 |
-| supp-1746 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 1.65 |
-| supp-1747 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 7.69 |
-| supp-1748 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1749 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1750 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1751 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | estimate | number:0 | 572,489 |
-| supp-1752 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | lower95 | number:0 | 388,344 |
-| supp-1753 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | upper95 | number:0 | 730,451 |
-| supp-1754 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | pairedCases | number:0 | 182 |
-| supp-1755 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | estimate | number:0 | 759,546 |
-| supp-1756 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5136 |
-| supp-1757 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 5.49 |
-| supp-1758 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 2.20 |
-| supp-1759 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 8.79 |
-| supp-1760 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1761 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1762 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | upper95 | number:0 | 874 |
-| supp-1763 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | estimate | number:0 | 620,786 |
-| supp-1764 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | lower95 | number:0 | 451,679 |
-| supp-1765 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | upper95 | number:0 | 745,111 |
-| supp-1766 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | pairedCases | number:0 | 182 |
-| supp-1767 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | estimate | number:0 | 759,546 |
-| supp-1768 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5136 |
-| supp-1769 | paper/tables/manuscript-settings.csv | parameter=nominal90 | value | number:0 | 90 |
-| supp-1770 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 20.99 |
-| supp-1771 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 14.92 |
-| supp-1772 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 27.07 |
-| supp-1773 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | estimate | number:0 | 44,487 |
-| supp-1774 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | lower95 | number:0 | 29,869 |
-| supp-1775 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | upper95 | number:0 | 52,509 |
-| supp-1776 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | estimate | number:0 | 347,153 |
-| supp-1777 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | lower95 | number:0 | 253,709 |
-| supp-1778 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | upper95 | number:0 | 424,161 |
-| supp-1779 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | pairedCases | number:0 | 181 |
-| supp-1780 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | estimate | number:0 | 89,251 |
-| supp-1781 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 |
-| supp-1782 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 20.99 |
-| supp-1783 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 14.92 |
-| supp-1784 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 27.07 |
-| supp-1785 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | estimate | number:0 | 44,487 |
-| supp-1786 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | lower95 | number:0 | 29,869 |
-| supp-1787 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | upper95 | number:0 | 52,509 |
-| supp-1788 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | estimate | number:0 | 347,153 |
-| supp-1789 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | lower95 | number:0 | 253,709 |
-| supp-1790 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | upper95 | number:0 | 424,161 |
-| supp-1791 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | pairedCases | number:0 | 181 |
-| supp-1792 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | estimate | number:0 | 89,251 |
-| supp-1793 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 |
-| supp-1794 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 0.55 |
-| supp-1795 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 0.00 |
-| supp-1796 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 1.66 |
-| supp-1797 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1798 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1799 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1800 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | estimate | number:0 | 347,153 |
-| supp-1801 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | lower95 | number:0 | 253,627 |
-| supp-1802 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | upper95 | number:0 | 424,161 |
-| supp-1803 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | pairedCases | number:0 | 181 |
-| supp-1804 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | estimate | number:0 | 87,741 |
-| supp-1805 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5198 |
-| supp-1806 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 0.00 |
-| supp-1807 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 0.00 |
-| supp-1808 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 0.00 |
-| supp-1809 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1810 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1811 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1812 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | estimate | number:0 | 128,526 |
-| supp-1813 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | lower95 | number:0 | 98,563 |
-| supp-1814 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | upper95 | number:0 | 168,053 |
-| supp-1815 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | pairedCases | number:0 | 111 |
-| supp-1816 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | estimate | number:0 | 0 |
-| supp-1817 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 3.87 |
-| supp-1818 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 1.10 |
-| supp-1819 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 6.63 |
-| supp-1820 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1821 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1822 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1823 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | estimate | number:0 | 516,677 |
-| supp-1824 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | lower95 | number:0 | 356,760 |
-| supp-1825 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | upper95 | number:0 | 639,788 |
-| supp-1826 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | pairedCases | number:0 | 181 |
-| supp-1827 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | estimate | number:0 | 651,588 |
-| supp-1828 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5123 |
-| supp-1829 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 4.97 |
-| supp-1830 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 2.21 |
-| supp-1831 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 8.29 |
-| supp-1832 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1833 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1834 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | upper95 | number:0 | 515 |
-| supp-1835 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | estimate | number:0 | 568,485 |
-| supp-1836 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | lower95 | number:0 | 418,997 |
-| supp-1837 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | upper95 | number:0 | 668,782 |
-| supp-1838 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | pairedCases | number:0 | 181 |
-| supp-1839 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | estimate | number:0 | 651,588 |
-| supp-1840 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5123 |
-| supp-1841 | paper/tables/manuscript-settings.csv | parameter=nominal90 | value | number:0 | 90 |
-| supp-1842 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 1.58 |
-| supp-1843 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 0.00 |
-| supp-1844 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 3.68 |
-| supp-1845 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1846 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1847 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1848 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=realisedCostCvar95Usd | estimate | number:0 | 72,409 |
-| supp-1849 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=realisedCostCvar95Usd | lower95 | number:0 | 59,875 |
-| supp-1850 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=realisedCostCvar95Usd | upper95 | number:0 | 83,235 |
-| supp-1851 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretWorstUsd | pairedCases | number:0 | 190 |
-| supp-1852 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretWorstUsd | estimate | number:0 | 16,850 |
-| supp-1853 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5015 |
-| supp-1854 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 1.58 |
-| supp-1855 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 0.00 |
-| supp-1856 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 3.68 |
-| supp-1857 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretP90Usd | estimate | number:0 | 0 |
-| supp-1858 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1859 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretP90Usd | upper95 | number:0 | 0 |
-| supp-1860 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=realisedCostCvar95Usd | estimate | number:0 | 72,409 |
-| supp-1861 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=realisedCostCvar95Usd | lower95 | number:0 | 59,875 |
-| supp-1862 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=realisedCostCvar95Usd | upper95 | number:0 | 83,235 |
-| supp-1863 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretWorstUsd | pairedCases | number:0 | 190 |
-| supp-1864 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretWorstUsd | estimate | number:0 | 16,850 |
-| supp-1865 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5015 |
-| supp-1866 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 13.16 |
-| supp-1867 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 8.42 |
-| supp-1868 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 17.89 |
-| supp-1869 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretP90Usd | estimate | number:0 | 39,512 |
-| supp-1870 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretP90Usd | lower95 | number:0 | 1,132 |
-| supp-1871 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretP90Usd | upper95 | number:0 | 48,285 |
-| supp-1872 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=realisedCostCvar95Usd | estimate | number:0 | 92,547 |
-| supp-1873 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=realisedCostCvar95Usd | lower95 | number:0 | 85,205 |
-| supp-1874 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=realisedCostCvar95Usd | upper95 | number:0 | 98,141 |
-| supp-1875 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretWorstUsd | pairedCases | number:0 | 190 |
-| supp-1876 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretWorstUsd | estimate | number:0 | 104,250 |
-| supp-1877 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5046 |
-| supp-1878 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=probabilityCostRegretOver10000 | estimate | percent:2 | 10.53 |
-| supp-1879 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=probabilityCostRegretOver10000 | lower95 | percent:2 | 6.32 |
-| supp-1880 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=probabilityCostRegretOver10000 | upper95 | percent:2 | 14.74 |
-| supp-1881 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretP90Usd | estimate | number:0 | 19,292 |
-| supp-1882 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretP90Usd | lower95 | number:0 | 0 |
-| supp-1883 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretP90Usd | upper95 | number:0 | 47,192 |
-| supp-1884 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=realisedCostCvar95Usd | estimate | number:0 | 92,447 |
-| supp-1885 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=realisedCostCvar95Usd | lower95 | number:0 | 80,338 |
-| supp-1886 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=realisedCostCvar95Usd | upper95 | number:0 | 105,611 |
-| supp-1887 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretWorstUsd | pairedCases | number:0 | 190 |
-| supp-1888 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretWorstUsd | estimate | number:0 | 89,175 |
-| supp-1889 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5076 |
-| supp-1890 | paper/tables/manuscript-settings.csv | parameter=nominal90 | value | number:0 | 90 |
-| supp-1891 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | k | number:1 | 1.0 |
-| supp-1892 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | m | number:0 | 1 |
-| supp-1893 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | pairs | number:0 | 182 |
-| supp-1894 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | switches | number:0 | 0 |
-| supp-1895 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | deltaRegretUsd | number:0 | 0 |
-| supp-1896 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-1897 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | deltaUpper95Usd | number:0 | 0 |
-| supp-1898 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | switches | number:0 | 0 |
-| supp-1899 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | deltaRegretUsd | number:0 | 0 |
-| supp-1900 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-1901 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | deltaUpper95Usd | number:0 | 0 |
-| supp-1902 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | k | number:1 | 1.0 |
-| supp-1903 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | m | number:0 | 2 |
-| supp-1904 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | pairs | number:0 | 182 |
-| supp-1905 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | switches | number:0 | 0 |
-| supp-1906 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | deltaRegretUsd | number:0 | 0 |
-| supp-1907 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | deltaLower95Usd | number:0 | 0 |
-| supp-1908 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | deltaUpper95Usd | number:0 | 0 |
-| supp-1909 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | switches | number:0 | 1 |
-| supp-1910 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | deltaRegretUsd | number:0 | 482 |
-| supp-1911 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | deltaLower95Usd | number:0 | 0 |
-| supp-1912 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | deltaUpper95Usd | number:0 | 1,446 |
-| supp-1913 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | k | number:1 | 1.0 |
-| supp-1914 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | m | number:0 | 4 |
-| supp-1915 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | pairs | number:0 | 182 |
-| supp-1916 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | switches | number:0 | 0 |
-| supp-1917 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | deltaRegretUsd | number:0 | 0 |
-| supp-1918 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | deltaLower95Usd | number:0 | 0 |
-| supp-1919 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | deltaUpper95Usd | number:0 | 0 |
-| supp-1920 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | switches | number:0 | 2 |
-| supp-1921 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | deltaRegretUsd | number:0 | -1,587 |
-| supp-1922 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | deltaLower95Usd | number:0 | -6,207 |
-| supp-1923 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | deltaUpper95Usd | number:0 | 1,446 |
-| supp-1924 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | k | number:1 | 1.5 |
-| supp-1925 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | m | number:0 | 1 |
-| supp-1926 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | pairs | number:0 | 182 |
-| supp-1927 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | switches | number:0 | 0 |
-| supp-1928 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | deltaRegretUsd | number:0 | 0 |
-| supp-1929 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-1930 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | deltaUpper95Usd | number:0 | 0 |
-| supp-1931 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | switches | number:0 | 0 |
-| supp-1932 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | deltaRegretUsd | number:0 | 0 |
-| supp-1933 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-1934 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | deltaUpper95Usd | number:0 | 0 |
-| supp-1935 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | k | number:1 | 1.5 |
-| supp-1936 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | m | number:0 | 2 |
-| supp-1937 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | pairs | number:0 | 182 |
-| supp-1938 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | switches | number:0 | 0 |
-| supp-1939 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | deltaRegretUsd | number:0 | 0 |
-| supp-1940 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | deltaLower95Usd | number:0 | 0 |
-| supp-1941 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | deltaUpper95Usd | number:0 | 0 |
-| supp-1942 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | switches | number:0 | 2 |
-| supp-1943 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | deltaRegretUsd | number:0 | -1,587 |
-| supp-1944 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | deltaLower95Usd | number:0 | -6,207 |
-| supp-1945 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | deltaUpper95Usd | number:0 | 1,446 |
-| supp-1946 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | k | number:1 | 1.5 |
-| supp-1947 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | m | number:0 | 4 |
-| supp-1948 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | pairs | number:0 | 182 |
-| supp-1949 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | switches | number:0 | 0 |
-| supp-1950 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | deltaRegretUsd | number:0 | 0 |
-| supp-1951 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | deltaLower95Usd | number:0 | 0 |
-| supp-1952 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | deltaUpper95Usd | number:0 | 0 |
-| supp-1953 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | switches | number:0 | 3 |
-| supp-1954 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | deltaRegretUsd | number:0 | -5,167 |
-| supp-1955 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | deltaLower95Usd | number:0 | -14,879 |
-| supp-1956 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | deltaUpper95Usd | number:0 | 964 |
-| supp-1957 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | k | number:1 | 2.0 |
-| supp-1958 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | m | number:0 | 1 |
-| supp-1959 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | pairs | number:0 | 182 |
-| supp-1960 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | switches | number:0 | 0 |
-| supp-1961 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | deltaRegretUsd | number:0 | 0 |
-| supp-1962 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-1963 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | deltaUpper95Usd | number:0 | 0 |
-| supp-1964 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | switches | number:0 | 1 |
-| supp-1965 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | deltaRegretUsd | number:0 | 482 |
-| supp-1966 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-1967 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | deltaUpper95Usd | number:0 | 1,446 |
-| supp-1968 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | k | number:1 | 2.0 |
-| supp-1969 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | m | number:0 | 2 |
-| supp-1970 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | pairs | number:0 | 182 |
-| supp-1971 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | switches | number:0 | 0 |
-| supp-1972 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | deltaRegretUsd | number:0 | 0 |
-| supp-1973 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | deltaLower95Usd | number:0 | 0 |
-| supp-1974 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | deltaUpper95Usd | number:0 | 0 |
-| supp-1975 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | switches | number:0 | 2 |
-| supp-1976 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | deltaRegretUsd | number:0 | -1,587 |
-| supp-1977 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | deltaLower95Usd | number:0 | -6,207 |
-| supp-1978 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | deltaUpper95Usd | number:0 | 1,446 |
-| supp-1979 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | k | number:1 | 2.0 |
-| supp-1980 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | m | number:0 | 4 |
-| supp-1981 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | pairs | number:0 | 182 |
-| supp-1982 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | switches | number:0 | 0 |
-| supp-1983 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | deltaRegretUsd | number:0 | 0 |
-| supp-1984 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | deltaLower95Usd | number:0 | 0 |
-| supp-1985 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | deltaUpper95Usd | number:0 | 0 |
-| supp-1986 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | switches | number:0 | 4 |
-| supp-1987 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | deltaRegretUsd | number:0 | -5,139 |
-| supp-1988 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | deltaLower95Usd | number:0 | -14,823 |
-| supp-1989 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | deltaUpper95Usd | number:0 | 992 |
-| supp-1990 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | k | number:1 | 3.0 |
-| supp-1991 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | m | number:0 | 1 |
-| supp-1992 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | pairs | number:0 | 182 |
-| supp-1993 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | switches | number:0 | 0 |
-| supp-1994 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | deltaRegretUsd | number:0 | 0 |
-| supp-1995 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-1996 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | deltaUpper95Usd | number:0 | 0 |
-| supp-1997 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | switches | number:0 | 2 |
-| supp-1998 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | deltaRegretUsd | number:0 | -1,587 |
-| supp-1999 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | deltaLower95Usd | number:0 | -6,207 |
-| supp-2000 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | deltaUpper95Usd | number:0 | 1,446 |
-| supp-2001 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | k | number:1 | 3.0 |
-| supp-2002 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | m | number:0 | 2 |
-| supp-2003 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | pairs | number:0 | 182 |
-| supp-2004 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | switches | number:0 | 0 |
-| supp-2005 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | deltaRegretUsd | number:0 | 0 |
-| supp-2006 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | deltaLower95Usd | number:0 | 0 |
-| supp-2007 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | deltaUpper95Usd | number:0 | 0 |
-| supp-2008 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | switches | number:0 | 3 |
-| supp-2009 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | deltaRegretUsd | number:0 | -5,167 |
-| supp-2010 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | deltaLower95Usd | number:0 | -14,879 |
-| supp-2011 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | deltaUpper95Usd | number:0 | 964 |
-| supp-2012 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | k | number:1 | 3.0 |
-| supp-2013 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | m | number:0 | 4 |
-| supp-2014 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | pairs | number:0 | 182 |
-| supp-2015 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | switches | number:0 | 0 |
-| supp-2016 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | deltaRegretUsd | number:0 | 0 |
-| supp-2017 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | deltaLower95Usd | number:0 | 0 |
-| supp-2018 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | deltaUpper95Usd | number:0 | 0 |
-| supp-2019 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | switches | number:0 | 4 |
-| supp-2020 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | deltaRegretUsd | number:0 | -5,139 |
-| supp-2021 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | deltaLower95Usd | number:0 | -14,823 |
-| supp-2022 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | deltaUpper95Usd | number:0 | 992 |
-| supp-2023 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | k | number:1 | 5.0 |
-| supp-2024 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | m | number:0 | 1 |
-| supp-2025 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | pairs | number:0 | 182 |
-| supp-2026 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | switches | number:0 | 0 |
-| supp-2027 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | deltaRegretUsd | number:0 | 0 |
-| supp-2028 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | deltaLower95Usd | number:0 | 0 |
-| supp-2029 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | deltaUpper95Usd | number:0 | 0 |
-| supp-2030 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | switches | number:0 | 2 |
-| supp-2031 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | deltaRegretUsd | number:0 | -1,587 |
-| supp-2032 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | deltaLower95Usd | number:0 | -6,207 |
-| supp-2033 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | deltaUpper95Usd | number:0 | 1,446 |
-| supp-2034 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | k | number:1 | 5.0 |
-| supp-2035 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | m | number:0 | 2 |
-| supp-2036 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | pairs | number:0 | 182 |
-| supp-2037 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | switches | number:0 | 0 |
-| supp-2038 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | deltaRegretUsd | number:0 | 0 |
-| supp-2039 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | deltaLower95Usd | number:0 | 0 |
-| supp-2040 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | deltaUpper95Usd | number:0 | 0 |
-| supp-2041 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | switches | number:0 | 3 |
-| supp-2042 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | deltaRegretUsd | number:0 | -5,167 |
-| supp-2043 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | deltaLower95Usd | number:0 | -14,879 |
-| supp-2044 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | deltaUpper95Usd | number:0 | 964 |
-| supp-2045 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | k | number:1 | 5.0 |
-| supp-2046 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | m | number:0 | 4 |
-| supp-2047 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | pairs | number:0 | 182 |
-| supp-2048 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | switches | number:0 | 0 |
-| supp-2049 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | deltaRegretUsd | number:0 | 0 |
-| supp-2050 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | deltaLower95Usd | number:0 | 0 |
-| supp-2051 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | deltaUpper95Usd | number:0 | 0 |
-| supp-2052 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | switches | number:0 | 4 |
-| supp-2053 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | deltaRegretUsd | number:0 | -5,139 |
-| supp-2054 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | deltaLower95Usd | number:0 | -14,823 |
-| supp-2055 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | deltaUpper95Usd | number:0 | 992 |
-| supp-2056 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | k | number:1 | 1.0 |
-| supp-2057 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | m | number:0 | 1 |
-| supp-2058 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | options | number:0 | 612 |
-| supp-2059 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 0 |
-| supp-2060 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 0 |
-| supp-2061 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 0 |
-| supp-2062 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | rawWaitDeltaMeanHours | number:2 | 0.00 |
-| supp-2063 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 0.00 |
-| supp-2064 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | k | number:1 | 1.0 |
-| supp-2065 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | m | number:0 | 2 |
-| supp-2066 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | options | number:0 | 612 |
-| supp-2067 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 89 |
-| supp-2068 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 411 |
-| supp-2069 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 145 |
-| supp-2070 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | rawWaitDeltaMeanHours | number:2 | 0.09 |
-| supp-2071 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 0.91 |
-| supp-2072 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | k | number:1 | 1.0 |
-| supp-2073 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | m | number:0 | 4 |
-| supp-2074 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | options | number:0 | 612 |
-| supp-2075 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 310 |
-| supp-2076 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 1,260 |
-| supp-2077 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 528 |
-| supp-2078 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | rawWaitDeltaMeanHours | number:2 | 0.28 |
-| supp-2079 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 3.12 |
-| supp-2080 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | k | number:1 | 1.5 |
-| supp-2081 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | m | number:0 | 1 |
-| supp-2082 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | options | number:0 | 612 |
-| supp-2083 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 36 |
-| supp-2084 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 188 |
-| supp-2085 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 58 |
-| supp-2086 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | rawWaitDeltaMeanHours | number:2 | 0.00 |
-| supp-2087 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | floorCorrectionDeltaMeanHours | number:2 | 0.41 |
-| supp-2088 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | k | number:1 | 1.5 |
-| supp-2089 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | m | number:0 | 2 |
-| supp-2090 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | options | number:0 | 612 |
-| supp-2091 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 181 |
-| supp-2092 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 788 |
-| supp-2093 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 303 |
-| supp-2094 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | rawWaitDeltaMeanHours | number:2 | 0.10 |
-| supp-2095 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | floorCorrectionDeltaMeanHours | number:2 | 1.99 |
-| supp-2096 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | k | number:1 | 1.5 |
-| supp-2097 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | m | number:0 | 4 |
-| supp-2098 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | options | number:0 | 612 |
-| supp-2099 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 515 |
-| supp-2100 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 2,002 |
-| supp-2101 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 936 |
-| supp-2102 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | rawWaitDeltaMeanHours | number:2 | 0.30 |
-| supp-2103 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | floorCorrectionDeltaMeanHours | number:2 | 5.41 |
-| supp-2104 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | k | number:1 | 2.0 |
-| supp-2105 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | m | number:0 | 1 |
-| supp-2106 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | options | number:0 | 612 |
-| supp-2107 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 78 |
-| supp-2108 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 376 |
-| supp-2109 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 123 |
-| supp-2110 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | rawWaitDeltaMeanHours | number:2 | -0.06 |
-| supp-2111 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 0.91 |
-| supp-2112 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | k | number:1 | 2.0 |
-| supp-2113 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | m | number:0 | 2 |
-| supp-2114 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | options | number:0 | 612 |
-| supp-2115 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 277 |
-| supp-2116 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 1,170 |
-| supp-2117 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 454 |
-| supp-2118 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | rawWaitDeltaMeanHours | number:2 | -0.02 |
-| supp-2119 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 3.12 |
-| supp-2120 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | k | number:1 | 2.0 |
-| supp-2121 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | m | number:0 | 4 |
-| supp-2122 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | options | number:0 | 612 |
-| supp-2123 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 700 |
-| supp-2124 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 2,772 |
-| supp-2125 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 1,314 |
-| supp-2126 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | rawWaitDeltaMeanHours | number:2 | 0.06 |
-| supp-2127 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 7.72 |
-| supp-2128 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | k | number:1 | 3.0 |
-| supp-2129 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | m | number:0 | 1 |
-| supp-2130 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | options | number:0 | 612 |
-| supp-2131 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 167 |
-| supp-2132 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 729 |
-| supp-2133 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 270 |
-| supp-2134 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | rawWaitDeltaMeanHours | number:2 | -0.30 |
-| supp-2135 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 1.99 |
-| supp-2136 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | k | number:1 | 3.0 |
-| supp-2137 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | m | number:0 | 2 |
-| supp-2138 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | options | number:0 | 612 |
-| supp-2139 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 478 |
-| supp-2140 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 1,916 |
-| supp-2141 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 813 |
-| supp-2142 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | rawWaitDeltaMeanHours | number:2 | -0.50 |
-| supp-2143 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 5.40 |
-| supp-2144 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | k | number:1 | 3.0 |
-| supp-2145 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | m | number:0 | 4 |
-| supp-2146 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | options | number:0 | 612 |
-| supp-2147 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 1,125 |
-| supp-2148 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 4,281 |
-| supp-2149 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 2,237 |
-| supp-2150 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | rawWaitDeltaMeanHours | number:2 | -0.91 |
-| supp-2151 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 12.35 |
-| supp-2152 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | k | number:1 | 5.0 |
-| supp-2153 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | m | number:0 | 1 |
-| supp-2154 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | options | number:0 | 612 |
-| supp-2155 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 264 |
-| supp-2156 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 1,087 |
-| supp-2157 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 461 |
-| supp-2158 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | rawWaitDeltaMeanHours | number:2 | -1.58 |
-| supp-2159 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 3.99 |
-| supp-2160 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | k | number:1 | 5.0 |
-| supp-2161 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | m | number:0 | 2 |
-| supp-2162 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | options | number:0 | 612 |
-| supp-2163 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 688 |
-| supp-2164 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 2,557 |
-| supp-2165 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 1,310 |
-| supp-2166 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | rawWaitDeltaMeanHours | number:2 | -3.06 |
-| supp-2167 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 9.50 |
-| supp-2168 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | k | number:1 | 5.0 |
-| supp-2169 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | m | number:0 | 4 |
-| supp-2170 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | options | number:0 | 612 |
-| supp-2171 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 1,556 |
-| supp-2172 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 5,627 |
-| supp-2173 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 3,406 |
-| supp-2174 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | rawWaitDeltaMeanHours | number:2 | -6.02 |
-| supp-2175 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 20.61 |
-| supp-2176 | paper/tables/e6-r5-gain.csv | scenario=Nominal | pairedCases | number:0 | 182 |
-| supp-2177 | paper/tables/e6-r5-gain.csv | scenario=Nominal | gainUsd | number:0 | 9,121 |
-| supp-2178 | paper/tables/e6-r5-gain.csv | scenario=Nominal | gainLower95Usd | number:0 | 6,386 |
-| supp-2179 | paper/tables/e6-r5-gain.csv | scenario=Nominal | gainUpper95Usd | number:0 | 12,029 |
-| supp-2180 | paper/tables/e6-r5-gain.csv | scenario=Nominal | retainedFraction | percent:1 | 100.0 |
-| supp-2181 | paper/tables/e6-r5-gain.csv | scenario=Nominal | retainedLower95 | percent:1 | 100.0 |
-| supp-2182 | paper/tables/e6-r5-gain.csv | scenario=Nominal | retainedUpper95 | percent:1 | 100.0 |
-| supp-2183 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | pairedCases | number:0 | 182 |
-| supp-2184 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | gainUsd | number:0 | 9,412 |
-| supp-2185 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | gainLower95Usd | number:0 | 6,610 |
-| supp-2186 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | gainUpper95Usd | number:0 | 12,402 |
-| supp-2187 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | retainedFraction | percent:1 | 103.2 |
-| supp-2188 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | retainedLower95 | percent:1 | 100.7 |
-| supp-2189 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | retainedUpper95 | percent:1 | 106.9 |
-| supp-2190 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | pairedCases | number:0 | 182 |
-| supp-2191 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | gainUsd | number:0 | 8,815 |
-| supp-2192 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | gainLower95Usd | number:0 | 6,159 |
-| supp-2193 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | gainUpper95Usd | number:0 | 11,689 |
-| supp-2194 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | retainedFraction | percent:1 | 96.7 |
-| supp-2195 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | retainedLower95 | percent:1 | 94.7 |
-| supp-2196 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | retainedUpper95 | percent:1 | 98.1 |
-| supp-2197 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | pairedCases | number:0 | 182 |
-| supp-2198 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | gainUsd | number:0 | 9,494 |
-| supp-2199 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | gainLower95Usd | number:0 | 6,673 |
-| supp-2200 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | gainUpper95Usd | number:0 | 12,494 |
-| supp-2201 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | retainedFraction | percent:1 | 104.1 |
-| supp-2202 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | retainedLower95 | percent:1 | 102.6 |
-| supp-2203 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | retainedUpper95 | percent:1 | 106.0 |
-| supp-2204 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | pairedCases | number:0 | 182 |
-| supp-2205 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | gainUsd | number:0 | 9,123 |
-| supp-2206 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | gainLower95Usd | number:0 | 6,386 |
-| supp-2207 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | gainUpper95Usd | number:0 | 12,037 |
-| supp-2208 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | retainedFraction | percent:1 | 100.0 |
-| supp-2209 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | retainedLower95 | percent:1 | 99.9 |
-| supp-2210 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | retainedUpper95 | percent:1 | 100.1 |
-| supp-2211 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | pairedCases | number:0 | 182 |
-| supp-2212 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | gainUsd | number:0 | 7,246 |
-| supp-2213 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | gainLower95Usd | number:0 | 4,879 |
-| supp-2214 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | gainUpper95Usd | number:0 | 9,833 |
-| supp-2215 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | retainedFraction | percent:1 | 79.4 |
-| supp-2216 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | retainedLower95 | percent:1 | 74.3 |
-| supp-2217 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | retainedUpper95 | percent:1 | 83.3 |
-| supp-2218 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | pairedCases | number:0 | 182 |
-| supp-2219 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | gainUsd | number:0 | 8,000 |
-| supp-2220 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | gainLower95Usd | number:0 | 5,431 |
-| supp-2221 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | gainUpper95Usd | number:0 | 10,743 |
-| supp-2222 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | retainedFraction | percent:1 | 87.7 |
-| supp-2223 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | retainedLower95 | percent:1 | 81.2 |
-| supp-2224 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | retainedUpper95 | percent:1 | 94.0 |
+Exact committed values follow the rounded display. The manuscript ledger describes the same rounding policy.
+
+| Claim | Source | Row | Column | Format | Value | Exact source value |
+|---|---|---|---|---|---|---|
+| supp-1 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | nominalPercent | number:0 | 50 | 50 |
+| supp-2 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | coverage | percent | 37.8 | 0.3779342723004695 |
+| supp-3 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | meanWidth | number:2 | 7.58 | 7.580867282949252 |
+| supp-4 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=50 | meanIntervalScore | number:2 | 21.74 | 21.736611615652162 |
+| supp-5 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=50 | coverage | percent | 38.9 | 0.38873239436619716 |
+| supp-6 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=50 | meanWidth | number:2 | 7.96 | 7.95508426240026 |
+| supp-7 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=50 | meanIntervalScore | number:2 | 21.64 | 21.642097935708403 |
+| supp-8 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=50 | coverage | percent | 38.6 | 0.3856807511737089 |
+| supp-9 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=50 | meanWidth | number:2 | 7.84 | 7.842240625875481 |
+| supp-10 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=50 | meanIntervalScore | number:2 | 21.67 | 21.67390369252406 |
+| supp-11 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | lead | number:0 | 1 | 1 |
+| supp-12 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | coverage | percent | 39.6 | 0.3958333333333333 |
+| supp-13 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | meanWidth | number:2 | 4.96 | 4.964914996238082 |
+| supp-14 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=50 | meanIntervalScore | number:2 | 12.57 | 12.570763823391806 |
+| supp-15 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=50 | coverage | percent | 39.6 | 0.3958333333333333 |
+| supp-16 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=50 | meanWidth | number:2 | 4.96 | 4.964914996238082 |
+| supp-17 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=50 | meanIntervalScore | number:2 | 12.57 | 12.570763823391806 |
+| supp-18 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=50 | coverage | percent | 39.8 | 0.39791666666666664 |
+| supp-19 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=50 | meanWidth | number:2 | 4.99 | 4.991242898516868 |
+| supp-20 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=50 | meanIntervalScore | number:2 | 12.57 | 12.573905019460518 |
+| supp-21 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | lead | number:0 | 2 | 2 |
+| supp-22 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | coverage | percent | 40.6 | 0.405982905982906 |
+| supp-23 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | meanWidth | number:2 | 6.13 | 6.12546584149 |
+| supp-24 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=50 | meanIntervalScore | number:2 | 15.82 | 15.82044925690715 |
+| supp-25 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=50 | coverage | percent | 40.6 | 0.405982905982906 |
+| supp-26 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=50 | meanWidth | number:2 | 6.13 | 6.12546584149 |
+| supp-27 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=50 | meanIntervalScore | number:2 | 15.82 | 15.82044925690715 |
+| supp-28 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=50 | coverage | percent | 40.6 | 0.405982905982906 |
+| supp-29 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=50 | meanWidth | number:2 | 6.13 | 6.12546584149 |
+| supp-30 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=50 | meanIntervalScore | number:2 | 15.82 | 15.82044925690715 |
+| supp-31 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | lead | number:0 | 3 | 3 |
+| supp-32 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | coverage | percent | 38.6 | 0.38596491228070173 |
+| supp-33 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | meanWidth | number:2 | 7.13 | 7.13266540258534 |
+| supp-34 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=50 | meanIntervalScore | number:2 | 18.90 | 18.902989717320107 |
+| supp-35 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=50 | coverage | percent | 39.3 | 0.3925438596491228 |
+| supp-36 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=50 | meanWidth | number:2 | 7.33 | 7.329657914198998 |
+| supp-37 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=50 | meanIntervalScore | number:2 | 18.86 | 18.859135302654188 |
+| supp-38 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=50 | coverage | percent | 38.8 | 0.3881578947368421 |
+| supp-39 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=50 | meanWidth | number:2 | 7.18 | 7.179321523756996 |
+| supp-40 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=50 | meanIntervalScore | number:2 | 18.90 | 18.900655878926397 |
+| supp-41 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | lead | number:0 | 4 | 4 |
+| supp-42 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | coverage | percent | 39.9 | 0.39864864864864863 |
+| supp-43 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | meanWidth | number:2 | 7.68 | 7.68139077211929 |
+| supp-44 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=50 | meanIntervalScore | number:2 | 20.63 | 20.628715562952724 |
+| supp-45 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=50 | coverage | percent | 39.9 | 0.39864864864864863 |
+| supp-46 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=50 | meanWidth | number:2 | 7.68 | 7.683928016500293 |
+| supp-47 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=50 | meanIntervalScore | number:2 | 20.63 | 20.628201256659278 |
+| supp-48 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=50 | coverage | percent | 39.9 | 0.39864864864864863 |
+| supp-49 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=50 | meanWidth | number:2 | 7.68 | 7.6820079396714265 |
+| supp-50 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=50 | meanIntervalScore | number:2 | 20.63 | 20.628738421010205 |
+| supp-51 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | lead | number:0 | 5 | 5 |
+| supp-52 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | coverage | percent | 38.4 | 0.38425925925925924 |
+| supp-53 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | meanWidth | number:2 | 8.02 | 8.019857536848157 |
+| supp-54 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=50 | meanIntervalScore | number:2 | 22.88 | 22.87767428208792 |
+| supp-55 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=50 | coverage | percent | 41.0 | 0.4097222222222222 |
+| supp-56 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=50 | meanWidth | number:2 | 8.51 | 8.509233577152933 |
+| supp-57 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=50 | meanIntervalScore | number:2 | 22.78 | 22.777437263785547 |
+| supp-58 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=50 | coverage | percent | 39.1 | 0.3912037037037037 |
+| supp-59 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=50 | meanWidth | number:2 | 8.14 | 8.142201546924351 |
+| supp-60 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=50 | meanIntervalScore | number:2 | 22.87 | 22.870835192913844 |
+| supp-61 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | lead | number:0 | 6 | 6 |
+| supp-62 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | coverage | percent | 34.8 | 0.3476190476190476 |
+| supp-63 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | meanWidth | number:2 | 8.44 | 8.440154085784451 |
+| supp-64 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=50 | meanIntervalScore | number:2 | 24.86 | 24.855921349990158 |
+| supp-65 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=50 | coverage | percent | 35.7 | 0.35714285714285715 |
+| supp-66 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=50 | meanWidth | number:2 | 8.78 | 8.775095001186594 |
+| supp-67 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=50 | meanIntervalScore | number:2 | 24.76 | 24.758404800159543 |
+| supp-68 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=50 | coverage | percent | 35.2 | 0.3523809523809524 |
+| supp-69 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=50 | meanWidth | number:2 | 8.53 | 8.526281749745001 |
+| supp-70 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=50 | meanIntervalScore | number:2 | 24.84 | 24.84028848206925 |
+| supp-71 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | lead | number:0 | 7 | 7 |
+| supp-72 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | coverage | percent | 36.3 | 0.3627450980392157 |
+| supp-73 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | meanWidth | number:2 | 8.69 | 8.694659052081851 |
+| supp-74 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=50 | meanIntervalScore | number:2 | 26.64 | 26.642518208774543 |
+| supp-75 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=50 | coverage | percent | 37.5 | 0.375 |
+| supp-76 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=50 | meanWidth | number:2 | 9.32 | 9.319267955974158 |
+| supp-77 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=50 | meanIntervalScore | number:2 | 26.48 | 26.47681081166113 |
+| supp-78 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=50 | coverage | percent | 37.5 | 0.375 |
+| supp-79 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=50 | meanWidth | number:2 | 9.24 | 9.24035395275509 |
+| supp-80 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=50 | meanIntervalScore | number:2 | 26.50 | 26.496276265788502 |
+| supp-81 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | lead | number:0 | 8 | 8 |
+| supp-82 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | coverage | percent | 34.8 | 0.3484848484848485 |
+| supp-83 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | meanWidth | number:2 | 8.59 | 8.588172648095313 |
+| supp-84 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=50 | meanIntervalScore | number:2 | 26.46 | 26.46399738167271 |
+| supp-85 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=50 | coverage | percent | 36.9 | 0.3686868686868687 |
+| supp-86 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=50 | meanWidth | number:2 | 9.44 | 9.438555560128325 |
+| supp-87 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=50 | meanIntervalScore | number:2 | 26.22 | 26.222651404608005 |
+| supp-88 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=50 | coverage | percent | 36.4 | 0.36363636363636365 |
+| supp-89 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=50 | meanWidth | number:2 | 9.27 | 9.271844363357207 |
+| supp-90 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=50 | meanIntervalScore | number:2 | 26.26 | 26.26224136856993 |
+| supp-91 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | lead | number:0 | 9 | 9 |
+| supp-92 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | coverage | percent | 36.2 | 0.3619791666666667 |
+| supp-93 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | meanWidth | number:2 | 8.47 | 8.471090031861118 |
+| supp-94 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=50 | meanIntervalScore | number:2 | 26.17 | 26.167837876151083 |
+| supp-95 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=50 | coverage | percent | 38.8 | 0.3880208333333333 |
+| supp-96 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=50 | meanWidth | number:2 | 9.36 | 9.360121551186177 |
+| supp-97 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=50 | meanIntervalScore | number:2 | 25.95 | 25.948096896279008 |
+| supp-98 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=50 | coverage | percent | 39.1 | 0.390625 |
+| supp-99 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=50 | meanWidth | number:2 | 9.40 | 9.39728752773487 |
+| supp-100 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=50 | meanIntervalScore | number:2 | 25.94 | 25.941618762602825 |
+| supp-101 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | lead | number:0 | 10 | 10 |
+| supp-102 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | coverage | percent | 37.6 | 0.3763440860215054 |
+| supp-103 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | meanWidth | number:2 | 8.52 | 8.523939464716808 |
+| supp-104 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=50 | meanIntervalScore | number:2 | 25.97 | 25.968099947705195 |
+| supp-105 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=50 | coverage | percent | 39.0 | 0.3897849462365591 |
+| supp-106 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=50 | meanWidth | number:2 | 9.11 | 9.110346473872116 |
+| supp-107 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=50 | meanIntervalScore | number:2 | 25.83 | 25.83213003525307 |
+| supp-108 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=50 | coverage | percent | 38.7 | 0.3870967741935484 |
+| supp-109 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=50 | meanWidth | number:2 | 8.90 | 8.903510017873352 |
+| supp-110 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=50 | meanIntervalScore | number:2 | 25.88 | 25.883049085530036 |
+| supp-111 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | nominalPercent | number:0 | 80 | 80 |
+| supp-112 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | coverage | percent | 72.1 | 0.7213615023474178 |
+| supp-113 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | meanWidth | number:2 | 18.03 | 18.03193978050396 |
+| supp-114 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=80 | meanIntervalScore | number:2 | 31.53 | 31.533308967137042 |
+| supp-115 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=80 | coverage | percent | 75.1 | 0.7511737089201878 |
+| supp-116 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=80 | meanWidth | number:2 | 19.32 | 19.316228909417095 |
+| supp-117 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=80 | meanIntervalScore | number:2 | 31.05 | 31.05097533098676 |
+| supp-118 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=80 | coverage | percent | 73.8 | 0.7380281690140845 |
+| supp-119 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=80 | meanWidth | number:2 | 18.76 | 18.761300619519925 |
+| supp-120 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=80 | meanIntervalScore | number:2 | 31.27 | 31.27231476570189 |
+| supp-121 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | lead | number:0 | 1 | 1 |
+| supp-122 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | coverage | percent | 74.8 | 0.7479166666666667 |
+| supp-123 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | meanWidth | number:2 | 11.80 | 11.800115625271099 |
+| supp-124 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=80 | meanIntervalScore | number:2 | 18.09 | 18.087370300167272 |
+| supp-125 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=80 | coverage | percent | 74.8 | 0.7479166666666667 |
+| supp-126 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=80 | meanWidth | number:2 | 11.80 | 11.800115625271099 |
+| supp-127 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=80 | meanIntervalScore | number:2 | 18.09 | 18.087370300167272 |
+| supp-128 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=80 | coverage | percent | 75.0 | 0.75 |
+| supp-129 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=80 | meanWidth | number:2 | 11.82 | 11.815700204311929 |
+| supp-130 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=80 | meanIntervalScore | number:2 | 18.10 | 18.09623995741014 |
+| supp-131 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | lead | number:0 | 2 | 2 |
+| supp-132 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | coverage | percent | 75.6 | 0.7564102564102564 |
+| supp-133 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | meanWidth | number:2 | 13.95 | 13.950593359234999 |
+| supp-134 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=80 | meanIntervalScore | number:2 | 22.98 | 22.97607361877945 |
+| supp-135 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=80 | coverage | percent | 75.6 | 0.7564102564102564 |
+| supp-136 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=80 | meanWidth | number:2 | 13.95 | 13.950593359234999 |
+| supp-137 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=80 | meanIntervalScore | number:2 | 22.98 | 22.97607361877945 |
+| supp-138 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=80 | coverage | percent | 75.6 | 0.7564102564102564 |
+| supp-139 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=80 | meanWidth | number:2 | 13.95 | 13.950593359234999 |
+| supp-140 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=80 | meanIntervalScore | number:2 | 22.98 | 22.97607361877945 |
+| supp-141 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | lead | number:0 | 3 | 3 |
+| supp-142 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | coverage | percent | 75.7 | 0.756578947368421 |
+| supp-143 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | meanWidth | number:2 | 16.69 | 16.690715218831652 |
+| supp-144 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=80 | meanIntervalScore | number:2 | 26.83 | 26.8284095580786 |
+| supp-145 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=80 | coverage | percent | 75.7 | 0.756578947368421 |
+| supp-146 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=80 | meanWidth | number:2 | 16.69 | 16.69103843841724 |
+| supp-147 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=80 | meanIntervalScore | number:2 | 26.83 | 26.82873277766419 |
+| supp-148 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=80 | coverage | percent | 75.7 | 0.756578947368421 |
+| supp-149 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=80 | meanWidth | number:2 | 16.69 | 16.690715218831652 |
+| supp-150 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=80 | meanIntervalScore | number:2 | 26.83 | 26.8284095580786 |
+| supp-151 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | lead | number:0 | 4 | 4 |
+| supp-152 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | coverage | percent | 75.0 | 0.75 |
+| supp-153 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | meanWidth | number:2 | 18.01 | 18.00845861871659 |
+| supp-154 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=80 | meanIntervalScore | number:2 | 29.96 | 29.960124295757147 |
+| supp-155 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=80 | coverage | percent | 77.3 | 0.7725225225225225 |
+| supp-156 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=80 | meanWidth | number:2 | 19.18 | 19.182008443445415 |
+| supp-157 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=80 | meanIntervalScore | number:2 | 29.73 | 29.73050377150025 |
+| supp-158 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=80 | coverage | percent | 76.1 | 0.7612612612612613 |
+| supp-159 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=80 | meanWidth | number:2 | 18.64 | 18.638189683361194 |
+| supp-160 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=80 | meanIntervalScore | number:2 | 29.88 | 29.88016316063567 |
+| supp-161 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | lead | number:0 | 5 | 5 |
+| supp-162 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | coverage | percent | 73.1 | 0.7314814814814815 |
+| supp-163 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | meanWidth | number:2 | 19.24 | 19.244809593445755 |
+| supp-164 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=80 | meanIntervalScore | number:2 | 33.02 | 33.01573728563158 |
+| supp-165 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=80 | coverage | percent | 77.5 | 0.7754629629629629 |
+| supp-166 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=80 | meanWidth | number:2 | 20.88 | 20.87885175045004 |
+| supp-167 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=80 | meanIntervalScore | number:2 | 32.59 | 32.59493795480249 |
+| supp-168 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=80 | coverage | percent | 74.1 | 0.7407407407407407 |
+| supp-169 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=80 | meanWidth | number:2 | 19.65 | 19.651455792047525 |
+| supp-170 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=80 | meanIntervalScore | number:2 | 33.05 | 33.04960973891845 |
+| supp-171 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | lead | number:0 | 6 | 6 |
+| supp-172 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | coverage | percent | 69.8 | 0.6976190476190476 |
+| supp-173 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | meanWidth | number:2 | 20.09 | 20.091358893308776 |
+| supp-174 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=80 | meanIntervalScore | number:2 | 35.95 | 35.95063988202382 |
+| supp-175 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=80 | coverage | percent | 72.4 | 0.7238095238095238 |
+| supp-176 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=80 | meanWidth | number:2 | 21.48 | 21.480235335577362 |
+| supp-177 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=80 | meanIntervalScore | number:2 | 35.32 | 35.31586527976776 |
+| supp-178 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=80 | coverage | percent | 70.7 | 0.7071428571428572 |
+| supp-179 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=80 | meanWidth | number:2 | 20.68 | 20.676223246571556 |
+| supp-180 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=80 | meanIntervalScore | number:2 | 35.69 | 35.69097930757527 |
+| supp-181 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | lead | number:0 | 7 | 7 |
+| supp-182 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | coverage | percent | 67.6 | 0.6764705882352942 |
+| supp-183 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | meanWidth | number:2 | 20.85 | 20.853754045785085 |
+| supp-184 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=80 | meanIntervalScore | number:2 | 39.32 | 39.322029836184306 |
+| supp-185 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=80 | coverage | percent | 74.0 | 0.7401960784313726 |
+| supp-186 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=80 | meanWidth | number:2 | 23.19 | 23.186843258818723 |
+| supp-187 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=80 | meanIntervalScore | number:2 | 38.17 | 38.16920474111809 |
+| supp-188 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=80 | coverage | percent | 71.3 | 0.7132352941176471 |
+| supp-189 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=80 | meanWidth | number:2 | 22.36 | 22.359423093768118 |
+| supp-190 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=80 | meanIntervalScore | number:2 | 38.57 | 38.56999696887603 |
+| supp-191 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | lead | number:0 | 8 | 8 |
+| supp-192 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | coverage | percent | 67.9 | 0.6792929292929293 |
+| supp-193 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | meanWidth | number:2 | 20.72 | 20.719348089024095 |
+| supp-194 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=80 | meanIntervalScore | number:2 | 38.52 | 38.5248446091795 |
+| supp-195 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=80 | coverage | percent | 73.5 | 0.7348484848484849 |
+| supp-196 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=80 | meanWidth | number:2 | 22.46 | 22.461990980025885 |
+| supp-197 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=80 | meanIntervalScore | number:2 | 37.72 | 37.715646578624344 |
+| supp-198 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=80 | coverage | percent | 72.0 | 0.7196969696969697 |
+| supp-199 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=80 | meanWidth | number:2 | 22.03 | 22.032841955165132 |
+| supp-200 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=80 | meanIntervalScore | number:2 | 37.91 | 37.905650050538554 |
+| supp-201 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | lead | number:0 | 9 | 9 |
+| supp-202 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | coverage | percent | 68.5 | 0.6848958333333334 |
+| supp-203 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | meanWidth | number:2 | 20.57 | 20.571295873623303 |
+| supp-204 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=80 | meanIntervalScore | number:2 | 37.87 | 37.87329468518846 |
+| supp-205 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=80 | coverage | percent | 76.3 | 0.7630208333333334 |
+| supp-206 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=80 | meanWidth | number:2 | 23.95 | 23.947710136524776 |
+| supp-207 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=80 | meanIntervalScore | number:2 | 36.73 | 36.73258836671482 |
+| supp-208 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=80 | coverage | percent | 74.0 | 0.7395833333333334 |
+| supp-209 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=80 | meanWidth | number:2 | 22.64 | 22.635016089908685 |
+| supp-210 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=80 | meanIntervalScore | number:2 | 37.21 | 37.2141385793553 |
+| supp-211 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | lead | number:0 | 10 | 10 |
+| supp-212 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | coverage | percent | 71.2 | 0.7123655913978495 |
+| supp-213 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | meanWidth | number:2 | 20.57 | 20.569109992564286 |
+| supp-214 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=80 | meanIntervalScore | number:2 | 38.06 | 38.055018820379594 |
+| supp-215 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=80 | coverage | percent | 73.7 | 0.7365591397849462 |
+| supp-216 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=80 | meanWidth | number:2 | 22.51 | 22.510249241413916 |
+| supp-217 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=80 | meanIntervalScore | number:2 | 37.31 | 37.31383538942608 |
+| supp-218 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=80 | coverage | percent | 72.6 | 0.7258064516129032 |
+| supp-219 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=80 | meanWidth | number:2 | 21.84 | 21.83727314250344 |
+| supp-220 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=80 | meanIntervalScore | number:2 | 37.57 | 37.5684084751527 |
+| supp-221 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | nominalPercent | number:0 | 90 | 90 |
+| supp-222 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | coverage | percent | 84.6 | 0.8460093896713615 |
+| supp-223 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | meanWidth | number:2 | 23.88 | 23.881633285529627 |
+| supp-224 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=all;nominalPercent=90 | meanIntervalScore | number:2 | 38.12 | 38.12009461475634 |
+| supp-225 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=90 | coverage | percent | 89.4 | 0.893661971830986 |
+| supp-226 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=90 | meanWidth | number:2 | 26.82 | 26.820298259851757 |
+| supp-227 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=all;nominalPercent=90 | meanIntervalScore | number:2 | 37.23 | 37.227138002698354 |
+| supp-228 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=90 | coverage | percent | 86.9 | 0.8687793427230047 |
+| supp-229 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=90 | meanWidth | number:2 | 25.18 | 25.180970768046976 |
+| supp-230 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=all;nominalPercent=90 | meanIntervalScore | number:2 | 37.92 | 37.91579589184632 |
+| supp-231 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | lead | number:0 | 1 | 1 |
+| supp-232 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | coverage | percent | 86.0 | 0.8604166666666667 |
+| supp-233 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | meanWidth | number:2 | 15.53 | 15.53223052593523 |
+| supp-234 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=1;nominalPercent=90 | meanIntervalScore | number:2 | 21.96 | 21.964798992423198 |
+| supp-235 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=90 | coverage | percent | 86.0 | 0.8604166666666667 |
+| supp-236 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=90 | meanWidth | number:2 | 15.53 | 15.53223052593523 |
+| supp-237 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=1;nominalPercent=90 | meanIntervalScore | number:2 | 21.96 | 21.964798992423198 |
+| supp-238 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=90 | coverage | percent | 86.0 | 0.8604166666666667 |
+| supp-239 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=90 | meanWidth | number:2 | 15.56 | 15.557975380968447 |
+| supp-240 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=1;nominalPercent=90 | meanIntervalScore | number:2 | 21.99 | 21.99054384745642 |
+| supp-241 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | lead | number:0 | 2 | 2 |
+| supp-242 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | coverage | percent | 84.6 | 0.8461538461538461 |
+| supp-243 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | meanWidth | number:2 | 18.10 | 18.1023858850578 |
+| supp-244 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=2;nominalPercent=90 | meanIntervalScore | number:2 | 27.93 | 27.929397739250728 |
+| supp-245 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=90 | coverage | percent | 88.7 | 0.8867521367521367 |
+| supp-246 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=90 | meanWidth | number:2 | 20.27 | 20.26881622898651 |
+| supp-247 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=2;nominalPercent=90 | meanIntervalScore | number:2 | 27.20 | 27.203614913786296 |
+| supp-248 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=90 | coverage | percent | 86.3 | 0.8632478632478633 |
+| supp-249 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=90 | meanWidth | number:2 | 18.80 | 18.799842587250637 |
+| supp-250 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=2;nominalPercent=90 | meanIntervalScore | number:2 | 27.96 | 27.961950119323035 |
+| supp-251 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | lead | number:0 | 3 | 3 |
+| supp-252 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | coverage | percent | 87.5 | 0.875 |
+| supp-253 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | meanWidth | number:2 | 21.68 | 21.68377790427745 |
+| supp-254 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=3;nominalPercent=90 | meanIntervalScore | number:2 | 33.33 | 33.33315168974577 |
+| supp-255 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=90 | coverage | percent | 89.3 | 0.8925438596491229 |
+| supp-256 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=90 | meanWidth | number:2 | 22.93 | 22.932498070227037 |
+| supp-257 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=3;nominalPercent=90 | meanIntervalScore | number:2 | 33.12 | 33.122381550035115 |
+| supp-258 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=90 | coverage | percent | 88.2 | 0.881578947368421 |
+| supp-259 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=90 | meanWidth | number:2 | 21.98 | 21.975082613811686 |
+| supp-260 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=3;nominalPercent=90 | meanIntervalScore | number:2 | 33.43 | 33.43472435224155 |
+| supp-261 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | lead | number:0 | 4 | 4 |
+| supp-262 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | coverage | percent | 86.3 | 0.8626126126126126 |
+| supp-263 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | meanWidth | number:2 | 23.97 | 23.967187976344437 |
+| supp-264 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=4;nominalPercent=90 | meanIntervalScore | number:2 | 36.91 | 36.91211168236621 |
+| supp-265 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=90 | coverage | percent | 89.0 | 0.8896396396396397 |
+| supp-266 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=90 | meanWidth | number:2 | 26.38 | 26.384603825015567 |
+| supp-267 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=4;nominalPercent=90 | meanIntervalScore | number:2 | 36.31 | 36.30592309786555 |
+| supp-268 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=90 | coverage | percent | 86.7 | 0.8671171171171171 |
+| supp-269 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=90 | meanWidth | number:2 | 24.55 | 24.55387594160715 |
+| supp-270 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=4;nominalPercent=90 | meanIntervalScore | number:2 | 37.16 | 37.16215314646307 |
+| supp-271 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | lead | number:0 | 5 | 5 |
+| supp-272 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | coverage | percent | 85.2 | 0.8518518518518519 |
+| supp-273 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | meanWidth | number:2 | 25.50 | 25.499790707809662 |
+| supp-274 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=5;nominalPercent=90 | meanIntervalScore | number:2 | 40.65 | 40.646291349485544 |
+| supp-275 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=90 | coverage | percent | 89.4 | 0.8935185185185185 |
+| supp-276 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=90 | meanWidth | number:2 | 29.18 | 29.1835619285304 |
+| supp-277 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=5;nominalPercent=90 | meanIntervalScore | number:2 | 39.54 | 39.54376594174895 |
+| supp-278 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=90 | coverage | percent | 86.1 | 0.8611111111111112 |
+| supp-279 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=90 | meanWidth | number:2 | 26.67 | 26.66653622132378 |
+| supp-280 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=5;nominalPercent=90 | meanIntervalScore | number:2 | 40.76 | 40.756818020493085 |
+| supp-281 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | lead | number:0 | 6 | 6 |
+| supp-282 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | coverage | percent | 84.5 | 0.8452380952380952 |
+| supp-283 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | meanWidth | number:2 | 26.98 | 26.97604911684245 |
+| supp-284 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=6;nominalPercent=90 | meanIntervalScore | number:2 | 42.38 | 42.38413153549562 |
+| supp-285 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=90 | coverage | percent | 92.1 | 0.9214285714285714 |
+| supp-286 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=90 | meanWidth | number:2 | 31.58 | 31.581207151801287 |
+| supp-287 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=6;nominalPercent=90 | meanIntervalScore | number:2 | 41.31 | 41.30617492166769 |
+| supp-288 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=90 | coverage | percent | 86.4 | 0.8642857142857143 |
+| supp-289 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=90 | meanWidth | number:2 | 28.61 | 28.605902287111526 |
+| supp-290 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=6;nominalPercent=90 | meanIntervalScore | number:2 | 42.43 | 42.431154825368765 |
+| supp-291 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | lead | number:0 | 7 | 7 |
+| supp-292 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | coverage | percent | 82.4 | 0.8235294117647058 |
+| supp-293 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | meanWidth | number:2 | 27.72 | 27.71916746711865 |
+| supp-294 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=7;nominalPercent=90 | meanIntervalScore | number:2 | 47.40 | 47.395814219667685 |
+| supp-295 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=90 | coverage | percent | 88.5 | 0.8848039215686274 |
+| supp-296 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=90 | meanWidth | number:2 | 31.53 | 31.53074080472164 |
+| supp-297 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=7;nominalPercent=90 | meanIntervalScore | number:2 | 45.66 | 45.66350068557731 |
+| supp-298 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=90 | coverage | percent | 86.0 | 0.8602941176470589 |
+| supp-299 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=90 | meanWidth | number:2 | 29.98 | 29.9758575230058 |
+| supp-300 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=7;nominalPercent=90 | meanIntervalScore | number:2 | 46.34 | 46.33721607703435 |
+| supp-301 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | lead | number:0 | 8 | 8 |
+| supp-302 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | coverage | percent | 83.1 | 0.8308080808080808 |
+| supp-303 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | meanWidth | number:2 | 27.54 | 27.538874833610183 |
+| supp-304 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=8;nominalPercent=90 | meanIntervalScore | number:2 | 46.12 | 46.119558876074244 |
+| supp-305 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=90 | coverage | percent | 90.2 | 0.9015151515151515 |
+| supp-306 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=90 | meanWidth | number:2 | 31.71 | 31.71146567219192 |
+| supp-307 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=8;nominalPercent=90 | meanIntervalScore | number:2 | 44.54 | 44.5377299905216 |
+| supp-308 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=90 | coverage | percent | 85.9 | 0.8585858585858586 |
+| supp-309 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=90 | meanWidth | number:2 | 29.48 | 29.481040890713665 |
+| supp-310 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=8;nominalPercent=90 | meanIntervalScore | number:2 | 45.53 | 45.53308217415818 |
+| supp-311 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | lead | number:0 | 9 | 9 |
+| supp-312 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | coverage | percent | 83.9 | 0.8385416666666666 |
+| supp-313 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | meanWidth | number:2 | 27.40 | 27.402620131918354 |
+| supp-314 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=9;nominalPercent=90 | meanIntervalScore | number:2 | 45.42 | 45.41531112747227 |
+| supp-315 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=90 | coverage | percent | 90.4 | 0.9036458333333334 |
+| supp-316 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=90 | meanWidth | number:2 | 31.26 | 31.25642040317962 |
+| supp-317 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=9;nominalPercent=90 | meanIntervalScore | number:2 | 44.50 | 44.50193742445706 |
+| supp-318 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=90 | coverage | percent | 90.1 | 0.9010416666666666 |
+| supp-319 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=90 | meanWidth | number:2 | 30.06 | 30.057601859081824 |
+| supp-320 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=9;nominalPercent=90 | meanIntervalScore | number:2 | 44.81 | 44.81086783112479 |
+| supp-321 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | lead | number:0 | 10 | 10 |
+| supp-322 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | coverage | percent | 81.5 | 0.8145161290322581 |
+| supp-323 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | meanWidth | number:2 | 27.41 | 27.40823993993148 |
+| supp-324 | paper/tables/v3-forecast-intervals.csv | variant=base;lead=10;nominalPercent=90 | meanIntervalScore | number:2 | 45.13 | 45.12848533776814 |
+| supp-325 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=90 | coverage | percent | 91.1 | 0.9112903225806451 |
+| supp-326 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=90 | meanWidth | number:2 | 31.84 | 31.84155073872677 |
+| supp-327 | paper/tables/v3-forecast-intervals.csv | variant=static;lead=10;nominalPercent=90 | meanIntervalScore | number:2 | 43.82 | 43.82172868903749 |
+| supp-328 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=90 | coverage | percent | 87.4 | 0.8736559139784946 |
+| supp-329 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=90 | meanWidth | number:2 | 29.84 | 29.8415015699332 |
+| supp-330 | paper/tables/v3-forecast-intervals.csv | variant=rolling;lead=10;nominalPercent=90 | meanIntervalScore | number:2 | 44.52 | 44.519672408426985 |
+| supp-331 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | baseline | error | 6.40 | 6.398549678780365 |
+| supp-332 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | regime | error | 6.43 | 6.427106035552143 |
+| supp-333 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | delta | error | 0.03 | 0.028556356771779118 |
+| supp-334 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.03 | -0.03379734696515343 |
+| supp-335 | paper/tables/regime-ablation.csv | lead=all;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.12 | 0.11917268703319371 |
+| supp-336 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 1 | 1 |
+| supp-337 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | baseline | error | 3.82 | 3.82111545509061 |
+| supp-338 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | regime | error | 3.98 | 3.9814728319197896 |
+| supp-339 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | delta | error | 0.16 | 0.16035737682917955 |
+| supp-340 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | lower95 | error | 0.11 | 0.1131810036554244 |
+| supp-341 | paper/tables/regime-ablation.csv | lead=1;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.21 | 0.20784427613164627 |
+| supp-342 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 2 | 2 |
+| supp-343 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | baseline | error | 4.74 | 4.736734090664682 |
+| supp-344 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | regime | error | 4.83 | 4.8343243005450365 |
+| supp-345 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | delta | error | 0.10 | 0.09759020988035552 |
+| supp-346 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | lower95 | error | 0.04 | 0.03591685809260831 |
+| supp-347 | paper/tables/regime-ablation.csv | lead=2;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.16 | 0.1610139157713458 |
+| supp-348 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 3 | 3 |
+| supp-349 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | baseline | error | 5.65 | 5.65019668495586 |
+| supp-350 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | regime | error | 5.68 | 5.683548848479494 |
+| supp-351 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | delta | error | 0.03 | 0.03335216352363407 |
+| supp-352 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.06 | -0.06310372485891455 |
+| supp-353 | paper/tables/regime-ablation.csv | lead=3;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.13 | 0.13149170705209257 |
+| supp-354 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 4 | 4 |
+| supp-355 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | baseline | error | 6.10 | 6.101903481921167 |
+| supp-356 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | regime | error | 6.12 | 6.115768573711253 |
+| supp-357 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | delta | error | 0.01 | 0.013865091790085235 |
+| supp-358 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.09 | -0.08653230180153677 |
+| supp-359 | paper/tables/regime-ablation.csv | lead=4;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.13 | 0.12812207966421021 |
+| supp-360 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 5 | 5 |
+| supp-361 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | baseline | error | 6.68 | 6.6818461855710085 |
+| supp-362 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | regime | error | 6.70 | 6.699762583201806 |
+| supp-363 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | delta | error | 0.02 | 0.01791639763079745 |
+| supp-364 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.08 | -0.08231246087570275 |
+| supp-365 | paper/tables/regime-ablation.csv | lead=5;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.14 | 0.14383636426667748 |
+| supp-366 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 6 | 6 |
+| supp-367 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | baseline | error | 7.27 | 7.268556560521689 |
+| supp-368 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | regime | error | 7.29 | 7.288625639233792 |
+| supp-369 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | delta | error | 0.02 | 0.02006907871210109 |
+| supp-370 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.09 | -0.09253963983553888 |
+| supp-371 | paper/tables/regime-ablation.csv | lead=6;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.15 | 0.15040679213365118 |
+| supp-372 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 7 | 7 |
+| supp-373 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | baseline | error | 7.80 | 7.800603782847537 |
+| supp-374 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | regime | error | 7.78 | 7.779531503932869 |
+| supp-375 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | delta | error | -0.02 | -0.0210722789146692 |
+| supp-376 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.13 | -0.13309784052295476 |
+| supp-377 | paper/tables/regime-ablation.csv | lead=7;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.09 | 0.0881742065119932 |
+| supp-378 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 8 | 8 |
+| supp-379 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | baseline | error | 7.75 | 7.7454634855163125 |
+| supp-380 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | regime | error | 7.74 | 7.744906692483142 |
+| supp-381 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | delta | error | 0.00 | -0.0005567930331711862 |
+| supp-382 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.15 | -0.14551443046523374 |
+| supp-383 | paper/tables/regime-ablation.csv | lead=8;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.16 | 0.15619002297817253 |
+| supp-384 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 9 | 9 |
+| supp-385 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | baseline | error | 7.66 | 7.660183306518687 |
+| supp-386 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | regime | error | 7.61 | 7.614731928340177 |
+| supp-387 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | delta | error | -0.05 | -0.0454513781785106 |
+| supp-388 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.17 | -0.16571897768869612 |
+| supp-389 | paper/tables/regime-ablation.csv | lead=9;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.13 | 0.13307638187960996 |
+| supp-390 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | lead | number:0 | 10 | 10 |
+| supp-391 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | baseline | error | 7.50 | 7.501204955542214 |
+| supp-392 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | regime | error | 7.47 | 7.468258841691335 |
+| supp-393 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | delta | error | -0.03 | -0.03294611385087792 |
+| supp-394 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | lower95 | error | -0.16 | -0.15973679193728071 |
+| supp-395 | paper/tables/regime-ablation.csv | lead=10;variant=point;nominalPercent=0;metric=mae | upper95 | error | 0.14 | 0.13753922511301853 |
+| supp-396 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 | 50 |
+| supp-397 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | delta | percent | 1.7 | 0.016901408450704224 |
+| supp-398 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | 0.1 | 0.0013224393530997306 |
+| supp-399 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 3.3 | 0.03346649882460754 |
+| supp-400 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.44 | 0.4380115055536028 |
+| supp-401 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.04 | 0.03749996547120519 |
+| supp-402 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.75 | 0.7451136369770227 |
+| supp-403 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.22 | -0.21602923359228457 |
+| supp-404 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.61 | -0.6148194570386684 |
+| supp-405 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.15 | 0.15012754071585807 |
+| supp-406 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-407 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | delta | percent | 1.0 | 0.010416666666666666 |
+| supp-408 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | -2.7 | -0.027083333333333334 |
+| supp-409 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 5.6 | 0.05625 |
+| supp-410 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.09 | 0.0931855213298802 |
+| supp-411 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.23 | -0.22532293561154862 |
+| supp-412 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.43 | 0.4278038398426844 |
+| supp-413 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | 0.00 | -0.0033710310916079678 |
+| supp-414 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.07 | -0.06779021930729705 |
+| supp-415 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.06 | 0.06103154658799492 |
+| supp-416 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-417 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | delta | percent | -0.2 | -0.002136752136752137 |
+| supp-418 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | -2.4 | -0.02412280701754386 |
+| supp-419 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 2.3 | 0.022916666666666665 |
+| supp-420 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.04 | 0.03891858880016566 |
+| supp-421 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.29 | -0.2889101645816478 |
+| supp-422 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.37 | 0.37253711205525103 |
+| supp-423 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.10 | -0.10374435629032107 |
+| supp-424 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.26 | -0.2595449002466086 |
+| supp-425 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.07 | 0.07357545594588713 |
+| supp-426 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-427 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | delta | percent | 2.9 | 0.02850877192982456 |
+| supp-428 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | 0.9 | 0.008771929824561403 |
+| supp-429 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 5.3 | 0.05263157894736842 |
+| supp-430 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.14 | 0.1396088352905383 |
+| supp-431 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.20 | -0.19917739986132457 |
+| supp-432 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.48 | 0.4798619090410811 |
+| supp-433 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.14 | -0.13639667675366127 |
+| supp-434 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.39 | -0.391687065331535 |
+| supp-435 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.09 | 0.09468785133569754 |
+| supp-436 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-437 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | delta | percent | 0.9 | 0.009009009009009009 |
+| supp-438 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | -2.2 | -0.022058823529411766 |
+| supp-439 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 3.8 | 0.038461538461538464 |
+| supp-440 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.39 | 0.39106919713022725 |
+| supp-441 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.00 | 0.0016168991473989565 |
+| supp-442 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.74 | 0.7387560114726632 |
+| supp-443 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.17 | -0.17004501922113907 |
+| supp-444 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.62 | -0.6177816821946344 |
+| supp-445 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.28 | 0.277091584883095 |
+| supp-446 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-447 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | delta | percent | 3.2 | 0.032407407407407406 |
+| supp-448 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | 0.3 | 0.002976190476190476 |
+| supp-449 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 6.5 | 0.06531531531531531 |
+| supp-450 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.73 | 0.7317472858826709 |
+| supp-451 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.37 | 0.3684128701097129 |
+| supp-452 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 1.04 | 1.040309289326817 |
+| supp-453 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.30 | -0.2957800235793679 |
+| supp-454 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.76 | -0.7577481486117568 |
+| supp-455 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.16 | 0.16045502499038744 |
+| supp-456 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-457 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | delta | percent | 1.7 | 0.016666666666666666 |
+| supp-458 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | -0.5 | -0.005050505050505051 |
+| supp-459 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 3.3 | 0.03333333333333333 |
+| supp-460 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.36 | 0.3583797195628043 |
+| supp-461 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | -0.09 | -0.09493926241394791 |
+| supp-462 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.71 | 0.7070260677257997 |
+| supp-463 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.21 | -0.21111378409012854 |
+| supp-464 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.83 | -0.8317341704380847 |
+| supp-465 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.37 | 0.3661632762889007 |
+| supp-466 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-467 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | delta | percent | 2.2 | 0.022058823529411766 |
+| supp-468 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | 0.8 | 0.008333333333333333 |
+| supp-469 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 3.3 | 0.03333333333333333 |
+| supp-470 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.55 | 0.5529578500006356 |
+| supp-471 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.10 | 0.10417773213505437 |
+| supp-472 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.89 | 0.8894003201943806 |
+| supp-473 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.31 | -0.30580941523336314 |
+| supp-474 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.02 | -1.016898973578338 |
+| supp-475 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.34 | 0.34007435707531763 |
+| supp-476 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-477 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | delta | percent | 2.5 | 0.025252525252525252 |
+| supp-478 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | 1.4 | 0.013888888888888888 |
+| supp-479 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 3.7 | 0.03735632183908046 |
+| supp-480 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.71 | 0.7094776760545917 |
+| supp-481 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.25 | 0.25393061271012696 |
+| supp-482 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 1.04 | 1.0414855999090187 |
+| supp-483 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.37 | -0.3714690899700375 |
+| supp-484 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.99 | -0.9858996269085548 |
+| supp-485 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.21 | 0.20766031754387576 |
+| supp-486 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-487 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | delta | percent | -0.3 | -0.0026041666666666665 |
+| supp-488 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | -1.6 | -0.015625 |
+| supp-489 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 1.1 | 0.011494252873563218 |
+| supp-490 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.58 | 0.5830907884330202 |
+| supp-491 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.10 | 0.10279915024074905 |
+| supp-492 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 0.92 | 0.9172512617218137 |
+| supp-493 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.31 | -0.3110812897494788 |
+| supp-494 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.06 | -1.060998675549005 |
+| supp-495 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.36 | 0.3553547209201706 |
+| supp-496 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-497 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | delta | percent | 3.2 | 0.03225806451612903 |
+| supp-498 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | lower95 | percent | 2.0 | 0.0196078431372549 |
+| supp-499 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | upper95 | percent | 4.2 | 0.041666666666666664 |
+| supp-500 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | delta | number:2 | 0.99 | 0.9908295065843349 |
+| supp-501 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | lower95 | number:2 | 0.49 | 0.48962639566352867 |
+| supp-502 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | upper95 | number:2 | 1.33 | 1.3317997371521852 |
+| supp-503 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.34 | -0.33506782927458867 |
+| supp-504 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.05 | -1.0468132097261902 |
+| supp-505 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.38 | 0.3806762603215163 |
+| supp-506 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 | 80 |
+| supp-507 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | delta | percent | -0.1 | -0.0014084507042253522 |
+| supp-508 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -0.8 | -0.00797649034424853 |
+| supp-509 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 0.7 | 0.006921395313456387 |
+| supp-510 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.03 | -0.029439852180687398 |
+| supp-511 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.17 | -0.1696368641551423 |
+| supp-512 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.18 | 0.17502386322558847 |
+| supp-513 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.63 | 0.6298697037122896 |
+| supp-514 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.20 | 0.19773260038330928 |
+| supp-515 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.14 | 1.1358909556977212 |
+| supp-516 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-517 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | delta | percent | 1.2 | 0.0125 |
+| supp-518 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -0.8 | -0.008333333333333333 |
+| supp-519 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 3.8 | 0.0375 |
+| supp-520 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.26 | 0.2649624306693538 |
+| supp-521 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | 0.20 | 0.19619499495758017 |
+| supp-522 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.34 | 0.34003132179556395 |
+| supp-523 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.38 | 0.37865938179727043 |
+| supp-524 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.09 | 0.08594685312446183 |
+| supp-525 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.72 | 0.7168646470660097 |
+| supp-526 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-527 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | delta | percent | -1.5 | -0.014957264957264958 |
+| supp-528 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -3.4 | -0.03418803418803419 |
+| supp-529 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 0.4 | 0.0043859649122807015 |
+| supp-530 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.20 | -0.19887945335778318 |
+| supp-531 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 | -0.3497418916534797 |
+| supp-532 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | -0.01 | -0.007817236532832355 |
+| supp-533 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.35 | 0.35481837964597357 |
+| supp-534 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.22 | -0.22487999713514775 |
+| supp-535 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.08 | 1.0818623696927712 |
+| supp-536 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-537 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | delta | percent | 0.4 | 0.0043859649122807015 |
+| supp-538 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -1.2 | -0.0125 |
+| supp-539 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 2.2 | 0.022058823529411766 |
+| supp-540 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.13 | 0.13160970805347044 |
+| supp-541 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.11 | -0.11492863680594728 |
+| supp-542 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.42 | 0.4233658241104324 |
+| supp-543 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.63 | 0.6260836379316728 |
+| supp-544 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.00 | 0.0037467470698258356 |
+| supp-545 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.32 | 1.320436562241642 |
+| supp-546 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-547 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | delta | percent | -0.7 | -0.006756756756756757 |
+| supp-548 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -2.5 | -0.025 |
+| supp-549 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 1.6 | 0.016203703703703703 |
+| supp-550 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.11 | -0.11058721558980203 |
+| supp-551 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 | -0.34941640586045153 |
+| supp-552 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.20 | 0.2006679155188616 |
+| supp-553 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.97 | 0.9695320136976507 |
+| supp-554 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.23 | 0.23462221188692162 |
+| supp-555 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.63 | 1.6345341231574615 |
+| supp-556 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-557 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | delta | percent | 0.2 | 0.0023148148148148147 |
+| supp-558 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -0.8 | -0.008333333333333333 |
+| supp-559 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 1.5 | 0.015151515151515152 |
+| supp-560 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.16 | 0.15918441323339255 |
+| supp-561 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.04 | -0.042053878232830494 |
+| supp-562 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.47 | 0.4706425181967053 |
+| supp-563 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.78 | 0.7773068007586509 |
+| supp-564 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.23 | 0.23162476979040944 |
+| supp-565 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.20 | 1.1951342845664017 |
+| supp-566 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-567 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | delta | percent | 1.4 | 0.014285714285714285 |
+| supp-568 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -0.4 | -0.004166666666666667 |
+| supp-569 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 3.9 | 0.03869047619047619 |
+| supp-570 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.20 | 0.20039982776501117 |
+| supp-571 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | 0.03 | 0.028378881401600983 |
+| supp-572 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.47 | 0.4719323349329381 |
+| supp-573 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.36 | 0.36016164554443625 |
+| supp-574 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.22 | -0.21747837923372662 |
+| supp-575 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.92 | 0.9239770465016798 |
+| supp-576 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-577 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | delta | percent | 0.5 | 0.004901960784313725 |
+| supp-578 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -1.0 | -0.00980392156862745 |
+| supp-579 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 2.1 | 0.020833333333333332 |
+| supp-580 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | delta | number:2 | 0.46 | 0.46490660514089427 |
+| supp-581 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | 0.32 | 0.32172459488358846 |
+| supp-582 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.71 | 0.7050019008198685 |
+| supp-583 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.41 | 0.407260024000176 |
+| supp-584 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.10 | -0.10254115872339176 |
+| supp-585 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.93 | 0.9261874395626275 |
+| supp-586 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-587 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | delta | percent | -2.5 | -0.025252525252525252 |
+| supp-588 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -3.4 | -0.03418803418803419 |
+| supp-589 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | -1.0 | -0.01 |
+| supp-590 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.22 | -0.21671874495726717 |
+| supp-591 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 | -0.35170140636339103 |
+| supp-592 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | 0.03 | 0.028822818590814495 |
+| supp-593 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.71 | 0.7062157649677121 |
+| supp-594 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.04 | 0.0418030937327197 |
+| supp-595 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.37 | 1.3723667800670567 |
+| supp-596 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-597 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | delta | percent | -1.6 | -0.015625 |
+| supp-598 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -3.0 | -0.030303030303030304 |
+| supp-599 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 0.4 | 0.004166666666666667 |
+| supp-600 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.83 | -0.8300987480107049 |
+| supp-601 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.99 | -0.9864977937591479 |
+| supp-602 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | -0.57 | -0.5698669396178769 |
+| supp-603 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 1.10 | 1.0951326710711478 |
+| supp-604 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.45 | 0.4514660274110722 |
+| supp-605 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.85 | 1.848852746271163 |
+| supp-606 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-607 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | delta | percent | 0.8 | 0.008064516129032258 |
+| supp-608 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | lower95 | percent | -0.3 | -0.002777777777777778 |
+| supp-609 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | upper95 | percent | 1.9 | 0.01881720430107527 |
+| supp-610 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | delta | number:2 | -0.29 | -0.29159248071643196 |
+| supp-611 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | lower95 | number:2 | -0.48 | -0.476504398769294 |
+| supp-612 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | upper95 | number:2 | -0.03 | -0.028902212047972088 |
+| supp-613 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.72 | 0.7151832592251112 |
+| supp-614 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.21 | 0.20916749199292195 |
+| supp-615 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.22 | 1.2180982509056344 |
+| supp-616 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 | 90 |
+| supp-617 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | delta | percent | -1.7 | -0.01737089201877934 |
+| supp-618 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -2.9 | -0.028750428082191783 |
+| supp-619 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | -0.6 | -0.006426293873272261 |
+| supp-620 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.79 | -0.7850987485389003 |
+| supp-621 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.13 | -1.1325402169627248 |
+| supp-622 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.36 | -0.35563714962534604 |
+| supp-623 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.51 | 0.5073896771702131 |
+| supp-624 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.07 | 0.06782354528846198 |
+| supp-625 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.86 | 0.8577084062645822 |
+| supp-626 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-627 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | delta | percent | -2.1 | -0.020833333333333332 |
+| supp-628 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -4.0 | -0.03958333333333333 |
+| supp-629 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | -0.4 | -0.004166666666666667 |
+| supp-630 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.62 | -0.6196926106442684 |
+| supp-631 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.03 | -1.0349103370109376 |
+| supp-632 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.19 | -0.18815254943052967 |
+| supp-633 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.07 | 0.06749148804586012 |
+| supp-634 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.31 | -0.30780995812434647 |
+| supp-635 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.47 | 0.47365906033076677 |
+| supp-636 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-637 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | delta | percent | -2.1 | -0.021367521367521368 |
+| supp-638 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -3.5 | -0.035416666666666666 |
+| supp-639 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | -0.6 | -0.00641025641025641 |
+| supp-640 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.96 | -0.9555765232575646 |
+| supp-641 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.42 | -1.422081388230753 |
+| supp-642 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.43 | -0.4261064601855279 |
+| supp-643 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.20 | 0.198119848320014 |
+| supp-644 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.18 | -0.17935086043590664 |
+| supp-645 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.57 | 0.5730069304374283 |
+| supp-646 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-647 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | delta | percent | -1.3 | -0.013157894736842105 |
+| supp-648 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -3.8 | -0.0375 |
+| supp-649 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | 0.5 | 0.004629629629629629 |
+| supp-650 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.64 | -0.6377042107824575 |
+| supp-651 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.15 | -1.1473292774952633 |
+| supp-652 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.04 | -0.04279771395391926 |
+| supp-653 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | -0.39 | -0.3934928150599883 |
+| supp-654 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.86 | -0.8604238249477117 |
+| supp-655 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.02 | 0.018177301953833654 |
+| supp-656 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-657 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | delta | percent | -0.9 | -0.009009009009009009 |
+| supp-658 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -2.1 | -0.021367521367521368 |
+| supp-659 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | 0.7 | 0.006944444444444444 |
+| supp-660 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.96 | -0.9555207520858237 |
+| supp-661 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.45 | -1.4519780196245902 |
+| supp-662 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.31 | -0.3111406334417374 |
+| supp-663 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | -0.05 | -0.05096386876863485 |
+| supp-664 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.71 | -0.7127274889121701 |
+| supp-665 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.73 | 0.7319163418558913 |
+| supp-666 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-667 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | delta | percent | -3.0 | -0.03009259259259259 |
+| supp-668 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -4.5 | -0.04523809523809524 |
+| supp-669 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | -1.3 | -0.013020833333333334 |
+| supp-670 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | delta | number:2 | -2.32 | -2.3207256593803134 |
+| supp-671 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -2.79 | -2.791849086733121 |
+| supp-672 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -1.70 | -1.701627807327659 |
+| supp-673 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.55 | 0.5454130463874654 |
+| supp-674 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.41 | -0.4113629946464481 |
+| supp-675 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.66 | 1.6648261707925174 |
+| supp-676 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-677 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | delta | percent | -2.1 | -0.02142857142857143 |
+| supp-678 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -3.0 | -0.029914529914529916 |
+| supp-679 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | -1.0 | -0.010416666666666666 |
+| supp-680 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.79 | -0.7946533774454297 |
+| supp-681 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.22 | -1.21863158494809 |
+| supp-682 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.23 | -0.23159117232351598 |
+| supp-683 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.39 | 0.3852664233985617 |
+| supp-684 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.01 | -0.006077814970590267 |
+| supp-685 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.80 | 0.799138736619134 |
+| supp-686 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-687 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | delta | percent | -1.7 | -0.01715686274509804 |
+| supp-688 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -3.1 | -0.03125 |
+| supp-689 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | -0.4 | -0.004166666666666667 |
+| supp-690 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | delta | number:2 | -1.29 | -1.294678940767578 |
+| supp-691 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -1.72 | -1.716613154154758 |
+| supp-692 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | -0.75 | -0.7510515071437137 |
+| supp-693 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.91 | 0.9136719026819432 |
+| supp-694 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.25 | 0.2488595692630472 |
+| supp-695 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.49 | 1.491498925462375 |
+| supp-696 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-697 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | delta | percent | 0.3 | 0.0025252525252525255 |
+| supp-698 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -1.9 | -0.01904761904761905 |
+| supp-699 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | 2.3 | 0.022727272727272728 |
+| supp-700 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | delta | number:2 | 0.12 | 0.11768941922887745 |
+| supp-701 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -0.34 | -0.33515127551399276 |
+| supp-702 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | 0.72 | 0.7156254182414766 |
+| supp-703 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.19 | 1.1881375789800044 |
+| supp-704 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.33 | 0.33063113258612514 |
+| supp-705 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.04 | 2.0411962946466153 |
+| supp-706 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-707 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | delta | percent | -2.1 | -0.020833333333333332 |
+| supp-708 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -5.4 | -0.053763440860215055 |
+| supp-709 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | 1.0 | 0.00952609890109887 |
+| supp-710 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.02 | -0.023820007687066897 |
+| supp-711 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -0.54 | -0.5362160039607624 |
+| supp-712 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | 0.60 | 0.6030331882468338 |
+| supp-713 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.30 | 1.2994340229005565 |
+| supp-714 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.39 | 0.3854181773190818 |
+| supp-715 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.09 | 2.0927806457887708 |
+| supp-716 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-717 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | delta | percent | -2.2 | -0.021505376344086023 |
+| supp-718 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | lower95 | percent | -3.8 | -0.0380952380952381 |
+| supp-719 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | upper95 | percent | -0.2 | -0.0023148148148148147 |
+| supp-720 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | delta | number:2 | -0.16 | -0.15520237792815517 |
+| supp-721 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | lower95 | number:2 | -0.69 | -0.6874774368755661 |
+| supp-722 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | upper95 | number:2 | 0.51 | 0.5091349998900605 |
+| supp-723 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.34 | 1.3406749640834612 |
+| supp-724 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.45 | 0.45135402203817726 |
+| supp-725 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.15 | 2.1549054692300653 |
+| supp-726 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 | 50 |
+| supp-727 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 1.1 | 0.0107981220657277 |
+| supp-728 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | -0.2 | -0.0020266745665681834 |
+| supp-729 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 2.4 | 0.024189873721477344 |
+| supp-730 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.34 | 0.343208188447576 |
+| supp-731 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.05 | -0.05470217530090559 |
+| supp-732 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.65 | 0.6486307977954369 |
+| supp-733 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.21 | -0.21309586209648956 |
+| supp-734 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.61 | -0.6140721604935296 |
+| supp-735 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.15 | 0.1534502962562111 |
+| supp-736 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-737 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 1.0 | 0.010416666666666666 |
+| supp-738 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | -2.7 | -0.027083333333333334 |
+| supp-739 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 5.6 | 0.05625 |
+| supp-740 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.09 | 0.0931855213298802 |
+| supp-741 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.23 | -0.22532293561154862 |
+| supp-742 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.43 | 0.4278038398426844 |
+| supp-743 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | 0.00 | -0.0033710310916079678 |
+| supp-744 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.07 | -0.06779021930729705 |
+| supp-745 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.06 | 0.06103154658799492 |
+| supp-746 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-747 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | delta | percent | -0.2 | -0.002136752136752137 |
+| supp-748 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | -2.4 | -0.02412280701754386 |
+| supp-749 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 2.3 | 0.022916666666666665 |
+| supp-750 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.04 | 0.03891858880016566 |
+| supp-751 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.29 | -0.2889101645816478 |
+| supp-752 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.37 | 0.37253711205525103 |
+| supp-753 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.10 | -0.10374435629032107 |
+| supp-754 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.26 | -0.2595449002466086 |
+| supp-755 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.07 | 0.07357545594588713 |
+| supp-756 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-757 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 2.0 | 0.019736842105263157 |
+| supp-758 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | 0.4 | 0.004166666666666667 |
+| supp-759 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 4.0 | 0.03958333333333333 |
+| supp-760 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.01 | 0.009146358761775478 |
+| supp-761 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.33 | -0.32963987639008735 |
+| supp-762 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.35 | 0.34939943251231786 |
+| supp-763 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.12 | -0.12417411174574437 |
+| supp-764 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.38 | -0.38337459146290315 |
+| supp-765 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.11 | 0.11016464209897273 |
+| supp-766 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-767 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 0.9 | 0.009009009009009009 |
+| supp-768 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | -2.2 | -0.022058823529411766 |
+| supp-769 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 3.8 | 0.038461538461538464 |
+| supp-770 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.38 | 0.3841007598355257 |
+| supp-771 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.01 | -0.005351538147302309 |
+| supp-772 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.73 | 0.7317875741779616 |
+| supp-773 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.17 | -0.1688037716915957 |
+| supp-774 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.62 | -0.6171264815878441 |
+| supp-775 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.28 | 0.27930381789863096 |
+| supp-776 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-777 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 0.0 | 0.0 |
+| supp-778 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | -1.6 | -0.016203703703703703 |
+| supp-779 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 2.0 | 0.019736842105263157 |
+| supp-780 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.13 | 0.12966568103579765 |
+| supp-781 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.23 | -0.23366873473716027 |
+| supp-782 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.44 | 0.43822768447994387 |
+| supp-783 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.22 | -0.21704923860669004 |
+| supp-784 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.72 | -0.7199183773810587 |
+| supp-785 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.27 | 0.26589930541797263 |
+| supp-786 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-787 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 1.4 | 0.014285714285714285 |
+| supp-788 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | 0.0 | 0.0 |
+| supp-789 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 2.5 | 0.025 |
+| supp-790 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.36 | 0.3574869808364829 |
+| supp-791 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | -0.10 | -0.0958320011402693 |
+| supp-792 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.71 | 0.7061333289994783 |
+| supp-793 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.22 | -0.2210716482349694 |
+| supp-794 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -0.84 | -0.8432825940366696 |
+| supp-795 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.35 | 0.35481304432701893 |
+| supp-796 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-797 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 2.2 | 0.022058823529411766 |
+| supp-798 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | 1.4 | 0.013888888888888888 |
+| supp-799 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 2.9 | 0.029411764705882353 |
+| supp-800 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.64 | 0.639592261073528 |
+| supp-801 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.19 | 0.19081214320794682 |
+| supp-802 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.98 | 0.9760347312672734 |
+| supp-803 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.36 | -0.35555874518044367 |
+| supp-804 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.07 | -1.066891736212527 |
+| supp-805 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.29 | 0.29027307641168 |
+| supp-806 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-807 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 1.8 | 0.017676767676767676 |
+| supp-808 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | -0.8 | -0.007575757575757576 |
+| supp-809 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 3.1 | 0.03125 |
+| supp-810 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.65 | 0.6529949696351186 |
+| supp-811 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.20 | 0.1974479062906539 |
+| supp-812 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.99 | 0.9850028934895457 |
+| supp-813 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.39 | -0.3896258304540112 |
+| supp-814 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.01 | -1.0148386527302766 |
+| supp-815 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.20 | 0.20336350614955748 |
+| supp-816 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-817 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 0.3 | 0.0026041666666666665 |
+| supp-818 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | -1.3 | -0.013333333333333334 |
+| supp-819 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 1.7 | 0.016666666666666666 |
+| supp-820 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.66 | 0.6596824803145235 |
+| supp-821 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.18 | 0.17939084212225223 |
+| supp-822 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 0.99 | 0.9938429536033169 |
+| supp-823 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.33 | -0.3257015304660836 |
+| supp-824 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.07 | -1.0711397710633983 |
+| supp-825 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.35 | 0.34985638127602087 |
+| supp-826 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-827 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | delta | percent | 1.6 | 0.016129032258064516 |
+| supp-828 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | lower95 | percent | 0.2 | 0.002380952380952381 |
+| supp-829 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | upper95 | percent | 3.3 | 0.03273809523809524 |
+| supp-830 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | delta | number:2 | 0.66 | 0.6596629756302143 |
+| supp-831 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | lower95 | number:2 | 0.16 | 0.15845986470940804 |
+| supp-832 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | upper95 | number:2 | 1.00 | 1.0006332061980647 |
+| supp-833 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | delta | number:2 | -0.31 | -0.3091427455562171 |
+| supp-834 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | lower95 | number:2 | -1.02 | -1.0235650473220927 |
+| supp-835 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | upper95 | number:2 | 0.41 | 0.4065646541089311 |
+| supp-836 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 | 80 |
+| supp-837 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | delta | percent | 0.0 | -0.00023474178403755868 |
+| supp-838 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -1.1 | -0.010760420593039326 |
+| supp-839 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 1.2 | 0.011863537904196765 |
+| supp-840 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.07 | 0.07373016056407235 |
+| supp-841 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.05 | -0.05284218049704456 |
+| supp-842 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.25 | 0.2514789689579716 |
+| supp-843 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.60 | 0.6009772233422571 |
+| supp-844 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.14 | 0.13790596258815369 |
+| supp-845 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.10 | 1.1011664513285615 |
+| supp-846 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-847 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | delta | percent | 1.2 | 0.0125 |
+| supp-848 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -0.8 | -0.008333333333333333 |
+| supp-849 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 3.8 | 0.0375 |
+| supp-850 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.26 | 0.2649624306693538 |
+| supp-851 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | 0.20 | 0.19619499495758017 |
+| supp-852 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.34 | 0.34003132179556395 |
+| supp-853 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.38 | 0.37865938179727043 |
+| supp-854 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.09 | 0.08594685312446183 |
+| supp-855 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.72 | 0.7168646470660097 |
+| supp-856 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-857 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | delta | percent | -1.5 | -0.014957264957264958 |
+| supp-858 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -3.4 | -0.03418803418803419 |
+| supp-859 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 0.4 | 0.0043859649122807015 |
+| supp-860 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | delta | number:2 | -0.20 | -0.19887945335778318 |
+| supp-861 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.35 | -0.3497418916534797 |
+| supp-862 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | -0.01 | -0.007817236532832355 |
+| supp-863 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.35 | 0.35481837964597357 |
+| supp-864 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.22 | -0.22487999713514775 |
+| supp-865 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.08 | 1.0818623696927712 |
+| supp-866 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-867 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | delta | percent | -0.4 | -0.0043859649122807015 |
+| supp-868 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -2.1 | -0.020833333333333332 |
+| supp-869 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 1.4 | 0.014285714285714285 |
+| supp-870 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | delta | number:2 | -0.13 | -0.12799891118654858 |
+| supp-871 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.37 | -0.37480974389211386 |
+| supp-872 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.16 | 0.16366060331220308 |
+| supp-873 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.68 | 0.6847755680690006 |
+| supp-874 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.02 | 0.02155176916888357 |
+| supp-875 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.43 | 1.434969881960777 |
+| supp-876 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-877 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | delta | percent | -0.9 | -0.009009009009009009 |
+| supp-878 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -2.9 | -0.029166666666666667 |
+| supp-879 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 1.4 | 0.013513513513513514 |
+| supp-880 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.21 | 0.20824446951790893 |
+| supp-881 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.03 | -0.031112864777515584 |
+| supp-882 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.52 | 0.5183908016121391 |
+| supp-883 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.94 | 0.9413263885961541 |
+| supp-884 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.20 | 0.2031359536197307 |
+| supp-885 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.53 | 1.5286426977325984 |
+| supp-886 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-887 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | delta | percent | 0.2 | 0.0023148148148148147 |
+| supp-888 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -0.6 | -0.00625 |
+| supp-889 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 1.3 | 0.013020833333333334 |
+| supp-890 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.14 | 0.14234491284982223 |
+| supp-891 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.06 | -0.05889817284795936 |
+| supp-892 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.45 | 0.45334800429275685 |
+| supp-893 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.73 | 0.7268535794871563 |
+| supp-894 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.04 | 0.04218735405975156 |
+| supp-895 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.23 | 1.2338386104154841 |
+| supp-896 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-897 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | delta | percent | 1.2 | 0.011904761904761904 |
+| supp-898 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -0.8 | -0.008333333333333333 |
+| supp-899 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 3.4 | 0.034482758620689655 |
+| supp-900 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.13 | 0.13179890207277825 |
+| supp-901 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.04 | -0.03961502184809019 |
+| supp-902 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.41 | 0.4051204648224089 |
+| supp-903 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.31 | 0.30739510878757303 |
+| supp-904 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.41 | -0.4132011181261251 |
+| supp-905 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.97 | 0.9731674099749102 |
+| supp-906 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-907 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | delta | percent | 1.5 | 0.014705882352941176 |
+| supp-908 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -0.8 | -0.008333333333333333 |
+| supp-909 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 4.7 | 0.04710144927536232 |
+| supp-910 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.10 | 0.10278826129816154 |
+| supp-911 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.04 | -0.04101609963015222 |
+| supp-912 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.35 | 0.34673503479957524 |
+| supp-913 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.39 | 0.3880482596889553 |
+| supp-914 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | -0.38 | -0.3781642894637887 |
+| supp-915 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 0.99 | 0.9924216390612214 |
+| supp-916 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-917 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | delta | percent | -0.3 | -0.0025252525252525255 |
+| supp-918 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -1.7 | -0.016666666666666666 |
+| supp-919 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 1.3 | 0.01282051282051282 |
+| supp-920 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.08 | 0.0804270569421168 |
+| supp-921 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.06 | -0.05601916989223891 |
+| supp-922 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.33 | 0.3318032524287942 |
+| supp-923 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.70 | 0.7035356961175357 |
+| supp-924 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.07 | 0.07408373470199144 |
+| supp-925 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.34 | 1.337541216578396 |
+| supp-926 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-927 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | delta | percent | -0.3 | -0.0026041666666666665 |
+| supp-928 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -2.2 | -0.022058823529411766 |
+| supp-929 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 1.8 | 0.01823640046296286 |
+| supp-930 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.08 | 0.07759728114136559 |
+| supp-931 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.08 | -0.07699103621876176 |
+| supp-932 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.34 | 0.3366830041212939 |
+| supp-933 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 1.01 | 1.0060319619670042 |
+| supp-934 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.35 | 0.35164306419860314 |
+| supp-935 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.66 | 1.6634608455865487 |
+| supp-936 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-937 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | delta | percent | -1.1 | -0.010752688172043012 |
+| supp-938 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | lower95 | percent | -3.3 | -0.03333333333333333 |
+| supp-939 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | upper95 | percent | 0.7 | 0.007142857142857143 |
+| supp-940 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | delta | number:2 | 0.07 | 0.06843666169223914 |
+| supp-941 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | lower95 | number:2 | -0.12 | -0.11683307260797422 |
+| supp-942 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | upper95 | number:2 | 0.33 | 0.3324515646451135 |
+| supp-943 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | delta | number:2 | 0.58 | 0.5801024190447659 |
+| supp-944 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | lower95 | number:2 | 0.02 | 0.01624005937175572 |
+| supp-945 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | upper95 | number:2 | 1.17 | 1.171760330122268 |
+| supp-946 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 | 90 |
+| supp-947 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.6 | -0.02629107981220657 |
+| supp-948 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.0 | -0.03955992509363296 |
+| supp-949 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -1.2 | -0.011992564619890804 |
+| supp-950 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.43 | -1.4263928044427943 |
+| supp-951 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.81 | -1.8081661989741582 |
+| supp-952 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.94 | -0.9386580470569615 |
+| supp-953 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.45 | 1.4509133363615212 |
+| supp-954 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.62 | 0.6187835372370623 |
+| supp-955 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.14 | 2.1361062308327203 |
+| supp-956 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-957 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.1 | -0.020833333333333332 |
+| supp-958 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.0 | -0.03958333333333333 |
+| supp-959 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -0.4 | -0.004166666666666667 |
+| supp-960 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -0.62 | -0.6196926106442684 |
+| supp-961 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.03 | -1.0349103370109376 |
+| supp-962 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.19 | -0.18815254943052967 |
+| supp-963 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.07 | 0.06749148804586012 |
+| supp-964 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.31 | -0.30780995812434647 |
+| supp-965 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.47 | 0.47365906033076677 |
+| supp-966 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-967 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.1 | -0.021367521367521368 |
+| supp-968 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.9 | -0.049145299145299144 |
+| supp-969 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | 0.7 | 0.006578947368421052 |
+| supp-970 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.04 | -1.0423132225213059 |
+| supp-971 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.50 | -1.4997286687064242 |
+| supp-972 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.52 | -0.5244644521399721 |
+| supp-973 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.77 | 0.7691914744222396 |
+| supp-974 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.06 | 0.06408232379202795 |
+| supp-975 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.41 | 1.4096446476226123 |
+| supp-976 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-977 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.2 | -0.021929824561403508 |
+| supp-978 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.4 | -0.043859649122807015 |
+| supp-979 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -0.2 | -0.0024509803921568627 |
+| supp-980 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.43 | -1.4281879844406082 |
+| supp-981 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.94 | -1.9368617928812595 |
+| supp-982 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.83 | -0.8326983204925199 |
+| supp-983 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.05 | 0.053253741586998644 |
+| supp-984 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.65 | -0.6528759714066213 |
+| supp-985 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 0.60 | 0.6028988641339351 |
+| supp-986 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-987 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.5 | -0.024774774774774775 |
+| supp-988 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.5 | -0.04504504504504504 |
+| supp-989 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -0.7 | -0.007142857142857143 |
+| supp-990 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.54 | -1.5400852090812895 |
+| supp-991 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.03 | -2.032745358325691 |
+| supp-992 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.90 | -0.9016794120014348 |
+| supp-993 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.48 | 0.48471962027686616 |
+| supp-994 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | -0.49 | -0.489481087252971 |
+| supp-995 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.48 | 1.4756886191812308 |
+| supp-996 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-997 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -1.6 | -0.016203703703703703 |
+| supp-998 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.6 | -0.046052631578947366 |
+| supp-999 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | 1.3 | 0.013157894736842105 |
+| supp-1000 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.47 | -1.465659351381216 |
+| supp-1001 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -1.92 | -1.924840443727187 |
+| supp-1002 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -0.87 | -0.8659148146669198 |
+| supp-1003 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 0.98 | 0.9753615395738235 |
+| supp-1004 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.03 | 0.03048386478736203 |
+| supp-1005 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 1.78 | 1.7778652789371248 |
+| supp-1006 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-1007 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -5.0 | -0.05 |
+| supp-1008 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -6.8 | -0.06798245614035088 |
+| supp-1009 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -2.8 | -0.027777777777777776 |
+| supp-1010 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.85 | -1.8527772185950133 |
+| supp-1011 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.27 | -2.270425165970449 |
+| supp-1012 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.30 | -1.2972351237242696 |
+| supp-1013 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 2.27 | 2.2688550897526674 |
+| supp-1014 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 1.34 | 1.3396137856302552 |
+| supp-1015 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.89 | 2.8903448461155 |
+| supp-1016 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-1017 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -3.4 | -0.03431372549019608 |
+| supp-1018 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.5 | -0.04523809523809524 |
+| supp-1019 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -2.3 | -0.022727272727272728 |
+| supp-1020 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.60 | -1.596983992411634 |
+| supp-1021 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.02 | -2.018202848542492 |
+| supp-1022 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.06 | -1.0551596249277084 |
+| supp-1023 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 1.86 | 1.8627415434556946 |
+| supp-1024 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.90 | 0.9045317893299376 |
+| supp-1025 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 2.61 | 2.605438719082508 |
+| supp-1026 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-1027 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.8 | -0.027777777777777776 |
+| supp-1028 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.4 | -0.04375 |
+| supp-1029 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -0.8 | -0.008326612903225904 |
+| supp-1030 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.62 | -1.6229562612748096 |
+| supp-1031 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.08 | -2.082301728610313 |
+| supp-1032 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.02 | -1.0152580384503533 |
+| supp-1033 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 2.19 | 2.186135983619857 |
+| supp-1034 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 0.78 | 0.7827818783205076 |
+| supp-1035 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 3.54 | 3.5437923139356413 |
+| supp-1036 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-1037 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.6 | -0.026041666666666668 |
+| supp-1038 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.5 | -0.04487179487179487 |
+| supp-1039 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | -0.8 | -0.008333333333333333 |
+| supp-1040 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.67 | -1.666909536093535 |
+| supp-1041 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.17 | -2.17253470999403 |
+| supp-1042 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.05 | -1.0527222838049122 |
+| supp-1043 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 3.10 | 3.1024657938651132 |
+| supp-1044 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 1.31 | 1.306591212254612 |
+| supp-1045 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 4.89 | 4.894092800159585 |
+| supp-1046 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-1047 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | delta | percent | -2.2 | -0.021505376344086023 |
+| supp-1048 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | lower95 | percent | -4.8 | -0.04807692307692308 |
+| supp-1049 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | upper95 | percent | 0.8 | 0.0078125 |
+| supp-1050 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | delta | number:2 | -1.64 | -1.640973306733319 |
+| supp-1051 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | lower95 | number:2 | -2.16 | -2.1577087961234946 |
+| supp-1052 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | upper95 | number:2 | -1.00 | -0.9974189778163088 |
+| supp-1053 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | delta | number:2 | 3.65 | 3.6496867853824098 |
+| supp-1054 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | lower95 | number:2 | 1.47 | 1.473248066138986 |
+| supp-1055 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | upper95 | number:2 | 5.76 | 5.755143917552263 |
+| supp-1056 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 | 50 |
+| supp-1057 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 38.9 | 0.38873239436619716 |
+| supp-1058 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 7.96 | 7.95508426240026 |
+| supp-1059 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 21.64 | 21.642097935708403 |
+| supp-1060 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=coverage | regime | percent | 40.6 | 0.4056338028169014 |
+| supp-1061 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=width | regime | number:2 | 8.39 | 8.39309576795386 |
+| supp-1062 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 21.43 | 21.426068702116115 |
+| supp-1063 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-1064 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 39.6 | 0.3958333333333333 |
+| supp-1065 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 4.96 | 4.964914996238082 |
+| supp-1066 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 12.57 | 12.570763823391806 |
+| supp-1067 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=coverage | regime | percent | 40.6 | 0.40625 |
+| supp-1068 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=width | regime | number:2 | 5.06 | 5.058100517567963 |
+| supp-1069 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 12.57 | 12.567392792300195 |
+| supp-1070 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-1071 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 40.6 | 0.405982905982906 |
+| supp-1072 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 6.13 | 6.12546584149 |
+| supp-1073 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 15.82 | 15.82044925690715 |
+| supp-1074 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=coverage | regime | percent | 40.4 | 0.40384615384615385 |
+| supp-1075 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=width | regime | number:2 | 6.16 | 6.164384430290167 |
+| supp-1076 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 15.72 | 15.716704900616831 |
+| supp-1077 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-1078 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 39.3 | 0.3925438596491228 |
+| supp-1079 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 7.33 | 7.329657914198998 |
+| supp-1080 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 18.86 | 18.859135302654188 |
+| supp-1081 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=coverage | regime | percent | 42.1 | 0.42105263157894735 |
+| supp-1082 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=width | regime | number:2 | 7.47 | 7.469266749489536 |
+| supp-1083 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 18.72 | 18.722738625900526 |
+| supp-1084 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-1085 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 39.9 | 0.39864864864864863 |
+| supp-1086 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 7.68 | 7.683928016500293 |
+| supp-1087 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 20.63 | 20.628201256659278 |
+| supp-1088 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=coverage | regime | percent | 40.8 | 0.40765765765765766 |
+| supp-1089 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=width | regime | number:2 | 8.07 | 8.074997213630521 |
+| supp-1090 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 20.46 | 20.458156237438132 |
+| supp-1091 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-1092 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 41.0 | 0.4097222222222222 |
+| supp-1093 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 8.51 | 8.509233577152933 |
+| supp-1094 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 22.78 | 22.777437263785547 |
+| supp-1095 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=coverage | regime | percent | 44.2 | 0.44212962962962965 |
+| supp-1096 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.24 | 9.240980863035604 |
+| supp-1097 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 22.48 | 22.48165724020618 |
+| supp-1098 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-1099 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 35.7 | 0.35714285714285715 |
+| supp-1100 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 8.78 | 8.775095001186594 |
+| supp-1101 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 24.76 | 24.758404800159543 |
+| supp-1102 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=coverage | regime | percent | 37.4 | 0.3738095238095238 |
+| supp-1103 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.13 | 9.133474720749398 |
+| supp-1104 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 24.55 | 24.54729101606942 |
+| supp-1105 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-1106 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 37.5 | 0.375 |
+| supp-1107 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.32 | 9.319267955974158 |
+| supp-1108 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.48 | 26.47681081166113 |
+| supp-1109 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=coverage | regime | percent | 39.7 | 0.39705882352941174 |
+| supp-1110 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.87 | 9.872225805974795 |
+| supp-1111 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 26.17 | 26.17100139642777 |
+| supp-1112 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-1113 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 36.9 | 0.3686868686868687 |
+| supp-1114 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.44 | 9.438555560128325 |
+| supp-1115 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.22 | 26.222651404608005 |
+| supp-1116 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=coverage | regime | percent | 39.4 | 0.3939393939393939 |
+| supp-1117 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=width | regime | number:2 | 10.15 | 10.148033236182917 |
+| supp-1118 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.85 | 25.851182314637963 |
+| supp-1119 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-1120 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 38.8 | 0.3880208333333333 |
+| supp-1121 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.36 | 9.360121551186177 |
+| supp-1122 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 25.95 | 25.948096896279008 |
+| supp-1123 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=coverage | regime | percent | 38.5 | 0.3854166666666667 |
+| supp-1124 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=width | regime | number:2 | 9.94 | 9.943212339619198 |
+| supp-1125 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.64 | 25.637015606529527 |
+| supp-1126 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-1127 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | baseline | percent | 39.0 | 0.3897849462365591 |
+| supp-1128 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | baseline | number:2 | 9.11 | 9.110346473872116 |
+| supp-1129 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | baseline | number:2 | 25.83 | 25.83213003525307 |
+| supp-1130 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=coverage | regime | percent | 42.2 | 0.4220430107526882 |
+| supp-1131 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=width | regime | number:2 | 10.10 | 10.101175980456453 |
+| supp-1132 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.50 | 25.497062205978484 |
+| supp-1133 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 | 80 |
+| supp-1134 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 75.1 | 0.7511737089201878 |
+| supp-1135 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 19.32 | 19.316228909417095 |
+| supp-1136 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 31.05 | 31.05097533098676 |
+| supp-1137 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=coverage | regime | percent | 75.0 | 0.7497652582159624 |
+| supp-1138 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=width | regime | number:2 | 19.29 | 19.28678905723641 |
+| supp-1139 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 31.68 | 31.68084503469905 |
+| supp-1140 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-1141 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 74.8 | 0.7479166666666667 |
+| supp-1142 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 11.80 | 11.800115625271099 |
+| supp-1143 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 18.09 | 18.087370300167272 |
+| supp-1144 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=coverage | regime | percent | 76.0 | 0.7604166666666666 |
+| supp-1145 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=width | regime | number:2 | 12.07 | 12.065078055940452 |
+| supp-1146 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 18.47 | 18.466029681964542 |
+| supp-1147 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-1148 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 75.6 | 0.7564102564102564 |
+| supp-1149 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 13.95 | 13.950593359234999 |
+| supp-1150 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 22.98 | 22.97607361877945 |
+| supp-1151 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=coverage | regime | percent | 74.1 | 0.7414529914529915 |
+| supp-1152 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=width | regime | number:2 | 13.75 | 13.751713905877217 |
+| supp-1153 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 23.33 | 23.330891998425415 |
+| supp-1154 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-1155 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 75.7 | 0.756578947368421 |
+| supp-1156 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 16.69 | 16.69103843841724 |
+| supp-1157 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 26.83 | 26.82873277766419 |
+| supp-1158 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=coverage | regime | percent | 76.1 | 0.7609649122807017 |
+| supp-1159 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=width | regime | number:2 | 16.82 | 16.822648146470712 |
+| supp-1160 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 27.45 | 27.454816415595857 |
+| supp-1161 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-1162 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 77.3 | 0.7725225225225225 |
+| supp-1163 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 19.18 | 19.182008443445415 |
+| supp-1164 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 29.73 | 29.73050377150025 |
+| supp-1165 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=coverage | regime | percent | 76.6 | 0.7657657657657657 |
+| supp-1166 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=width | regime | number:2 | 19.07 | 19.071421227855613 |
+| supp-1167 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 30.70 | 30.7000357851979 |
+| supp-1168 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-1169 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 77.5 | 0.7754629629629629 |
+| supp-1170 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 20.88 | 20.87885175045004 |
+| supp-1171 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 32.59 | 32.59493795480249 |
+| supp-1172 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=coverage | regime | percent | 77.8 | 0.7777777777777778 |
+| supp-1173 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=width | regime | number:2 | 21.04 | 21.038036163683433 |
+| supp-1174 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 33.37 | 33.37224475556114 |
+| supp-1175 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-1176 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 72.4 | 0.7238095238095238 |
+| supp-1177 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 21.48 | 21.480235335577362 |
+| supp-1178 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 35.32 | 35.31586527976776 |
+| supp-1179 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=coverage | regime | percent | 73.8 | 0.7380952380952381 |
+| supp-1180 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=width | regime | number:2 | 21.68 | 21.68063516334237 |
+| supp-1181 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 35.68 | 35.67602692531221 |
+| supp-1182 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-1183 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 74.0 | 0.7401960784313726 |
+| supp-1184 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 23.19 | 23.186843258818723 |
+| supp-1185 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 38.17 | 38.16920474111809 |
+| supp-1186 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=coverage | regime | percent | 74.5 | 0.7450980392156863 |
+| supp-1187 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=width | regime | number:2 | 23.65 | 23.651749863959623 |
+| supp-1188 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.58 | 38.57646476511826 |
+| supp-1189 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-1190 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 73.5 | 0.7348484848484849 |
+| supp-1191 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 22.46 | 22.461990980025885 |
+| supp-1192 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 37.72 | 37.71564657862434 |
+| supp-1193 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=coverage | regime | percent | 71.0 | 0.7095959595959596 |
+| supp-1194 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=width | regime | number:2 | 22.25 | 22.24527223506862 |
+| supp-1195 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.42 | 38.42186234359205 |
+| supp-1196 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-1197 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 76.3 | 0.7630208333333334 |
+| supp-1198 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 23.95 | 23.947710136524776 |
+| supp-1199 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 36.73 | 36.732588366714815 |
+| supp-1200 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=coverage | regime | percent | 74.7 | 0.7473958333333334 |
+| supp-1201 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=width | regime | number:2 | 23.12 | 23.117611388514074 |
+| supp-1202 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 37.83 | 37.82772103778597 |
+| supp-1203 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-1204 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | baseline | percent | 73.7 | 0.7365591397849462 |
+| supp-1205 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | baseline | number:2 | 22.51 | 22.510249241413916 |
+| supp-1206 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | baseline | number:2 | 37.31 | 37.313835389426075 |
+| supp-1207 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=coverage | regime | percent | 74.5 | 0.7446236559139785 |
+| supp-1208 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=width | regime | number:2 | 22.22 | 22.218656760697485 |
+| supp-1209 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.03 | 38.029018648651196 |
+| supp-1210 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 | 90 |
+| supp-1211 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 89.4 | 0.893661971830986 |
+| supp-1212 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 26.82 | 26.820298259851757 |
+| supp-1213 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 37.23 | 37.22713800269835 |
+| supp-1214 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=coverage | regime | percent | 87.6 | 0.8762910798122066 |
+| supp-1215 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=width | regime | number:2 | 26.04 | 26.03519951131286 |
+| supp-1216 | paper/tables/regime-ablation.csv | lead=all;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 37.73 | 37.73452767986856 |
+| supp-1217 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-1218 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 86.0 | 0.8604166666666667 |
+| supp-1219 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 15.53 | 15.53223052593523 |
+| supp-1220 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 21.96 | 21.964798992423198 |
+| supp-1221 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=coverage | regime | percent | 84.0 | 0.8395833333333333 |
+| supp-1222 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=width | regime | number:2 | 14.91 | 14.912537915290962 |
+| supp-1223 | paper/tables/regime-ablation.csv | lead=1;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 22.03 | 22.032290480469058 |
+| supp-1224 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-1225 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 88.7 | 0.8867521367521367 |
+| supp-1226 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 20.27 | 20.26881622898651 |
+| supp-1227 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 27.20 | 27.203614913786296 |
+| supp-1228 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=coverage | regime | percent | 86.5 | 0.8653846153846154 |
+| supp-1229 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=width | regime | number:2 | 19.31 | 19.313239705728947 |
+| supp-1230 | paper/tables/regime-ablation.csv | lead=2;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 27.40 | 27.401734762106315 |
+| supp-1231 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-1232 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 89.3 | 0.8925438596491229 |
+| supp-1233 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 22.93 | 22.932498070227037 |
+| supp-1234 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 33.12 | 33.122381550035115 |
+| supp-1235 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=coverage | regime | percent | 87.9 | 0.8793859649122807 |
+| supp-1236 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=width | regime | number:2 | 22.29 | 22.294793859444578 |
+| supp-1237 | paper/tables/regime-ablation.csv | lead=3;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 32.73 | 32.72888873497512 |
+| supp-1238 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-1239 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 89.0 | 0.8896396396396397 |
+| supp-1240 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 26.38 | 26.384603825015567 |
+| supp-1241 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 36.31 | 36.305923097865545 |
+| supp-1242 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=coverage | regime | percent | 88.1 | 0.8806306306306306 |
+| supp-1243 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=width | regime | number:2 | 25.43 | 25.429083072929743 |
+| supp-1244 | paper/tables/regime-ablation.csv | lead=4;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 36.25 | 36.25495922909691 |
+| supp-1245 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-1246 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 89.4 | 0.8935185185185185 |
+| supp-1247 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 29.18 | 29.1835619285304 |
+| supp-1248 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 39.54 | 39.54376594174895 |
+| supp-1249 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=coverage | regime | percent | 86.3 | 0.8634259259259259 |
+| supp-1250 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=width | regime | number:2 | 26.86 | 26.862836269150087 |
+| supp-1251 | paper/tables/regime-ablation.csv | lead=5;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 40.09 | 40.08917898813642 |
+| supp-1252 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-1253 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 92.1 | 0.9214285714285714 |
+| supp-1254 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.58 | 31.581207151801287 |
+| supp-1255 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 41.31 | 41.30617492166769 |
+| supp-1256 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=coverage | regime | percent | 90.0 | 0.9 |
+| supp-1257 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=width | regime | number:2 | 30.79 | 30.78655377435586 |
+| supp-1258 | paper/tables/regime-ablation.csv | lead=6;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 41.69 | 41.69144134506625 |
+| supp-1259 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-1260 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 88.5 | 0.8848039215686274 |
+| supp-1261 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.53 | 31.53074080472164 |
+| supp-1262 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 45.66 | 45.66350068557731 |
+| supp-1263 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=coverage | regime | percent | 86.8 | 0.8676470588235294 |
+| supp-1264 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=width | regime | number:2 | 30.24 | 30.236061863954056 |
+| supp-1265 | paper/tables/regime-ablation.csv | lead=7;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 46.58 | 46.57717258825925 |
+| supp-1266 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-1267 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 90.2 | 0.9015151515151515 |
+| supp-1268 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.71 | 31.71146567219192 |
+| supp-1269 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 44.54 | 44.5377299905216 |
+| supp-1270 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=coverage | regime | percent | 90.4 | 0.9040404040404041 |
+| supp-1271 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=width | regime | number:2 | 31.83 | 31.829155091420798 |
+| supp-1272 | paper/tables/regime-ablation.csv | lead=8;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 45.73 | 45.7258675695016 |
+| supp-1273 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-1274 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 90.4 | 0.9036458333333334 |
+| supp-1275 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.26 | 31.25642040317962 |
+| supp-1276 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 44.50 | 44.50193742445706 |
+| supp-1277 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=coverage | regime | percent | 88.3 | 0.8828125 |
+| supp-1278 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=width | regime | number:2 | 31.23 | 31.232600395492558 |
+| supp-1279 | paper/tables/regime-ablation.csv | lead=9;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 45.80 | 45.80137144735761 |
+| supp-1280 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-1281 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | baseline | percent | 91.1 | 0.9112903225806451 |
+| supp-1282 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | baseline | number:2 | 31.84 | 31.84155073872677 |
+| supp-1283 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | baseline | number:2 | 43.82 | 43.82172868903748 |
+| supp-1284 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=coverage | regime | percent | 89.0 | 0.8897849462365591 |
+| supp-1285 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=width | regime | number:2 | 31.69 | 31.686348360798615 |
+| supp-1286 | paper/tables/regime-ablation.csv | lead=10;variant=static;nominalPercent=90;metric=intervalScore | regime | number:2 | 45.16 | 45.16240365312095 |
+| supp-1287 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | nominalPercent | number:0 | 50 | 50 |
+| supp-1288 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 37.8 | 0.3779342723004695 |
+| supp-1289 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 7.58 | 7.580867282949252 |
+| supp-1290 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 21.74 | 21.736611615652162 |
+| supp-1291 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 38.9 | 0.38873239436619716 |
+| supp-1292 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 7.92 | 7.924075471396828 |
+| supp-1293 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 21.52 | 21.523515753555667 |
+| supp-1294 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-1295 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 39.6 | 0.3958333333333333 |
+| supp-1296 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 4.96 | 4.964914996238082 |
+| supp-1297 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 12.57 | 12.570763823391806 |
+| supp-1298 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 40.6 | 0.40625 |
+| supp-1299 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 5.06 | 5.058100517567963 |
+| supp-1300 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 12.57 | 12.567392792300195 |
+| supp-1301 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-1302 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 40.6 | 0.405982905982906 |
+| supp-1303 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 6.13 | 6.12546584149 |
+| supp-1304 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 15.82 | 15.82044925690715 |
+| supp-1305 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 40.4 | 0.40384615384615385 |
+| supp-1306 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 6.16 | 6.164384430290167 |
+| supp-1307 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 15.72 | 15.716704900616831 |
+| supp-1308 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-1309 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 38.6 | 0.38596491228070173 |
+| supp-1310 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 7.13 | 7.13266540258534 |
+| supp-1311 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 18.90 | 18.902989717320107 |
+| supp-1312 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 40.6 | 0.4057017543859649 |
+| supp-1313 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 7.14 | 7.141811761347115 |
+| supp-1314 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 18.78 | 18.778815605574362 |
+| supp-1315 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-1316 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 39.9 | 0.39864864864864863 |
+| supp-1317 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 7.68 | 7.68139077211929 |
+| supp-1318 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 20.63 | 20.628715562952724 |
+| supp-1319 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 40.8 | 0.40765765765765766 |
+| supp-1320 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 8.07 | 8.065491531954814 |
+| supp-1321 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 20.46 | 20.45991179126112 |
+| supp-1322 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-1323 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 38.4 | 0.38425925925925924 |
+| supp-1324 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.02 | 8.019857536848157 |
+| supp-1325 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 22.88 | 22.87767428208792 |
+| supp-1326 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 38.4 | 0.38425925925925924 |
+| supp-1327 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 8.15 | 8.149523217883955 |
+| supp-1328 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 22.66 | 22.660625043481232 |
+| supp-1329 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-1330 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 34.8 | 0.3476190476190476 |
+| supp-1331 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.44 | 8.440154085784451 |
+| supp-1332 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 24.86 | 24.855921349990158 |
+| supp-1333 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 36.2 | 0.3619047619047619 |
+| supp-1334 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 8.80 | 8.797641066620933 |
+| supp-1335 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 24.63 | 24.634849701755186 |
+| supp-1336 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-1337 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 36.3 | 0.3627450980392157 |
+| supp-1338 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.69 | 8.694659052081851 |
+| supp-1339 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.64 | 26.642518208774543 |
+| supp-1340 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 38.5 | 0.38480392156862747 |
+| supp-1341 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.33 | 9.334251313155379 |
+| supp-1342 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 26.29 | 26.2869594635941 |
+| supp-1343 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-1344 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 34.8 | 0.3484848484848485 |
+| supp-1345 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.59 | 8.588172648095313 |
+| supp-1346 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.46 | 26.46399738167271 |
+| supp-1347 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 36.6 | 0.3661616161616162 |
+| supp-1348 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.24 | 9.241167617730431 |
+| supp-1349 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 26.07 | 26.074371551218697 |
+| supp-1350 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-1351 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 36.2 | 0.3619791666666667 |
+| supp-1352 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.47 | 8.471090031861118 |
+| supp-1353 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 26.17 | 26.167837876151083 |
+| supp-1354 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 36.5 | 0.3645833333333333 |
+| supp-1355 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.13 | 9.130772512175644 |
+| supp-1356 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.84 | 25.842136345685002 |
+| supp-1357 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-1358 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | baseline | percent | 37.6 | 0.3763440860215054 |
+| supp-1359 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | baseline | number:2 | 8.52 | 8.523939464716808 |
+| supp-1360 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | baseline | number:2 | 25.97 | 25.968099947705195 |
+| supp-1361 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=coverage | regime | percent | 39.2 | 0.3924731182795699 |
+| supp-1362 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=width | regime | number:2 | 9.18 | 9.183602440347023 |
+| supp-1363 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=50;metric=intervalScore | regime | number:2 | 25.66 | 25.65895720214898 |
+| supp-1364 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | nominalPercent | number:0 | 80 | 80 |
+| supp-1365 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 72.1 | 0.7213615023474178 |
+| supp-1366 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 18.03 | 18.03193978050396 |
+| supp-1367 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 31.53 | 31.533308967137042 |
+| supp-1368 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 72.1 | 0.7211267605633803 |
+| supp-1369 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 18.11 | 18.105669941068033 |
+| supp-1370 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 32.13 | 32.134286190479294 |
+| supp-1371 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-1372 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 74.8 | 0.7479166666666667 |
+| supp-1373 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 11.80 | 11.800115625271099 |
+| supp-1374 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 18.09 | 18.087370300167272 |
+| supp-1375 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 76.0 | 0.7604166666666666 |
+| supp-1376 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 12.07 | 12.065078055940452 |
+| supp-1377 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 18.47 | 18.466029681964542 |
+| supp-1378 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-1379 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 75.6 | 0.7564102564102564 |
+| supp-1380 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 13.95 | 13.950593359234999 |
+| supp-1381 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 22.98 | 22.97607361877945 |
+| supp-1382 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 74.1 | 0.7414529914529915 |
+| supp-1383 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 13.75 | 13.751713905877217 |
+| supp-1384 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 23.33 | 23.330891998425415 |
+| supp-1385 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-1386 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 75.7 | 0.756578947368421 |
+| supp-1387 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 16.69 | 16.690715218831652 |
+| supp-1388 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 26.83 | 26.828409558078594 |
+| supp-1389 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 75.2 | 0.7521929824561403 |
+| supp-1390 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 16.56 | 16.562716307645104 |
+| supp-1391 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 27.51 | 27.513185126147594 |
+| supp-1392 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-1393 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 75.0 | 0.75 |
+| supp-1394 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 18.01 | 18.00845861871659 |
+| supp-1395 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 29.96 | 29.960124295757147 |
+| supp-1396 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 74.1 | 0.740990990990991 |
+| supp-1397 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 18.22 | 18.216703088234496 |
+| supp-1398 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 30.90 | 30.901450684353296 |
+| supp-1399 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-1400 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 73.1 | 0.7314814814814815 |
+| supp-1401 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 19.24 | 19.244809593445755 |
+| supp-1402 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 33.02 | 33.01573728563157 |
+| supp-1403 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 73.4 | 0.7337962962962963 |
+| supp-1404 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 19.39 | 19.387154506295573 |
+| supp-1405 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 33.74 | 33.742590865118736 |
+| supp-1406 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-1407 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 69.8 | 0.6976190476190476 |
+| supp-1408 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.09 | 20.091358893308776 |
+| supp-1409 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 35.95 | 35.95063988202382 |
+| supp-1410 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 71.0 | 0.7095238095238096 |
+| supp-1411 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.22 | 20.223157795381553 |
+| supp-1412 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 36.26 | 36.258034990811396 |
+| supp-1413 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-1414 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 67.6 | 0.6764705882352942 |
+| supp-1415 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.85 | 20.853754045785085 |
+| supp-1416 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 39.32 | 39.322029836184306 |
+| supp-1417 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 69.1 | 0.6911764705882353 |
+| supp-1418 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.96 | 20.956542307083247 |
+| supp-1419 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 39.71 | 39.710078095873264 |
+| supp-1420 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-1421 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 67.9 | 0.6792929292929293 |
+| supp-1422 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.72 | 20.719348089024095 |
+| supp-1423 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 38.52 | 38.524844609179496 |
+| supp-1424 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 67.7 | 0.6767676767676768 |
+| supp-1425 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.80 | 20.799775145966215 |
+| supp-1426 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 39.23 | 39.22838030529704 |
+| supp-1427 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-1428 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 68.5 | 0.6848958333333334 |
+| supp-1429 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.57 | 20.571295873623303 |
+| supp-1430 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 37.87 | 37.873294685188455 |
+| supp-1431 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 68.2 | 0.6822916666666666 |
+| supp-1432 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.65 | 20.648893154764668 |
+| supp-1433 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.88 | 38.87932664715546 |
+| supp-1434 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-1435 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | baseline | percent | 71.2 | 0.7123655913978495 |
+| supp-1436 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | baseline | number:2 | 20.57 | 20.569109992564286 |
+| supp-1437 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | baseline | number:2 | 38.06 | 38.055018820379594 |
+| supp-1438 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=coverage | regime | percent | 70.2 | 0.7016129032258065 |
+| supp-1439 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=width | regime | number:2 | 20.64 | 20.637546654256525 |
+| supp-1440 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=80;metric=intervalScore | regime | number:2 | 38.64 | 38.63512123942435 |
+| supp-1441 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | nominalPercent | number:0 | 90 | 90 |
+| supp-1442 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 84.6 | 0.8460093896713615 |
+| supp-1443 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 23.88 | 23.881633285529627 |
+| supp-1444 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 38.12 | 38.12009461475633 |
+| supp-1445 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 82.0 | 0.819718309859155 |
+| supp-1446 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 22.46 | 22.455240481086836 |
+| supp-1447 | paper/tables/regime-ablation.csv | lead=all;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 39.57 | 39.571007951117856 |
+| supp-1448 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 1 | 1 |
+| supp-1449 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 86.0 | 0.8604166666666667 |
+| supp-1450 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 15.53 | 15.53223052593523 |
+| supp-1451 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 21.96 | 21.964798992423198 |
+| supp-1452 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 84.0 | 0.8395833333333333 |
+| supp-1453 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 14.91 | 14.912537915290962 |
+| supp-1454 | paper/tables/regime-ablation.csv | lead=1;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 22.03 | 22.032290480469058 |
+| supp-1455 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 2 | 2 |
+| supp-1456 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 84.6 | 0.8461538461538461 |
+| supp-1457 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 18.10 | 18.1023858850578 |
+| supp-1458 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 27.93 | 27.929397739250728 |
+| supp-1459 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 82.5 | 0.8247863247863247 |
+| supp-1460 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 17.06 | 17.0600726625365 |
+| supp-1461 | paper/tables/regime-ablation.csv | lead=2;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 28.70 | 28.698589213672967 |
+| supp-1462 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 3 | 3 |
+| supp-1463 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 87.5 | 0.875 |
+| supp-1464 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 21.68 | 21.68377790427745 |
+| supp-1465 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 33.33 | 33.33315168974577 |
+| supp-1466 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 85.3 | 0.8530701754385965 |
+| supp-1467 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 20.26 | 20.25558991983684 |
+| supp-1468 | paper/tables/regime-ablation.csv | lead=3;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 33.39 | 33.38640543133276 |
+| supp-1469 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 4 | 4 |
+| supp-1470 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 86.3 | 0.8626126126126126 |
+| supp-1471 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 23.97 | 23.967187976344437 |
+| supp-1472 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 36.91 | 36.91211168236621 |
+| supp-1473 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 83.8 | 0.8378378378378378 |
+| supp-1474 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 22.43 | 22.427102767263147 |
+| supp-1475 | paper/tables/regime-ablation.csv | lead=4;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 37.40 | 37.396831302643065 |
+| supp-1476 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 5 | 5 |
+| supp-1477 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 85.2 | 0.8518518518518519 |
+| supp-1478 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 25.50 | 25.499790707809662 |
+| supp-1479 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 40.65 | 40.646291349485544 |
+| supp-1480 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 83.6 | 0.8356481481481481 |
+| supp-1481 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 24.03 | 24.034131356428446 |
+| supp-1482 | paper/tables/regime-ablation.csv | lead=5;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 41.62 | 41.62165288905936 |
+| supp-1483 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 6 | 6 |
+| supp-1484 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 84.5 | 0.8452380952380952 |
+| supp-1485 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 26.98 | 26.97604911684245 |
+| supp-1486 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 42.38 | 42.38413153549562 |
+| supp-1487 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 79.5 | 0.7952380952380952 |
+| supp-1488 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.12 | 25.12327189824744 |
+| supp-1489 | paper/tables/regime-ablation.csv | lead=6;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 44.65 | 44.65298662524828 |
+| supp-1490 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 7 | 7 |
+| supp-1491 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 82.4 | 0.8235294117647058 |
+| supp-1492 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.72 | 27.71916746711865 |
+| supp-1493 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 47.40 | 47.395814219667685 |
+| supp-1494 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 78.9 | 0.7892156862745098 |
+| supp-1495 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 26.12 | 26.122183474707008 |
+| supp-1496 | paper/tables/regime-ablation.csv | lead=7;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 49.26 | 49.25855576312338 |
+| supp-1497 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 8 | 8 |
+| supp-1498 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 83.1 | 0.8308080808080808 |
+| supp-1499 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.54 | 27.538874833610183 |
+| supp-1500 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 46.12 | 46.11955887607424 |
+| supp-1501 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 80.3 | 0.803030303030303 |
+| supp-1502 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.92 | 25.915918572335375 |
+| supp-1503 | paper/tables/regime-ablation.csv | lead=8;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 48.31 | 48.305694859694114 |
+| supp-1504 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 9 | 9 |
+| supp-1505 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 83.9 | 0.8385416666666666 |
+| supp-1506 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.40 | 27.402620131918354 |
+| supp-1507 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 45.42 | 45.41531112747227 |
+| supp-1508 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 81.2 | 0.8125 |
+| supp-1509 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.74 | 25.735710595824816 |
+| supp-1510 | paper/tables/regime-ablation.csv | lead=9;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 48.52 | 48.51777692133738 |
+| supp-1511 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | lead | number:0 | 10 | 10 |
+| supp-1512 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | baseline | percent | 81.5 | 0.8145161290322581 |
+| supp-1513 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | baseline | number:2 | 27.41 | 27.40823993993148 |
+| supp-1514 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | baseline | number:2 | 45.13 | 45.12848533776814 |
+| supp-1515 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=coverage | regime | percent | 79.3 | 0.793010752688172 |
+| supp-1516 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=width | regime | number:2 | 25.77 | 25.767266633198165 |
+| supp-1517 | paper/tables/regime-ablation.csv | lead=10;variant=raw;nominalPercent=90;metric=intervalScore | regime | number:2 | 48.78 | 48.77817212315055 |
+| supp-1518 | paper/tables/regime-skill.csv | lead=1;model=persistence | lead | number:0 | 1 | 1 |
+| supp-1519 | paper/tables/regime-skill.csv | lead=1;model=persistence | rows | number:0 | 480 | 480 |
+| supp-1520 | paper/tables/regime-skill.csv | lead=1;model=persistence | events | number:0 | 14 | 14 |
+| supp-1521 | paper/tables/regime-skill.csv | lead=1;model=persistence | brier | number:4 | 0.0266 | 0.02664166666666666 |
+| supp-1522 | paper/tables/regime-skill.csv | lead=1;model=persistence | logLoss | number:4 | 0.1345 | 0.13450149846131318 |
+| supp-1523 | paper/tables/regime-skill.csv | lead=1;model=climatology | lead | number:0 | 1 | 1 |
+| supp-1524 | paper/tables/regime-skill.csv | lead=1;model=climatology | rows | number:0 | 480 | 480 |
+| supp-1525 | paper/tables/regime-skill.csv | lead=1;model=climatology | events | number:0 | 14 | 14 |
+| supp-1526 | paper/tables/regime-skill.csv | lead=1;model=climatology | brier | number:4 | 0.0327 | 0.03267329837526876 |
+| supp-1527 | paper/tables/regime-skill.csv | lead=1;model=climatology | logLoss | number:4 | 0.1624 | 0.16241489546757534 |
+| supp-1528 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | lead | number:0 | 1 | 1 |
+| supp-1529 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | rows | number:0 | 480 | 480 |
+| supp-1530 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | events | number:0 | 14 | 14 |
+| supp-1531 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | brier | number:4 | 0.0488 | 0.04882014627147435 |
+| supp-1532 | paper/tables/regime-skill.csv | lead=1;model=plainHMM | logLoss | number:4 | 0.1913 | 0.19134841732153304 |
+| supp-1533 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | lead | number:0 | 1 | 1 |
+| supp-1534 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | rows | number:0 | 480 | 480 |
+| supp-1535 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | events | number:0 | 14 | 14 |
+| supp-1536 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | brier | number:4 | 0.0449 | 0.044928754609354984 |
+| supp-1537 | paper/tables/regime-skill.csv | lead=1;model=dwellHMM | logLoss | number:4 | 0.1828 | 0.1828143059260047 |
+| supp-1538 | paper/tables/regime-skill.csv | lead=7;model=persistence | lead | number:0 | 7 | 7 |
+| supp-1539 | paper/tables/regime-skill.csv | lead=7;model=persistence | rows | number:0 | 408 | 408 |
+| supp-1540 | paper/tables/regime-skill.csv | lead=7;model=persistence | events | number:0 | 13 | 13 |
+| supp-1541 | paper/tables/regime-skill.csv | lead=7;model=persistence | brier | number:4 | 0.0457 | 0.04573725490196078 |
+| supp-1542 | paper/tables/regime-skill.csv | lead=7;model=persistence | logLoss | number:4 | 0.2240 | 0.22403876024702393 |
+| supp-1543 | paper/tables/regime-skill.csv | lead=7;model=climatology | lead | number:0 | 7 | 7 |
+| supp-1544 | paper/tables/regime-skill.csv | lead=7;model=climatology | rows | number:0 | 408 | 408 |
+| supp-1545 | paper/tables/regime-skill.csv | lead=7;model=climatology | events | number:0 | 13 | 13 |
+| supp-1546 | paper/tables/regime-skill.csv | lead=7;model=climatology | brier | number:4 | 0.0348 | 0.03482311254930439 |
+| supp-1547 | paper/tables/regime-skill.csv | lead=7;model=climatology | logLoss | number:4 | 0.1683 | 0.1682998520423292 |
+| supp-1548 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | lead | number:0 | 7 | 7 |
+| supp-1549 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | rows | number:0 | 408 | 408 |
+| supp-1550 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | events | number:0 | 13 | 13 |
+| supp-1551 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | brier | number:4 | 0.0482 | 0.04824123272078811 |
+| supp-1552 | paper/tables/regime-skill.csv | lead=7;model=plainHMM | logLoss | number:4 | 0.2041 | 0.2041138035590636 |
+| supp-1553 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | lead | number:0 | 7 | 7 |
+| supp-1554 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | rows | number:0 | 408 | 408 |
+| supp-1555 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | events | number:0 | 13 | 13 |
+| supp-1556 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | brier | number:4 | 0.0407 | 0.04066723269848268 |
+| supp-1557 | paper/tables/regime-skill.csv | lead=7;model=dwellHMM | logLoss | number:4 | 0.1841 | 0.18411579333970757 |
+| supp-1558 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | spells | number:0 | 7 | 7 |
+| supp-1559 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | completed | number:0 | 6 | 6 |
+| supp-1560 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | censored | number:0 | 1 | 1 |
+| supp-1561 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | maeDays | error | 1.48 | 1.4844297336831573 |
+| supp-1562 | paper/tables/regime-duration.csv | stratum=all;model=plainHMM | biasDays | number:3 | 1.035 | 1.03520109887945 |
+| supp-1563 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | spells | number:0 | 7 | 7 |
+| supp-1564 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | completed | number:0 | 6 | 6 |
+| supp-1565 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | censored | number:0 | 1 | 1 |
+| supp-1566 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | maeDays | error | 0.64 | 0.6437077795345604 |
+| supp-1567 | paper/tables/regime-duration.csv | stratum=all;model=dwellHMM | biasDays | number:3 | 0.096 | 0.09603107052267475 |
+| supp-1568 | paper/tables/regime-duration.csv | stratum=carryIn;model=plainHMM | spells | number:0 | 0 | 0 |
+| supp-1569 | paper/tables/regime-duration.csv | stratum=carryIn;model=plainHMM | completed | number:0 | 0 | 0 |
+| supp-1570 | paper/tables/regime-duration.csv | stratum=carryIn;model=plainHMM | censored | number:0 | 0 | 0 |
+| supp-1571 | paper/tables/regime-duration.csv | stratum=carryIn;model=dwellHMM | spells | number:0 | 0 | 0 |
+| supp-1572 | paper/tables/regime-duration.csv | stratum=carryIn;model=dwellHMM | completed | number:0 | 0 | 0 |
+| supp-1573 | paper/tables/regime-duration.csv | stratum=carryIn;model=dwellHMM | censored | number:0 | 0 | 0 |
+| supp-1574 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | spells | number:0 | 7 | 7 |
+| supp-1575 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | completed | number:0 | 6 | 6 |
+| supp-1576 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | censored | number:0 | 1 | 1 |
+| supp-1577 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | maeDays | error | 1.48 | 1.4844297336831573 |
+| supp-1578 | paper/tables/regime-duration.csv | stratum=new;model=plainHMM | biasDays | number:3 | 1.035 | 1.03520109887945 |
+| supp-1579 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | spells | number:0 | 7 | 7 |
+| supp-1580 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | completed | number:0 | 6 | 6 |
+| supp-1581 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | censored | number:0 | 1 | 1 |
+| supp-1582 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | maeDays | error | 0.64 | 0.6437077795345604 |
+| supp-1583 | paper/tables/regime-duration.csv | stratum=new;model=dwellHMM | biasDays | number:3 | 0.096 | 0.09603107052267475 |
+| supp-1584 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1585 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | scored | number:0 | 182 | 182 |
+| supp-1586 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | exceedances | number:0 | 15 | 15 |
+| supp-1587 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | exceedanceRate | percent | 8.2 | 0.08241758241758242 |
+| supp-1588 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | kupiecPValue | number:3 | 0.416 | 0.41621759842092865 |
+| supp-1589 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 | 47196.09803229246 |
+| supp-1590 | paper/tables/v31-var-expected.csv | rule=R1;confidence=0.9 | expectedCount | number:2 | 18.20 | 18.2 |
+| supp-1591 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1592 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | scored | number:0 | 182 | 182 |
+| supp-1593 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | exceedances | number:0 | 9 | 9 |
+| supp-1594 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | exceedanceRate | percent | 4.9 | 0.04945054945054945 |
+| supp-1595 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | kupiecPValue | number:3 | 0.973 | 0.9728212200143598 |
+| supp-1596 | paper/tables/e1-cargo-var.csv | rule=R1;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 | 45582.638901450875 |
+| supp-1597 | paper/tables/v31-var-expected.csv | rule=R1;confidence=0.95 | expectedCount | number:2 | 9.10 | 9.10 |
+| supp-1598 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1599 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | scored | number:0 | 111 | 111 |
+| supp-1600 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | exceedances | number:0 | 7 | 7 |
+| supp-1601 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | exceedanceRate | percent | 6.3 | 0.06306306306306306 |
+| supp-1602 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | kupiecPValue | number:3 | 0.167 | 0.16679418217364148 |
+| supp-1603 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.9 | meanExceedanceUsd | number:2 | 3,917.83 | 3917.831170731663 |
+| supp-1604 | paper/tables/v31-var-expected.csv | rule=R2;confidence=0.9 | expectedCount | number:2 | 11.10 | 11.1 |
+| supp-1605 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1606 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | scored | number:0 | 111 | 111 |
+| supp-1607 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | exceedances | number:0 | 4 | 4 |
+| supp-1608 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | exceedanceRate | percent | 3.6 | 0.036036036036036036 |
+| supp-1609 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | kupiecPValue | number:3 | 0.478 | 0.4783406872121293 |
+| supp-1610 | paper/tables/e1-cargo-var.csv | rule=R2;confidence=0.95 | meanExceedanceUsd | number:2 | 5,724.89 | 5724.891364358973 |
+| supp-1611 | paper/tables/v31-var-expected.csv | rule=R2;confidence=0.95 | expectedCount | number:2 | 5.55 | 5.55 |
+| supp-1612 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1613 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | scored | number:0 | 182 | 182 |
+| supp-1614 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | exceedances | number:0 | 16 | 16 |
+| supp-1615 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | exceedanceRate | percent | 8.8 | 0.08791208791208792 |
+| supp-1616 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | kupiecPValue | number:3 | 0.580 | 0.579672175207341 |
+| supp-1617 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.9 | meanExceedanceUsd | number:2 | 44,347.48 | 44347.48249403514 |
+| supp-1618 | paper/tables/v31-var-expected.csv | rule=R3;confidence=0.9 | expectedCount | number:2 | 18.20 | 18.2 |
+| supp-1619 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1620 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | scored | number:0 | 182 | 182 |
+| supp-1621 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | exceedances | number:0 | 9 | 9 |
+| supp-1622 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | exceedanceRate | percent | 4.9 | 0.04945054945054945 |
+| supp-1623 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | kupiecPValue | number:3 | 0.973 | 0.9728212200143598 |
+| supp-1624 | paper/tables/e1-cargo-var.csv | rule=R3;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 | 45582.638901450875 |
+| supp-1625 | paper/tables/v31-var-expected.csv | rule=R3;confidence=0.95 | expectedCount | number:2 | 9.10 | 9.10 |
+| supp-1626 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1627 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | scored | number:0 | 182 | 182 |
+| supp-1628 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | exceedances | number:0 | 15 | 15 |
+| supp-1629 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | exceedanceRate | percent | 8.2 | 0.08241758241758242 |
+| supp-1630 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | kupiecPValue | number:3 | 0.416 | 0.41621759842092865 |
+| supp-1631 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.9 | meanExceedanceUsd | number:2 | 28,816.72 | 28816.71580251067 |
+| supp-1632 | paper/tables/v31-var-expected.csv | rule=R4;confidence=0.9 | expectedCount | number:2 | 18.20 | 18.2 |
+| supp-1633 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1634 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | scored | number:0 | 182 | 182 |
+| supp-1635 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | exceedances | number:0 | 8 | 8 |
+| supp-1636 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | exceedanceRate | percent | 4.4 | 0.04395604395604396 |
+| supp-1637 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | kupiecPValue | number:3 | 0.703 | 0.7027202154489347 |
+| supp-1638 | paper/tables/e1-cargo-var.csv | rule=R4;confidence=0.95 | meanExceedanceUsd | number:2 | 27,242.14 | 27242.13802978732 |
+| supp-1639 | paper/tables/v31-var-expected.csv | rule=R4;confidence=0.95 | expectedCount | number:2 | 9.10 | 9.10 |
+| supp-1640 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1641 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | scored | number:0 | 182 | 182 |
+| supp-1642 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | exceedances | number:0 | 15 | 15 |
+| supp-1643 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | exceedanceRate | percent | 8.2 | 0.08241758241758242 |
+| supp-1644 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | kupiecPValue | number:3 | 0.416 | 0.41621759842092865 |
+| supp-1645 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 | 47196.09803229246 |
+| supp-1646 | paper/tables/v31-var-expected.csv | rule=R5;confidence=0.9 | expectedCount | number:2 | 18.20 | 18.2 |
+| supp-1647 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1648 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | scored | number:0 | 182 | 182 |
+| supp-1649 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | exceedances | number:0 | 9 | 9 |
+| supp-1650 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | exceedanceRate | percent | 4.9 | 0.04945054945054945 |
+| supp-1651 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | kupiecPValue | number:3 | 0.973 | 0.9728212200143598 |
+| supp-1652 | paper/tables/e1-cargo-var.csv | rule=R5;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 | 45582.638901450875 |
+| supp-1653 | paper/tables/v31-var-expected.csv | rule=R5;confidence=0.95 | expectedCount | number:2 | 9.10 | 9.10 |
+| supp-1654 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1655 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | scored | number:0 | 182 | 182 |
+| supp-1656 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | exceedances | number:0 | 17 | 17 |
+| supp-1657 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | exceedanceRate | percent | 9.3 | 0.09340659340659341 |
+| supp-1658 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | kupiecPValue | number:3 | 0.765 | 0.7645724955118938 |
+| supp-1659 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.9 | meanExceedanceUsd | number:2 | 42,213.72 | 42213.723906489126 |
+| supp-1660 | paper/tables/v31-var-expected.csv | rule=time_only;confidence=0.9 | expectedCount | number:2 | 18.20 | 18.2 |
+| supp-1661 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1662 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | scored | number:0 | 182 | 182 |
+| supp-1663 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | exceedances | number:0 | 9 | 9 |
+| supp-1664 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | exceedanceRate | percent | 4.9 | 0.04945054945054945 |
+| supp-1665 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | kupiecPValue | number:3 | 0.973 | 0.9728212200143598 |
+| supp-1666 | paper/tables/e1-cargo-var.csv | rule=time_only;confidence=0.95 | meanExceedanceUsd | number:2 | 45,935.90 | 45935.90066148464 |
+| supp-1667 | paper/tables/v31-var-expected.csv | rule=time_only;confidence=0.95 | expectedCount | number:2 | 9.10 | 9.10 |
+| supp-1668 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1669 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | scored | number:0 | 182 | 182 |
+| supp-1670 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | exceedances | number:0 | 15 | 15 |
+| supp-1671 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | exceedanceRate | percent | 8.2 | 0.08241758241758242 |
+| supp-1672 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | kupiecPValue | number:3 | 0.416 | 0.41621759842092865 |
+| supp-1673 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 | 47196.09803229246 |
+| supp-1674 | paper/tables/v31-var-expected.csv | rule=R2_keep_current_plan;confidence=0.9 | expectedCount | number:2 | 18.20 | 18.2 |
+| supp-1675 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1676 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | scored | number:0 | 182 | 182 |
+| supp-1677 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | exceedances | number:0 | 9 | 9 |
+| supp-1678 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | exceedanceRate | percent | 4.9 | 0.04945054945054945 |
+| supp-1679 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | kupiecPValue | number:3 | 0.973 | 0.9728212200143598 |
+| supp-1680 | paper/tables/e1-cargo-var.csv | rule=R2_keep_current_plan;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 | 45582.638901450875 |
+| supp-1681 | paper/tables/v31-var-expected.csv | rule=R2_keep_current_plan;confidence=0.95 | expectedCount | number:2 | 9.10 | 9.10 |
+| supp-1682 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | confidence | percent:0 | 90 | 0.9 |
+| supp-1683 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | scored | number:0 | 182 | 182 |
+| supp-1684 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | exceedances | number:0 | 15 | 15 |
+| supp-1685 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | exceedanceRate | percent | 8.2 | 0.08241758241758242 |
+| supp-1686 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | kupiecPValue | number:3 | 0.416 | 0.41621759842092865 |
+| supp-1687 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.9 | meanExceedanceUsd | number:2 | 47,196.10 | 47196.09803229246 |
+| supp-1688 | paper/tables/v31-var-expected.csv | rule=R2_defer_to_incumbent;confidence=0.9 | expectedCount | number:2 | 18.20 | 18.2 |
+| supp-1689 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | confidence | percent:0 | 95 | 0.95 |
+| supp-1690 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | scored | number:0 | 182 | 182 |
+| supp-1691 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | exceedances | number:0 | 9 | 9 |
+| supp-1692 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | exceedanceRate | percent | 4.9 | 0.04945054945054945 |
+| supp-1693 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | kupiecPValue | number:3 | 0.973 | 0.9728212200143598 |
+| supp-1694 | paper/tables/e1-cargo-var.csv | rule=R2_defer_to_incumbent;confidence=0.95 | meanExceedanceUsd | number:2 | 45,582.64 | 45582.638901450875 |
+| supp-1695 | paper/tables/v31-var-expected.csv | rule=R2_defer_to_incumbent;confidence=0.95 | expectedCount | number:2 | 9.10 | 9.10 |
+| supp-1696 | paper/tables/manuscript-settings.csv | parameter=tailThreshold | value | number:0 | 10,000 | 10000 |
+| supp-1697 | paper/tables/manuscript-settings.csv | parameter=alphaCvar | value | percent:0 | 95 | 0.95 |
+| supp-1698 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | estimate | percent | 20.9 | 0.2087912087912088 |
+| supp-1699 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | lower95 | percent | 14.8 | 0.14835164835164835 |
+| supp-1700 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | upper95 | percent | 26.9 | 0.2692307692307692 |
+| supp-1701 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | estimate | number:0 | 44,395 | 44394.6074052594 |
+| supp-1702 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | lower95 | number:0 | 29,725 | 29725.283640597427 |
+| supp-1703 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | upper95 | number:0 | 52,470 | 52469.50595527375 |
+| supp-1704 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | estimate | number:0 | 346,464 | 346464.12155536487 |
+| supp-1705 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | lower95 | number:0 | 252,932 | 252931.93438941013 |
+| supp-1706 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | upper95 | number:0 | 422,922 | 422921.55882450554 |
+| supp-1707 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | pairedCases | number:0 | 182 | 182 |
+| supp-1708 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | estimate | number:0 | 89,251 | 89250.60791275659 |
+| supp-1709 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 | cargo-5139 |
+| supp-1710 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | estimate | percent | 20.9 | 0.2087912087912088 |
+| supp-1711 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | lower95 | percent | 14.8 | 0.14835164835164835 |
+| supp-1712 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | upper95 | percent | 26.9 | 0.2692307692307692 |
+| supp-1713 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | estimate | number:0 | 44,395 | 44394.6074052594 |
+| supp-1714 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | lower95 | number:0 | 29,725 | 29725.283640597427 |
+| supp-1715 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | upper95 | number:0 | 52,470 | 52469.50595527375 |
+| supp-1716 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | estimate | number:0 | 346,464 | 346464.12155536487 |
+| supp-1717 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | lower95 | number:0 | 252,932 | 252931.93438941013 |
+| supp-1718 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | upper95 | number:0 | 422,922 | 422921.55882450554 |
+| supp-1719 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | pairedCases | number:0 | 182 | 182 |
+| supp-1720 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | estimate | number:0 | 89,251 | 89250.60791275659 |
+| supp-1721 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 | cargo-5139 |
+| supp-1722 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | estimate | percent | 0.5 | 0.005494505494505495 |
+| supp-1723 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | lower95 | percent | 0.0 | 0.0 |
+| supp-1724 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | upper95 | percent | 1.6 | 0.016483516483516484 |
+| supp-1725 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1726 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1727 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1728 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | estimate | number:0 | 346,464 | 346464.12155536487 |
+| supp-1729 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | lower95 | number:0 | 252,704 | 252704.26111397633 |
+| supp-1730 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | upper95 | number:0 | 422,922 | 422921.55882450554 |
+| supp-1731 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | pairedCases | number:0 | 182 | 182 |
+| supp-1732 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | estimate | number:0 | 87,741 | 87740.5705691615 |
+| supp-1733 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5198 | cargo-5198 |
+| supp-1734 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | estimate | percent | 0.0 | 0.0 |
+| supp-1735 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | lower95 | percent | 0.0 | 0.0 |
+| supp-1736 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | upper95 | percent | 0.0 | 0.0 |
+| supp-1737 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1738 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1739 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1740 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | estimate | number:0 | 128,526 | 128526.14327348466 |
+| supp-1741 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | lower95 | number:0 | 98,563 | 98562.81126535274 |
+| supp-1742 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | upper95 | number:0 | 168,053 | 168053.3482992066 |
+| supp-1743 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | pairedCases | number:0 | 111 | 111 |
+| supp-1744 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | estimate | number:0 | 0 | 0.0 |
+| supp-1745 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | estimate | percent | 4.4 | 0.04395604395604396 |
+| supp-1746 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | lower95 | percent | 1.6 | 0.016483516483516484 |
+| supp-1747 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | upper95 | percent | 7.7 | 0.07692307692307693 |
+| supp-1748 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1749 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1750 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1751 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | estimate | number:0 | 572,489 | 572488.6634831452 |
+| supp-1752 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | lower95 | number:0 | 388,344 | 388343.59090587706 |
+| supp-1753 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | upper95 | number:0 | 730,451 | 730451.3909582065 |
+| supp-1754 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | pairedCases | number:0 | 182 | 182 |
+| supp-1755 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | estimate | number:0 | 759,546 | 759545.9154191514 |
+| supp-1756 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5136 | cargo-5136 |
+| supp-1757 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | estimate | percent | 5.5 | 0.054945054945054944 |
+| supp-1758 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | lower95 | percent | 2.2 | 0.02197802197802198 |
+| supp-1759 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | upper95 | percent | 8.8 | 0.08791208791208792 |
+| supp-1760 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1761 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1762 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | upper95 | number:0 | 874 | 874.4685107975981 |
+| supp-1763 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | estimate | number:0 | 620,786 | 620786.3247138249 |
+| supp-1764 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | lower95 | number:0 | 451,679 | 451679.31862512016 |
+| supp-1765 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | upper95 | number:0 | 745,111 | 745110.5804769752 |
+| supp-1766 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | pairedCases | number:0 | 182 | 182 |
+| supp-1767 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | estimate | number:0 | 759,546 | 759545.9154191514 |
+| supp-1768 | paper/tables/e1-cost-tails.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5136 | cargo-5136 |
+| supp-1769 | paper/tables/manuscript-settings.csv | parameter=nominal90 | value | number:0 | 90 | 90 |
+| supp-1770 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | estimate | percent | 21.0 | 0.20994475138121546 |
+| supp-1771 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | lower95 | percent | 14.9 | 0.14917127071823205 |
+| supp-1772 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | upper95 | percent | 27.1 | 0.27071823204419887 |
+| supp-1773 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | estimate | number:0 | 44,487 | 44486.59593814291 |
+| supp-1774 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | lower95 | number:0 | 29,869 | 29869.13982574553 |
+| supp-1775 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretP90Usd | upper95 | number:0 | 52,509 | 52508.803930670954 |
+| supp-1776 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | estimate | number:0 | 347,153 | 347152.7655485948 |
+| supp-1777 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | lower95 | number:0 | 253,709 | 253709.37653572825 |
+| supp-1778 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=realisedCostCvar95Usd | upper95 | number:0 | 424,161 | 424161.3040372284 |
+| supp-1779 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | pairedCases | number:0 | 181 | 181 |
+| supp-1780 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | estimate | number:0 | 89,251 | 89250.60791275659 |
+| supp-1781 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=portwatch_robust;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 | cargo-5139 |
+| supp-1782 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | estimate | percent | 21.0 | 0.20994475138121546 |
+| supp-1783 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | lower95 | percent | 14.9 | 0.14917127071823205 |
+| supp-1784 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=probabilityCostRegretOver10000 | upper95 | percent | 27.1 | 0.27071823204419887 |
+| supp-1785 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | estimate | number:0 | 44,487 | 44486.59593814291 |
+| supp-1786 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | lower95 | number:0 | 29,869 | 29869.13982574553 |
+| supp-1787 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretP90Usd | upper95 | number:0 | 52,509 | 52508.803930670954 |
+| supp-1788 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | estimate | number:0 | 347,153 | 347152.7655485948 |
+| supp-1789 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | lower95 | number:0 | 253,709 | 253709.37653572825 |
+| supp-1790 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=realisedCostCvar95Usd | upper95 | number:0 | 424,161 | 424161.3040372284 |
+| supp-1791 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | pairedCases | number:0 | 181 | 181 |
+| supp-1792 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | estimate | number:0 | 89,251 | 89250.60791275659 |
+| supp-1793 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=time_only;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5139 | cargo-5139 |
+| supp-1794 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | estimate | percent | 0.6 | 0.0055248618784530384 |
+| supp-1795 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | lower95 | percent | 0.0 | 0.0 |
+| supp-1796 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=probabilityCostRegretOver10000 | upper95 | percent | 1.7 | 0.016574585635359115 |
+| supp-1797 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1798 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1799 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1800 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | estimate | number:0 | 347,153 | 347152.7655485948 |
+| supp-1801 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | lower95 | number:0 | 253,627 | 253626.9291983901 |
+| supp-1802 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=realisedCostCvar95Usd | upper95 | number:0 | 424,161 | 424161.3040372284 |
+| supp-1803 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | pairedCases | number:0 | 181 | 181 |
+| supp-1804 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | estimate | number:0 | 87,741 | 87740.5705691615 |
+| supp-1805 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R1;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5198 | cargo-5198 |
+| supp-1806 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | estimate | percent | 0.0 | 0.0 |
+| supp-1807 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | lower95 | percent | 0.0 | 0.0 |
+| supp-1808 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=probabilityCostRegretOver10000 | upper95 | percent | 0.0 | 0.0 |
+| supp-1809 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1810 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1811 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1812 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | estimate | number:0 | 128,526 | 128526.14327348466 |
+| supp-1813 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | lower95 | number:0 | 98,563 | 98562.81126535274 |
+| supp-1814 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=realisedCostCvar95Usd | upper95 | number:0 | 168,053 | 168053.3482992066 |
+| supp-1815 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | pairedCases | number:0 | 111 | 111 |
+| supp-1816 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R2;metric=costRegretWorstUsd | estimate | number:0 | 0 | 0.0 |
+| supp-1817 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | estimate | percent | 3.9 | 0.03867403314917127 |
+| supp-1818 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | lower95 | percent | 1.1 | 0.011049723756906077 |
+| supp-1819 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=probabilityCostRegretOver10000 | upper95 | percent | 6.6 | 0.06629834254143646 |
+| supp-1820 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1821 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1822 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1823 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | estimate | number:0 | 516,677 | 516677.44329179614 |
+| supp-1824 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | lower95 | number:0 | 356,760 | 356760.2665651157 |
+| supp-1825 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=realisedCostCvar95Usd | upper95 | number:0 | 639,788 | 639788.263607294 |
+| supp-1826 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | pairedCases | number:0 | 181 | 181 |
+| supp-1827 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | estimate | number:0 | 651,588 | 651587.6985119471 |
+| supp-1828 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R3;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5123 | cargo-5123 |
+| supp-1829 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | estimate | percent | 5.0 | 0.049723756906077346 |
+| supp-1830 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | lower95 | percent | 2.2 | 0.022099447513812154 |
+| supp-1831 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=probabilityCostRegretOver10000 | upper95 | percent | 8.3 | 0.08287292817679558 |
+| supp-1832 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1833 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1834 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretP90Usd | upper95 | number:0 | 515 | 515.0210418093411 |
+| supp-1835 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | estimate | number:0 | 568,485 | 568485.2220127857 |
+| supp-1836 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | lower95 | number:0 | 418,997 | 418997.45038699504 |
+| supp-1837 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=realisedCostCvar95Usd | upper95 | number:0 | 668,782 | 668781.9953655704 |
+| supp-1838 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | pairedCases | number:0 | 181 | 181 |
+| supp-1839 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | estimate | number:0 | 651,588 | 651587.6985119471 |
+| supp-1840 | paper/tables/e1-cost-tails-without-outlier.csv | domain=cargo;policy=R4;metric=costRegretWorstUsd | worstCaseIds | literal | cargo-5123 | cargo-5123 |
+| supp-1841 | paper/tables/manuscript-settings.csv | parameter=nominal90 | value | number:0 | 90 | 90 |
+| supp-1842 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | estimate | percent | 1.6 | 0.015789473684210527 |
+| supp-1843 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | lower95 | percent | 0.0 | 0.0 |
+| supp-1844 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=probabilityCostRegretOver10000 | upper95 | percent | 3.7 | 0.03684210526315789 |
+| supp-1845 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1846 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1847 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1848 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=realisedCostCvar95Usd | estimate | number:0 | 72,409 | 72409.21052631579 |
+| supp-1849 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=realisedCostCvar95Usd | lower95 | number:0 | 59,875 | 59874.70394736842 |
+| supp-1850 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=realisedCostCvar95Usd | upper95 | number:0 | 83,235 | 83234.5394736842 |
+| supp-1851 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretWorstUsd | pairedCases | number:0 | 190 | 190 |
+| supp-1852 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretWorstUsd | estimate | number:0 | 16,850 | 16850.0 |
+| supp-1853 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=portwatch_robust;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5015 | vessel-5015 |
+| supp-1854 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=probabilityCostRegretOver10000 | estimate | percent | 1.6 | 0.015789473684210527 |
+| supp-1855 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=probabilityCostRegretOver10000 | lower95 | percent | 0.0 | 0.0 |
+| supp-1856 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=probabilityCostRegretOver10000 | upper95 | percent | 3.7 | 0.03684210526315789 |
+| supp-1857 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretP90Usd | estimate | number:0 | 0 | 0.0 |
+| supp-1858 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1859 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretP90Usd | upper95 | number:0 | 0 | 0.0 |
+| supp-1860 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=realisedCostCvar95Usd | estimate | number:0 | 72,409 | 72409.21052631579 |
+| supp-1861 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=realisedCostCvar95Usd | lower95 | number:0 | 59,875 | 59874.70394736842 |
+| supp-1862 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=realisedCostCvar95Usd | upper95 | number:0 | 83,235 | 83234.5394736842 |
+| supp-1863 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretWorstUsd | pairedCases | number:0 | 190 | 190 |
+| supp-1864 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretWorstUsd | estimate | number:0 | 16,850 | 16850.0 |
+| supp-1865 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R1;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5015 | vessel-5015 |
+| supp-1866 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=probabilityCostRegretOver10000 | estimate | percent | 13.2 | 0.13157894736842105 |
+| supp-1867 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=probabilityCostRegretOver10000 | lower95 | percent | 8.4 | 0.08421052631578947 |
+| supp-1868 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=probabilityCostRegretOver10000 | upper95 | percent | 17.9 | 0.17894736842105263 |
+| supp-1869 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretP90Usd | estimate | number:0 | 39,512 | 39512.49999999999 |
+| supp-1870 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretP90Usd | lower95 | number:0 | 1,132 | 1132.3124999999998 |
+| supp-1871 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretP90Usd | upper95 | number:0 | 48,285 | 48284.999999999956 |
+| supp-1872 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=realisedCostCvar95Usd | estimate | number:0 | 92,547 | 92547.36842105263 |
+| supp-1873 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=realisedCostCvar95Usd | lower95 | number:0 | 85,205 | 85204.7697368421 |
+| supp-1874 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=realisedCostCvar95Usd | upper95 | number:0 | 98,141 | 98140.78947368421 |
+| supp-1875 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretWorstUsd | pairedCases | number:0 | 190 | 190 |
+| supp-1876 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretWorstUsd | estimate | number:0 | 104,250 | 104250.0 |
+| supp-1877 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R3;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5046 | vessel-5046 |
+| supp-1878 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=probabilityCostRegretOver10000 | estimate | percent | 10.5 | 0.10526315789473684 |
+| supp-1879 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=probabilityCostRegretOver10000 | lower95 | percent | 6.3 | 0.06315789473684211 |
+| supp-1880 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=probabilityCostRegretOver10000 | upper95 | percent | 14.7 | 0.14736842105263157 |
+| supp-1881 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretP90Usd | estimate | number:0 | 19,292 | 19292.499999999945 |
+| supp-1882 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretP90Usd | lower95 | number:0 | 0 | 0.0 |
+| supp-1883 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretP90Usd | upper95 | number:0 | 47,192 | 47192.5 |
+| supp-1884 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=realisedCostCvar95Usd | estimate | number:0 | 92,447 | 92447.36842105263 |
+| supp-1885 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=realisedCostCvar95Usd | lower95 | number:0 | 80,338 | 80337.5 |
+| supp-1886 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=realisedCostCvar95Usd | upper95 | number:0 | 105,611 | 105610.59210526315 |
+| supp-1887 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretWorstUsd | pairedCases | number:0 | 190 | 190 |
+| supp-1888 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretWorstUsd | estimate | number:0 | 89,175 | 89175.0 |
+| supp-1889 | paper/tables/e1-cost-tails.csv | domain=vessel;policy=R4;metric=costRegretWorstUsd | worstCaseIds | literal | vessel-5076 | vessel-5076 |
+| supp-1890 | paper/tables/manuscript-settings.csv | parameter=nominal90 | value | number:0 | 90 | 90 |
+| supp-1891 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | k | number:1 | 1.0 | 1.0 |
+| supp-1892 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | m | number:0 | 1 | 1 |
+| supp-1893 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | pairs | number:0 | 182 | 182 |
+| supp-1894 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | switches | number:0 | 0 | 0 |
+| supp-1895 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1896 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1897 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=1 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1898 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | switches | number:0 | 0 | 0 |
+| supp-1899 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1900 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1901 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=1 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1902 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | k | number:1 | 1.0 | 1.0 |
+| supp-1903 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | m | number:0 | 2 | 2 |
+| supp-1904 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | pairs | number:0 | 182 | 182 |
+| supp-1905 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | switches | number:0 | 0 | 0 |
+| supp-1906 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1907 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1908 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=2 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1909 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | switches | number:0 | 1 | 1 |
+| supp-1910 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | deltaRegretUsd | number:0 | 482 | 482.09104708330494 |
+| supp-1911 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1912 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=2 | deltaUpper95Usd | number:0 | 1,446 | 1446.273141249915 |
+| supp-1913 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | k | number:1 | 1.0 | 1.0 |
+| supp-1914 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | m | number:0 | 4 | 4 |
+| supp-1915 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | pairs | number:0 | 182 | 182 |
+| supp-1916 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | switches | number:0 | 0 | 0 |
+| supp-1917 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1918 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1919 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.0;m=4 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1920 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | switches | number:0 | 2 | 2 |
+| supp-1921 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | deltaRegretUsd | number:0 | -1,587 | -1586.9912034196354 |
+| supp-1922 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | deltaLower95Usd | number:0 | -6,207 | -6207.246751508821 |
+| supp-1923 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.0;m=4 | deltaUpper95Usd | number:0 | 1,446 | 1446.273141249915 |
+| supp-1924 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | k | number:1 | 1.5 | 1.5 |
+| supp-1925 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | m | number:0 | 1 | 1 |
+| supp-1926 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | pairs | number:0 | 182 | 182 |
+| supp-1927 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | switches | number:0 | 0 | 0 |
+| supp-1928 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1929 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1930 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=1 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1931 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | switches | number:0 | 0 | 0 |
+| supp-1932 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1933 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1934 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=1 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1935 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | k | number:1 | 1.5 | 1.5 |
+| supp-1936 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | m | number:0 | 2 | 2 |
+| supp-1937 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | pairs | number:0 | 182 | 182 |
+| supp-1938 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | switches | number:0 | 0 | 0 |
+| supp-1939 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1940 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1941 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=2 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1942 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | switches | number:0 | 2 | 2 |
+| supp-1943 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | deltaRegretUsd | number:0 | -1,587 | -1586.9912034196354 |
+| supp-1944 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | deltaLower95Usd | number:0 | -6,207 | -6207.246751508821 |
+| supp-1945 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=2 | deltaUpper95Usd | number:0 | 1,446 | 1446.273141249915 |
+| supp-1946 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | k | number:1 | 1.5 | 1.5 |
+| supp-1947 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | m | number:0 | 4 | 4 |
+| supp-1948 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | pairs | number:0 | 182 | 182 |
+| supp-1949 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | switches | number:0 | 0 | 0 |
+| supp-1950 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1951 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1952 | paper/tables/v3-stress-grid.csv | rule=R1;k=1.5;m=4 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1953 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | switches | number:0 | 3 | 3 |
+| supp-1954 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | deltaRegretUsd | number:0 | -5,167 | -5167.143393045719 |
+| supp-1955 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | deltaLower95Usd | number:0 | -14,879 | -14878.62106988413 |
+| supp-1956 | paper/tables/v3-stress-grid.csv | rule=R3;k=1.5;m=4 | deltaUpper95Usd | number:0 | 964 | 964.1820941666099 |
+| supp-1957 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | k | number:1 | 2.0 | 2.0 |
+| supp-1958 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | m | number:0 | 1 | 1 |
+| supp-1959 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | pairs | number:0 | 182 | 182 |
+| supp-1960 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | switches | number:0 | 0 | 0 |
+| supp-1961 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1962 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1963 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=1 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1964 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | switches | number:0 | 1 | 1 |
+| supp-1965 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | deltaRegretUsd | number:0 | 482 | 482.09104708330494 |
+| supp-1966 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1967 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=1 | deltaUpper95Usd | number:0 | 1,446 | 1446.273141249915 |
+| supp-1968 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | k | number:1 | 2.0 | 2.0 |
+| supp-1969 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | m | number:0 | 2 | 2 |
+| supp-1970 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | pairs | number:0 | 182 | 182 |
+| supp-1971 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | switches | number:0 | 0 | 0 |
+| supp-1972 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1973 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1974 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=2 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1975 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | switches | number:0 | 2 | 2 |
+| supp-1976 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | deltaRegretUsd | number:0 | -1,587 | -1586.9912034196354 |
+| supp-1977 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | deltaLower95Usd | number:0 | -6,207 | -6207.246751508821 |
+| supp-1978 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=2 | deltaUpper95Usd | number:0 | 1,446 | 1446.273141249915 |
+| supp-1979 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | k | number:1 | 2.0 | 2.0 |
+| supp-1980 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | m | number:0 | 4 | 4 |
+| supp-1981 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | pairs | number:0 | 182 | 182 |
+| supp-1982 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | switches | number:0 | 0 | 0 |
+| supp-1983 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1984 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1985 | paper/tables/v3-stress-grid.csv | rule=R1;k=2.0;m=4 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1986 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | switches | number:0 | 4 | 4 |
+| supp-1987 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | deltaRegretUsd | number:0 | -5,139 | -5138.9125822625765 |
+| supp-1988 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | deltaLower95Usd | number:0 | -14,823 | -14822.6459393861 |
+| supp-1989 | paper/tables/v3-stress-grid.csv | rule=R3;k=2.0;m=4 | deltaUpper95Usd | number:0 | 992 | 992.4129049497519 |
+| supp-1990 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | k | number:1 | 3.0 | 3.0 |
+| supp-1991 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | m | number:0 | 1 | 1 |
+| supp-1992 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | pairs | number:0 | 182 | 182 |
+| supp-1993 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | switches | number:0 | 0 | 0 |
+| supp-1994 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-1995 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-1996 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=1 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-1997 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | switches | number:0 | 2 | 2 |
+| supp-1998 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | deltaRegretUsd | number:0 | -1,587 | -1586.9912034196354 |
+| supp-1999 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | deltaLower95Usd | number:0 | -6,207 | -6207.246751508821 |
+| supp-2000 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=1 | deltaUpper95Usd | number:0 | 1,446 | 1446.273141249915 |
+| supp-2001 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | k | number:1 | 3.0 | 3.0 |
+| supp-2002 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | m | number:0 | 2 | 2 |
+| supp-2003 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | pairs | number:0 | 182 | 182 |
+| supp-2004 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | switches | number:0 | 0 | 0 |
+| supp-2005 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-2006 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-2007 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=2 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-2008 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | switches | number:0 | 3 | 3 |
+| supp-2009 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | deltaRegretUsd | number:0 | -5,167 | -5167.143393045719 |
+| supp-2010 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | deltaLower95Usd | number:0 | -14,879 | -14878.62106988413 |
+| supp-2011 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=2 | deltaUpper95Usd | number:0 | 964 | 964.1820941666099 |
+| supp-2012 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | k | number:1 | 3.0 | 3.0 |
+| supp-2013 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | m | number:0 | 4 | 4 |
+| supp-2014 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | pairs | number:0 | 182 | 182 |
+| supp-2015 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | switches | number:0 | 0 | 0 |
+| supp-2016 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-2017 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-2018 | paper/tables/v3-stress-grid.csv | rule=R1;k=3.0;m=4 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-2019 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | switches | number:0 | 4 | 4 |
+| supp-2020 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | deltaRegretUsd | number:0 | -5,139 | -5138.9125822625765 |
+| supp-2021 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | deltaLower95Usd | number:0 | -14,823 | -14822.6459393861 |
+| supp-2022 | paper/tables/v3-stress-grid.csv | rule=R3;k=3.0;m=4 | deltaUpper95Usd | number:0 | 992 | 992.4129049497519 |
+| supp-2023 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | k | number:1 | 5.0 | 5.0 |
+| supp-2024 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | m | number:0 | 1 | 1 |
+| supp-2025 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | pairs | number:0 | 182 | 182 |
+| supp-2026 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | switches | number:0 | 0 | 0 |
+| supp-2027 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-2028 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-2029 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=1 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-2030 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | switches | number:0 | 2 | 2 |
+| supp-2031 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | deltaRegretUsd | number:0 | -1,587 | -1586.9912034196354 |
+| supp-2032 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | deltaLower95Usd | number:0 | -6,207 | -6207.246751508821 |
+| supp-2033 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=1 | deltaUpper95Usd | number:0 | 1,446 | 1446.273141249915 |
+| supp-2034 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | k | number:1 | 5.0 | 5.0 |
+| supp-2035 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | m | number:0 | 2 | 2 |
+| supp-2036 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | pairs | number:0 | 182 | 182 |
+| supp-2037 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | switches | number:0 | 0 | 0 |
+| supp-2038 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-2039 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-2040 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=2 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-2041 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | switches | number:0 | 3 | 3 |
+| supp-2042 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | deltaRegretUsd | number:0 | -5,167 | -5167.143393045719 |
+| supp-2043 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | deltaLower95Usd | number:0 | -14,879 | -14878.62106988413 |
+| supp-2044 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=2 | deltaUpper95Usd | number:0 | 964 | 964.1820941666099 |
+| supp-2045 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | k | number:1 | 5.0 | 5.0 |
+| supp-2046 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | m | number:0 | 4 | 4 |
+| supp-2047 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | pairs | number:0 | 182 | 182 |
+| supp-2048 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | switches | number:0 | 0 | 0 |
+| supp-2049 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | deltaRegretUsd | number:0 | 0 | 0.0 |
+| supp-2050 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | deltaLower95Usd | number:0 | 0 | 0.0 |
+| supp-2051 | paper/tables/v3-stress-grid.csv | rule=R1;k=5.0;m=4 | deltaUpper95Usd | number:0 | 0 | 0.0 |
+| supp-2052 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | switches | number:0 | 4 | 4 |
+| supp-2053 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | deltaRegretUsd | number:0 | -5,139 | -5138.9125822625765 |
+| supp-2054 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | deltaLower95Usd | number:0 | -14,823 | -14822.6459393861 |
+| supp-2055 | paper/tables/v3-stress-grid.csv | rule=R3;k=5.0;m=4 | deltaUpper95Usd | number:0 | 992 | 992.4129049497519 |
+| supp-2056 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | k | number:1 | 1.0 | 1.0 |
+| supp-2057 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | m | number:0 | 1 | 1 |
+| supp-2058 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | options | number:0 | 612 | 612 |
+| supp-2059 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 0 | 0.0 |
+| supp-2060 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 0 | 0.0 |
+| supp-2061 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 0 | 0.0 |
+| supp-2062 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | rawWaitDeltaMeanHours | number:2 | 0.00 | 0.0 |
+| supp-2063 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 0.00 | 0.0 |
+| supp-2064 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | k | number:1 | 1.0 | 1.0 |
+| supp-2065 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | m | number:0 | 2 | 2 |
+| supp-2066 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | options | number:0 | 612 | 612 |
+| supp-2067 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 89 | 88.57940809444264 |
+| supp-2068 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 411 | 411.0828460405118 |
+| supp-2069 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 145 | 144.83636405757716 |
+| supp-2070 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | rawWaitDeltaMeanHours | number:2 | 0.09 | 0.09454908821148557 |
+| supp-2071 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 0.91 | 0.9111306021780585 |
+| supp-2072 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | k | number:1 | 1.0 | 1.0 |
+| supp-2073 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | m | number:0 | 4 | 4 |
+| supp-2074 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | options | number:0 | 612 | 612 |
+| supp-2075 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 310 | 309.59506370310964 |
+| supp-2076 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 1,260 | 1259.516979820818 |
+| supp-2077 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 528 | 527.60859915115 |
+| supp-2078 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | rawWaitDeltaMeanHours | number:2 | 0.28 | 0.28364726463445683 |
+| supp-2079 | paper/tables/v31-wait-mechanism.csv | k=1.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 3.12 | 3.1178248042329324 |
+| supp-2080 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | k | number:1 | 1.5 | 1.5 |
+| supp-2081 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | m | number:0 | 1 | 1 |
+| supp-2082 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | options | number:0 | 612 | 612 |
+| supp-2083 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 36 | 35.90440756372787 |
+| supp-2084 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 188 | 188.21832756463044 |
+| supp-2085 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 58 | 57.91441228795156 |
+| supp-2086 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | rawWaitDeltaMeanHours | number:2 | 0.00 | 0.0032963726231641506 |
+| supp-2087 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=1 | floorCorrectionDeltaMeanHours | number:2 | 0.41 | 0.41237278424791185 |
+| supp-2088 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | k | number:1 | 1.5 | 1.5 |
+| supp-2089 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | m | number:0 | 2 | 2 |
+| supp-2090 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | options | number:0 | 612 | 612 |
+| supp-2091 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 181 | 180.97980085025 |
+| supp-2092 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 788 | 788.425428034232 |
+| supp-2093 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 303 | 303.27937815646874 |
+| supp-2094 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | rawWaitDeltaMeanHours | number:2 | 0.10 | 0.10114183345781391 |
+| supp-2095 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=2 | floorCorrectionDeltaMeanHours | number:2 | 1.99 | 1.9934238889751754 |
+| supp-2096 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | k | number:1 | 1.5 | 1.5 |
+| supp-2097 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | m | number:0 | 4 | 4 |
+| supp-2098 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | options | number:0 | 612 | 612 |
+| supp-2099 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 515 | 515.0337252410225 |
+| supp-2100 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 2,002 | 2002.2064014320142 |
+| supp-2101 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 936 | 935.9077305611063 |
+| supp-2102 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | rawWaitDeltaMeanHours | number:2 | 0.30 | 0.2968327551271134 |
+| supp-2103 | paper/tables/v31-wait-mechanism.csv | k=1.5;m=4 | floorCorrectionDeltaMeanHours | number:2 | 5.41 | 5.408309091876108 |
+| supp-2104 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | k | number:1 | 2.0 | 2.0 |
+| supp-2105 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | m | number:0 | 1 | 1 |
+| supp-2106 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | options | number:0 | 612 | 612 |
+| supp-2107 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 78 | 78.1530326089448 |
+| supp-2108 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 376 | 376.1460922347619 |
+| supp-2109 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 123 | 122.52316491406236 |
+| supp-2110 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | rawWaitDeltaMeanHours | number:2 | -0.06 | -0.05517082289002617 |
+| supp-2111 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 0.91 | 0.9111306021780585 |
+| supp-2112 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | k | number:1 | 2.0 | 2.0 |
+| supp-2113 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | m | number:0 | 2 | 2 |
+| supp-2114 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | options | number:0 | 612 | 612 |
+| supp-2115 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 277 | 276.7494972980274 |
+| supp-2116 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 1,170 | 1170.094402131932 |
+| supp-2117 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 454 | 454.0284242211128 |
+| supp-2118 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | rawWaitDeltaMeanHours | number:2 | -0.02 | -0.01579255756856676 |
+| supp-2119 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 3.12 | 3.1178248042329324 |
+| supp-2120 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | k | number:1 | 2.0 | 2.0 |
+| supp-2121 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | m | number:0 | 4 | 4 |
+| supp-2122 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | options | number:0 | 612 | 612 |
+| supp-2123 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 700 | 699.9792401789248 |
+| supp-2124 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 2,772 | 2771.688352243199 |
+| supp-2125 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 1,314 | 1313.5077676967085 |
+| supp-2126 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | rawWaitDeltaMeanHours | number:2 | 0.06 | 0.0629639730743521 |
+| supp-2127 | paper/tables/v31-wait-mechanism.csv | k=2.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 7.72 | 7.719706183261909 |
+| supp-2128 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | k | number:1 | 3.0 | 3.0 |
+| supp-2129 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | m | number:0 | 1 | 1 |
+| supp-2130 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | options | number:0 | 612 | 612 |
+| supp-2131 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 167 | 166.98278725183835 |
+| supp-2132 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 729 | 729.3244405017831 |
+| supp-2133 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 270 | 269.8100467490149 |
+| supp-2134 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | rawWaitDeltaMeanHours | number:2 | -0.30 | -0.2980380873491361 |
+| supp-2135 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 1.99 | 1.9896440955523713 |
+| supp-2136 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | k | number:1 | 3.0 | 3.0 |
+| supp-2137 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | m | number:0 | 2 | 2 |
+| supp-2138 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | options | number:0 | 612 | 612 |
+| supp-2139 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 478 | 477.65784045471446 |
+| supp-2140 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 1,916 | 1916.390850010175 |
+| supp-2141 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 813 | 813.4687614530267 |
+| supp-2142 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | rawWaitDeltaMeanHours | number:2 | -0.50 | -0.5015270864867867 |
+| supp-2143 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 5.40 | 5.400675237898874 |
+| supp-2144 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | k | number:1 | 3.0 | 3.0 |
+| supp-2145 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | m | number:0 | 4 | 4 |
+| supp-2146 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | options | number:0 | 612 | 612 |
+| supp-2147 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 1,125 | 1125.3340438026698 |
+| supp-2148 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 4,281 | 4280.803312509076 |
+| supp-2149 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 2,237 | 2236.527854463493 |
+| supp-2150 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | rawWaitDeltaMeanHours | number:2 | -0.91 | -0.908505084762088 |
+| supp-2151 | paper/tables/v31-wait-mechanism.csv | k=3.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 12.35 | 12.34860725994582 |
+| supp-2152 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | k | number:1 | 5.0 | 5.0 |
+| supp-2153 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | m | number:0 | 1 | 1 |
+| supp-2154 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | options | number:0 | 612 | 612 |
+| supp-2155 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | meanWaitDeltaMedianAbsUsd | number:0 | 264 | 264.4695098169492 |
+| supp-2156 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | tailWaitDeltaMedianAbsUsd | number:0 | 1,087 | 1087.0136445351861 |
+| supp-2157 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 461 | 461.18412712967256 |
+| supp-2158 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | rawWaitDeltaMeanHours | number:2 | -1.58 | -1.5768819957261282 |
+| supp-2159 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=1 | floorCorrectionDeltaMeanHours | number:2 | 3.99 | 3.9934965164022116 |
+| supp-2160 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | k | number:1 | 5.0 | 5.0 |
+| supp-2161 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | m | number:0 | 2 | 2 |
+| supp-2162 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | options | number:0 | 612 | 612 |
+| supp-2163 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | meanWaitDeltaMedianAbsUsd | number:0 | 688 | 688.4487471064194 |
+| supp-2164 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | tailWaitDeltaMedianAbsUsd | number:0 | 2,557 | 2556.759531335043 |
+| supp-2165 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 1,310 | 1310.2651471594218 |
+| supp-2166 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | rawWaitDeltaMeanHours | number:2 | -3.06 | -3.059214903240771 |
+| supp-2167 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=2 | floorCorrectionDeltaMeanHours | number:2 | 9.50 | 9.504707233249652 |
+| supp-2168 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | k | number:1 | 5.0 | 5.0 |
+| supp-2169 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | m | number:0 | 4 | 4 |
+| supp-2170 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | options | number:0 | 612 | 612 |
+| supp-2171 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | meanWaitDeltaMedianAbsUsd | number:0 | 1,556 | 1555.9922154300775 |
+| supp-2172 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | tailWaitDeltaMedianAbsUsd | number:0 | 5,627 | 5627.45384287048 |
+| supp-2173 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | totalCvarWaitDeltaMedianAbsUsd | number:0 | 3,406 | 3405.9592187911257 |
+| supp-2174 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | rawWaitDeltaMeanHours | number:2 | -6.02 | -6.023880718270055 |
+| supp-2175 | paper/tables/v31-wait-mechanism.csv | k=5.0;m=4 | floorCorrectionDeltaMeanHours | number:2 | 20.61 | 20.605640585520476 |
+| supp-2176 | paper/tables/e6-r5-gain.csv | scenario=Nominal | pairedCases | number:0 | 182 | 182 |
+| supp-2177 | paper/tables/e6-r5-gain.csv | scenario=Nominal | gainUsd | number:0 | 9,121 | 9120.65570576116 |
+| supp-2178 | paper/tables/e6-r5-gain.csv | scenario=Nominal | gainLower95Usd | number:0 | 6,386 | 6385.6678719043375 |
+| supp-2179 | paper/tables/e6-r5-gain.csv | scenario=Nominal | gainUpper95Usd | number:0 | 12,029 | 12028.769001105718 |
+| supp-2180 | paper/tables/e6-r5-gain.csv | scenario=Nominal | retainedFraction | percent:1 | 100.0 | 1.0 |
+| supp-2181 | paper/tables/e6-r5-gain.csv | scenario=Nominal | retainedLower95 | percent:1 | 100.0 | 1.0 |
+| supp-2182 | paper/tables/e6-r5-gain.csv | scenario=Nominal | retainedUpper95 | percent:1 | 100.0 | 1.0 |
+| supp-2183 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | pairedCases | number:0 | 182 | 182 |
+| supp-2184 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | gainUsd | number:0 | 9,412 | 9411.923094859167 |
+| supp-2185 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | gainLower95Usd | number:0 | 6,610 | 6610.387190315681 |
+| supp-2186 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | gainUpper95Usd | number:0 | 12,402 | 12401.53356607561 |
+| supp-2187 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | retainedFraction | percent:1 | 103.2 | 1.031934917674178 |
+| supp-2188 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | retainedLower95 | percent:1 | 100.7 | 1.007301122940391 |
+| supp-2189 | paper/tables/e6-r5-gain.csv | scenario=Heavy tail | retainedUpper95 | percent:1 | 106.9 | 1.0694768625625668 |
+| supp-2190 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | pairedCases | number:0 | 182 | 182 |
+| supp-2191 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | gainUsd | number:0 | 8,815 | 8815.377888252668 |
+| supp-2192 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | gainLower95Usd | number:0 | 6,159 | 6159.4662827072525 |
+| supp-2193 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | gainUpper95Usd | number:0 | 11,689 | 11688.735869755952 |
+| supp-2194 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | retainedFraction | percent:1 | 96.7 | 0.966528961583797 |
+| supp-2195 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | retainedLower95 | percent:1 | 94.7 | 0.9470626159222437 |
+| supp-2196 | paper/tables/e6-r5-gain.csv | scenario=Shorter closure | retainedUpper95 | percent:1 | 98.1 | 0.9812798615229609 |
+| supp-2197 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | pairedCases | number:0 | 182 | 182 |
+| supp-2198 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | gainUsd | number:0 | 9,494 | 9494.394114790402 |
+| supp-2199 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | gainLower95Usd | number:0 | 6,673 | 6673.327683957117 |
+| supp-2200 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | gainUpper95Usd | number:0 | 12,494 | 12494.260964682737 |
+| supp-2201 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | retainedFraction | percent:1 | 104.1 | 1.0409771425527186 |
+| supp-2202 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | retainedLower95 | percent:1 | 102.6 | 1.026123868731118 |
+| supp-2203 | paper/tables/e6-r5-gain.csv | scenario=Longer closure | retainedUpper95 | percent:1 | 106.0 | 1.0604375079983444 |
+| supp-2204 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | pairedCases | number:0 | 182 | 182 |
+| supp-2205 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | gainUsd | number:0 | 9,123 | 9123.372303892607 |
+| supp-2206 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | gainLower95Usd | number:0 | 6,386 | 6386.411163940529 |
+| supp-2207 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | gainUpper95Usd | number:0 | 12,037 | 12037.117169584213 |
+| supp-2208 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | retainedFraction | percent:1 | 100.0 | 1.0002978511873581 |
+| supp-2209 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | retainedLower95 | percent:1 | 99.9 | 0.9992798583270344 |
+| supp-2210 | paper/tables/e6-r5-gain.csv | scenario=Correlated delays | retainedUpper95 | percent:1 | 100.1 | 1.0011818395073067 |
+| supp-2211 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | pairedCases | number:0 | 182 | 182 |
+| supp-2212 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | gainUsd | number:0 | 7,246 | 7245.828863403706 |
+| supp-2213 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | gainLower95Usd | number:0 | 4,879 | 4878.77901461941 |
+| supp-2214 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | gainUpper95Usd | number:0 | 9,833 | 9833.389395358065 |
+| supp-2215 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | retainedFraction | percent:1 | 79.4 | 0.7944416604638195 |
+| supp-2216 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | retainedLower95 | percent:1 | 74.3 | 0.7428000922055401 |
+| supp-2217 | paper/tables/e6-r5-gain.csv | scenario=Fuel shock | retainedUpper95 | percent:1 | 83.3 | 0.8326012468473901 |
+| supp-2218 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | pairedCases | number:0 | 182 | 182 |
+| supp-2219 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | gainUsd | number:0 | 8,000 | 8000.05681523832 |
+| supp-2220 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | gainLower95Usd | number:0 | 5,431 | 5431.436027400975 |
+| supp-2221 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | gainUpper95Usd | number:0 | 10,743 | 10742.708540035614 |
+| supp-2222 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | retainedFraction | percent:1 | 87.7 | 0.8771361482469948 |
+| supp-2223 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | retainedLower95 | percent:1 | 81.2 | 0.8123970679838264 |
+| supp-2224 | paper/tables/e6-r5-gain.csv | scenario=Compound adverse | retainedUpper95 | percent:1 | 94.0 | 0.9399055413232626 |

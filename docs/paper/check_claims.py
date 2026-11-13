@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from functools import cache
 import io
 import json
@@ -15,6 +15,13 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+# Presentation units and precision. Fixed nominal percentages use percent:0.
+DISPLAY_FORMATS = {
+    "error": (Decimal("1"), 2),
+    "percent": (Decimal("100"), 1),
+    "usd": (Decimal("1"), 0),
+    "basis-points": (Decimal("10000"), 1),
+}
 CLAIM = re.compile(r"\\claim\{([A-Za-z][A-Za-z0-9-]*)\}")
 
 
@@ -54,12 +61,23 @@ def source_value(relative, selector, column):
 def present(value, spec):
     if spec == "literal":
         return str(value)
-    kind, precision = spec.split(":", 1)
-    if kind == "scientific":
-        return f"{float(value):.{int(precision)}e}"
-    transforms = {"number": Decimal("1"), "percent": Decimal("100"), "thousands": Decimal(".001")}
-    adjusted = Decimal(str(value)) * transforms[kind]
-    return f"{adjusted:,.{int(precision)}f}"
+    with localcontext() as context:
+        context.rounding = ROUND_HALF_EVEN
+        number = Decimal(str(value))
+        if spec in DISPLAY_FORMATS:
+            scale, precision = DISPLAY_FORMATS[spec]
+        else:
+            kind, places = spec.split(":", 1)
+            precision = int(places)
+            if kind == "scientific":
+                coefficient, exponent = format(number, f".{precision}e").split("e")
+                return rf"{coefficient}\times 10^{{{int(exponent)}}}"
+            transforms = {"number": Decimal("1"), "percent": Decimal("100"), "thousands": Decimal(".001")}
+            scale = transforms[kind]
+        adjusted = (number * scale).quantize(Decimal(1).scaleb(-precision))
+        if adjusted.is_zero():
+            adjusted = abs(adjusted)
+        return f"{adjusted:,.{precision}f}"
 
 
 def records(ledger="CLAIMS.md"):
@@ -68,15 +86,20 @@ def records(ledger="CLAIMS.md"):
         if not line.startswith("| "):
             continue
         fields = [field.strip().strip(chr(96)) for field in line.strip("|").split("|")]
-        key, path, selector, column, spec, displayed = fields
+        key, path, selector, column, spec, displayed, exact = fields
         if key == "Claim":
             continue
         if key in rows:
             raise ValueError(f"Duplicate claim ID {key}")
-        actual = present(source_value(path, selector, column), spec)
+        source = source_value(path, selector, column)
+        if str(source) != exact:
+            raise ValueError(f"{key}: exact ledger value {exact} differs from {source}")
+        actual = present(source, spec)
         if actual != displayed:
             raise ValueError(f"{key}: ledger has {displayed}, source produces {actual}")
-        if not re.fullmatch(r"(?:[-0-9.,]+(?:e[+-]\d+)?|(?:cargo|vessel)-\d+)", actual):
+        if not re.fullmatch(
+            r"(?:[-0-9.,]+(?:\\times 10\^\{[-+]?\d+\})?|(?:cargo|vessel)-\d+)", actual,
+        ):
             raise ValueError(f"{key}: unsupported numeric display {actual}")
         rows[key] = actual
     return rows
@@ -96,6 +119,7 @@ def manuscript_claims(source, values_file="claims-values.tex"):
         r"\\(?:label|ref|cite|eqref|includegraphics|input|path|bibliography|bibliographystyle|IEEEtriggeratref)"
         r"(?:\[[^\]]*\])?\{[^{}]*\}", "", body,
     )
+    body = re.sub(r"\\texttt\{-\{\}-(?:e7|all|regime)\}", "", body)
     body = re.sub(r"\\multicolumn\{\d+\}", "", body)
     body = re.sub(r"\b(?:E[1-7]|R[1-5]|RQ[1-3]|S10|ERA5)\b", "", body)
     # Exempt standalone algebraic constants inside math only. Fractions,

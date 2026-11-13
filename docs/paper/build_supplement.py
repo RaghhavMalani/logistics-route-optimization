@@ -29,8 +29,9 @@ class Supplement:
     def number(self, filename, row, keys, column, spec="number:0"):
         name = f"supp-{len(self.records) + 1}"
         selector = ";".join(f"{key}={row[key]}" for key in keys)
-        value = present(row[column], spec)
-        self.records.append((name, f"paper/tables/{filename}.csv", selector, column, spec, value))
+        exact = row[column]
+        value = present(exact, spec)
+        self.records.append((name, f"paper/tables/{filename}.csv", selector, column, spec, value, exact))
         return rf"\claim{{{name}}}"
 
     def fields(self, filename, row, keys, columns):
@@ -69,7 +70,7 @@ class Supplement:
                 for method in ("base", "static", "rolling"):
                     row = values[lead, method]
                     metrics.append(" / ".join(self.fields(name, row, keys, (
-                        ("coverage", "percent:2"), ("meanWidth", "number:2"), ("meanIntervalScore", "number:2"),
+                        ("coverage", "percent"), ("meanWidth", "number:2"), ("meanIntervalScore", "number:2"),
                     ))))
                 cells.append([label, *metrics])
             self.grid(["Lead (days)", "Base: cov. / width / score", "Static: cov. / width / score",
@@ -91,8 +92,8 @@ class Supplement:
         point = [r for r in rows if r["variant"] == "point"]
         self.grid(["Lead", "Baseline MAE", "Regime MAE", r"$\Delta$ MAE [CI]"], [
             ["Pooled" if r["lead"] == "all" else self.number(name, r, keys, "lead"),
-             *self.fields(name, r, keys, [("baseline", "number:3"), ("regime", "number:3")]),
-             delta(r, "number:3")]
+             *self.fields(name, r, keys, [("baseline", "error"), ("regime", "error")]),
+             delta(r, "error")]
             for r in point
         ])
         for variant in ("static", "raw"):
@@ -107,7 +108,7 @@ class Supplement:
                 self.grid(["Lead", r"$\Delta$ coverage [CI]", r"$\Delta$ width [CI]", r"$\Delta$ interval score [CI]"], [
                     ["Pooled" if lead == "all" else self.number(name, lookup[lead, "coverage"], keys, "lead"),
                      *[delta(lookup[lead, metric], spec) for metric, spec in (
-                         ("coverage", "percent:2"), ("width", "number:2"), ("intervalScore", "number:2"),
+                         ("coverage", "percent"), ("width", "number:2"), ("intervalScore", "number:2"),
                      )]]
                     for lead in dict.fromkeys(r["lead"] for r in group)
                 ])
@@ -131,7 +132,7 @@ class Supplement:
                     cells = []
                     for arm in ("baseline", "regime"):
                         cells.append(" / ".join(self.number(name, lookup[lead, metric], keys, arm, spec)
-                                     for metric, spec in (("coverage", "percent:2"), ("width", "number:2"),
+                                     for metric, spec in (("coverage", "percent"), ("width", "number:2"),
                                                           ("intervalScore", "number:2"))))
                     values.append([label, *cells])
                 self.grid(["Lead", "History/calendar: cov. / width / score",
@@ -156,7 +157,7 @@ class Supplement:
              *self.fields(name, r, ("stratum", "model"), [
                  ("spells", "number:0"), ("completed", "number:0"), ("censored", "number:0"),
              ]),
-             *(self.fields(name, r, ("stratum", "model"), [("maeDays", "number:3"), ("biasDays", "number:3")])
+             *(self.fields(name, r, ("stratum", "model"), [("maeDays", "error"), ("biasDays", "number:3")])
                if r["maeDays"] else ("--", "--"))]
             for r in self.table(name)
         ])
@@ -173,7 +174,7 @@ class Supplement:
         for r in self.table(name):
             level, n, events, rate, pval, excess = self.fields(name, r, keys, [
                 ("confidence", "percent:0"), ("scored", "number:0"), ("exceedances", "number:0"),
-                ("exceedanceRate", "percent:2"), ("kupiecPValue", "number:3"), ("meanExceedanceUsd", "number:2"),
+                ("exceedanceRate", "percent"), ("kupiecPValue", "number:3"), ("meanExceedanceUsd", "number:2"),
             ])
             expected_count = self.number("v31-var-expected", expected[r["rule"], r["confidence"]],
                                          keys, "expectedCount", "number:2")
@@ -202,7 +203,7 @@ class Supplement:
             for policy in policies:
                 fields = []
                 for metric, spec in [
-                    ("probabilityCostRegretOver10000", "percent:2"), ("costRegretP90Usd", "number:0"),
+                    ("probabilityCostRegretOver10000", "percent"), ("costRegretP90Usd", "number:0"),
                     ("realisedCostCvar95Usd", "number:0"),
                 ]:
                     r = lookup[policy, metric]
@@ -299,7 +300,7 @@ class Supplement:
 \begin{document}
 \maketitle
 """ + "\n".join(self.rows) + "\n\\end{document}\n"
-        ledger = "# Supplemental numeric claims ledger\n\n| Claim | Source | Row | Column | Format | Value |\n|---|---|---|---|---|---|\n"
+        ledger = "# Supplemental numeric claims ledger\n\nExact committed values follow the rounded display. The manuscript ledger describes the same rounding policy.\n\n| Claim | Source | Row | Column | Format | Value | Exact source value |\n|---|---|---|---|---|---|---|\n"
         ledger += "".join("| " + " | ".join(row) + " |\n" for row in self.records)
         return {"supplement.tex": document, "SUPPLEMENT_CLAIMS.md": ledger}
 
