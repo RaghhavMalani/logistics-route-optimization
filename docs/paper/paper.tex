@@ -504,6 +504,21 @@ and maximum were \claim{margin-ratio-med}\%, \claim{margin-ratio-p90}\%
 and \claim{margin-ratio-max}\%. Median original wait and cargo shares
 were \claim{margin-wait}\% and \claim{margin-cargo}\% across options.
 
+For a symmetric, unclipped pressure band, widening around a fixed
+median leaves mean wait unchanged under the linear mapping. The zero
+floor lifts the mean when it clips negative waits. Asymmetric bands
+and clipping to the pressure scale can also move the mean. At triple
+width and the original wait slope, the raw mean wait changed by
+\claim{wait-mechanism-raw-hours}~h before option exposure and the floor
+added another \claim{wait-mechanism-floor-hours}~h. Across
+\claim{wait-mechanism-options} options, the median absolute change was
+USD~\claim{wait-mechanism-mean} for expected wait-attributed cost and
+USD~\claim{wait-mechanism-tail} for its upper-tail mean. The median
+change in wait's marginal effect on total-cost CVaR was
+USD~\claim{wait-mechanism-total}. We obtain all three cost measures by
+repricing the same draws with berth exposure removed. The supplement
+reports the decomposition by width and slope.
+
 We multiply the calibrated half-widths by \(k\) around the fixed median
 and the wait slope by \(m\), bound pressure to its scale and retain the
 same uniforms and outcomes. R1 stayed fixed throughout the grid. By
@@ -572,6 +587,9 @@ sampler puts mass at the outer quantile endpoints, which can affect
 predictive VaR and CVaR. The sensitivity run tests one extrapolation.
 Realised extremes and exceedances have limited empirical support.
 Historical fixtures use illustrative hull, cargo and cost inputs.
+The grid holds the forecast median fixed and tests sensitivity to
+interval width and the wait slope. Median bias could shift expected
+wait and change R1 rankings. We did not test median bias.
 
 \section{Conclusion and Future Work}
 Chronological forecasting and a cargo-aware cost model can be tested

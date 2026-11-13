@@ -267,3 +267,9 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `e4-extra-lo` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `lower95` | `number:0` | `33,841` |
 | `e4-extra-hi` | `paper/tables/e4-cargo-blind.csv` | `metric=meanExtraUsdWhenMore` | `upper95` | `number:0` | `47,057` |
 | `abstract-se-ratio` | `paper/tables/manuscript-derived.csv` | `metric=seRatio` | `value` | `number:1` | `11.7` |
+| `wait-mechanism-options` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `options` | `number:0` | `612` |
+| `wait-mechanism-mean` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `meanWaitDeltaMedianAbsUsd` | `number:0` | `167` |
+| `wait-mechanism-tail` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `tailWaitDeltaMedianAbsUsd` | `number:0` | `729` |
+| `wait-mechanism-total` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `totalCvarWaitDeltaMedianAbsUsd` | `number:0` | `270` |
+| `wait-mechanism-raw-hours` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `rawWaitDeltaMeanHours` | `number:2` | `-0.30` |
+| `wait-mechanism-floor-hours` | `paper/tables/v31-wait-mechanism.csv` | `k=3.0;m=1` | `floorCorrectionDeltaMeanHours` | `number:2` | `1.99` |

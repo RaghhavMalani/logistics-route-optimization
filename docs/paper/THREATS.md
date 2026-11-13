@@ -40,6 +40,10 @@
   frequency of exceedance with limited power. It does not measure
   conditional calibration or the accuracy of predictive CVaR.
 
+- The forecast stress grid holds the median fixed. It changes interval
+  width and the wait slope. Median bias can change expected berth wait
+  and the R1 ranking, and the grid does not measure that sensitivity.
+
 ## Observed sensitivity under E6
 
 The compound stress yielded a paired cargo gain of USD 8,000.06 [5,431.44, 10,742.71] (estimate and 95% interval). The stress cases share the nominal options, delay and cost equations and closure fizzle assumptions. This measures sensitivity to specified changes in the hidden distribution. Prospective fleet performance requires separately observed cases. The vessel scorecard does not price fuel or include port congestion. [Compound result](../../paper/tables/e6-r5-gain.csv#L8)
