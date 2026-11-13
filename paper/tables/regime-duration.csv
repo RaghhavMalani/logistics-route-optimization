@@ -1,0 +1,7 @@
+stratum,model,spells,completed,censored,maeDays,biasDays
+all,plainHMM,7,6,1,1.4844297336831573,1.03520109887945
+all,dwellHMM,7,6,1,0.6437077795345604,0.09603107052267475
+carryIn,plainHMM,0,0,0,,
+carryIn,dwellHMM,0,0,0,,
+new,plainHMM,7,6,1,1.4844297336831573,1.03520109887945
+new,dwellHMM,7,6,1,0.6437077795345604,0.09603107052267475

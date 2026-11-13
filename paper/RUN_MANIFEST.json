@@ -7,6 +7,10 @@
     "data/e7-forecast-metadata.json": "d1c4958ec3dab23cb0017d07ad034991a0d4e59d5e253cf90622f79945d2942f",
     "data/e7-forecast-predictions.csv": "f005bae629e12e209325ed702d3e0a1627c44e216d91bd6af5f9a5731cb949ba",
     "data/forecast-v1-summary.json": "0f437dfba2195b245b9d09b5df8c05e3ac089953b8f318856bf9280e4c0f9d5c",
+    "data/regime-exceedance-predictions.csv": "73f103ca7d1eaf03609349e2ed9fa7fabca71f182a2de2a820c92394771a3301",
+    "data/regime-forecast-predictions.csv": "7f59a920116d60a02cfe75b82c406584a9fc9af824e04e03f84d11bf7eda178e",
+    "data/regime-origin-features.csv": "013c5aa1739ccfd853df250a8623c6a9b8840d7a279db0afb4ced5e78172e71a",
+    "data/regime-spells.csv": "e9ac9be164a0d6fd15874ea7b90b8f06080fbeba6ab2ef65d4d71107ba7df6af",
     "data/test-case-scores.csv": "3aa5d57cf0521e16aa2f70d225951dc04c24b9afe77b1a1a5e20f8bd0e4fa017",
     "data/test-excluded.csv": "7663d3687fff993a62d3676248bcb0e6e2d52fb3aad691bbdb38cebff53bdd93",
     "data/v3-margin-cases.csv": "43b7d8e9db76da74fe9430e0204d95988f471fad11c9285f41ce26244a35d197",
@@ -14,6 +18,7 @@
     "data/v3-rolling-predictions.csv": "8d31e274ea60b88393f9622922bea92af7a1fc3d83c700d779a2570e19f4ca93",
     "data/v3-sampler-cases.csv": "ec0a7d0106f82dd08c282285ead023d52ee035ae71ea014e41fc88df73f26a31",
     "data/v3-stress-cases.csv": "54b74094c13028cb431801a9820be6887513979560149995d58e2dad72c473b0",
+    "data/v31-wait-mechanism-options.csv": "fc51161bf7ae14ea7755cd7ca69e3c7760c1cc2867eeed8b7b8041d275c70d5e",
     "data/validation-case-scores.csv": "c07677d78e0ba3d04f9a3bccd2ce046eecf8919b18b747cd6c565195dbce0ac1",
     "data/validation-excluded.csv": "7012f5c9cd92985d5821d1a4cdcc9015a14d5c270a36221cd6b9e7fa0b314440",
     "figures/e1-pareto-cargo-fallbacks.pdf": "d5c88e92af89d8d764ce79c1ba1843d5862ca2a3ccebe5052475bb229e06b10e",
@@ -124,6 +129,10 @@
     "tables/manuscript-settings.csv": "8606ee4cf03e9dc1bc5ff85a170d26b17da0defe8dd1b60335cf6a8e72e79954",
     "tables/r5-promotion.csv": "48c3a696dbd18a900ba0ddb30e46edc13de3d92d485d8c435eac31bf0b8d1262",
     "tables/r5-promotion.tex": "196b145d53789142fae2097a660282311d4853d4aa652c811278577e2e3bb727",
+    "tables/regime-ablation.csv": "5b4a9f1c955970fcd26d6408f27e8c0b24cdc096a2972b0fe1590a0f1d0549d2",
+    "tables/regime-conformal-offsets.csv": "43c2c50b300bdc87cff20cdbeb6dd94090826478cbb0da4486419c3adaa9833c",
+    "tables/regime-duration.csv": "b3f8211168e38f0d46f262181803915946d058bc54a0c70477cc6fa27bde34ce",
+    "tables/regime-skill.csv": "4cb85add7d7535decaf1294b007d35507c3676a86ae128c943d6c5b75810fb56",
     "tables/runtime.csv": "588035cf4e626ebd767b5efc3dc1cf7e2710f614b5b6342e2b812cc43e21fc9a",
     "tables/runtime.tex": "941d311cf13066cc01eb5139e06c1419a5b9a8aafa786ef9f7af9e8b61d448b5",
     "tables/v3-forecast-intervals.csv": "312f3a6fdedfa6bb41f3bdc5639eed5a2fb999b60d97f635481b22e1b6e569e3",
@@ -134,7 +143,9 @@
     "tables/v3-sampler-comparisons.csv": "b5c95fb70cbee430382ff6c05d8ece43eff3defbb7fa2f4df8f5f0b8972a56b5",
     "tables/v3-sampler-tails.csv": "6ef6ecd972b7c7a946c01df150fdcdfa008333c2667e8636a3402a3e6ea54669",
     "tables/v3-stress-grid.csv": "889b7d2326f2d56aee3343d6b694290199477b4e7f16e66c58522f60b8c567bc",
-    "tables/v3-stress-thresholds.csv": "c714496829aa7aaa0f4652d5a7ceb5a3c932fca3b482925bd7ecb21d863b08b8"
+    "tables/v3-stress-thresholds.csv": "c714496829aa7aaa0f4652d5a7ceb5a3c932fca3b482925bd7ecb21d863b08b8",
+    "tables/v31-var-expected.csv": "03ca14672fa7eec8f2024c3b69ccbe5c328c056458de27b933807e8629c59816",
+    "tables/v31-wait-mechanism.csv": "e4671907821366c1c47204788ebd4bf02b74e26b51d6b12283b5691322296a2a"
   },
   "bootstrapResamples": 10000,
   "cargoChoiceAgreement": {
@@ -240,6 +251,29 @@
     }
   ],
   "r5Promotion": false,
+  "regimeAblation": {
+    "baselineCommit": "f60046a",
+    "blockDays": 10,
+    "calibrationRows": 5100,
+    "codeCommit": "390e321c4e63be4f9aca891d111803e464ea4a35",
+    "dependencies": {
+      "hmmlearn": "0.3.3",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1"
+    },
+    "hmmIterations": 33,
+    "protocolCommit": "125311703b5f2e591960a6f62d4193b8cac971d3",
+    "protocolSha256": "e636d584642493ff10a74e20fc2b1bc407c9b280a4940fa063806de57748964e",
+    "resamples": 10000,
+    "seconds": 41.05717780001578,
+    "seed": 20261112,
+    "success": false,
+    "testRows": 4260,
+    "trainPortDays": 3672,
+    "trainRows": 36060
+  },
   "runtimeSeconds": {
     "e1_e4_summary": 33.17501419998007,
     "e2": 3.3387421000225004,
@@ -310,5 +344,11 @@
       "seconds": 5.752695800008951,
       "seed": 20261112
     }
+  },
+  "v31": {
+    "baseCommit": "f60046a",
+    "design": "Frozen v3 stress cells and uniforms, repriced with berth exposure set to zero",
+    "script": "scripts/paper_v31_wait.py",
+    "seed": 20261112
   }
 }
