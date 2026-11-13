@@ -665,20 +665,17 @@ interval width and the wait slope. Median bias could shift expected
 wait and change R1 rankings. We did not test median bias.
 
 \section{Conclusion and Future Work}
-Chronological forecasting and a cargo-aware cost model can be tested
-together by varying the uncertainty supplied to paired decision runs.
-Conformal expansion improved empirical coverage, but the recalibrated
-bands still under-covered. Berth wait had little
-influence on these synthetic choices. Cargo accounted for most expected
-cost across options at the median, and closure mattered where it added
-cost.
-Recalibration alone left choices fixed. R3 first switched at least
-\claim{grid-one}\% of choices at triple width with the original wait
-slope. R1 stayed fixed throughout the tested grid. Cost-aware selection
-lowered synthetic cost regret at the expense of time. Prospective work will retain forecasts in
-an issue-time ledger, collect verified arrivals, berth and cargo outcomes,
-incorporate real contract terms, integrate live AIS when licensed, and
-evaluate a regime-aware Temporal Fusion Transformer against the traffic baselines.
+Static conformal recalibration improved empirical coverage, though bands
+still under-covered. Causal regime features did not improve the two
+prespecified forecast metrics jointly. Ordinary recalibration left the
+synthetic choices unchanged. Expected-cost selection lowered synthetic
+cost regret and increased time regret.
+
+Future work includes regime-driven Monte Carlo, a sequential voyage
+reinforcement-learning environment, scene-based SAR and optical ship
+detection, and a held-out test of source specialists on hand-labelled
+inputs. Operational validation also needs timestamped forecasts and
+verified arrivals, berth waits and cargo outcomes.
 
 \section*{Data and Code Availability}
 % TODO: Confirm the venue's review policy and anonymise this link if required.
