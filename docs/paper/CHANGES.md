@@ -41,3 +41,22 @@ The title and author list carry forward from v2. The paper now gives the time co
 - Maxima no longer carry ordinary bootstrap intervals. The remaining tail summaries retain intervals. Identical R1, R2-with-fallback and R5 choices count as one cargo cost-objective result. The failed vessel promotion remains reported.
 - Endpoint clamping can affect predictive risk estimates. The paper tests one alternative and reports one E1 R3 switch and the E7 null. No directional claim about bias in every VaR or CVaR estimate is made.
 - E7 is a synthetic propagation experiment, using unrelated ports and dates and an assumed wait function. The vessel dollar values use a time proxy. Neither supports an operational savings estimate or a real port-to-voyage linkage claim.
+
+## v3 to v3.1 and the regime ablation
+
+The [v3.1 report](V31_RESULTS.md) gives the final page counts, exact abstract,
+system status and numerical comparisons. The [supplement](supplement.pdf)
+contains the figures and tables moved from the manuscript.
+
+| Item | Change |
+| --- | --- |
+| Polish 1 | Removed the bibliography page break, consolidated vessel results with the tail discussion, and moved the tornado, robustness and full stress tables to the supplement. |
+| Polish 2–3 | Removed internal experiment labels, ordered the results by question, restored the contributions and roadmap, and added the Sobol precision result to the abstract. |
+| Polish 4 | Quantified the expected and tail wait-cost changes on the original draws and separated the zero-floor effect from the unclipped mean. Documented the fixed-median limitation. |
+| Polish 5–7 | Gave calibration-to-test coverage pairs, expected and observed VaR failures, and the conditional R2 zero-regret footnote. |
+| Polish 8–10 | Reworked the discussion, restored the Suez offline range, stated residual undercoverage and cited the verified percentile bootstrap reference. |
+| Polish 11–12 | Built and checked the supplement and clarified the early-panel fill and sampling method. |
+| Regime 1–2 | Committed the forecast protocol before scoring, ran the matched GBM ablation, and published the forecasts, contrasts and regime diagnostics. |
+| Regime 3 | Optional TFT omitted. |
+| Regime 4–8 | Added the status diagram and table, causal HMM terminology, paired Table I rows and result, verified HMM and Q-learning references, and proposed follow-up work. |
+| Regime 9 | Verified the IEEE page target and compiled both PDFs. The main and supplemental ledgers verify all displayed table and prose numbers against committed evidence. |

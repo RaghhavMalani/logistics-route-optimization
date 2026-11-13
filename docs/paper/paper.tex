@@ -1,11 +1,13 @@
 \documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,cite,graphicx,url}
+\usepackage{amsmath,amssymb,array,booktabs,cite,graphicx,url}
 \urlstyle{same}
 \newcommand{\statuswidthA}{.24\columnwidth}
 \newcommand{\statuswidthB}{.14\columnwidth}
 \newcommand{\statuswidthC}{.19\columnwidth}
 \newcommand{\statuswidthD}{.33\columnwidth}
+\newcommand{\statusgap}{1.3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \graphicspath{{figures/}{../../paper/figures/}}
 \newcommand{\claim}[1]{\csname paperclaim@#1\endcsname}
@@ -65,8 +67,8 @@ calibration propagates to decisions (RQ3).
 \begin{itemize}
 \item A chronological forecast benchmark that removes a look-ahead
 feature and compares static and rolling calibration.
-\item A common-random-numbers engine with scrambled Sobol sampling
-that reduced the cost-gap standard error by a factor of \claim{se-ratio}
+\item Shared random numbers and scrambled Sobol sampling
+reduced the cost-gap standard error by a factor of \claim{se-ratio}
 in a synthetic Suez fixture.
 \item A cargo-aware objective evaluated against time-based choices,
 with a paired tail audit.
@@ -88,8 +90,7 @@ conformalized quantile regression adjusts interval endpoints on held-out
 data \cite{romano}. Adaptive conformal inference and EnbPI address
 time-dependent calibration in different ways \cite{gibbs,xu}. We compare
 static and monthly rolling corrections. Temporal Fusion Transformers can encode covariates \cite{lim}.
-We test an HMM with empirical dwell-time estimates, a simpler use of
-duration information than an explicit-duration model \cite{rabiner,yu}.
+We test a hidden Markov model (HMM) with empirical dwell-time estimates \cite{rabiner,yu}.
 
 Chance constraints, conditional value-at-risk (CVaR) and minimax regret rank options under different
 risk criteria \cite{charnes,rockafellar,savage}. Common random numbers
@@ -102,7 +103,7 @@ The separate berth-allocation simulator tests masked tabular Q-learning
 \cite{watkins}.
 
 \section{System Overview}
-Fig.~\ref{fig:architecture} and Table~\ref{tab:status} show the system and
+Fig.~\ref{fig:architecture} and the status table below show the system and
 its evidence. Source receipts preserve observation and availability times.
 Company reviews route and cost options, Port reviews local constraints,
 and Vessel receives the advisory and its provenance. Authorised roles
@@ -116,11 +117,11 @@ to deterministic, permission-scoped tools. They call no language model.
 \label{fig:architecture}
 \end{figure}
 
-\begin{table}[!t]
-\caption{System components and evidence.}
-\label{tab:status}
-\centering\scriptsize
-\begin{tabular}{@{}p{\statuswidthA}p{\statuswidthB}p{\statuswidthC}p{\statuswidthD}@{}}
+\begin{center}
+\begin{minipage}{\columnwidth}\centering
+\textbf{System components and evidence}\par\smallskip
+\scriptsize\setlength{\tabcolsep}{\statusgap}
+\begin{tabular}{@{}L{\statuswidthA}L{\statuswidthB}L{\statuswidthC}L{\statuswidthD}@{}}
 \toprule
 Component & Role & Status & Evidence\\
 \midrule
@@ -139,7 +140,8 @@ HMM-driven Monte Carlo & Futures & Proposed & Future work\\
 Voyage RL & Decisions & Proposed & Future work\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\end{center}
 
 \section{Forecasting Method}
 \subsection{Target, Features, and Split}
@@ -198,7 +200,7 @@ GBM fixed.
 
 \subsection{Causal regime ablation}
 We fit an HMM with empirical dwell-time estimates to daily pressure in
-the earlier training block. Forward filtering uses each port's history
+the training block through the early cutoff. Forward filtering uses each port's history
 through the origin. The ablation adds state probabilities, days in the
 most probable state, expected remaining days and escalation risk to the
 same GBM. Both arms use the same rows and split conformal procedure.
@@ -342,17 +344,18 @@ The experiments use seed \claim{seed}. Run \texttt{python} with
 inputs, outputs, and timings. The decision benchmark ran on Windows with
 an Intel CPU and \claim{cpu-threads} logical processors in
 \claim{e1e6-seconds}~s. The forecast overlay took \claim{e7-seconds}~s.
+The \path{--regime} mode reproduces the registered forecast ablation.
 
 \section{Results}
 \subsection{RQ1: Forecast accuracy}
 Table~\ref{tab:forecast} shows the chronological benchmark. GBM history plus
 calendar leads in pooled MAE, while ridge has the lowest RMSE. Persistence
-has lower day-\claim{one} MAE, and the GBM is better at subsequent horizons
-(Fig.~\ref{fig:horizon}). Adding lagged weather increases MAE slightly.
+has lower day-\claim{one} MAE, and the GBM is better at subsequent horizons. Adding lagged weather increases MAE slightly. The supplement plots errors by lead.
 
 \begin{table}[!t]
-\caption{Forecast comparison. Raw nominal \claim{level80}\% coverage.
-Errors and width are in index points. The ablation uses the earlier fit.}
+\caption{Forecast accuracy and nominal \claim{level80}\% coverage.
+The matched earlier-cutoff rows show raw bands. The later benchmark
+includes its calibrated ensemble. Errors and width are in index points.}
 \label{tab:forecast}
 \centering\footnotesize
 \begin{tabular}{@{}lrrrr@{}}
@@ -373,13 +376,6 @@ GBM + causal regimes & \claim{reg-mae} & \claim{reg-hmm-rmse} & \claim{reg-hmm-c
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{manuscript-forecast-mae.pdf}
-\caption{MAE by lead for the main forecast variants and persistence.}
-\label{fig:horizon}
-\end{figure}
 
 On the matched earlier-cutoff rows, adding regime features changed MAE
 by \claim{reg-mae-delta} points [\claim{reg-mae-lo}, \claim{reg-mae-hi}]
@@ -425,8 +421,7 @@ Among cases scored for both rules, the time-only rule cost more than R1 in
 \claim{e4-extra-share}\% of pairs. In those cases the time-only choice
 cost USD~\claim{e4-extra-mean} more on average
 (\claim{ci-level}\% CI \claim{e4-extra-lo}--\claim{e4-extra-hi}).
-Fig.~\ref{fig:pareto} shows the
-mean time--cost frontier. Vessel R5 captured \claim{vessel-captured}
+The supplement plots the mean time--cost frontier. Vessel R5 captured \claim{vessel-captured}
 of \claim{vessel-capturable} beneficial test interventions, below the
 gate's \claim{r5-capture-gate}\% capture requirement. It failed the
 validation capture check as well.
@@ -471,14 +466,6 @@ Nominal & Method & Coverage (\%) & Width & Score\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{manuscript-cargo-pareto.pdf}
-\caption{Cargo time and cost regret on \claim{cargo-pairs} synthetic
-cases. Circles are non-dominated points. Coincident rules share a marker.}
-\label{fig:pareto}
-\end{figure}
 
 \subsection{RQ2: Robustness to hidden outcomes}
 With decisions held fixed, R1 retained \claim{e6-retain-min}--\claim{e6-retain-max}\%
@@ -581,7 +568,7 @@ width and the original wait slope, the raw mean wait changed by
 added another \claim{wait-mechanism-floor-hours}~h. Across
 \claim{wait-mechanism-options} options, the median absolute change was
 USD~\claim{wait-mechanism-mean} for expected wait-attributed cost and
-USD~\claim{wait-mechanism-tail} for its upper-tail mean. The median
+USD~\claim{wait-mechanism-tail} for its upper-tail mean. The median absolute
 change in wait's marginal effect on total-cost CVaR was
 USD~\claim{wait-mechanism-total}. We obtain all three cost measures by
 repricing the same draws with berth exposure removed. The supplement
@@ -603,7 +590,7 @@ draws and \claim{e2-shared} with shared pseudorandom or shared scrambled
 Sobol draws. Stability required two consecutive same-sign
 \claim{ci-level}\% intervals excluding zero for a pilot-selected option
 pair. At \claim{se-ratio-futures} draws, the independent SE was
-\claim{se-ratio} times the shared Sobol SE (Fig.~\ref{fig:variance}).
+\claim{se-ratio} times the shared Sobol SE. The supplement plots convergence.
 
 The supplement shows how the keep--Cape cost gap varies with closure
 duration and remaining shelf life.
@@ -613,14 +600,6 @@ S10 passage fixture favours slower steaming at the same conditional
 approach time. Both synthetic Suez mixes and the illustrative Ever Given
 fixture favour keep in expected cost. The latter uses a recorded
 reopening only in conditional scoring \cite{boskalis}.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{manuscript-variance.pdf}
-\caption{SE of the mean cost gap versus futures per option for the
-synthetic Suez reefer fixture. Both axes are logarithmic.}
-\label{fig:variance}
-\end{figure}
 
 \section{Discussion}
 The cargo cost gain came from pricing the cargo objective. R1 and R5
@@ -679,15 +658,15 @@ verified arrivals, berth waits and cargo outcomes.
 
 \section*{Data and Code Availability}
 % TODO: Confirm the venue's review policy and anonymise this link if required.
-The repository contains the frozen panel, code, manifest, supplement,
-and numeric ledger.\par
+The repository contains the frozen panel, code, manifest, and numeric
+ledgers. The companion supplement is \path{docs/paper/supplement.pdf}.\par
 {\footnotesize\raggedright\noindent
 \url{https://github.com/RaghhavMalani/logistics-route-optimization}\par}
 
 \section*{Acknowledgment}
 The authors thank PES University for supporting the capstone project.
 
-\IEEEtriggeratref{11}
+\IEEEtriggeratref{18}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 \end{document}
