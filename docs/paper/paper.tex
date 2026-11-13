@@ -409,15 +409,21 @@ on the base score at each level.
 Table~\ref{tab:ablation} compares decisions against the robust incumbent.
 R1 reduced mean synthetic cargo cost regret from USD~\claim{incumbent-cost}
 to USD~\claim{r1-cost}, a reduction of USD~\claim{cargo-gain}.
-Mean time regret increased by \claim{cargo-r1-hours-delta}~h
-(Wilcoxon \(p=\)\claim{wilcoxon-time} for time and
-\(p=\)\claim{wilcoxon-cost} for cost).
+Mean time regret increased by \claim{cargo-r1-hours-delta}~h.
+The identical Wilcoxon p-values (time \claim{wilcoxon-time}, cost
+\claim{wilcoxon-cost}) reflect the same \claim{r1-choice-changed}
+changed choices: \claim{time-sign-pos} increases and \claim{time-sign-neg}
+decreases in time, and \claim{cost-sign-neg} decreases and
+\claim{cost-sign-pos} increases in cost.
 It captured \claim{cargo-captured} of \claim{cargo-capturable} beneficial
 cargo interventions. R2 chose an option in \claim{r2-native-pairs}
 cases and had zero cost regret on that subset. With either fallback, R2 matched R1 and R5 on all
 \claim{cargo-agreement}/\claim{cargo-pairs} cargo choices. We report a
 single cost-objective result for those rules.
-Among cases scored for both rules, the time-only rule cost more than R1 in
+Time-only and the incumbent chose identically on all
+\claim{time-inc-same} cargo cases, so the cargo-blind comparison is
+equivalent to R1 versus the incumbent.
+The time-only rule cost more than R1 in
 \claim{e4-extra-share}\% of pairs. In those cases the time-only choice
 cost USD~\claim{e4-extra-mean} more on average
 (\claim{ci-level}\% CI \claim{e4-extra-lo}--\claim{e4-extra-hi}).
@@ -442,7 +448,10 @@ R2, conditional & \claim{r2-native-pairs} & \claim{abl-r2-d} [\claim{abl-r2-l}, 
 R3 & \claim{cargo-pairs} & \claim{abl-r3-d} [\claim{abl-r3-l}, \claim{abl-r3-u}] & \claim{abl-r3-cd} [\claim{abl-r3-cl}, \claim{abl-r3-cu}]\\
 R4 & \claim{cargo-pairs} & \claim{abl-r4-d} [\claim{abl-r4-l}, \claim{abl-r4-u}] & \claim{abl-r4-cd} [\claim{abl-r4-cl}, \claim{abl-r4-cu}]\\
 \bottomrule
-\end{tabular}
+\end{tabular}\par\smallskip
+{\footnotesize Time-only and the incumbent chose identically in all
+\claim{time-inc-same} cargo cases. The cargo-blind comparison equals
+R1 versus the incumbent.}
 \end{table*}
 
 \begin{table}[!t]
@@ -540,7 +549,12 @@ R4 & \claim{tbl-vessel-r4-over} & \claim{tbl-vessel-r4-p90} & \claim{tbl-vessel-
 \bottomrule
 \end{tabular}\par\smallskip
 {\footnotesize\textsuperscript{a} Conditional R2 had zero regret on its
-native subset of cases where it selected an option.}
+native subset of cases where it selected an option.
+On cargo, time-only and the incumbent chose identically in all
+\claim{time-inc-same} cases, so the cargo-blind comparison equals
+R1 versus the incumbent. R1 and the incumbent chose keep on all
+\claim{shared-tail-cases} cases contributing to the same realised CVaR,
+including the fractionally weighted cutoff case.}
 \end{table*}
 
 \subsection{RQ3: Do forecast changes reach decisions?}

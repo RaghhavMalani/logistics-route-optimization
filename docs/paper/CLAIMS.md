@@ -301,3 +301,10 @@ Run python docs/paper/check_claims.py from this checkout to verify the ledger an
 | `reg-hmm-coverage` | `paper/tables/regime-ablation.csv` | `lead=all;variant=raw;nominalPercent=80;metric=coverage` | `regime` | `percent:2` | `72.11` |
 | `reg-hmm-width` | `paper/tables/regime-ablation.csv` | `lead=all;variant=raw;nominalPercent=80;metric=width` | `regime` | `number:2` | `18.11` |
 | `reg-block-days` | `paper/RUN_MANIFEST.json` | `regimeAblation` | `blockDays` | `number:0` | `10` |
+| `time-inc-same` | `paper/tables/v33-cargo-verification.csv` | `metric=timeOnlyIncumbentMatches` | `value` | `number:0` | `182` |
+| `r1-choice-changed` | `paper/tables/v33-cargo-verification.csv` | `metric=r1ChangedChoices` | `value` | `number:0` | `41` |
+| `time-sign-pos` | `paper/tables/v33-cargo-verification.csv` | `metric=timePositive` | `value` | `number:0` | `41` |
+| `time-sign-neg` | `paper/tables/v33-cargo-verification.csv` | `metric=timeNegative` | `value` | `number:0` | `0` |
+| `cost-sign-pos` | `paper/tables/v33-cargo-verification.csv` | `metric=costPositive` | `value` | `number:0` | `0` |
+| `cost-sign-neg` | `paper/tables/v33-cargo-verification.csv` | `metric=costNegative` | `value` | `number:0` | `41` |
+| `shared-tail-cases` | `paper/tables/v33-cargo-verification.csv` | `metric=sharedTailCases` | `value` | `number:0` | `10` |
