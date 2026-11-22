@@ -1,6 +1,6 @@
 # Production release plan
 
-Updated 11 November 2026 IST after recovering production on `7bdeb96`. Execution requires explicit authorization for the release SHA. Refresh the rollback IDs in the table from the live services immediately before each cutover.
+Updated 22 November 2026 IST. Production is held on `3aa2859`. The weather candidate `a4316995376658deff4342d3ce7fdb4dc509b48d` has green exact-main CI, but its application deployment is held. The user forbids a volume upgrade and requires review of the retention proposal before any production deletion or maintenance. The relay Production deployment `dpl_E6dmcT2CsD4jJcTdxTeDY9NRtrGn` is already verified. Keep the recorded rollback IDs below; confirm their live bindings/eligibility before cutover.
 
 ## Mandatory exact-main CI gate
 
@@ -15,29 +15,31 @@ The gate checks the live GitHub main ref, the latest push workflow for that SHA,
 
 Hold automatic Vercel production alias assignment from the PR merge through production verification. A Git-created build may remain staged. Assign production traffic only after the exact-main gate passes and Railway reports the same SHA. Re-enable automatic production promotion only after every production check passes. The next release repeats this entire gate and hold procedure.
 
-## State volume reserve and backup retention
+## State volume reserve and backup retention — proposal pending approval
 
-Measure the mounted `/app/state` filesystem. Use its actual free bytes since the provider's volume usage display can lag. Create a fresh on-volume backup for the release after exact-main CI passes and record its path, file sizes, SHA-256 hashes, SQLite integrity verification and temporary SSH key removal in the rollback evidence. The backup refuses to start with less than 1.5 times the estimated full copy size, including SQLite WAL pages and filesystem overhead. It also refuses a copy projected to leave less than 20% free. Keep at most two verified release backup sets once the new set verifies. The latest verified set is always retained. Before pruning, record the older sets' file names, sizes and hashes in rollback history. Delete only the oldest verified sets after the newer two verify. Preserve unverified folders for investigation and leave other production files untouched.
+The requested replacement policy is **two verified critical sets and one verified full set on the volume**. Back up whole CRITICAL databases plus their dependency manifest before each application deploy, after exact-main CI is green. Take a full weekly and whenever critical non-database dependencies are not covered. Keep the 1.5× guard on the actual selected uncompressed scope, including WAL and block overhead, and the 20% mounted-filesystem reserve. Compression does not waive either guard.
 
-Use `scripts/Invoke-ProductionVolume.ps1 -Action inventory -EvidenceDir <release-evidence>` to read free bytes and backup hashes. For a release, run the same script with `-Action backup -Name <dated-backup-name> -ExpectedSha <full-main-sha>`. Record the retention decision and file receipts first. Pass `-Action prune -PruneReceipt <receipt.json>` with the rollback history path under `history` and the exact oldest names and signatures under `signatures`. The prune operation rechecks both the candidates and the protected sets. Record free bytes before and after the backup and retention in the release evidence.
+Read [DATA_RETENTION.md](../../docs/DATA_RETENTION.md), the complete [backup policy](../../docs/data-retention/BACKUP_POLICY.md), and the [proposed action allowlist](../../docs/data-retention/PROPOSED_CHANGES.md). These are proposals, not production changes. The old helpers still make full sets with global `KEEP=2`; they do not implement critical/full kinds or verified compressed representations. **Stop before using those mutating helpers under the new policy.** Update and test the operational tooling only after explicit approval, recording its revision separately from the qualified application image.
 
-Use `scripts/Deploy-ProductionRailway.ps1 -ExpectedSha <full-main-sha> -Package <clean-backend-package> -EvidenceDir <release-evidence>` for the production upload. It requires green CI on that SHA, a verified matching backup with its temporary key removed, and at least 20% actual free space after backup. The backend reports `stateCapacity.freeBytes`, `totalBytes`, `freePercent` and the 20% reserve in `/api/health` and reports degraded below the reserve. Verify the mounted capacity again after startup. Keep mutable provider inputs, caches and outputs under `/app/state/live` so restart-time integrity checks still match the reviewed image. Confirm the frontend and backend artifact SHAs before starting the public smoke.
+Record complete old-set manifests and hashes before any approved retirement. Verify replacements, SQLite integrity and every retained set’s dependencies before pruning. Keep private contents on-volume, return only metadata, and verify removal of temporary SSH keys in the same guarded invocation. Never delete live WAL/SHM files or recursively prune mixed state directories. There is no approved VACUUM or SQL row purge in the first cleanup.
+
+The current read-only proposal estimates a 923,330,736-byte critical copy requiring 1,384,996,104 free bytes, against 1,013,456,896 available at inventory. All live capacity, peak-staging, exact-main CI and service gates must pass before any subsequent deploy. The proposed cleanup creates initial room but does not eliminate continuing critical-history growth. A failed weekly-full guard stops and reports; it is never waived.
 
 | Resource | Current rollback reference |
 | --- | --- |
 | Vercel project | `india-portwatch` in `flash2404s-projects` |
 | Production alias | [india-portwatch.vercel.app](https://india-portwatch.vercel.app) |
-| Vercel deployment | `dpl_CaL7pM197KbrJozKkm6YUchapfVQ`, ready at `7bdeb9690b7c501ef147ad36cf04f4f173900c0f` |
-| Immutable Vercel URL | [Current deployment](https://india-portwatch-gj8z8uoeq-flash2404s-projects.vercel.app) |
+| Vercel deployment | `dpl_5w6JMpAvptww7SUS4h4vDciSxoBp`, serving `3aa285903d795d785b562d44502b6f72d5bf6f8d` |
+| Immutable Vercel URL | [Current deployment](https://india-portwatch-5lgvpy35s-flash2404s-projects.vercel.app) |
 | Railway project | `983b8896-688f-47ea-a693-6985e84ab03b` |
 | Railway production environment and service | `7a940de4-9c13-411e-ad59-eb30ee42a9d4` and `128a61e8-a333-4c93-aa77-550d4e923495` |
-| Railway production deployment | `e7eb1e73-6e54-487c-acf5-eee29eb57f22`, restored from the `7bdeb96` image |
+| Railway production deployment | `18d755a3-c18b-4d94-8d03-878eaaf6f197`, serving `3aa285903d795d785b562d44502b6f72d5bf6f8d` |
 | Railway production API | [india-portwatch-api.up.railway.app](https://india-portwatch-api.up.railway.app) |
 | Isolated preview API | [live-now preview](https://api-live-now-live-now-preview-20261106.up.railway.app) |
 
 ## Before the cutover
 
-1. Complete the mandatory exact-main CI gate and save its receipt. Review the CI baseline. Confirm the rollback deployment IDs again immediately before the release. Capture the current alias's frontend SHA and same-origin backend release identity separately. The current production frontend was released with an isolated API rewrite, so the old Vercel alias and old production Railway service can report different SHAs.
+1. Complete the mandatory exact-main CI gate and save its receipt. Review the CI baseline. Confirm the rollback deployment IDs again immediately before the release. Capture the current alias's frontend SHA and same-origin backend release identity separately. The recorded production alias and direct production backend currently both identify `3aa2859`; verify both identities independently.
 2. Prepare the two static rewrite rules below in `india-portwatch-terminal/vercel.json` as part of the future reviewed release change. Keep the production host match first. Use an exact hostname and verify any additional production aliases explicitly. Retain the Vercel framework and build configuration.
 
    ```json
