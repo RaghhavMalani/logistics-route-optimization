@@ -98,3 +98,15 @@ deploying. Do not call an incomplete database-only set a full-state backup.
 The detailed backup schedule, guards and bootstrap order are recorded in
 [BACKUP_POLICY.md](data-retention/BACKUP_POLICY.md). They remain a proposal until
 approved. The currently deployed backup implementation is unchanged.
+
+## Review package
+
+- [Proposed changes, savings and weekly growth](data-retention/PROPOSED_CHANGES.md).
+- [Exact existing-file action allowlist](data-retention/PROPOSED_ACTIONS.csv).
+- [Encrypted R2 copies and costs](data-retention/R2_PROPOSAL.md).
+
+The allowlist contains only proposal-time candidates. Approval, live capacity
+checks, a verified backup, current reference closure and replacement verification
+are prerequisites for their respective actions. No production mutation has been
+performed. The 16 Nov comparison remains unavailable because no such manifest
+was found.
