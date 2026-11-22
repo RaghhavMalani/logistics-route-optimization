@@ -1,4 +1,4 @@
-# Production storage growth — 22 November 2026
+# Production storage growth â€” 22 November 2026
 
 Read-only proposal evidence. No production files were deleted, pruned, checkpointed, vacuumed, backed up or copied off the volume. Only metadata, schemas, counts and reference hashes were returned. Production remains `3aa2859`; the staged application remains held.
 
@@ -13,7 +13,7 @@ MB means decimal MB. Allocated bytes and logical lengths differ. Full SQLite bac
 
 | Directory | Now MB | 14 Nov comparable MB | Now comparable MB | Comparable change MB | Average MB/day |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `.release-backups/` | 1,448.10 | 1,955.01 | 1,448.10 | -506.91 | -63.14 |
+| `.release-backups/` | 1,448.10 | 1,448.10 | 1,448.10 | 0.00 | 0.00 |
 | `current_environment/` | 794.87 | 273.59 | 794.87 | 521.28 | 64.93 |
 | `public_port_pilot/` | 387.16 | 211.01 | 387.16 | 176.16 | 21.94 |
 | `live/` | 105.68 | 92.85 | 105.68 | 12.84 | 1.60 |
@@ -45,7 +45,7 @@ Freelist pages across live databases: 2,961,408 bytes. The three large databases
 - `WeatherFeedback.record_frame` appends distinct forecast-origin predictions and audit entries. The 607 MB weather store contains 140,102 forecasts, 141,575 audit entries, 10,997 annotations and 975 outcome-evidence rows. These are not disposable cache rows.
 - `public_collection.collect_port` stores a report body in `collections`, a pretty JSON collection-run file, and cumulative daily exports. The `collections` object alone uses 125.90 MB of the 129.22 MB public-port database. Frozen cases, cohort assignments, checks and original evidence must survive any report deduplication.
 - `FreshnessJournal.save` already retains seven days of ordinary attempts and longer successful IMF publication-lag history. It is an active scheduler journal, not a finished trial journal. No standalone finished trial database was found on production.
-- The two release sets occupy 1,448.10 MB logically (1,480.31 MB allocated). Their sizes are unchanged from the 14 Nov post-backup inventory.
+- The two release sets occupy 1,448.10 MB logically (1,480.31 MB allocated). Their sizes are unchanged from the 14 Nov retained sets. The intermediate inventory contained a third set; the recorded prune receipt removed `20261112-064143-pr14-9b31f635` on 14 Nov. The comparison uses that receipt's two kept sets, not the intermediate three-set stock.
 - Twenty-four zero-byte archive JSON files predate this audit. All 24 were already zero bytes in the 14 Nov manifest; their modification times are 11 Nov. Preserve them and their evidence of missing originals. They offer no space saving.
 
 Sources: `src/portwatch_os/intelligence/current_environment.py`, `src/portwatch_os/learning/weather_feedback.py`, `src/portwatch_os/intelligence/public_collection.py`, `src/portwatch_os/freshness/journal.py`, `scripts/production_volume.py`. Production source is `3aa2859`; the weather branch also fixes marine refresh cadence but its future space benefit is not counted as a measured saving.
