@@ -50,6 +50,22 @@ Freelist pages across live databases: 2,961,408 bytes. The three large databases
 
 Sources: `src/portwatch_os/intelligence/current_environment.py`, `src/portwatch_os/learning/weather_feedback.py`, `src/portwatch_os/intelligence/public_collection.py`, `src/portwatch_os/freshness/journal.py`, `scripts/production_volume.py`. Production source is `3aa2859`; the weather branch also fixes marine refresh cadence but its future space benefit is not counted as a measured saving.
 
+## Daily archive retention footprint
+
+These are retained files grouped by recorded fetch date (envelopes) and filesystem modification date (immutable raw originals), in IST. They are not daily database-size snapshots, provider issue times or a reconstruction of deleted files. 14 Nov includes hours before the baseline; 22 Nov is partial. The exact daily growth of databases, WAL files and backup stocks cannot be recovered from the available two endpoints.
+
+| IST date | Envelope files | Envelope MB | Raw-original files | Raw-original MB |
+| --- | ---: | ---: | ---: | ---: |
+| 2026-11-14 | 645 | 21.38 | 644 | 47.39 |
+| 2026-11-15 | 583 | 18.67 | 580 | 45.20 |
+| 2026-11-16 | 668 | 21.75 | 668 | 44.22 |
+| 2026-11-17 | 630 | 20.18 | 630 | 43.58 |
+| 2026-11-18 | 474 | 14.14 | 472 | 42.34 |
+| 2026-11-19 | 732 | 23.89 | 726 | 42.66 |
+| 2026-11-20 | 714 | 22.97 | 713 | 40.42 |
+| 2026-11-21 | 716 | 22.67 | 712 | 38.65 |
+| 2026-11-22 | 520 | 16.29 | 519 | 27.32 |
+
 ## Read-only verification
 
 The inspection opened SQLite with `mode=ro&immutable=1` and `query_only`. A local live-WAL fixture proved that the file set and hashes stayed identical. No record bodies or database bytes were exported. Each guarded SSH invocation removed its temporary account key and confirmed absence. No service restart, provider refresh, deployment, billing or volume-size change occurred.
