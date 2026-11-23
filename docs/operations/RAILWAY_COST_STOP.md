@@ -62,7 +62,7 @@ Each source main/WAL pair was copied during a verified stable interval into sepa
 
 ## Hold and newly observed capacity fault
 
-Vercel production remains `dpl_5w6JMpAvptww7SUS4h4vDciSxoBp`; automatic promotion is held. No app deployment or new service was created. The final public `/api/health` identifies production service `128a61e8-a333-4c93-aa77-550d4e923495` at `3aa2859` and returned HTTP 200. **Service health subsequently became degraded for `state_capacity` only**, with 910,278,656 free bytes / 19.43%. Databases are open, the single scheduler is advancing, and there are no failed writers. This is disk growth, not an observed memory-cap failure.
+Vercel production remains `dpl_5w6JMpAvptww7SUS4h4vDciSxoBp`; automatic promotion is held. No app deployment or new service was created. The final public `/api/health` identifies production service `128a61e8-a333-4c93-aa77-550d4e923495` at `3aa2859` and returned HTTP 200. **Service health subsequently became degraded for `state_capacity` only**. At 09:51 IST on 23 Nov it had 909,905,920 free bytes / 19.42%, below the 20% reserve. Databases are open, the single scheduler is advancing, and there are no failed writers. This is disk growth, not an observed memory-cap failure.
 
 No production-volume file was deleted to hide that fault. An explicit approval question is pending for retiring only the superseded 12 Nov full set; it must not be treated as authorized by the preview deletion instruction. All other production files and the newer full set remain untouched.
 
