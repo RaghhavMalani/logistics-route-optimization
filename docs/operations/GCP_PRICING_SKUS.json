@@ -1,0 +1,128 @@
+{
+  "provider": "Google Cloud Billing Catalogue API",
+  "region": "asia-south1",
+  "currency": "USD",
+  "readOnly": true,
+  "skus": [
+    {
+      "skuId": "3387-C0E5-71C8",
+      "description": "E2 Custom Instance Ram running in Mumbai",
+      "serviceRegions": [
+        "asia-south1"
+      ],
+      "pricingInfo": [
+        {
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "unitPrice": {
+                  "currencyCode": "USD",
+                  "units": "0",
+                  "nanos": 3686256
+                }
+              }
+            ]
+          },
+          "effectiveTime": "2026-11-22T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "skuId": "55F6-6BA6-1CC5",
+      "description": "E2 Custom Instance Core running in Mumbai",
+      "serviceRegions": [
+        "asia-south1"
+      ],
+      "pricingInfo": [
+        {
+          "pricingExpression": {
+            "usageUnit": "h",
+            "tieredRates": [
+              {
+                "unitPrice": {
+                  "currencyCode": "USD",
+                  "units": "0",
+                  "nanos": 27509260
+                }
+              }
+            ]
+          },
+          "effectiveTime": "2026-11-22T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "skuId": "90AB-A7A8-F873",
+      "description": "E2 Instance Ram running in Mumbai",
+      "serviceRegions": [
+        "asia-south1"
+      ],
+      "pricingInfo": [
+        {
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "unitPrice": {
+                  "currencyCode": "USD",
+                  "units": "0",
+                  "nanos": 3510720
+                }
+              }
+            ]
+          },
+          "effectiveTime": "2026-11-22T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "skuId": "C24C-88D9-75ED",
+      "description": "Balanced PD Capacity in Mumbai",
+      "serviceRegions": [
+        "asia-south1"
+      ],
+      "pricingInfo": [
+        {
+          "pricingExpression": {
+            "usageUnit": "GiBy.mo",
+            "tieredRates": [
+              {
+                "unitPrice": {
+                  "currencyCode": "USD",
+                  "units": "0",
+                  "nanos": 120000000
+                }
+              }
+            ]
+          },
+          "effectiveTime": "2026-11-22T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "skuId": "DFC1-04D4-B4A1",
+      "description": "E2 Instance Core running in Mumbai",
+      "serviceRegions": [
+        "asia-south1"
+      ],
+      "pricingInfo": [
+        {
+          "pricingExpression": {
+            "usageUnit": "h",
+            "tieredRates": [
+              {
+                "unitPrice": {
+                  "currencyCode": "USD",
+                  "units": "0",
+                  "nanos": 26199300
+                }
+              }
+            ]
+          },
+          "effectiveTime": "2026-11-22T08:00:00Z"
+        }
+      ]
+    }
+  ]
+}
