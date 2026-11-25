@@ -1,0 +1,38 @@
+// Execute the existing frozen panel path with capture-only instrumentation.
+import {readFile, writeFile, mkdir} from 'node:fs/promises';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {resolve, dirname} from 'node:path';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+process.env.PORTWATCH_PANEL_ORIGIN = 'http://127.0.0.1:4264';
+process.env.PORTWATCH_PANEL_API = 'http://127.0.0.1:9299/api';
+process.env.PORTWATCH_PANEL_EVIDENCE_DIR = resolve(root, 'tmp/guide-smoke');
+process.argv.push('--panel');
+let code = await readFile(resolve(root, 'india-portwatch-terminal/qa/panel-smoke.mjs'),'utf8');
+code = code.slice(0, code.indexOf('async function projectorContext'));
+const playwright = pathToFileURL(resolve(root, '../ui-overhaul/india-portwatch-terminal/node_modules/@playwright/test/index.mjs')).href;
+code = code.replace('"@playwright/test"', JSON.stringify(playwright));
+code = `import {guideShot,capturePages} from ${JSON.stringify(pathToFileURL(resolve(root,'scripts/guide_capture_helpers.mjs')).href)};\n` + code;
+code = code.replace('const shot = async (name, screen = page) => {', 'const shot = async (name, screen = page) => { await guideShot(screen, name);');
+code = code.replace('const login = postResponse("/demo/session");','await guideShot(page, "00-login"); const login = postResponse("/demo/session");');
+code = code.replace('await page.getByRole("tab", { name: "Scenarios", exact: true }).click();', `
+    await guideShot(page,'company-home');
+    await page.keyboard.press('Control+k'); await guideShot(page,'command-palette'); await page.keyboard.press('Escape');
+    await page.getByRole('tab',{name:'Fleet',exact:true}).click(); await guideShot(page,'company-fleet-tab');
+    await capturePages(page,['/company/fleet','/company/routes','/company/cargo','/company/risk','/company/missions','/company/advisories','/company/global-eye'],'company');
+    await open(page,'/company/overview');
+    await page.getByRole("tab", { name: "Scenarios", exact: true }).click();
+    await guideShot(page,'company-scenarios');
+`);
+code = code.replace('await shot("02-port-home");', `await shot("02-port-home");
+    await capturePages(page,['/port/traffic','/port/vessels','/port/operations','/port/forecast','/port/weather','/port/global-eye','/port/twin','/port/cargo','/port/decisions'],'port');
+    await open(page,'/port/overview');`);
+code = code.replace('await shot("05-bridge");', `await shot("05-bridge");
+    await capturePages(page,['/vessel/routes','/vessel/ports','/vessel/alerts'],'vessel');
+    await open(page,'/vessel/overview');`);
+code = code.replace('await shot("09-admin");', `await shot("09-admin");
+    await capturePages(page,['/admin/global-eye','/admin/ports','/admin/vessels','/admin/companies','/admin/twins','/admin/scenarios','/admin/missions','/admin/model','/admin/learning','/admin/agents','/admin/data','/admin/system','/sources'],'admin');`);
+code = code.replace('await shot("10-research");', `await capturePages(page,['/research'],'shared'); await shot("10-research");`);
+code += '\ntry { await run(1440,900); } finally { await browser.close(); }\n';
+await mkdir(resolve(root,'tmp'),{recursive:true});
+await writeFile(resolve(root,'tmp/guide-capture-runner.mjs'),code);
+await import(pathToFileURL(resolve(root,'tmp/guide-capture-runner.mjs')).href);
