@@ -63,3 +63,11 @@ Thumbs.db
 
 # Vercel CLI link and local build output
 .vercel/
+
+# Private backup data, SQLite sidecars and local monitoring
+backups/
+*.sqlite*
+*-wal
+*-shm
+.env*
+health-monitor*.jsonl
