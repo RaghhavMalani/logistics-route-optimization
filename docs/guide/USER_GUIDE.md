@@ -419,3 +419,105 @@ Source: the frozen build's `model-status.json` [S6]. “Evaluated” always inhe
 **Providers represented by the catalogue:** IMF PortWatch activity; Open-Meteo surface, marine and ensemble forecasts; AISStream trial; GDELT API/partitioned discovery; Copernicus Marine; INCOIS; IMD cyclone products; NHO NAVAREA VIII; Frankfurter/ECB FX; official PIB/port links; regional hazard feeds. The Sources card, licence evidence and actual status decide what is available. The catalogue is not a list of simultaneously live integrations. In the offline fallback, network calls are blocked and several cards correctly remain unavailable. [S2, S6, S8]
 
 **Miniature weather in this release:** effects require a current stored hourly value for that port and a successful in-policy surface snapshot. The frozen build has its existing one-hour check-age gate. When stale/unavailable, rain/wind effects are suppressed and the label says so. The held weather branch changes issue-time semantics; it is not included in this guide's build. [S8]
+
+## 8. The complete S10 golden path
+
+Use **one browser tab and one Company demo session**. Switch roles inside that session. The following captures are from one connected local run of the existing panel acceptance path, with no provider calls. The run passed Company, Port, Vessel, outcome, Admin and Research checks with an empty console/API error list. The modelled wait values here are **7.00 → 3.00 h**; they are this captured fixture's values, not a promise that every run or real arrival has those waits.
+
+### Step 1 — Company: calculate S10
+
+From login, choose **Company demo**. In Fleet Command choose **Scenarios**, select **S10**, read and tick the acknowledgement for illustrative/fictional inputs, then **Calculate selected demonstration**. S10 compares a declared approach speed of **12 kn** with **10 kn**. The calculated comparison is a retained sandbox record. It is not observed terminal operations.
+
+<!-- FIGURE:00a-scenario -->
+
+If **Show on map** is disabled, this comparison has no mapped alternative route. That is expected for this case. Do not invent a route by enabling a layer. **Propose to port** is not offered while the comparison is still pending in this flow.
+
+### Step 2 — Company: open the owned-voyage review
+
+Choose **Now** → **Fleet review queue · 3 voyages** → **Inspect review for PW Meridian**. Read the plan, reason, next role and source-coverage section. The queue may label replay/reassessment limits explicitly; the saved S10 comparison remains an illustrative demo review, not a new current-world assessment.
+
+<!-- FIGURE:00b-fleet-review -->
+
+### Step 3 — Company: inspect the 10 kn alternative
+
+Choose **Open saved comparison**. In **Options**, select **Propose 10 kn on the declared passage**. Read the modelled speed, approach window, anchorage wait, fuel and assumptions. The captured wait reduction is four hours **within the declared scenario**. It is not a measured operational saving or an evaluated wait forecast.
+
+<!-- FIGURE:00c-alternative -->
+
+### Step 4 — Company: approve the chosen option
+
+Choose **Continue to Decide**, then the orange **Approve Propose 10 kn…** confirmation. The audit records REVIEWED and APPROVED. Selecting a row alone would not have recorded either transition.
+
+<!-- FIGURE:00d-company-decide -->
+
+### Step 5 — Company: confirm the handoff is waiting on Port
+
+Return to Fleet Command and close the fleet review dialog if it covers the map. The handoff card says **Waiting on Port** and links to the saved comparison. Do not start a second demo to become Port.
+
+<!-- FIGURE:01a-waiting-on-port -->
+
+### Step 6 — Switch role to Port
+
+Use **Switch role → Port Authority**. The Port home shows **Needs your action** for PW Meridian. Choose **Review proposal**.
+
+<!-- FIGURE:02-port-home -->
+
+### Step 7 — Port: review the Company's frozen comparison
+
+The proposal shows the Company-approved **12 → 10 kn** change and **7.00 → 3.00 h assumed anchorage wait**. Read the same frozen inputs and assumed arrival limits. Choose **Review Company weather proposal**.
+
+<!-- FIGURE:03-frozen-comparison -->
+
+### Step 8 — Port: approve and issue
+
+In **Decide**, choose **Approve and issue to vessel**. This confirmation performs the existing review, approval, draft handoff, under-review and issue transitions and retains them in the audit. A separate hand-in/open/issue click chain is not required for this proposal.
+
+<!-- FIGURE:03a-port-decide -->
+
+### Step 9 — Port: check issue, and leave outcome alone
+
+The proposal/advisory now records issue to Vessel. **Run frozen demo outcome** is disabled until Vessel acceptance. Do not try to bypass that gate.
+
+<!-- FIGURE:04-port-issued -->
+
+### Step 10 — Switch role to Vessel and open the advisory
+
+Use **Switch role → Vessel Bridge**. The Bridge's **Needs your action** card has **Open advisory** for the issued record. Open it and inspect the recommendation, vessel, port, validity and audit.
+
+<!-- FIGURE:05-bridge -->
+
+<!-- FIGURE:05a-vessel-open-advisory -->
+
+### Step 11 — Vessel: acknowledge receipt
+
+Choose **Acknowledge receipt**. The audit gains an acknowledged entry. The app offers acceptance only after this receipt is recorded. Acknowledgement itself does not accept the recommendation.
+
+<!-- FIGURE:06-vessel-acknowledged -->
+
+### Step 12 — Vessel: accept
+
+Choose **Accept**. The audit gains acceptance, and Company and Port receive **Accepted by Vessel**. The accepted recommendation can now supply the Bridge speed dial.
+
+<!-- FIGURE:07-vessel-accepted -->
+
+### Step 13 — Port: record the frozen demo outcome
+
+Switch to **Port Authority** → **Review accepted proposal** → **Decide**. **Run frozen demo outcome** is now enabled. Use it once. The result is explicitly **Simulated demo outcome**, with `eligibleForRealTarget=false`. It must not enter real-target scoring.
+
+<!-- FIGURE:07b-port-ready-for-outcome -->
+
+<!-- FIGURE:08-port-outcome -->
+
+### Step 14 — Company: confirm completion
+
+Switch to **Fleet Command**. The handoff says **Outcome completed**. Its advisory link opens the same record and audit. Completion closes this modelled workflow; it is not a report of a real completed voyage.
+
+<!-- FIGURE:08a-company-outcome -->
+
+### Step 15 — Show Admin and Research evidence
+
+Switch to **National Command** to show network scope. Open **Research** to show the decision benchmark, the current-plan baseline and the model-status panel. Keep the simulated benchmark's scope and the paper-under-review label in the explanation. The held-out comparison is separate from the single S10 demo.
+
+<!-- FIGURE:09-admin -->
+
+For a guided version, sign out and use **Start the 3-minute demo** from login. Story mode performs the same audited sandbox actions, with coach marks and Back/Next. Do not describe the guided path as a prerecorded film.
