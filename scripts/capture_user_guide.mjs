@@ -11,6 +11,7 @@ let code = await readFile(resolve(root, 'india-portwatch-terminal/qa/panel-smoke
 code = code.slice(0, code.indexOf('async function projectorContext'));
 const playwright = pathToFileURL(resolve(root, '../ui-overhaul/india-portwatch-terminal/node_modules/@playwright/test/index.mjs')).href;
 code = code.replace('"@playwright/test"', JSON.stringify(playwright));
+code = code.replace('headless: !process.argv.includes("--headed")', 'headless: false');
 code = `import {guideShot,capturePages} from ${JSON.stringify(pathToFileURL(resolve(root,'scripts/guide_capture_helpers.mjs')).href)};\n` + code;
 code = code.replace('const shot = async (name, screen = page) => {', 'const shot = async (name, screen = page) => { await guideShot(screen, name);');
 code = code.replace('const login = postResponse("/demo/session");','await guideShot(page, "00-login"); const login = postResponse("/demo/session");');
@@ -32,6 +33,7 @@ code = code.replace('await shot("05-bridge");', `await shot("05-bridge");
 code = code.replace('await shot("09-admin");', `await shot("09-admin");
     await capturePages(page,['/admin/global-eye','/admin/ports','/admin/vessels','/admin/companies','/admin/twins','/admin/scenarios','/admin/missions','/admin/model','/admin/learning','/admin/agents','/admin/data','/admin/system','/sources'],'admin');`);
 code = code.replace('await shot("10-research");', `await capturePages(page,['/research'],'shared'); await shot("10-research");`);
+if (process.argv.includes('--golden-only')) code = code.replaceAll('await capturePages(', 'await (async () => {})(');
 code += '\ntry { await run(1440,900); } finally { await browser.close(); }\n';
 await mkdir(resolve(root,'tmp'),{recursive:true});
 await writeFile(resolve(root,'tmp/guide-capture-runner.mjs'),code);

@@ -1,12 +1,14 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const captureRoot = new URL('../docs/guide/screenshots/', import.meta.url);
-export const inventory = [];
+export const inventory = await readFile(new URL('CAPTURE_INVENTORY.json', captureRoot),'utf8').then(JSON.parse).catch(() => []);
 
 export async function guideShot(page, id) {
+  console.log('GUIDE START', id);
   await page.waitForTimeout(650);
-  await page.evaluate(() => document.fonts.ready);
+  await page.getByText(/^(Loading the fleet|Acquiring port picture|Acquiring fleet picture|Acquiring national picture)$/).waitFor({state:'hidden',timeout:30000}).catch(() => {});
+  await page.evaluate(() => Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve,2000))]));
   const record = await page.evaluate(() => {
     const visible = (node) => {
       const rect = node.getBoundingClientRect();
@@ -52,9 +54,11 @@ export async function guideShot(page, id) {
     return pins;
   });
   await mkdir(captureRoot, {recursive: true});
-  await page.screenshot({path: new URL(`${id}.png`, captureRoot).pathname.replace(/^\/([A-Z]:)/, '$1'), fullPage:false});
+  await page.screenshot({path: new URL(`${id}.png`, captureRoot).pathname.replace(/^\/([A-Z]:)/, '$1'), fullPage:false, timeout:20000});
   await page.evaluate(() => document.querySelectorAll('[data-guide-pin]').forEach(node => node.remove()));
-  inventory.push({id, viewport:page.viewportSize(), callouts, ...record});
+  const entry = {id, viewport:page.viewportSize(), callouts, ...record};
+  const previous = inventory.findIndex(row => row.id === id);
+  if (previous >= 0) inventory[previous] = entry; else inventory.push(entry);
   await writeFile(new URL('CAPTURE_INVENTORY.json', captureRoot), JSON.stringify(inventory,null,2));
   console.log('GUIDE CAPTURE', id, record.path);
 }

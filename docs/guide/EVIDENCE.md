@@ -15,7 +15,7 @@ The build contains the shorter audited Company and Port confirmations, Story mod
 - `docs/DECISION_BENCHMARK.md`, `docs/DECISION_POLICY_GATE.md`, `docs/ROBUST_DECISIONS.md`: benchmark scope, robust incumbent and promotion constraints.
 - `docs/paper/METHODS.md`, `docs/paper/RESULTS.md`, `docs/paper/THREATS.md`: synthetic cargo-cost research and limitations.
 - `india-portwatch-terminal/src/data/model-status.json`: exact Research evaluation status labels.
-- `india-portwatch-terminal/src/data/paper-findings.json`: Research extracts and their paper source SHA.
+- `india-portwatch-terminal/src/data/paper-findings.v1.json`: Research extracts and their paper source SHA.
 - `india-portwatch-terminal/src/components/app/navigation.ts`, `src/routes/`, and the corresponding `src/components/` files: control names and click behaviour.
 - `india-portwatch-terminal/qa/panel-smoke.mjs`: the audited Company → Port → Vessel → outcome path.
 
