@@ -521,3 +521,96 @@ Switch to **National Command** to show network scope. Open **Research** to show 
 <!-- FIGURE:09-admin -->
 
 For a guided version, sign out and use **Start the 3-minute demo** from login. Story mode performs the same audited sandbox actions, with coach marks and Back/Next. Do not describe the guided path as a prerecorded film.
+
+## 9. Glossary and decision rules
+
+### 9.1 Honesty and evidence labels
+
+| Label | Plain-language meaning |
+|---|---|
+| DEMO | An isolated demonstration session with declared demo entities and actions. It is not operator authority over a real port or ship. |
+| SIMULATED / MODELLED / modeled | Computed from a model and its assumptions. A simulation can be reproducible without being an observation. |
+| SIMULATED REPLAY | Generated traffic shown on a replay timeline. It is not live AIS, even when the symbols move smoothly. |
+| REPLAY | A retained/frozen or accelerated timeline. Read its timestamp and rate. The world clock and traffic clock are distinct. |
+| LIVE | Only the specific source or clock within its policy. “World clock: LIVE” means the operational clock follows wall time; it does not certify all source data. |
+| CURRENT / within policy | Meets that source's declared freshness rule. A current provider forecast is still a forecast. |
+| CACHED LIVE | A cached product within the displayed policy; no claim of a fresh network request per screen. |
+| STALE | Retained data beyond policy. Read the last available date and age. |
+| Latest available | Most recent retained usable snapshot, potentially old. It must not be read as “now”. |
+| Within expected lag | The observation date lies within an estimated publication lag for a daily source. The estimate can be provisional and based on a small number of collections. |
+| IMF publication lag | Delay between the IMF observation date and what the provider has published/what has been collected. An old date is not automatically a broken importer. The stored publication/check evidence is needed to distinguish them. |
+| Checked … · issued ~… | **Held/unreleased wording, absent from frozen 3aa2859.** “Checked” means our fetch/check time; “issued” means a forecast issue/model time or an explicitly estimated surrogate. `~` means estimated from when forecast values last changed because the provider does not publish the model run time. Do not tell the panel that this release already has that display. |
+| EXPIRED / expired targets | The retained forecast's target dates no longer cover the present. Its historical values are not present predictions. |
+| REFRESH PENDING / retained map data | A newer usable product has not replaced the retained one. A drawing can remain available without fresh data. |
+| ASSUMPTION / ILLUSTRATIVE INPUTS | Declared inputs supplied to make a scenario calculable. They are not measured conditions or source-verified events. |
+| ORIGIN UNKNOWN | The map lacks an established origin for the displayed field. Do not invent a current issuance time. |
+| unknown / Unknown | A required term or fact has not been established. For example, missing coverage/exclusions cannot safely be priced as no risk. |
+| unavailable / Unmeasured / — | No usable value/history is supplied. The reason matters; these labels are not zeros. |
+| SCHEMATIC | Geometry illustrates topology/operations. It is not a surveyed or navigation-grade port plan. |
+| NON-NAVIGATIONAL | The basemap/geometry must not be used for safe navigation. |
+| SHADOW / COMPANY_PRIVATE | Analysis is a scoped research/shadow report. Its values do not automatically replace the active operational recommendation. |
+| RESEARCH_ONLY / R5 research-only | Not promoted to the operational policy, regardless of an interesting synthetic result. |
+| Evaluated | Tested on the stated target/corpus. Read whether the evidence is chronological, synthetic or simulated. |
+| Implemented · unevaluated here | Code exists, but this release's Research evidence does not establish its performance. |
+| Evaluated · no gain | Tested, without demonstrated gain in the stated comparison. |
+| Evaluated in simulation · rejected | Tested in a simulator and not adopted as the policy. |
+| Planned / proposed | A concept or future component, not an implemented validated output. |
+| PASS / PASS WITH WARNINGS / REJECT | Deterministic Critic/constraint checks on a decision. They are not an independent regulator's approval. |
+| ACT / KEEP CURRENT PLAN / WAIT FOR MORE INFORMATION | The incumbent's recommendation kind. Human review and state transitions still apply. |
+| SIMULATED_DEMO_OUTCOME / ineligible for real target | A demo-generated outcome. It is explicitly excluded from real-world outcome learning/scoring. |
+| Paper under review | Table extracts can be shown, but the public paper-PDF link is disabled by default pending publication permission. |
+
+### 9.2 Decision rules
+
+These rules operate on the same declared feasible options and modelled futures in their documented research comparison. They optimise different objectives. The word “best” is incomplete without naming the objective and support. [S4, S5]
+
+| Rule | Plain words | Limitation |
+|---|---|---|
+| Robust incumbent | Evaluate vessel interventions across FIZZLE, SHORT, BASE and LONG disruption horizons. Recommend intervention only when its robustness/guard checks justify it; otherwise retain the current plan or wait. | It is not a calibrated probability distribution over closure durations. PORT and CARGO retain their documented incumbent logic where that duration model does not apply. |
+| R1: expected cost | Choose the feasible option with the lowest modelled mean cargo/commercial loss. | Cheap on average can still be unpleasant in the tail. It is cost-first, not delay-first. |
+| R2: chance-constrained | Minimise expected cost among options meeting the declared upper bound on priority-cargo deadline-miss probability. | If none meets the declared constraint, abstain. Coverage and what happens after abstention must be reported; comparing only its accepted pairs can bias interpretation. |
+| R3: CVaR95 | Choose the option with the lowest average cost in the worst 5% of modelled outcomes. | A lower extreme-tail average can cost more in typical cases or time. CVaR estimation has sampling error. |
+| R4: robust on cost | Minimise worst regret against the best option across the common sampled futures, on the cost objective. | Worst-case preference is objective- and scenario-dependent; it is not the same rule as the operational vessel incumbent. |
+| R5: hybrid gate | Consider an intervention only if its probability of beating keep passes the declared gate, its tail cost is no worse and the chance limit holds; then minimise expected cost. Otherwise keep. | Research-only. The study's identical choices for R1 and R5 mean a gain cannot automatically be credited to the hybrid gate. |
+
+**Regret** is realised chosen loss minus realised best-feasible loss under the evaluation truth. **Expected regret** is under the decision-time model. **Realised regret** is under the hidden evaluation truth/outcome. **Cost regret** is money; **time regret** is hours. **VaR95** is the 95th-percentile loss threshold. **CVaR95** is the average upper-tail loss, with fractional treatment at a probability atom. **p90** is the 90th percentile. **CI** is a confidence interval on an estimated result; it differs from a predictive interval for a future outcome. A Pareto frontier identifies trade-offs rather than one universal winner.
+
+### 9.3 Abbreviations and displayed terms
+
+| Term | Meaning |
+|---|---|
+| AIS / LIVE AIS | Automatic Identification System transponder observations; only call the layer live when permitted, available and within policy. |
+| MMSI / IMO | Maritime Mobile Service Identity / International Maritime Organization vessel identification number. |
+| COG / SOG / HDG | Course over ground / speed over ground / heading. Course and heading need not be identical. |
+| ETA / ETD / ATA | Estimated arrival / estimated departure / actual arrival where explicitly observed. |
+| UTC / Z / IST | Coordinated Universal Time / its Z suffix / India Standard Time. Application evidence times commonly use UTC. |
+| kn / nm / h / d / mm / m / ° | Knots / nautical miles / hours / days / millimetres / metres / degrees. |
+| TEU / FEU | Twenty-foot / forty-foot equivalent container unit. Counts and capacity require the printed unit. |
+| mv / moves | Container handling moves in the terminal model, not vessel count. |
+| FCFS | First come, first served scheduling baseline. |
+| RTG | Rubber-tyred gantry crane in the schematic yard. |
+| LNG | Liquefied natural gas; ship class can be depicted with dome-shaped tanks. |
+| JNPA / JNP / INNSA | Jawaharlal Nehru Port Authority / its short chart label / the registered port code used here. |
+| KDL / PRT / MAA | Short chart labels for Kandla, Paradip and Chennai; use the port inspector for the unambiguous registered name/code. |
+| GBM / TFT / HMM | Gradient boosting machine / Temporal Fusion Transformer / hidden Markov model. Their evaluation statuses differ; see §7.3. |
+| MAE / RMSE | Mean absolute error / root mean squared error. Here forecast errors use pressure-index points. |
+| Q10 / Q50 / Q90 | 10th / 50th / 90th predictive quantiles. Q10–Q90 forms the displayed central 80% interval. |
+| MC / PRNG / Sobol | Monte Carlo / pseudorandom number generator / low-discrepancy sampling sequence. Sampling is not an observation. |
+| R1–R5 / CVaR / VaR | Research decision rules / conditional value at risk / value at risk; defined above. |
+| USD / INR / FX / ECB | US dollars / Indian rupees / foreign exchange / European Central Bank. FX source dates matter. |
+| CIF / deductible / premium | Cost, insurance and freight valuation / retained insured loss / insurance charge. Declared assumptions do not establish an actual policy's coverage. |
+| Reefer / demurrage / detention | Refrigerated container / terminal dwell charge / equipment-outside-terminal charge, under the declared cost model's clocks. |
+| GA / war risk | General average / war-related insured risk. Missing declarations or exclusions remain explicit unknowns. |
+| IMF PortWatch | International Monetary Fund's lagged port-activity product, not an instantaneous harbour counter. |
+| NHO / NAVAREA VIII / IX | National Hydrographic Office / relevant maritime navigational-warning regions. Validity and voyage region matter. |
+| NAVCEN / USCG | US Navigation Center / US Coast Guard. US notices must not be presented as Indian-lane notices. |
+| IMD / RSMC | India Meteorological Department / Regional Specialized Meteorological Centre for cyclone products. |
+| INCOIS | Indian National Centre for Ocean Information Services. A catalogue entry does not establish machine-readable reuse permission. |
+| GDELT / GKG | Global Database of Events, Language and Tone / Global Knowledge Graph discovery data. A news lead is not a verified operational fact. |
+| GDACS / PIB / RSS | Global Disaster Alert and Coordination System / Press Information Bureau / web feed format. |
+| API / SSE / DB | Application programming interface / Server-Sent Events / database. SSE updates retained state; it is not a provider feed by itself. |
+| SHA / hash / seed | Version identifier / content fingerprint / reproducible random initialisation. None is a freshness date or a validation score. |
+| DEMO-ID / advisory ID / decision ID | Identifiers linking sandbox and audit records. A new sandbox will have different IDs. |
+| LLM / specialist / Critic | Language model / rule-routed tool module / deterministic decision-check module. PortWatch's specialists are not an LLM. |
+
+Port names, country/currency codes and source IDs are identifiers rather than numerical measures. Use their inspector/catalogue label rather than guessing an expansion from a short map label.
