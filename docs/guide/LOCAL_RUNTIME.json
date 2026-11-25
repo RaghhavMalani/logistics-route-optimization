@@ -1,0 +1,10 @@
+{
+  "capturedAt": "2026-11-25T17:33:04.4551118+05:30",
+  "api": "http://127.0.0.1:9299/api",
+  "applicationSha": "3aa285903d795d785b562d44502b6f72d5bf6f8d",
+  "productionUsed": false,
+  "backendSha": "3aa285903d795d785b562d44502b6f72d5bf6f8d",
+  "origin": "http://127.0.0.1:4264",
+  "serviceStatus": "ok",
+  "worldClock": "REPLAY"
+}

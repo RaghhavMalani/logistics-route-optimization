@@ -1,0 +1,26 @@
+{
+  "origin": "http://127.0.0.1:4264",
+  "errors": [
+    {
+      "role": "Port",
+      "path": "/api/demo/terminal/weather/verification",
+      "status": 503
+    },
+    {
+      "role": "Port",
+      "path": "/api/demo/terminal/weather/verification",
+      "status": 503
+    },
+    {
+      "role": "Admin",
+      "path": "/api/demo/terminal/weather/verification",
+      "status": 503
+    },
+    {
+      "role": "Admin",
+      "path": "/api/demo/terminal/weather/verification",
+      "status": 503
+    }
+  ],
+  "blocked": []
+}

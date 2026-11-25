@@ -1,0 +1,46 @@
+{
+  "origin": "http://127.0.0.1:4264",
+  "width": 1440,
+  "height": 900,
+  "checks": [
+    {
+      "beat": "Company",
+      "result": "PASS"
+    },
+    {
+      "beat": "Port home",
+      "result": "PASS"
+    },
+    {
+      "beat": "Port approves and issues",
+      "result": "PASS"
+    },
+    {
+      "beat": "Vessel acknowledges and accepts",
+      "result": "PASS"
+    },
+    {
+      "beat": "Acceptance returns to Company and Port",
+      "result": "PASS"
+    },
+    {
+      "beat": "Port records outcome",
+      "result": "PASS"
+    },
+    {
+      "beat": "Admin",
+      "result": "PASS"
+    },
+    {
+      "beat": "Research",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "blockedOutbound": [],
+  "assumedWaitHours": {
+    "baseline": 7,
+    "selected": 3
+  },
+  "advisoryId": "ADV-INPRT-8A77731C7A"
+}

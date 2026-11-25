@@ -1,0 +1,18 @@
+{
+  "allScreens1440x900": true,
+  "missingImages": [],
+  "missingRelativeLinks": [],
+  "unresolvedFigureMarkers": false,
+  "outlineEntries": 14,
+  "introContentPage": 2,
+  "underneathPages": [
+    66,
+    67
+  ],
+  "quickReferencePage": 68,
+  "pdfSha256": "05475aa82613c3b039d43960a751c720da9f4b68b54d4ee4229f1349ed5b8fd5",
+  "markdownSha256": "b8e31ea24fbfcc225b65d4bbb2856e8a68769929b2de6e75218a51e166adbf57",
+  "glyphCoverage": "Segoe UI plus embedded Segoe UI Symbol for Command/Shift/triangle symbols",
+  "renderedPages": 132,
+  "allPagesRendered": true
+}

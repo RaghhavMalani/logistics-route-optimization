@@ -59,7 +59,15 @@ Wait for `READY · open http://127.0.0.1:4264/login · SHA 3aa2859…`. The API 
 
 ### 2.2 Login
 
-<!-- FIGURE:00-login -->
+<!-- FIGURE START:00-login -->
+
+![00-login: /login](screenshots/00-login.png)
+
+**Figure 00-login.** Local `/login`, 1440 × 900. Numbered callouts:
+
+1. Follow a voyage through PortWatch. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 | Control or label | Meaning and action |
 |---|---|
@@ -76,9 +84,37 @@ If the workspace initially shows pale bars and “Loading the fleet”, wait for
 
 ### 2.3 Story mode
 
+<!-- FIGURE START:story-start -->
+
+![story-start: /company/overview](screenshots/story-start.png)
+
+**Figure story-start.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+3. A passage decision. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
 Story mode guides the same Company → Port → Vessel → outcome path described in chapter 8. A short coach mark explains the next action and pauses on the important values. **Next** advances when the current requirement is satisfied; **Back** revisits the preceding explanation. Back is not an undo of an issued advisory. Role changes and audited actions remain real sandbox transitions. Progress is retained for a refresh in the same browser and demo session; clearing browser storage or starting another demo creates a different context. Use the Story exit control to continue freely in the workspace. [S7]
 
 ### 2.4 Common workspace chrome
+
+<!-- FIGURE START:command-palette -->
+
+![command-palette: /company/overview](screenshots/command-palette.png)
+
+**Figure command-palette.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+3. Command palette. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 | Item | What it shows; what a click does |
 |---|---|
@@ -93,6 +129,18 @@ Story mode guides the same Company → Port → Vessel → outcome path describe
 | Skip to workspace | Keyboard link that moves focus past repeated navigation. |
 
 ### 2.5 Common map controls
+
+<!-- FIGURE START:company-layers -->
+
+![company-layers: /company/overview](screenshots/company-layers.png)
+
+**Figure company-layers.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 | Control | Data, units and effect |
 |---|---|
@@ -134,7 +182,17 @@ The source and evaluation references used throughout this guide are listed in ch
 
 ### 3.1 The home screen
 
-<!-- FIGURE:08a-company-outcome -->
+<!-- FIGURE START:08a-company-outcome -->
+
+![08a-company-outcome: /company/overview](screenshots/08a-company-outcome.png)
+
+**Figure 08a-company-outcome.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 Fleet Command combines the owned-voyage picture with a prioritised right panel. The map can show muted background traffic for context; only the authenticated Company's scope is actionable. A map contact outside the fleet does not become a private cargo record. The orange emphasis identifies owned/selected geometry, not an alert severity.
 
@@ -153,7 +211,19 @@ Fleet Command combines the owned-voyage picture with a prioritised right panel. 
 
 ### 3.2 Fleet review dialog
 
-<!-- FIGURE:00b-fleet-review -->
+<!-- FIGURE START:00b-fleet-review -->
+
+![00b-fleet-review: /company/overview](screenshots/00b-fleet-review.png)
+
+**Figure 00b-fleet-review.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+3. Fleet decision review. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 **All current voyages**, **Current conditional failure**, **Reassessment needed**, **Company action**, **Waiting on another role**, **Incomplete assessment** and **Monitored within assessed scope** filter the same owned fleet. The category count is not the number of independent events. A voyage appears once in the queue's classification. Previous/next page and the page counter affect the list window. **Expand review** enlarges the dialog; **Close fleet review** returns to the map.
 
@@ -163,7 +233,21 @@ Select **Inspect review for PW Meridian** for the demo hull. The detail gives th
 
 ### 3.3 Comparison and Decide panel
 
-<!-- FIGURE:00c-alternative -->
+<!-- FIGURE START:00c-alternative -->
+
+![00c-alternative: /company/global-eye](screenshots/00c-alternative.png)
+
+**Figure 00c-alternative.** Local `/company/global-eye`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Decision comparison. The chapter text explains this region and its actions.
+
+3. Options2 / Robust. The chapter text explains this region and its actions.
+
+4. World lens. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 | Tab or control | Read it this way | Click consequence |
 |---|---|---|
@@ -197,7 +281,17 @@ In the cargo shadow view, **arrival fans** show sampled arrival uncertainty; **c
 
 ## 4. Port: Port Control
 
-<!-- FIGURE:02-port-home -->
+<!-- FIGURE START:02-port-home -->
+
+![02-port-home: /port/overview](screenshots/02-port-home.png)
+
+**Figure 02-port-home.** Local `/port/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Arrivals. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 The Port workspace is scoped to the selected facility. The port switcher changes the facility context. A Company proposal for Paradip should be reviewed in the corresponding demo context; a different port selected in another sandbox is not the same record.
 
@@ -216,7 +310,17 @@ The Port workspace is scoped to the selected facility. The port switcher changes
 
 ### 4.1 Review and issue
 
-<!-- FIGURE:03-frozen-comparison -->
+<!-- FIGURE START:03-frozen-comparison -->
+
+![03-frozen-comparison: /port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f](screenshots/03-frozen-comparison.png)
+
+**Figure 03-frozen-comparison.** Local `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+2. Passage schedule comparison, scroll horizontally for all measures. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 The advisories page separates the **Company proposal** from the **Port-issued advisory**. The proposal comparison retains the original input snapshot. The “Assumed anchorage wait” row is an assumption of S10's illustrative call; it is not a measured waiting-time saving.
 
@@ -244,7 +348,19 @@ An advisory card includes its ID, port/vessel, kind, state, validity, recommenda
 
 ## 5. Vessel: Bridge
 
-<!-- FIGURE:05-bridge -->
+<!-- FIGURE START:05-bridge -->
+
+![05-bridge: /vessel/overview](screenshots/05-bridge.png)
+
+**Figure 05-bridge.** Local `/vessel/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Traffic. The chapter text explains this region and its actions.
+
+3. Passage · PW Meridian. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 | Panel, tab or card | Meaning, units, source | Available action |
 |---|---|---|
@@ -260,7 +376,15 @@ An advisory card includes its ID, port/vessel, kind, state, validity, recommenda
 
 ### 5.1 Read, acknowledge, then accept
 
-<!-- FIGURE:05a-vessel-open-advisory -->
+<!-- FIGURE START:05a-vessel-open-advisory -->
+
+![05a-vessel-open-advisory: /vessel/advisories?advisory=ADV-INPRT-8A77731C7A](screenshots/05a-vessel-open-advisory.png)
+
+**Figure 05a-vessel-open-advisory.** Local `/vessel/advisories?advisory=ADV-INPRT-8A77731C7A`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 **Open advisory** opens the exact issued record. Check vessel identity, issuing port, validity, proposed speed/plan, comparison and assumptions. **Acknowledge receipt** records that the advisory was received; it does not agree to it. The acceptance control becomes available only after acknowledgement. **Accept** records agreement and returns “Accepted by Vessel” to Port and Company. A decline/rejection control, where present, is an explicit alternative response; closing the card is neither acknowledgement nor decline.
 
@@ -278,7 +402,17 @@ The recommendation, audit and freshness labels remain visible after response. An
 
 ## 6. Admin: National Command
 
-<!-- FIGURE:09-admin -->
+<!-- FIGURE START:09-admin -->
+
+![09-admin: /admin/radar](screenshots/09-admin.png)
+
+**Figure 09-admin.** Local `/admin/radar`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Ports. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 National Command reads the network-wide retained picture. It does not remove Company privacy boundaries or make planned models operational.
 
@@ -316,7 +450,17 @@ The screen-specific control index in chapter 12 records the labels, selectors an
 
 ### 7.1 Global Eye: follow the consequence, then inspect the evidence
 
-<!-- FIGURE:company-company-global-eye -->
+<!-- FIGURE START:company-company-global-eye -->
+
+![company-company-global-eye: /company/global-eye](screenshots/company-company-global-eye.png)
+
+**Figure company-company-global-eye.** Local `/company/global-eye`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. World lens. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 Global Eye is available in Company, Port and Admin scopes. It combines the retained event register, the temporal relationship graph and engine-produced cascades. The scope changes which subjects/actions are relevant; it does not change what a source actually reported. Map pulses illustrate a causal-model path, not a sensor measurement travelling across the sea.
 
@@ -336,7 +480,15 @@ The event/cascade and exposure model is implemented deterministic/rule-based log
 
 ### 7.2 Port twin: a simulation, not a surveyed terminal
 
-<!-- FIGURE:port-port-twin -->
+<!-- FIGURE START:port-port-twin -->
+
+![port-port-twin: /port/twin](screenshots/port-port-twin.png)
+
+**Figure port-port-twin.** Local `/port/twin`, 1440 × 900. Numbered callouts:
+
+1. JNPA / Nhava Sheva — Digital Twin. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 The twin uses miniature quay, crane, yard, vessel, truck and rail geometry. **SCHEMATIC** opens a tooltip explaining that it is not a surveyed port plan. Hull/crane motion is driven by modelled simulation steps; yard stacks/trucks illustrate modelled throughput. An animation is not evidence that those physical assets are operating now.
 
@@ -359,13 +511,35 @@ The twin uses miniature quay, crane, yard, vessel, truck and rail geometry. **SC
 | Decision option badge | The scene is displaying an explicitly selected berth-plan option rather than generic playback. | Return to the comparison to review/approve through its audited boundary. |
 | Weather status | Stored port weather and whether effects are allowed. | Read its date/status. Stale or unavailable weather has no miniature effects. Rain, flags and lighting are visualisations, not sensors. |
 
-<!-- FIGURE:twin-split-kpis -->
+<!-- FIGURE START:twin-split-kpis -->
 
-**Split-pane KPIs:** Mean wait and mean turnaround are hours; missed departures is a count. They tick as the shared simulation hour advances. The “24-hour result” winner names the policy that wins the **modelled objective**, or states a tie. It is the full-run result, not a claim of real saved hours. FCFS means first come, first served; constrained lookahead checks upcoming feasibility/commitments. Berth Q-learning was evaluated in simulation and rejected; its implementation is not the recommended winner. [S6, S9]
+![twin-split-kpis: /port/twin](screenshots/twin-split-kpis.png)
+
+**Figure twin-split-kpis.** Local `/port/twin`, 1440 × 900. Numbered callouts:
+
+1. JNPA / Nhava Sheva — Digital Twin. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+**Split-pane KPIs:** Mean wait and mean turnaround are hours; missed departures is a count. They tick as the shared simulation hour advances. A dash before a completed call supplies no mean yet; it is not zero wait. The “24-hour result” winner names the policy that wins the **modelled objective**, or states a tie. It is the full-run result, not a claim of real saved hours. FCFS means first come, first served; constrained lookahead checks upcoming feasibility/commitments. Berth Q-learning was evaluated in simulation and rejected; its implementation is not the recommended winner. The timeline's base rate is accelerated: ×1 advances one modelled minute per second; ×60 advances one modelled hour per second while foreground rendering runs. [S6, S9]
 
 ### 7.3 Research: what has evidence, and what does not
 
-<!-- FIGURE:admin-research -->
+<!-- FIGURE START:admin-research -->
+
+![admin-research: /research](screenshots/admin-research.png)
+
+**Figure admin-research.** Local `/research`, 1440 × 900. Numbered callouts:
+
+1. RESEARCH, OPEN TO INSPECTION /. The chapter text explains this region and its actions.
+
+2. Show the forecast. / Measure the error.. The chapter text explains this region and its actions.
+
+3. Decision policy benchmark. The chapter text explains this region and its actions.
+
+4. What the study found. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 Research is public evidence for the retained release. Its dates are result publication/benchmark dates, not a promise of current provider data. Downloads refer to that release's artefacts. **Paper under review** replaces the hidden-by-default paper PDF link; do not infer permission to publish a preprint from the presence of table extracts.
 
@@ -397,7 +571,21 @@ Source: the frozen build's `model-status.json` [S6]. “Evaluated” always inhe
 
 ### 7.4 Sources, Data now and the live pulse
 
-<!-- FIGURE:admin-sources -->
+<!-- FIGURE START:admin-sources -->
+
+![admin-sources: /sources](screenshots/admin-sources.png)
+
+**Figure admin-sources.** Local `/sources`, 1440 × 900. Numbered callouts:
+
+1. Sources. The chapter text explains this region and its actions.
+
+2. Model status. The chapter text explains this region and its actions.
+
+3. AISStream websocket. The chapter text explains this region and its actions.
+
+4. GDELT partitioned GKG discovery. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 | Field/control | Meaning and unit | Interpretation/action |
 |---|---|---|
@@ -428,7 +616,17 @@ Use **one browser tab and one Company demo session**. Switch roles inside that s
 
 From login, choose **Company demo**. In Fleet Command choose **Scenarios**, select **S10**, read and tick the acknowledgement for illustrative/fictional inputs, then **Calculate selected demonstration**. S10 compares a declared approach speed of **12 kn** with **10 kn**. The calculated comparison is a retained sandbox record. It is not observed terminal operations.
 
-<!-- FIGURE:00a-scenario -->
+<!-- FIGURE START:00a-scenario -->
+
+![00a-scenario: /company/overview](screenshots/00a-scenario.png)
+
+**Figure 00a-scenario.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 If **Show on map** is disabled, this comparison has no mapped alternative route. That is expected for this case. Do not invent a route by enabling a layer. **Propose to port** is not offered while the comparison is still pending in this flow.
 
@@ -436,89 +634,259 @@ If **Show on map** is disabled, this comparison has no mapped alternative route.
 
 Choose **Now** → **Fleet review queue · 3 voyages** → **Inspect review for PW Meridian**. Read the plan, reason, next role and source-coverage section. The queue may label replay/reassessment limits explicitly; the saved S10 comparison remains an illustrative demo review, not a new current-world assessment.
 
-<!-- FIGURE:00b-fleet-review -->
+<!-- FIGURE START:00b-fleet-review -->
+
+![00b-fleet-review: /company/overview](screenshots/00b-fleet-review.png)
+
+**Figure 00b-fleet-review.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+3. Fleet decision review. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 3 — Company: inspect the 10 kn alternative
 
 Choose **Open saved comparison**. In **Options**, select **Propose 10 kn on the declared passage**. Read the modelled speed, approach window, anchorage wait, fuel and assumptions. The captured wait reduction is four hours **within the declared scenario**. It is not a measured operational saving or an evaluated wait forecast.
 
-<!-- FIGURE:00c-alternative -->
+<!-- FIGURE START:00c-alternative -->
+
+![00c-alternative: /company/global-eye](screenshots/00c-alternative.png)
+
+**Figure 00c-alternative.** Local `/company/global-eye`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Decision comparison. The chapter text explains this region and its actions.
+
+3. Options2 / Robust. The chapter text explains this region and its actions.
+
+4. World lens. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 4 — Company: approve the chosen option
 
 Choose **Continue to Decide**, then the orange **Approve Propose 10 kn…** confirmation. The audit records REVIEWED and APPROVED. Selecting a row alone would not have recorded either transition.
 
-<!-- FIGURE:00d-company-decide -->
+<!-- FIGURE START:00d-company-decide -->
+
+![00d-company-decide: /company/global-eye](screenshots/00d-company-decide.png)
+
+**Figure 00d-company-decide.** Local `/company/global-eye`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Decision comparison. The chapter text explains this region and its actions.
+
+3. Options2 / Robust. The chapter text explains this region and its actions.
+
+4. World lens. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 5 — Company: confirm the handoff is waiting on Port
 
 Return to Fleet Command and close the fleet review dialog if it covers the map. The handoff card says **Waiting on Port** and links to the saved comparison. Do not start a second demo to become Port.
 
-<!-- FIGURE:01a-waiting-on-port -->
+<!-- FIGURE START:01a-waiting-on-port -->
+
+![01a-waiting-on-port: /company/overview](screenshots/01a-waiting-on-port.png)
+
+**Figure 01a-waiting-on-port.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 6 — Switch role to Port
 
 Use **Switch role → Port Authority**. The Port home shows **Needs your action** for PW Meridian. Choose **Review proposal**.
 
-<!-- FIGURE:02-port-home -->
+<!-- FIGURE START:02-port-home -->
+
+![02-port-home: /port/overview](screenshots/02-port-home.png)
+
+**Figure 02-port-home.** Local `/port/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Arrivals. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 7 — Port: review the Company's frozen comparison
 
 The proposal shows the Company-approved **12 → 10 kn** change and **7.00 → 3.00 h assumed anchorage wait**. Read the same frozen inputs and assumed arrival limits. Choose **Review Company weather proposal**.
 
-<!-- FIGURE:03-frozen-comparison -->
+<!-- FIGURE START:03-frozen-comparison -->
+
+![03-frozen-comparison: /port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f](screenshots/03-frozen-comparison.png)
+
+**Figure 03-frozen-comparison.** Local `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+2. Passage schedule comparison, scroll horizontally for all measures. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 8 — Port: approve and issue
 
 In **Decide**, choose **Approve and issue to vessel**. This confirmation performs the existing review, approval, draft handoff, under-review and issue transitions and retains them in the audit. A separate hand-in/open/issue click chain is not required for this proposal.
 
-<!-- FIGURE:03a-port-decide -->
+<!-- FIGURE START:03a-port-decide -->
+
+![03a-port-decide: /port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f](screenshots/03a-port-decide.png)
+
+**Figure 03a-port-decide.** Local `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+2. Decision comparison. The chapter text explains this region and its actions.
+
+3. Options2 / Robust. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 9 — Port: check issue, and leave outcome alone
 
 The proposal/advisory now records issue to Vessel. **Run frozen demo outcome** is disabled until Vessel acceptance. Do not try to bypass that gate.
 
-<!-- FIGURE:04-port-issued -->
+<!-- FIGURE START:04-port-issued -->
+
+![04-port-issued: /port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f](screenshots/04-port-issued.png)
+
+**Figure 04-port-issued.** Local `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+2. Decision comparison. The chapter text explains this region and its actions.
+
+3. Options2 / Robust. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 10 — Switch role to Vessel and open the advisory
 
 Use **Switch role → Vessel Bridge**. The Bridge's **Needs your action** card has **Open advisory** for the issued record. Open it and inspect the recommendation, vessel, port, validity and audit.
 
-<!-- FIGURE:05-bridge -->
+<!-- FIGURE START:05-bridge -->
 
-<!-- FIGURE:05a-vessel-open-advisory -->
+![05-bridge: /vessel/overview](screenshots/05-bridge.png)
+
+**Figure 05-bridge.** Local `/vessel/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Traffic. The chapter text explains this region and its actions.
+
+3. Passage · PW Meridian. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+<!-- FIGURE START:05a-vessel-open-advisory -->
+
+![05a-vessel-open-advisory: /vessel/advisories?advisory=ADV-INPRT-8A77731C7A](screenshots/05a-vessel-open-advisory.png)
+
+**Figure 05a-vessel-open-advisory.** Local `/vessel/advisories?advisory=ADV-INPRT-8A77731C7A`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 11 — Vessel: acknowledge receipt
 
 Choose **Acknowledge receipt**. The audit gains an acknowledged entry. The app offers acceptance only after this receipt is recorded. Acknowledgement itself does not accept the recommendation.
 
-<!-- FIGURE:06-vessel-acknowledged -->
+<!-- FIGURE START:06-vessel-acknowledged -->
+
+![06-vessel-acknowledged: /vessel/advisories?advisory=ADV-INPRT-8A77731C7A](screenshots/06-vessel-acknowledged.png)
+
+**Figure 06-vessel-acknowledged.** Local `/vessel/advisories?advisory=ADV-INPRT-8A77731C7A`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 12 — Vessel: accept
 
 Choose **Accept**. The audit gains acceptance, and Company and Port receive **Accepted by Vessel**. The accepted recommendation can now supply the Bridge speed dial.
 
-<!-- FIGURE:07-vessel-accepted -->
+<!-- FIGURE START:07-vessel-accepted -->
+
+![07-vessel-accepted: /vessel/advisories?advisory=ADV-INPRT-8A77731C7A](screenshots/07-vessel-accepted.png)
+
+**Figure 07-vessel-accepted.** Local `/vessel/advisories?advisory=ADV-INPRT-8A77731C7A`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 13 — Port: record the frozen demo outcome
 
 Switch to **Port Authority** → **Review accepted proposal** → **Decide**. **Run frozen demo outcome** is now enabled. Use it once. The result is explicitly **Simulated demo outcome**, with `eligibleForRealTarget=false`. It must not enter real-target scoring.
 
-<!-- FIGURE:07b-port-ready-for-outcome -->
+<!-- FIGURE START:07b-port-ready-for-outcome -->
 
-<!-- FIGURE:08-port-outcome -->
+![07b-port-ready-for-outcome: /port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f](screenshots/07b-port-ready-for-outcome.png)
+
+**Figure 07b-port-ready-for-outcome.** Local `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+2. Decision comparison. The chapter text explains this region and its actions.
+
+3. Options2 / Robust. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+<!-- FIGURE START:08-port-outcome -->
+
+![08-port-outcome: /port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f](screenshots/08-port-outcome.png)
+
+**Figure 08-port-outcome.** Local `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 14 — Company: confirm completion
 
 Switch to **Fleet Command**. The handoff says **Outcome completed**. Its advisory link opens the same record and audit. Completion closes this modelled workflow; it is not a report of a real completed voyage.
 
-<!-- FIGURE:08a-company-outcome -->
+<!-- FIGURE START:08a-company-outcome -->
+
+![08a-company-outcome: /company/overview](screenshots/08a-company-outcome.png)
+
+**Figure 08a-company-outcome.** Local `/company/overview`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Fleet. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 ### Step 15 — Show Admin and Research evidence
 
 Switch to **National Command** to show network scope. Open **Research** to show the decision benchmark, the current-plan baseline and the model-status panel. Keep the simulated benchmark's scope and the paper-under-review label in the explanation. The held-out comparison is separate from the single S10 demo.
 
-<!-- FIGURE:09-admin -->
+<!-- FIGURE START:09-admin -->
+
+![09-admin: /admin/radar](screenshots/09-admin.png)
+
+**Figure 09-admin.** Local `/admin/radar`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Now / Ports. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
 
 For a guided version, sign out and use **Start the 3-minute demo** from login. Story mode performs the same audited sandbox actions, with coach marks and Back/Next. Do not describe the guided path as a prerecorded film.
 
@@ -593,12 +961,29 @@ These rules operate on the same declared feasible options and modelled futures i
 | JNPA / JNP / INNSA | Jawaharlal Nehru Port Authority / its short chart label / the registered port code used here. |
 | KDL / PRT / MAA | Short chart labels for Kandla, Paradip and Chennai; use the port inspector for the unambiguous registered name/code. |
 | GBM / TFT / HMM | Gradient boosting machine / Temporal Fusion Transformer / hidden Markov model. Their evaluation statuses differ; see §7.3. |
+| HSMM | Hidden semi-Markov model: a regime model with an explicit state-duration/dwell representation. A diagnostic state is not a validated causal forecast driver. |
+| ML / RL | Machine learning / reinforcement learning. Their presence in a component name does not imply promotion or field validation. |
 | MAE / RMSE | Mean absolute error / root mean squared error. Here forecast errors use pressure-index points. |
 | Q10 / Q50 / Q90 | 10th / 50th / 90th predictive quantiles. Q10–Q90 forms the displayed central 80% interval. |
 | MC / PRNG / Sobol | Monte Carlo / pseudorandom number generator / low-discrepancy sampling sequence. Sampling is not an observation. |
+| SE / CRN | Standard error / common random numbers. They quantify Monte Carlo precision and paired simulation efficiency, not real-world model accuracy. |
 | R1–R5 / CVaR / VaR | Research decision rules / conditional value at risk / value at risk; defined above. |
 | USD / INR / FX / ECB | US dollars / Indian rupees / foreign exchange / European Central Bank. FX source dates matter. |
 | CIF / deductible / premium | Cost, insurance and freight valuation / retained insured loss / insurance charge. Declared assumptions do not establish an actual policy's coverage. |
+| OOG / DRY | Out-of-gauge cargo / ordinary dry cargo, as declared in the consignment fixture. |
+| LOA / beam / draught | Length overall / vessel width / depth below the waterline, in the printed length unit. |
+| GT / GRT | Gross tonnage / gross register tonnage. These are ship-size/tonnage bases, not cargo weight; retain the tariff source's exact basis. |
+| CPA | Closest point of approach under the stated constant-course/speed assumption. It is not a navigation safety guarantee. |
+| LR / flag codes | `LR` is Liberia in the displayed vessel flag field. Country/flag identifiers are separate from class and navigation status. |
+| CC BY 4.0 | Creative Commons Attribution 4.0 licence. Attribution and the provider's applicable terms still matter. |
+| ERA5 / reanalysis | A historical atmospheric reanalysis product; not a direct port-station ground-truth observation. |
+| ICON / GFS | Numerical weather model families used in the cited provider blend; the Global Forecast System is GFS. Read the retained provider/source rather than assuming a particular run time. |
+| RBI / TAMP | Reserve Bank of India / Tariff Authority for Major Ports, named in archived rate/FX provenance. An archived tariff is not automatically today's applicable rate. |
+| LOCODE | UN location code identifying a trade/transport location. Registered codes such as INNSA are used as unambiguous keys. |
+| NNE / NW / compass letters | North-northeast / northwest; compass labels accompany a bearing in degrees. |
+| D1 / D3 / D10 / T0 | Forecast lead-day labels / the model's declared initial instant. They are offsets, not publication dates. |
+| SQ | The published berth identifier in the MV. GLAD YOUNG public case; retained as written, without inventing an expansion. |
+| PDF / CSV / JSON / KB | Portable Document Format / comma-separated values / structured JSON data / kilobytes as labelled for an artefact. |
 | Reefer / demurrage / detention | Refrigerated container / terminal dwell charge / equipment-outside-terminal charge, under the declared cost model's clocks. |
 | GA / war risk | General average / war-related insured risk. Missing declarations or exclusions remain explicit unknowns. |
 | IMF PortWatch | International Monetary Fund's lagged port-activity product, not an instantaneous harbour counter. |
@@ -688,3 +1073,1188 @@ The capture manifest records each figure's route, viewport, callout positions, v
 The golden-path report has eight passing beats and no console/API errors. The wider read-only screen library also visited pages that ask for offline weather-verification products: four requests to `/api/demo/terminal/weather/verification` returned 503 across Port/Admin supporting pages. Those products are unavailable in this local backup/runtime. Their unavailable panels are documented; the S10 handoff does not depend on them. No source data, honesty label, assertion or application logic was changed to hide these responses.
 
 Source freshness ages can advance between captures; demo/advisory IDs also differ between independently started sessions. The same screen can show a different status after a recorded transition. Refer to chapter 8 for the single connected golden-path session. The next index groups repeated row controls by their interaction pattern rather than treating every fictional hull name as a separate feature. The complete unabridged control labels remain in `screenshots/CAPTURE_INVENTORY.json`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- GENERATED INDEX START -->
+
+### 12.3 Captured control reference
+
+Common header, navigation, source-strip, map and clock controls are defined in chapter 2. This index lists additional named controls by route. Repeated fictional vessel/port rows share the row-selection behaviour described in the role chapter. Empty/unlabelled controls remain in the machine-readable inventory for audit; no capability is invented for them.
+
+#### Repeated named controls
+
+These controls recur on several routes. Their state belongs to the panel/clock named on screen.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| +12h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| +24h | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| +3h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| +48h | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| +6h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| +72h | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| 01 Company | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 02 Port | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 03 Vessel | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| AD Admin demonstrator | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| All types | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| Anchored | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| Ask the world ⇧⌘K | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Assumed Suez restriction · fictional demo 8 affected 2 hulls | button | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| Basemap: Natural Earth · non-navigational | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Bulk carrier | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| CCU | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| CD Company demonstrator | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| COK | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Cargo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Chokepoints | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Container | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| Decline | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Demo role: Fleet Command | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Demo role: National Command | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Demo role: Port Authority | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Demo role: Vessel Bridge | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| ENR | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Financial | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Forecast lead time in hours | input | Edit the labelled scenario, display or query field. Its parent card defines unit and range; no independent validation claim follows from entry. |
+| General cargo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Global intelligence | a | Navigate to `/explore`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Graticule | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Hide action queue | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Inbound | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Intelligence | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| JNP | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| KDL | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| LNG / LPG | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| Layers and filters | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| MAA | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| MRM | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| MUN | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Moored | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| NML | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| NOW | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Now | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Operations | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Outbound | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| PD Port demonstrator | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| PRT | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Passenger | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Past track | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Pause replay | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Play cascade | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Play the forecast forward | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Port approach | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Ports | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Predicted positions | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Recent source checks | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Reset | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Reset both clocks to their data origins | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Reset view | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| RoRo / vehicle | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Run specialist checks | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| SIGNALS ais eve mar wea | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Scenarios | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Search vessels, ports and chokepoints | input | Edit the labelled scenario, display or query field. Its parent card defines unit and range; no independent validation claim follows from entry. |
+| Security | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Selected route | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Service | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Service / tug | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Shipping corridors | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Start | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Storm cells | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| TUT | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Tanker | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| Underway | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| VD Vessel demonstrator | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| VTZ | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Velocity leaders | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Vessel traffic | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| WHY | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Waiting | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Weather | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| Weather composite | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| What should we do? | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Why | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Wind flow | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| Zoom in | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Zoom out | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| field | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| reset | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| ×1 | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| ×10 | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| ×240 | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| ×60 | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+
+#### `/tour`
+
+Capture evidence: `00-tour.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Skip to chapter | a | Navigate to `#tour-card`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| PortWatch X, back to start | a | Navigate to `#tour-start`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Research evidence | a | Navigate to `/research`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Source | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Open the role demos | a | Navigate to `/login`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| 0: Overview | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 1: Sense | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 2: Decide | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| 3: Berth | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 4: Cargo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 5: Command | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+
+#### `/login`
+
+Capture evidence: `00-login.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Start the 3-minute demo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Vessel demo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Company demo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Port demo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Admin demo | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Operator access | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| name@authority.gov.in | input | Edit the labelled scenario, display or query field. Its parent card defines unit and range; no independent validation claim follows from entry. |
+| •••••••• | input | Edit the labelled scenario, display or query field. Its parent card defines unit and range; no independent validation claim follows from entry. |
+| Take the tour → | a | Navigate to `/tour`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Live status Data service Reachable Degraded · latest available data ▾ | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+
+#### `/company/overview`
+
+Capture evidence: `company-home.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Fleet | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Fleet review queue · 3 voyages ↗ | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| PortWatch Demo Shipping | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 24h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 48h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 72h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 168h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Fleet data and scope | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Pages, ports, hulls, scenarios | combobox | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| Close | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Ships | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Port exposure | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| PW Konkan clear PWD-003 Persian Gulf ↔ India ITGOA → INNSA ETA 16 Nov 12:00Z | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Shipping demonstration scenario | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Calculate selected demonstration | button · disabled in capture | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Show on map | button · disabled in capture | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| See full comparison | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Export inputs and result | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Expand review | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Close fleet review | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Search fleet review | input | Edit the labelled scenario, display or query field. Its parent card defines unit and range; no independent validation claim follows from entry. |
+| Fleet review category | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Refresh retained state | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Inspect review for PW Meridian | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Inspect review for PW Coromandel | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Inspect review for PW Konkan | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Paradip destination context · LATEST_AVAILABLE | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Open saved comparison | a | Navigate to `/company/global-eye#fleet-review?vesselId=PWD-001&decisionId=dec-arrival-ef7d1fd298e3d7282d7f&optionId=passage-keep_plan-7e14237a58f13367518d&episodeId=call-2ae1d8a4fed337f779c11c116f7567b2`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Reasons and retained plan basis | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Previous page | button · disabled in capture | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Next page | button · disabled in capture | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Coverage, policy and separate source leads | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Inspect all discovered events and voyage relations | a | Navigate to `/company/global-eye#intelligence-review`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Open Company comparison | a | Navigate to `/company/global-eye#fleet-review?vesselId=PWD-001&decisionId=dec-arrival-ef7d1fd298e3d7282d7f&optionId=passage-slow_steam-7e14237a58f13367518d`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Open advisory | a | Navigate to `/company/advisories?advisory=ADV-INPRT-8A77731C7A`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Fleet review queue · unavailable ↗ | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Exit story | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Back | button · disabled in capture | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Calculate S10 | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/company/global-eye`
+
+Capture evidence: `00c-alternative.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Action queue · 1 | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Close panel | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Return to fleet review queue | a | Navigate to `/company/overview#fleet-queue`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| 01 Computed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 02 Reviewed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 03 Approved | button | Confirm the named human option through the audited workflow. Company approval passes the proposal to Port. |
+| 04 Proposed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 05 Issued | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 06 Accepted | button | Record the explicit Vessel response after acknowledgement; Port/Company see acceptance. |
+| 07 Observed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| Edit inputs / saved comparisons | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Options2 | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Robust | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Frontier | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Timeline | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Money | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Business | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Cargo risk | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Decide | tab | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Compare on map | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Select current plan | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Select Propose 10 kn on the declared passage | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Full passage schedule and evidence | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Other action availability | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Continue to Decide | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Compare cost-first and tail-cost rules | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Approve Propose 10 kn on the declared passage | button | Confirm the named human option through the audited workflow. Company approval passes the proposal to Port. |
+| Current weather decision | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| WHAT SHOULD WE DO? | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/port/overview`
+
+Capture evidence: `02-port-home.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Arrivals | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Twin | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Review proposal | a | Navigate to `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| 06:14 Mahanadi Sextant 7.7h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 06:35 Mahanadi Kestrel 8.3h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 07:26 Vaigai Sentinel 8.7h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 07:40 Nicobar Trident 9.1h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 08:34 Godavari Frigate 8.4h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 08:50 Laccadive Jetstream 9.4h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Port weather | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| EXPAND | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| VESSEL | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| TYPE | button · disabled in capture | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| STATUS | button · disabled in capture | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| SOG | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| COG | button · disabled in capture | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| FROM | button · disabled in capture | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| TO | button · disabled in capture | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| ETA ↑ | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| DIST | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| WAIT | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| RISK | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| ACTION | button · disabled in capture | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 00:25 Andaman Vega 1.2h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 00:27 Kachchh Endeavour 1.5h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 00:28 Palar Bowline 3.5h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 00:30 Coromandel Monsoon 5.4h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 00:34 Mahanadi Spinnaker 7.3h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 00:37 Zuari Lyra 9.2h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/port/advisories`
+
+Capture evidence: `03-frozen-comparison.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Draft from the engine | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Needs action 1 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Issued 0 | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| Closed 0 | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Review Company weather proposal | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| Frozen assumptions and source evidence | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Review Company proposal | a | Navigate to `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| 01 Computed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 02 Reviewed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 03 Approved | button | Confirm the named human option through the audited workflow. Company approval passes the proposal to Port. |
+| 04 Proposed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 05 Issued | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| 06 Accepted | button | Record the explicit Vessel response after acknowledgement; Port/Company see acceptance. |
+| 07 Observed | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| Options2 | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Robust | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Frontier | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Timeline | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Money | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Decide | tab | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Approve and issue to vessel | button | Confirm Port review, approval, handoff and issue with every underlying transition audited; Vessel sees the issued advisory. |
+| Run frozen demo outcome | button · disabled in capture | Run/reveal the explicitly modelled outcome for this sandbox or mission; it is not a real eligible operational target. |
+| Needs action 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Issued 1 | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| Record accepted outcome | a | Navigate to `/port/advisories?proposal=dec-arrival-ef7d1fd298e3d7282d7f`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Closed 1 | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+
+#### `/vessel/overview`
+
+Capture evidence: `05-bridge.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Traffic | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Open advisory | a | Navigate to `/vessel/advisories?advisory=ADV-INPRT-8A77731C7A`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Close panel | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+| Following | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Isolate | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Laccadive Endeavour 31.2nm 220° 14.0nm | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Zuari Astrolabe 35.5nm 018° 10.4nm | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Sharavathi Astrolabe 37.9nm 211° 36.4nm | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Godavari Rigel 42.8nm 020° 1.3nm | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+
+#### `/vessel/advisories`
+
+Capture evidence: `05a-vessel-open-advisory.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| PW Meridian · Recommended arrival ISSUED | button | Workflow/navigation control: read the highlighted recorded state; a rail click scrolls, rather than setting state. |
+| Reasoning and operating limits | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Acknowledge receipt | button | Record receipt of the advisory. Acceptance is a separate later transition. |
+| Request review | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| PW Meridian · Recommended arrival ACKNOWLEDGED | button | Record receipt of the advisory. Acceptance is a separate later transition. |
+| Accept | button | Record the explicit Vessel response after acknowledgement; Port/Company see acceptance. |
+| PW Meridian · Recommended arrival ACCEPTED | button | Record the explicit Vessel response after acknowledgement; Port/Company see acceptance. |
+
+#### `/admin/radar`
+
+Capture evidence: `09-admin.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/research`
+
+Capture evidence: `10-research.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Skip to content | a | Navigate to `#public-content`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| PortWatch X Shipping intelligence | a | Navigate to `/explore`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Take the tour | a | Navigate to `/tour`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Explore | a | Navigate to `/explore`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Research results | a | Navigate to `/research`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Operator sign-in ↗ | a | Navigate to `/login`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Explore the shipping scenarios ↗ | a | Navigate to `/explore`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Source · docs/DECISION_BENCHMARK.md | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Public call port | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Back to exploration → | a | Navigate to `/explore`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Case clock display | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Inspect published eta | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Inspect reported arrival | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Inspect reported berth | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Open archived published eta PDF ↗ | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Publisher report (may change) ↗ | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Hash and parser provenance | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Download public case audit ↓ | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Link to this case ↗ | a | Navigate to `/research#case-9ee7f41bdb419cbe0fc5a697a84365464ac94d91e707f0ac8175e8059c29fd2d`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| INMAA: date and layout exclusions | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Download metrics ↓ | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Compare model | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Reporting horizon | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Download individual predictions and observations ↓ | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Dataset, code and model versions | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Inspect distance, speed and cost assumptions → | a | Navigate to `/explore`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/company/fleet`
+
+Capture evidence: `company-company-fleet.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/company/routes`
+
+Capture evidence: `company-company-routes.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/company/cargo`
+
+Capture evidence: `company-company-cargo.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Select the port to look for connections at | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Assignment plan | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Opportunities | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+
+#### `/company/risk`
+
+Capture evidence: `company-company-risk.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| 24h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 48h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 72h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 168h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/company/missions`
+
+Capture evidence: `company-company-missions.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Ever Given aground; Suez Canal blockedSUEZ · as reported at the clock | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| MV Konkan (illustrative)36 h to SUEZ · modelled | button | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| MV Malabar (illustrative)96 h to SUEZ · modelled | button | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| MV Kutch (illustrative)18 h to BAB_EL_MANDEB · modelled | button | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| Ever Given canal restriction · strait · 2021-03-23 | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Biparjoy cyclone · ports · 2023-06-13 | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| +0h | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| +96h | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| restart | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Wikipedia: 2021 Suez Canal obstruction | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| DECIDE | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| REVEAL OUTCOME | button · disabled in capture | Run/reveal the explicitly modelled outcome for this sandbox or mission; it is not a real eligible operational target. |
+| Compare missions One table · both incidents | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+
+#### `/company/advisories`
+
+Capture evidence: `company-company-advisories.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Awaiting response 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Answered 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Closed 0 | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+
+#### `/port/traffic`
+
+Capture evidence: `port-port-traffic.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/port/vessels`
+
+Capture evidence: `port-port-vessels.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| PW Konkan | a | Navigate to `/vessel/PWD-003`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| PW Coromandel | a | Navigate to `/vessel/PWD-002`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| PW Meridian | a | Navigate to `/vessel/PWD-001`; the active role and sandbox still apply. No approval is recorded by navigation. |
+
+#### `/port/operations`
+
+Capture evidence: `port-port-operations.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Camera evidence | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+
+#### `/port/forecast`
+
+Capture evidence: `port-port-forecast.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/port/weather`
+
+Capture evidence: `port-port-weather.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Weather feedback variable | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| News, economics and operational feedback · COLLECTING | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Feedback claim category | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Feedback as-of UTC | input | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+
+#### `/port/global-eye`
+
+Capture evidence: `port-port-global-eye.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/port/twin`
+
+Capture evidence: `port-port-twin.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| SCHEMATIC | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Compare policies | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| +2h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Utilisation | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Dwell | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Crane workload | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Queue | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Storage pressure | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Play simulation | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Random feasible -227 +41.1% wait 1.50 h done 1 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Contextual bandit rule selection -234 +39.5% wait 0.75 h done 2 missed 0 LEARNED | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Greedy shortest-work -365 +5.5% wait 0.00 h done 2 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Greedy with arrival lookahead -365 +5.5% wait 0.00 h done 2 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| First come, first served -386 0.0% wait 0.75 h done 2 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Single twin | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+
+#### `/port/cargo`
+
+Capture evidence: `port-port-cargo.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Assignment plan | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Opportunities | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+
+#### `/port/decisions`
+
+Capture evidence: `port-port-decisions.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| 02 HIGH Add shift ADD_SHIFT day 2 · 2026-11-15 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 03 HIGH Add shift ADD_SHIFT day 3 · 2026-11-16 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 04 HIGH Hold arrival HOLD_ARRIVAL day 4 · 2026-11-17 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 05 HIGH Hold arrival HOLD_ARRIVAL day 5 · 2026-11-18 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 06 HIGH Hold arrival HOLD_ARRIVAL day 6 · 2026-11-19 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 07 HIGH Add shift ADD_SHIFT day 7 · 2026-11-20 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 08 HIGH Add shift ADD_SHIFT day 8 · 2026-11-21 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 09 HIGH Add shift ADD_SHIFT day 9 · 2026-11-22 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| 10 HIGH Add shift ADD_SHIFT day 10 · 2026-11-23 priority 0.63 SCHEDULE | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| PW Meridian | a | Navigate to `/vessel/PWD-001`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| PW Coromandel | a | Navigate to `/vessel/PWD-002`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| PW Konkan | a | Navigate to `/vessel/PWD-003`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/vessel/routes`
+
+Capture evidence: `vessel-vessel-routes.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| PW Meridian KEEP INNSA → INNSA | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Open the full vessel view → | a | Navigate to `/vessel/PWD-001`; the active role and sandbox still apply. No approval is recorded by navigation. |
+
+#### `/vessel/ports`
+
+Capture evidence: `vessel-vessel-ports.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Fleet lanes | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| All ports | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Filter ports | input | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+
+#### `/vessel/alerts`
+
+Capture evidence: `vessel-vessel-alerts.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Our lanes | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Whole feed | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Filter events | input | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| UAE and Oman Intensify Search for Missing Jordanian Sailor After Hormuz Tanker Attack | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Two oil tankers explode after hitting naval mines in Strait of Hormuz | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Iran says 2 supertankers struck naval mines near Strait of Hormuz | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Iranian attacks in the Strait of Hormuz are at the highest levels since the conflict began | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Iran claims it shot down US drone near Strait of Hormuz | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Bahrain says Iran struck industrial site as tankers hit in Hormuz | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Iranian FM says Tehran ready for talks with U . S . on plan to reopen Strait of Hormuz | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| As war engulfs the Strait of Hormuz , one swimmer is fighting to protect its wildlife | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Yemen Houthis claim strikes on Saudi oil refinery , radar facility | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Qatar , Germany call on Iran to end support for Houthis and increase nuclear transparency | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Houthi attacks complicate Trump push for Saudi nuclear deal | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Saudi jets strike Houthi strongholds after fresh attacks on kingdom | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| TAUKTAE-21 | a | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| NISARGA-20 | a | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Central India-2019 | a | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| PW Meridian 18 EXPOSED INNSA | a | Navigate to `/vessel/PWD-001`; the active role and sandbox still apply. No approval is recorded by navigation. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/admin/global-eye`
+
+Capture evidence: `admin-admin-global-eye.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| WHAT SHOULD WE DO? | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/admin/ports`
+
+Capture evidence: `admin-admin-ports.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Filter ports | input | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+
+#### `/admin/vessels`
+
+Capture evidence: `admin-admin-vessels.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/admin/companies`
+
+Capture evidence: `admin-admin-companies.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/admin/twins`
+
+Capture evidence: `admin-admin-twins.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Select the port to inspect | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| SCHEMATIC | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Compare policies | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| +2h | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Utilisation | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Dwell | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Crane workload | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Queue | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Storage pressure | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| Play simulation | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Contextual bandit rule selection 4 0.0% wait 0.00 h done 2 missed 0 LEARNED | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| First come, first served 4 0.0% wait 0.00 h done 2 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Greedy shortest-work 4 0.0% wait 0.00 h done 2 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Greedy with arrival lookahead 4 0.0% wait 0.00 h done 2 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Random feasible -8 -287.0% wait 0.00 h done 2 missed 0 | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+
+#### `/admin/scenarios`
+
+Capture evidence: `admin-admin-scenarios.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Hormuz closure CHOKEPOINT_CLOSURE · CHOKEPOINT | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Suez Canal blockage CHOKEPOINT_CLOSURE · CHOKEPOINT | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Red Sea disruption CHOKEPOINT_CLOSURE · CHOKEPOINT | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Malacca Strait disruption CHOKEPOINT_CLOSURE · CHOKEPOINT | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Cyclone, east coast WEATHER_EXTREME · COAST | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| Storm, west coast WEATHER_EXTREME · COAST | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| Port capacity drop STRIKE · COAST | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Labour action STRIKE · NATIONAL | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Demand surge CONFLICT · NATIONAL | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Fuel price shock SANCTIONS · NATIONAL | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| Scenario intensity | input | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| Re-run propagation | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+
+#### `/admin/missions`
+
+Capture evidence: `admin-admin-missions.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Ever Given aground; Suez Canal blockedSUEZ · as reported at the clock | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| MV Konkan (illustrative)36 h to SUEZ · modelled | button | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| MV Malabar (illustrative)96 h to SUEZ · modelled | button | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| MV Kutch (illustrative)18 h to BAB_EL_MANDEB · modelled | button | Select or acknowledge a declared demonstration input; it remains fictional/modelled, never observed operations. |
+| Ever Given canal restriction · strait · 2021-03-23 | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| Biparjoy cyclone · ports · 2023-06-13 | tab | Switch to this named panel view of the retained record; this does not advance its workflow. |
+| +0h | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| +96h | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| restart | button | Change the labelled replay, projection or simulation cursor/rate. Read the owning clock; no provider data becomes newer. |
+| Wikipedia: 2021 Suez Canal obstruction | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| DECIDE | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| REVEAL OUTCOME | button · disabled in capture | Run/reveal the explicitly modelled outcome for this sandbox or mission; it is not a real eligible operational target. |
+| Compare missions One table · both incidents | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+
+#### `/admin/model`
+
+Capture evidence: `admin-admin-model.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| INPUTS Live and cached feeds entering the panel 0 none registered | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| SPECIALISTS Bounded features per port and day 10 9 of 10 available | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| REGIME HSMM operating state and expected dwell 1 all available | button | Change the named twin overlay/filter. Object quantities retain the inspector units; the orange outline denotes selection. |
+| FORECAST Quantile members over the horizon 1 all available | button | Change the named chart/list visibility or type/status filter. Type clicks isolate; All/reset restores. Source basis is unchanged. |
+| DECISION Bounded action with drivers and fallback 1 all available | button | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+
+#### `/admin/learning`
+
+Capture evidence: `admin-admin-learning.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Run outcome pass | button | Score eligible retained outcomes through the learning tool. Simulated/ineligible demo targets remain excluded. |
+| Weather feedback variable | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| News, economics and operational feedback · COLLECTING | summary | Expand/collapse this named evidence section. Values keep the date, unit and assumptions shown in the parent card. |
+| Feedback claim category | select | Choose the named display/model/input option. The available choices are recorded in the capture inventory; selection alone is not approval. |
+| Feedback as-of UTC | input | Change presentation, pagination or the guided step as labelled. This does not undo an existing audited transition. |
+
+#### `/admin/agents`
+
+Capture evidence: `admin-admin-agents.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| ROUTE SIMULATE 1 tools Score a vessel's routing against event, weather and port exposure. | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| CARGO SIMULATE 2 tools Find and rank feasible transshipment connections at a port. | button | Invoke the existing supported model/tool in this sandbox; inspect frozen inputs, units, feasibility and evaluation status before an audited action. |
+| portwatch.advisories.list Advisories visible to the authenticated identity asking. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.audit.advisory The full audit trail for one advisory. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.company.fleet The signed-in company's fleet and each vessel's current voyage. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.company.risk Which vessels in the fleet need intervention, and why. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.forecast.get The calibrated congestion forecast for one port. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.global_eye.events Deduplicated, corroborated maritime disruption events. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.learning.outcomes Scored history: calibration, error and the largest misses. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.learning.policies Learned policies and their promotion state. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.learning.reliability Learned reliability weights per contributor and context. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.port_twin.state The digital twin's logical state for one port. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.ports.get One port's observed and forecast state. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.ports.list Every port in the registry with its observed state. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.provenance.get The provenance state of every data source in this run. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.weather.get Marine weather observations and the daily impact forecast per port. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.cargo.optimize Assign transshipment cargo to onward sailings and yard zones. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.port_twin.benchmark Compare scheduling policies on held-out simulated scenarios. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.port_twin.simulate Run the port twin forward under a scheduling policy. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.routing.optimize Score a passage against weather, port and chokepoint exposure. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.scenarios.simulate Propagate a shock through the port network. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.advisories.draft Draft a port-to-vessel advisory for a controller to review. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| portwatch.advisories.respond Record a recipient's response to an issued advisory. | button | Expand the tool catalogue entry: supported input/output, producer and access ceiling. This catalogue row does not itself issue an advisory. |
+| Named data rows / long evidence summaries | Record selection / disclosure | Select a vessel, port, consignment, event, policy or evidence record to inspect that record. The row schema and units are defined in the role chapter; the complete instance labels are in the capture inventory. Selection is not approval. |
+
+#### `/admin/data`
+
+Capture evidence: `admin-admin-data.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Download source quality report as JSON | button | Select/open the named retained row, context or view. Read its parent section in this guide for units and producer; selection alone is not an approval. |
+| Inspect evidence for Port activity (IMF PortWatch) | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Inspect evidence for AIS / vessel activity | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Inspect evidence for IMF PortWatch daily aggregate / INNSA | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Inspect evidence for Chennai published expected arrivals | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Inspect evidence for Chennai published vessel position | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| Inspect evidence for Weather history (Open-Meteo ERA5 archive) | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| Inspect evidence for Marine weather (Open-Meteo) | button | Inspect/filter the retained weather field or evidence. Read its printed unit, valid time, source and stale/unavailable label. |
+| Inspect evidence for Paradip published daily traffic | button | Inspect the named comparison/evidence view. Measures come from the engine; review uncertainty, assumptions and missing values. |
+| https://www.jnport.gov.in/uploads/content_manager/SOR_w_e_f_01_05_2026_including_MBPA.pdf | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| https://chennaiport.gov.in/api/static/default/inner_content/Indexed%20SOR%20270625.pdf | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+
+#### `/admin/system`
+
+Capture evidence: `admin-admin-system.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Retained state / common workspace controls | Read-only context | Use the role and source chapters; no additional action was exposed in this captured state. |
+
+#### `/sources`
+
+Capture evidence: `admin-sources.png`. Values and dates in these figures belong to the local retained/demo context.
+
+| Control | Type / state | Meaning and effect |
+|---|---|---|
+| Official source | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+| Terms | a | Open the named source/evidence page; this does not refresh data or validate the claim. |
+
+### 12.4 Supporting screen atlas
+
+The following first-view figures show the supporting role pages. Continuations, alternate states and complete control/text inventories are retained in the screenshots folder.
+
+#### /port/advisories
+
+<!-- FIGURE START:port-port-advisories -->
+
+![port-port-advisories: /port/advisories](screenshots/port-port-advisories.png)
+
+**Figure port-port-advisories.** Local `/port/advisories`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /company/fleet
+
+<!-- FIGURE START:company-company-fleet -->
+
+![company-company-fleet: /company/fleet](screenshots/company-company-fleet.png)
+
+**Figure company-company-fleet.** Local `/company/fleet`, 1440 × 900. Numbered callouts:
+
+1. Fleet. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /company/routes
+
+<!-- FIGURE START:company-company-routes -->
+
+![company-company-routes: /company/routes](screenshots/company-company-routes.png)
+
+**Figure company-company-routes.** Local `/company/routes`, 1440 × 900. Numbered callouts:
+
+1. Routes. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /company/cargo
+
+<!-- FIGURE START:company-company-cargo -->
+
+![company-company-cargo: /company/cargo](screenshots/company-company-cargo.png)
+
+**Figure company-company-cargo.** Local `/company/cargo`, 1440 × 900. Numbered callouts:
+
+1. Cargo connections. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /company/risk
+
+<!-- FIGURE START:company-company-risk -->
+
+![company-company-risk: /company/risk](screenshots/company-company-risk.png)
+
+**Figure company-company-risk.** Local `/company/risk`, 1440 × 900. Numbered callouts:
+
+1. Risk. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /company/missions
+
+<!-- FIGURE START:company-company-missions -->
+
+![company-company-missions: /company/missions](screenshots/company-company-missions.png)
+
+**Figure company-company-missions.** Local `/company/missions`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Mission. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /company/advisories
+
+<!-- FIGURE START:company-company-advisories -->
+
+![company-company-advisories: /company/advisories](screenshots/company-company-advisories.png)
+
+**Figure company-company-advisories.** Local `/company/advisories`, 1440 × 900. Numbered callouts:
+
+1. Advisories. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/traffic
+
+<!-- FIGURE START:port-port-traffic -->
+
+![port-port-traffic: /port/traffic](screenshots/port-port-traffic.png)
+
+**Figure port-port-traffic.** Local `/port/traffic`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/vessels
+
+<!-- FIGURE START:port-port-vessels -->
+
+![port-port-vessels: /port/vessels](screenshots/port-port-vessels.png)
+
+**Figure port-port-vessels.** Local `/port/vessels`, 1440 × 900. Numbered callouts:
+
+1. Vessels. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/operations
+
+<!-- FIGURE START:port-port-operations -->
+
+![port-port-operations: /port/operations](screenshots/port-port-operations.png)
+
+**Figure port-port-operations.** Local `/port/operations`, 1440 × 900. Numbered callouts:
+
+1. Operations. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/forecast
+
+<!-- FIGURE START:port-port-forecast -->
+
+![port-port-forecast: /port/forecast](screenshots/port-port-forecast.png)
+
+**Figure port-port-forecast.** Local `/port/forecast`, 1440 × 900. Numbered callouts:
+
+1. Forecast. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/weather
+
+<!-- FIGURE START:port-port-weather -->
+
+![port-port-weather: /port/weather](screenshots/port-port-weather.png)
+
+**Figure port-port-weather.** Local `/port/weather`, 1440 × 900. Numbered callouts:
+
+1. Weather. The chapter text explains this region and its actions.
+
+2. Map. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/global-eye
+
+<!-- FIGURE START:port-port-global-eye -->
+
+![port-port-global-eye: /port/global-eye](screenshots/port-port-global-eye.png)
+
+**Figure port-port-global-eye.** Local `/port/global-eye`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. World lens. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/cargo
+
+<!-- FIGURE START:port-port-cargo -->
+
+![port-port-cargo: /port/cargo](screenshots/port-port-cargo.png)
+
+**Figure port-port-cargo.** Local `/port/cargo`, 1440 × 900. Numbered callouts:
+
+1. Cargo assignment. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /port/decisions
+
+<!-- FIGURE START:port-port-decisions -->
+
+![port-port-decisions: /port/decisions](screenshots/port-port-decisions.png)
+
+**Figure port-port-decisions.** Local `/port/decisions`, 1440 × 900. Numbered callouts:
+
+1. Decisions. The chapter text explains this region and its actions.
+
+2. Add a handling shift. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /vessel/routes
+
+<!-- FIGURE START:vessel-vessel-routes -->
+
+![vessel-vessel-routes: /vessel/routes](screenshots/vessel-vessel-routes.png)
+
+**Figure vessel-vessel-routes.** Local `/vessel/routes`, 1440 × 900. Numbered callouts:
+
+1. Route Intelligence. The chapter text explains this region and its actions.
+
+2. Map. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /vessel/ports
+
+<!-- FIGURE START:vessel-vessel-ports -->
+
+![vessel-vessel-ports: /vessel/ports](screenshots/vessel-vessel-ports.png)
+
+**Figure vessel-vessel-ports.** Local `/vessel/ports`, 1440 × 900. Numbered callouts:
+
+1. Destination Ports. The chapter text explains this region and its actions.
+
+2. Port scope. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /vessel/alerts
+
+<!-- FIGURE START:vessel-vessel-alerts -->
+
+![vessel-vessel-alerts: /vessel/alerts](screenshots/vessel-vessel-alerts.png)
+
+**Figure vessel-vessel-alerts.** Local `/vessel/alerts`, 1440 × 900. Numbered callouts:
+
+1. Alerts. The chapter text explains this region and its actions.
+
+2. Alert scope. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/global-eye
+
+<!-- FIGURE START:admin-admin-global-eye -->
+
+![admin-admin-global-eye: /admin/global-eye](screenshots/admin-admin-global-eye.png)
+
+**Figure admin-admin-global-eye.** Local `/admin/global-eye`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. World lens. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/ports
+
+<!-- FIGURE START:admin-admin-ports -->
+
+![admin-admin-ports: /admin/ports](screenshots/admin-admin-ports.png)
+
+**Figure admin-admin-ports.** Local `/admin/ports`, 1440 × 900. Numbered callouts:
+
+1. Ports. The chapter text explains this region and its actions.
+
+2. Maintain normal operations. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/vessels
+
+<!-- FIGURE START:admin-admin-vessels -->
+
+![admin-admin-vessels: /admin/vessels](screenshots/admin-admin-vessels.png)
+
+**Figure admin-admin-vessels.** Local `/admin/vessels`, 1440 × 900. Numbered callouts:
+
+1. Vessels. The chapter text explains this region and its actions.
+
+2. Map. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/companies
+
+<!-- FIGURE START:admin-admin-companies -->
+
+![admin-admin-companies: /admin/companies](screenshots/admin-admin-companies.png)
+
+**Figure admin-admin-companies.** Local `/admin/companies`, 1440 × 900. Numbered callouts:
+
+1. Companies. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/twins
+
+<!-- FIGURE START:admin-admin-twins -->
+
+![admin-admin-twins: /admin/twins](screenshots/admin-admin-twins.png)
+
+**Figure admin-admin-twins.** Local `/admin/twins`, 1440 × 900. Numbered callouts:
+
+1. Chennai — Digital Twin. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/scenarios
+
+<!-- FIGURE START:admin-admin-scenarios -->
+
+![admin-admin-scenarios: /admin/scenarios](screenshots/admin-admin-scenarios.png)
+
+**Figure admin-admin-scenarios.** Local `/admin/scenarios`, 1440 × 900. Numbered callouts:
+
+1. Scenario Room. The chapter text explains this region and its actions.
+
+2. Map. The chapter text explains this region and its actions.
+
+3. Add a handling shift. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/missions
+
+<!-- FIGURE START:admin-admin-missions -->
+
+![admin-admin-missions: /admin/missions](screenshots/admin-admin-missions.png)
+
+**Figure admin-admin-missions.** Local `/admin/missions`, 1440 × 900. Numbered callouts:
+
+1. Map. The chapter text explains this region and its actions.
+
+2. Mission. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/model
+
+<!-- FIGURE START:admin-admin-model -->
+
+![admin-admin-model: /admin/model](screenshots/admin-admin-model.png)
+
+**Figure admin-admin-model.** Local `/admin/model`, 1440 × 900. Numbered callouts:
+
+1. Model Intelligence. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/learning
+
+<!-- FIGURE START:admin-admin-learning -->
+
+![admin-admin-learning: /admin/learning](screenshots/admin-admin-learning.png)
+
+**Figure admin-admin-learning.** Local `/admin/learning`, 1440 × 900. Numbered callouts:
+
+1. Learning. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/agents
+
+<!-- FIGURE START:admin-admin-agents -->
+
+![admin-admin-agents: /admin/agents](screenshots/admin-admin-agents.png)
+
+**Figure admin-admin-agents.** Local `/admin/agents`, 1440 × 900. Numbered callouts:
+
+1. Specialists. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/data
+
+<!-- FIGURE START:admin-admin-data -->
+
+![admin-admin-data: /admin/data](screenshots/admin-admin-data.png)
+
+**Figure admin-admin-data.** Local `/admin/data`, 1440 × 900. Numbered callouts:
+
+1. Data Sources. The chapter text explains this region and its actions.
+
+<!-- FIGURE END -->
+
+#### /admin/system
+
+<!-- FIGURE START:admin-admin-system -->
+
+![admin-admin-system: /admin/system](screenshots/admin-admin-system.png)
+
+**Figure admin-admin-system.** Local `/admin/system`, 1440 × 900. Numbered callouts:
+
+<!-- FIGURE END -->
+<!-- GENERATED INDEX END -->
