@@ -311,3 +311,111 @@ National Command reads the network-wide retained picture. It does not remove Com
 | System | Service, artefacts, releases and health. | Read exact build/source and service errors. A healthy service does not repair an expired upstream product. |
 
 The screen-specific control index in chapter 12 records the labels, selectors and links actually present in the local captures. An error or unavailable state in a supporting page is documented as such; it is not replaced with an invented successful result.
+
+## 7. Shared screens
+
+### 7.1 Global Eye: follow the consequence, then inspect the evidence
+
+<!-- FIGURE:company-company-global-eye -->
+
+Global Eye is available in Company, Port and Admin scopes. It combines the retained event register, the temporal relationship graph and engine-produced cascades. The scope changes which subjects/actions are relevant; it does not change what a source actually reported. Map pulses illustrate a causal-model path, not a sensor measurement travelling across the sea.
+
+| Card, control or chart | What it shows, units and source | Click/action |
+|---|---|---|
+| Event register / event selection | Retained event identity, type, source/confidence, severity, valid time and status. Confidence and severity are labelled indices/categories, not a universally calibrated probability. | Select an event to reveal its affected chokepoints, lanes, hulls and ports. No selection means no claim that nothing is happening globally. |
+| Projection time | Current graph view or a supported +hour projection. The temporal graph decides which relationships remain active. | Move the projection to re-query the same model at that instant. A future view is not a forecast observation. |
+| Lens controls | Different views of the same retained world, including security/trade exposure when supported. | Change the displayed relationship layer/report. No new data is collected by changing a lens. |
+| Action rail | Ranked attention items with ACT NOW, ACT SOON, WATCH, MONITOR or NO ACTION, intervention window, baseline/do-nothing result and recommended action when available. | Select to focus/reveal the subject; inspect evidence; use “What should we do?” where an engine decision is supported. |
+| Cascade lanes and port rings | Server-produced affected entities and magnitudes. Read the legend/quantity units: hours, vessels, ratios or money are not interchangeable ring sizes. | Select the affected entity and follow the trace. The client draws the server's model; animation is explanatory only. |
+| Evidence drawer | Step inputs/outputs, named conversion rule, catalogue edge, operational and financial effect, sources and declined computations. | Expand/read the trace; close evidence returns map area. An unavailable effect retains its reason instead of becoming zero. |
+| Current-input / intelligence controls | Retained provider context versus explicitly declared scenario assumptions. | Inspect or create a supported frozen comparison. Input selection is not permission to overwrite real observations. |
+| Command / specialist surface | Rule-routed tool invocation and trace. | Use a supported question/action. No LLM generates these consequence numbers. |
+| Decision panel | The common options, robust view, Why and audited Decide workflow. | Follow §3.3. A model recommendation alone cannot issue the Port advisory. |
+
+The event/cascade and exposure model is implemented deterministic/rule-based logic. Its presence on a map does not establish an independent prospective causal-validation result. Use Research's documented evidence rather than transferring the GBM forecast evaluation to the entire event pipeline. [S2, S6, S8]
+
+### 7.2 Port twin: a simulation, not a surveyed terminal
+
+<!-- FIGURE:port-port-twin -->
+
+The twin uses miniature quay, crane, yard, vessel, truck and rail geometry. **SCHEMATIC** opens a tooltip explaining that it is not a surveyed port plan. Hull/crane motion is driven by modelled simulation steps; yard stacks/trucks illustrate modelled throughput. An animation is not evidence that those physical assets are operating now.
+
+| Control/panel | Meaning and scale | Effect |
+|---|---|---|
+| Port name/code; berth/crane/block counts | The selected model's facility and number of configured objects. Counts describe model entities. | Change facility through the owning screen's context; do not infer current asset availability from count alone. |
+| NOW / +h horizon buttons | NOW selects the twin's initial state; later buttons select modelled hours from that state. Here NOW does **not** certify current real-world terminal telemetry. | Sample the named simulation state. |
+| Play / Pause | Shared simulation transport. It advances modelled hours, not provider time. | Start/stop playback. Hidden-tab/reduced-motion handling avoids unnecessary visual motion. |
+| ×1 / ×10 / ×60 | Playback speed multiplier. ×60 is the theatre default. | Change playback speed, not the policy or outcome. Reduced motion suppresses automatic start; use Play explicitly. |
+| Timeline scrubber | Position within the modelled run, in hours. | Seek to a state; both comparison panes sample the same hour. |
+| Compare policies / Single twin | FCFS and constrained lookahead from the same initial snapshot. | Open/close the split comparison; it does not apply the winner to the real terminal. |
+| Divider | Relative pane width. | Drag, or focus and use left/right arrow keys. It resizes presentation, not simulation. |
+| Colour by / Utilisation | Berth occupancy and yard fill. | Tint ground pads with the non-orange single-hue ramp. Read each object's actual value in the inspector. |
+| Dwell | Cargo residence in blocks, in hours as shown. | Change ground-pad colouring; it does not move cargo. |
+| Crane workload | Accrued crane working hours in the model. | Compare workload pads/inspectors. |
+| Queue | Waiting hours at anchorage positions. | Inspect where modelled waiting accumulates. |
+| Storage pressure | Yard/shed capacity headroom/fill under the declared model. | Inspect capacity and occupied values. Do not read the ramp as the 0–100 national pressure index. |
+| Selected-object orange outline | The currently selected berth, yard, shed, crane, hull, gate, vehicle, rail or quay. | Click an object to open its existing inspector with values and sources. Close clears selection. |
+| Policy / optimiser table | Available simulated scheduling policies and ranked modelled results. | Select/run a policy and inspect its option. A result is a comparison under the same assumptions, not a guarantee. |
+| Decision option badge | The scene is displaying an explicitly selected berth-plan option rather than generic playback. | Return to the comparison to review/approve through its audited boundary. |
+| Weather status | Stored port weather and whether effects are allowed. | Read its date/status. Stale or unavailable weather has no miniature effects. Rain, flags and lighting are visualisations, not sensors. |
+
+<!-- FIGURE:twin-split-kpis -->
+
+**Split-pane KPIs:** Mean wait and mean turnaround are hours; missed departures is a count. They tick as the shared simulation hour advances. The “24-hour result” winner names the policy that wins the **modelled objective**, or states a tie. It is the full-run result, not a claim of real saved hours. FCFS means first come, first served; constrained lookahead checks upcoming feasibility/commitments. Berth Q-learning was evaluated in simulation and rejected; its implementation is not the recommended winner. [S6, S9]
+
+### 7.3 Research: what has evidence, and what does not
+
+<!-- FIGURE:admin-research -->
+
+Research is public evidence for the retained release. Its dates are result publication/benchmark dates, not a promise of current provider data. Downloads refer to that release's artefacts. **Paper under review** replaces the hidden-by-default paper PDF link; do not infer permission to publish a preprint from the presence of table extracts.
+
+| Section / control | What the values mean | User action |
+|---|---|---|
+| Decision policy benchmark | Vessel mean regret **12.14 → 1.05 h** and p90 regret **42.1 → 0.0 h**, from **200** held-out cases, **190** scored by both compared policies. These are simulated hidden-truth results. Keeping the current plan also achieved **1.05 h** mean regret in this corpus; the headline alone does not demonstrate superiority to keep. [S3] | Open the benchmark source and read baselines/coverage. |
+| Models against simple baselines | MAE, RMSE and signed bias in congestion-index points, 80% interval coverage as a percentage, interval width in points and rows as a count. Signed bias is observed minus predicted: positive means underprediction. | Compare models and download metrics for the same reporting rows. |
+| Forecast horizons | Error by lead day. Model and naive-persistence lines use the same unit. | Change Compare model; read the per-horizon table/line. |
+| Predicted versus observed | Date series for the selected model and lead, averaged across ports for display. Row-level errors are computed before this averaging. | Choose Reporting horizon and toggle bounds. Bands are predictive intervals, not confidence intervals on the mean chart line. |
+| Calibration | Nominal versus empirical interval coverage and widths. | Inspect whether coverage and sharpness trade off; broad intervals can cover well without useful precision. |
+| Feature ablations | Model variants on the documented chronological reporting block. | Compare the named variant with its baseline, not an unseen prospective trial. The page explicitly says this reporting holdout has previously been examined. |
+| Cargo/paper findings | Synthetic cost-vs-time evidence, paired support, CIs, ablations and stress tests from the cited paper source SHA. | Expand methodology/limitations and use the exported tables. R5 is research-only; mean cost gains do not imply hours gains. |
+| Public port cases | Source-linked public arrival/berth evidence where available, with timestamps and eligibility. | Open the archived source/record. One public example does not validate every waiting-time prediction. |
+| Model status | Exact status/basis table reproduced below. | Check the producer before quoting a model result. |
+| Download metrics / result links | Retained CSV/JSON/document artefacts for the selected release. | Download evidence; it does not retrain or refresh anything. |
+
+| Research component | Exact evaluation status | Basis |
+|---|---|---|
+| GBM + conformal | Evaluated | Chronological port-pressure forecasts |
+| HMM regimes | Evaluated · no gain | Forecast feature comparison |
+| Temporal Fusion Transformer (TFT) | Implemented · unevaluated here | Optional forecast training path |
+| Cargo cost model and decision rules | Evaluated | Synthetic cases |
+| Berth Q-learning | Evaluated in simulation · rejected | Compared with constrained lookahead |
+| Satellite scene detection | Planned | No deployed detection claim |
+| HMM-driven Monte Carlo | Planned | No deployed coupling claim |
+| Voyage reinforcement learning | Planned | No validated operational policy claim |
+
+Source: the frozen build's `model-status.json` [S6]. “Evaluated” always inherits the stated target, dataset and assumptions. It is not shorthand for field validation.
+
+### 7.4 Sources, Data now and the live pulse
+
+<!-- FIGURE:admin-sources -->
+
+| Field/control | Meaning and unit | Interpretation/action |
+|---|---|---|
+| Source name, provider/licence | The catalogue identity and its provenance/terms. | Follow source/terms links. A configured collector does not establish permission to republish its data. |
+| Current | Retained data within that source's declared freshness policy. | Still distinguish observation from provider forecast. |
+| Within expected lag | A daily product lies within an inferred publication lag. Amber-neutral communicates expected delay, not a service outage. | Read observation date, collection count and provisional estimate. No collection history means the estimate is not established. |
+| Stale | Data outside policy. | Read Latest available and its age; do not relabel as present. |
+| Unavailable / private trial | No usable/publishable workspace snapshot. | Read the reason. An API key alone does not grant retention/display rights. Replay remains primary where required. |
+| Observed / available / checked / last success | Observation valid date, publication/availability and our collection success are different clocks. | Compare both data age and check age. A successful check of an unchanged daily product does not create a new observation. |
+| Last error | Most recent recorded source failure/reason. | Diagnose a source failure separately from service health. An old error can coexist with a later success. |
+| Data age / median lag | Elapsed time since the relevant source date; median collection/publication lag where measured. | Units are seconds formatted as minutes/hours/days. Missing history remains Unmeasured/Unavailable. |
+| 7-day success rate / attempts | Successful source attempts divided by recorded attempts in the stated window. | A percentage without its attempt count is incomplete; it is not port coverage or a guarantee of current weather. |
+| Port coverage | Current/total registered ports where supplied. | All-port delivery differs from per-attempt success. Never infer coverage from one successful port. |
+| View modelled readings / View ECB reference rates | Retained provider values with validAt, value, unit and detail. | Expand to read snapshots. The handler reads the store; it does not call the external provider. |
+| Recent source checks | Compact details under Data now: source status, last success, seven-day success and median lag. | Expand/collapse. Open Sources for the full catalogue. |
+| Pulse dots and age counters | Green current; amber expected lag/stale with its word label; grey unavailable. | Hover for detail; click Sources. Colour alone must not be used to infer a source state. |
+| Login Data service / service health | API/DB/disk/scheduler/write health, independent of upstream publication lag. | A healthy service can honestly display stale data. A failed service requires operational attention even if a cached map still draws. |
+
+**Providers represented by the catalogue:** IMF PortWatch activity; Open-Meteo surface, marine and ensemble forecasts; AISStream trial; GDELT API/partitioned discovery; Copernicus Marine; INCOIS; IMD cyclone products; NHO NAVAREA VIII; Frankfurter/ECB FX; official PIB/port links; regional hazard feeds. The Sources card, licence evidence and actual status decide what is available. The catalogue is not a list of simultaneously live integrations. In the offline fallback, network calls are blocked and several cards correctly remain unavailable. [S2, S6, S8]
+
+**Miniature weather in this release:** effects require a current stored hourly value for that port and a successful in-policy surface snapshot. The frozen build has its existing one-hour check-age gate. When stale/unavailable, rain/wind effects are suppressed and the label says so. The held weather branch changes issue-time semantics; it is not included in this guide's build. [S8]
