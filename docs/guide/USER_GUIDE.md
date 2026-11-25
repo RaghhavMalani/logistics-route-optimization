@@ -614,3 +614,77 @@ These rules operate on the same declared feasible options and modelled futures i
 | LLM / specialist / Critic | Language model / rule-routed tool module / deterministic decision-check module. PortWatch's specialists are not an LLM. |
 
 Port names, country/currency codes and source IDs are identifiers rather than numerical measures. Use their inspector/catalogue label rather than guessing an expansion from a short map label.
+
+## 10. How it works underneath
+
+### 10.1 Page one: from a provider to a reviewable forecast
+
+**Collection and storage.** A source collector fetches according to its source configuration, permission and cadence. Collection success/error and dated snapshots are retained. Request handlers read that store instead of calling providers when a user opens a page. This makes the screen reproducible and prevents a busy panel session from multiplying external requests. Retries, backoff and circuit state belong to collection, not to a hidden browser refresh. The offline panel runtime blocks external provider access altogether. [S2, S8]
+
+**Dates and provenance.** Observation time, provider availability, our successful check and forecast origin are separate facts. A daily activity product can be current for its publication cadence yet have an observation date in the past. A weather forecast can have a future valid hour and an older origin. The source health layer compares the relevant date with policy; the API service-health layer separately checks its own ability to serve, open stores, schedule and write. Provenance carries the source, timestamp, method and scenario/assumption basis into a decision. Missing provenance remains missing.
+
+**Port-pressure target.** The observed pressure proxy compares trailing vessel calls with the port's own history. Its 0–100 scale has 50 at that port's baseline. It is not a universal capacity percentage and does not directly observe berth waiting. The forecast pipeline uses the available port-day panel and bounded features. The evaluated GBM predicts pressure quantiles, with conformal calibration for empirical interval coverage. The HMM/HSMM operating-regime path supplies labelled state/transition diagnostics; its tested forecast feature addition showed no gain. TFT exists as an optional training path, but the Research status is implemented and unevaluated here. [S1, S2, S6]
+
+**Reading evaluation.** Chronological splits respect the direction of time. MAE and RMSE measure pressure-point errors; coverage/width assess uncertainty. The Research page's reporting holdout has already been examined, and feature ablations do not make it a new untouched trial. This guide does not claim new prospective forecasting results. A model can fit the pressure proxy well and still lack validated vessel-wait prediction. Reusing a forecast in a scenario does not transfer its evaluation to every downstream cost or policy output.
+
+**World state and relevance.** Events are deduplicated/corroborated and connected to chokepoints, lanes, vessels and ports using catalogued relationships and validity. The cascade records named transformations and units. Attention combines the affected subject, action window, no-action result and feasible recommendation. The frontend draws this returned state; it does not invent a consequence from an animation. Source links, declined computations and missing edges are part of the explanation. [S8]
+
+### 10.2 Page two: from alternatives to an accountable handoff
+
+**Decision engine.** Domain solvers construct explicit vessel, port or cargo problems from frozen inputs. Feasibility removes options that violate declared constraints and retains the reason. The simulator returns structured measures with values, units, availability and assumptions. A deterministic Critic checks the comparison. The robust vessel incumbent evaluates disruption horizons and guard conditions rather than pretending closure duration has a calibrated distribution. ACT, KEEP and WAIT are recommendations presented to a human. [S3, S4]
+
+**Monte Carlo cargo research.** The shadow cost model evaluates the same available options across common sampled futures. Costs can include late delivery, demurrage/detention, reefer deterioration and declared war-risk/insurance terms. Correlation, FX and missing coverage must remain explicit. Common random numbers help compare paired options; fixed seeds, hashes and declared sampling-error checks support reproducibility. R1–R5 select by different cost/risk objectives. Hidden synthetic truths enable controlled regret comparisons but create a circularity risk: a simulator is not proof of real-world calibrated loss. R5 is not promoted. [S5]
+
+**Specialists, without a language model.** The console routes supported questions by rules to bounded tools such as port/forecast, weather, events/exposure, routing, cargo, twin, provenance and learning. It records tool names, success/failure, elapsed time, producer and access ceiling. The orchestration ceiling is PROPOSE; there is no autonomous execution or automatic human approval. The appearance of an “agent” or “copilot” label does not imply an LLM. Unsupported/missing input produces a partial or blocked result rather than a fabricated number. [S8]
+
+**Twin.** A discrete-event model advances arrivals, queueing, berth service, departure commitments and resource/yard effects. The miniature samples that logical state: hull locations, crane work and throughput illustrations follow the modelled hour. FCFS and constrained lookahead run from the same snapshot for a fair split view. The winner is on the declared simulated objective. Geometry remains schematic; the Q-learning candidate was rejected in the documented simulation comparison. [S6, S9]
+
+**Audit and outcome.** The UI's shorter confirmations still record each underlying transition. Company review/approval creates a proposal for Port. Port review/approval/handoff/issue creates a Vessel advisory. The Vessel records receipt before acceptance. Port can then run the explicitly frozen demo outcome. Company completion is read from that record, not inferred from the parcel animation. Real-target eligibility is separate: the demo outcome is not eligible. IDs link the frozen problem, option, handoff, advisory and audit; the source/date/assumption trail lets the reviewer reconstruct why a number was shown. [S7, S9]
+
+## 11. One-page panel quick reference
+
+**Open:** <http://127.0.0.1:4264/login>. **Start:** in `D:\LogisticOptimization-_Capstone_168\work\ui-main-release`, run `.\start-panel.ps1`; wait for READY and SHA `3aa2859…`. Use one tab and one demo sandbox. Keep all fictional, simulated and stale labels visible.
+
+**Click path:** Company demo → Scenarios → S10 → acknowledge illustrative inputs → Calculate → Now → Fleet review queue → PW Meridian → Open saved comparison → select 10 kn → Continue to Decide → Approve. Switch role Port → Needs your action → Review proposal → Review Company weather proposal → Approve and issue to vessel. Switch role Vessel → Open advisory → Acknowledge receipt → Accept. Switch role Port → Review accepted proposal → Decide → Run frozen demo outcome. Switch Company → Outcome completed. Admin → National Command. Research → benchmark and model status.
+
+| # | Number to remember | Meaning and evidence |
+|---|---|---|
+| 1 | **0–100 pressure points** | Port-relative activity proxy, not percent capacity. [S1] |
+| 2 | **50 pressure points** | That port's own historical baseline. [S1] |
+| 3 | **0–1 exposure index** | A composite relevance/risk index, not loss probability. [S1] |
+| 4 | **80% forecast band** | Q10–Q90 pressure interval; targets and origin must still be valid. [S1, S6] |
+| 5 | **12 → 10 kn** | S10's declared speed comparison, not a real navigation order. Figure 03a-port-decide. |
+| 6 | **7.00 → 3.00 h** | This capture's assumed anchorage wait; four modelled hours difference. Figure 03a-port-decide. |
+| 7 | **12.14 → 1.05 h** | Mean vessel regret, expected-value policy versus robust incumbent in the simulated benchmark. Keep also has 1.05 h. [S3] |
+| 8 | **42.1 → 0.0 h** | p90 regret in that same comparison. Not a guarantee for a real voyage. [S3] |
+| 9 | **200 cases; 190 paired** | Held-out vessel corpus size and common scoreable support. [S3] |
+| 10 | **USD 9,121 less cost regret; 70.7 h more time regret** | Cost-first versus incumbent on 182 paired synthetic cargo cases. The trade-off is the point; it is not live savings. [S5, S6] |
+
+**If questioned:** pressure forecasting is evaluated; TFT is not evaluated here; HMM feature addition showed no gain; berth Q-learning was rejected; R5 stays research-only; specialists use rules/tools, no LLM. An expired forecast is historical. A moving map/twin is not a live sensor feed. Use the Source/Why/audit links rather than guessing.
+
+## 12. Screen-by-screen control index and evidence
+
+### 12.1 Source register
+
+All paths are in the same committed reference tree, `3aa2859`, unless a source SHA is explicitly given. Relative links below open the underlying source from the Markdown version; the GitHub copies preserve the same paths.
+
+| ID | Committed source | What it supports |
+|---|---|---|
+| S1 | [UI_NUMBERS](../UI_NUMBERS.md) and [DATA_AUDIT](../DATA_AUDIT.md) | Pressure/exposure units, bands, history and observed target meaning. |
+| S2 | [DATA_SOURCES](../DATA_SOURCES.md) and [DATA_AUDIT](../DATA_AUDIT.md) | Provider provenance, observation/model distinctions and availability limits. |
+| S3 | [DECISION_BENCHMARK](../DECISION_BENCHMARK.md) | Fixed corpora, metrics, baselines, paired support and regret results. |
+| S4 | [ROBUST_DECISIONS](../ROBUST_DECISIONS.md) and [DECISION_POLICY_GATE](../DECISION_POLICY_GATE.md) | Incumbent horizons, guard/promotion logic and R5 research gate. |
+| S5 | [paper METHODS](../paper/METHODS.md), [RESULTS](../paper/RESULTS.md), [THREATS](../paper/THREATS.md) | Cost model, R1–R5, synthetic-truth limits and cost/time trade-offs. |
+| S6 | [model-status.json](../../india-portwatch-terminal/src/data/model-status.json), [paper-findings.v1.json](../../india-portwatch-terminal/src/data/paper-findings.v1.json) | Exact visible model status and extracts from paper source `92567c527a424c57cc392bc86b175a9a7903299d`. |
+| S7 | [panel-smoke](../../india-portwatch-terminal/qa/panel-smoke.mjs), [StoryCoach](../../india-portwatch-terminal/src/components/app/StoryCoach.tsx), [decision-confirmation](../../india-portwatch-terminal/src/services/decision-confirmation.ts) | Actual golden path, Story actions and audited shorter confirmations. |
+| S8 | [navigation](../../india-portwatch-terminal/src/components/app/navigation.ts), [SourceHealth](../../india-portwatch-terminal/src/components/app/SourceHealth.tsx), [miniature weather](../../india-portwatch-terminal/src/components/miniature/use-port-weather.ts), [AgentConsole](../../india-portwatch-terminal/src/components/agent/AgentConsole.tsx) | Route/control meanings, freshness/miniature gate and tool ceiling. |
+| S9 | [PortTwinScreen](../../india-portwatch-terminal/src/components/twin/PortTwinScreen.tsx), [TwinTransport](../../india-portwatch-terminal/src/components/twin/TwinTransport.tsx), [DecisionPanel](../../india-portwatch-terminal/src/components/decision/DecisionPanel.tsx), [handoff card](../../india-portwatch-terminal/src/components/advisory/WorkspaceHandoffCard.tsx) | Schematic model, speed/clock, measures and handoff/audit rendering. |
+| S10 | [start-panel](../../start-panel.ps1) and [stop-panel](../../stop-panel.ps1) | Local ports, process startup, SHA/health readiness and stop behaviour. |
+
+### 12.2 Capture boundary and limitations
+
+The capture manifest records each figure's route, viewport, callout positions, visible text and controls. It contains demo records only; no credentials or raw backup/state files are included. All HTTP browser traffic was restricted to localhost; the source runtime was the frozen build. Screenshots are evidence of a retained local replay, not a current-production report.
+
+The golden-path report has eight passing beats and no console/API errors. The wider read-only screen library also visited pages that ask for offline weather-verification products: four requests to `/api/demo/terminal/weather/verification` returned 503 across Port/Admin supporting pages. Those products are unavailable in this local backup/runtime. Their unavailable panels are documented; the S10 handoff does not depend on them. No source data, honesty label, assertion or application logic was changed to hide these responses.
+
+Source freshness ages can advance between captures; demo/advisory IDs also differ between independently started sessions. The same screen can show a different status after a recorded transition. Refer to chapter 8 for the single connected golden-path session. The next index groups repeated row controls by their interaction pattern rather than treating every fictional hull name as a separate feature. The complete unabridged control labels remain in `screenshots/CAPTURE_INVENTORY.json`.
