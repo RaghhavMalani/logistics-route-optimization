@@ -1,6 +1,6 @@
 # Proposed production changes — approval required
 
-No action in this document has been applied. The complete existing-file list is [PROPOSED_ACTIONS.csv](PROPOSED_ACTIONS.csv). It contains 16,118 existing paths proposed for retirement/replacement/pruning, plus 46 WAL paths listed solely for optional SQLite-managed checkpoints. It is an allowlist, not a recursive-delete instruction.
+**Update, 25 November 2026:** the user approved only the old-full-set retirement, unreferenced three-day raw files and duplicate-report rows after a verified full local copy. That subset has been applied with fresh reference checks; 168 unsafe/unproven candidates were retained. See the [execution receipt](../operations/DISK_CLEANUP_20261124.md). Repacking, checkpoints and every other proposed change remain unexecuted. The complete original existing-file list is [PROPOSED_ACTIONS.csv](PROPOSED_ACTIONS.csv), preserved unchanged. It contains 16,118 paths proposed for retirement/replacement/pruning, plus 46 WAL paths listed solely for optional SQLite-managed checkpoints. It is an allowlist, not a recursive-delete instruction.
 
 ## Immediate actions and measured sizes
 

@@ -1,5 +1,7 @@
 # Railway cost stop — 22–23 November 2026
 
+**Later update, 25 November:** the user separately approved limited disk cleanup after a verified full local backup. It is complete and service health is `ok`, with 36.58% free. See the [disk recovery receipt](DISK_CLEANUP_20261124.md). The original cost-stop observations below describe 22–23 November.
+
 Production image remains `3aa2859`; the weather candidate remains held. No new Railway service, deployment or production-volume deletion was performed. Production resource caps were changed live through the control plane without changing the deployment ID.
 
 ## Inventory and usage

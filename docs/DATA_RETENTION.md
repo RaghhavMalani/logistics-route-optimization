@@ -1,8 +1,12 @@
 # Production data retention — proposal for approval
 
-22 November 2026. **Not applied.** Production remains `3aa2859`. The staged
-application remains held. No volume upgrade, deletion, pruning, checkpoint,
-VACUUM, backup repack, R2 upload or deployment is authorized by this document.
+22 November 2026 proposal. **Update, 25 November:** the user subsequently
+authorized the exact old-full-set, unreferenced three-day raw-file and duplicate
+report CSV subset after a verified full local copy. That limited cleanup is
+complete; see the [execution receipt](operations/DISK_CLEANUP_20261124.md).
+All other retention changes remain proposals. Production remains `3aa2859`,
+the staged application remains held, and no volume upgrade, checkpoint,
+VACUUM, backup repack, R2 upload or deployment was performed.
 
 ## Inventory and classification
 
