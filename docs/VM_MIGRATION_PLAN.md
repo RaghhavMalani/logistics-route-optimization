@@ -1,228 +1,82 @@
-# Single-VM backend migration — plan only
+# Backend hosting plan
 
-Prepared 22–23 November 2026. **Not executed.** No VM, disk, IP address,
-budget, new Railway service or application deployment was created. Railway
-production remains `3aa2859`, and the weather release remains held. This plan
-requires a separate migration approval. It does not authorize deletion of any
-production-volume file or activation of the staged weather release.
+Updated 3 December 2026. **Preparation only; nothing deployed or provisioned.**
 
-## Measurements and sizing decision
+This is the authoritative future hosting plan. The backend, previews, backups, release process and rollback all operate independently of the former hosting platform. There is no option to remain there, create another preview there, or retain it as the operational fallback. Historical deployment and billing records remain evidence, not future instructions.
 
-The [cost-stop receipt](operations/RAILWAY_COST_STOP.md) records the full
-inventory, resource changes and private local export. Railway CPU averaged
-0.239 vCPU over the previous week, with sampled peaks of 1.713 vCPU. RAM
-averaged 2.66 GB; the cgroup lifetime peak was 5,170,126,848 bytes. One backend
-process owns the scheduler. Current live caps are 2 vCPU / 6 GB.
+The current application and all live resources remain untouched until a separately approved cutover. This document does not authorise a merge, deployment, resource purchase, data deletion or billing change.
 
-| Mumbai machine | Memory | Assessment for this application |
-| --- | ---: | --- |
-| `e2-small` | 2 GiB | Reject: below the measured steady working set. |
-| `e2-medium` | 4 GiB | Conditional target only: below the measured burst. Do not move the unchanged build onto it. |
-| `e2-standard-2` | 8 GiB | Safer unchanged-build starting point, with headroom for the measured burst; still requires load verification. Costs more than the cleaned-up Railway production workload. |
+## Target architecture
 
-E2 shared-core machines expose two vCPUs with fractional sustained CPU:
-`e2-small` has 0.5 and `e2-medium` has 1 effective vCPU, with burst capacity.
-Do not size from the visible CPU count alone. See Google's
-[E2 shared-core specification](https://docs.cloud.google.com/compute/docs/general-purpose-machines#e2_shared-core).
+```text
+Browser
+  -> Vercel frontend
+  -> same-origin /api rewrite
+  -> HTTPS API on an owned subdomain
+  -> Caddy on one Google Compute Engine VM in Mumbai
+  -> FastAPI: one Uvicorn worker and one scheduler owner
+  -> durable state on the VM's persistent disk
 
-Before selecting `e2-medium`, test memory reductions on a local or explicitly
-approved short-lived test VM: keep one Uvicorn worker, set
-`PORTWATCH_REFRESH_CONCURRENCY=1`, and benchmark native numerical-library
-thread limits (`OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS`, `MKL_NUM_THREADS`,
-`NUMEXPR_NUM_THREADS`) at 1. These are proposed test settings, not changes made
-to Railway. Investigate full-history weather/feedback scans and bound memory
-without changing decision policy or discarding evidence. Code changes need
-their own CI and approval.
+Private backup copies and disk snapshots -> tested restore on this VM platform
+Local PC -> independent offline demo and default development/preview environment
+```
 
-Require a 24-hour run including the most expensive scheduled refresh, Monte
-Carlo/scenario work, the complete demo path and warm role homes. For the
-4-GiB machine, application peak must remain below approximately 3 GiB so the
-OS, Caddy and Docker have headroom. Require no OOM, unacceptable CPU throttling
-or failed requests. If that fails, use an explicitly approved 8-GiB budget or
-stay on the now cheaper Railway production service.
+The default cloud target remains Google Compute Engine in `asia-south1`, with a 30–50-GB balanced persistent disk. No resource has been created. Domain, machine size and budget require approval before provisioning. No optional ML training, trial collector or held application release is bundled into the hosting move.
 
-## Monthly estimate, not a provisioned resource
+## Capacity and cost qualification
 
-Current USD Mumbai rates were retrieved read-only from the Google Cloud
-Billing Catalogue API. The public [SKU receipt](operations/GCP_PRICING_SKUS.json)
-records prices effective 22 Nov 2026: E2 core `$0.0261993/vCPU-hour`, RAM
-`$0.00351072/GiB-hour`, and balanced persistent disk `$0.12/GiB-month`.
-The [official catalogue API](https://docs.cloud.google.com/billing/docs/how-to/catalog-api)
-provides the underlying rates. Compute below assumes 730 hours/month, no
-credits, commitments or Spot discounts.
+The dated workload measurements in [the historical cost-stop record](operations/HOSTING_HANDOFF_HISTORY.md) show an average working set of 2.66 GB and a measured peak of 5,170,126,848 bytes. They are November measurements, not a current benchmark. For the unchanged application, qualify an 8-GiB machine first; 2-GiB and 4-GiB machines are below that historical peak. A smaller machine is eligible only after local memory improvements and a representative load run demonstrate enough headroom for the application, OS, proxy and containers.
 
-| Configuration | Compute | 50-GiB pd-balanced | External IPv4 | Base monthly total |
-| --- | ---: | ---: | ---: | ---: |
-| `e2-small` — unsafe for this workload | $14.69 | $6.00 | $3.65 | $24.34 |
-| `e2-medium` — only after memory gate | $29.38 | $6.00 | $3.65 | $39.03 |
-| `e2-standard-2` — unchanged-build candidate | $58.75 | $6.00 | $3.65 | $68.40 |
+Use one worker. Benchmark scheduler peaks, scenario/Monte Carlo work and the full demo path locally before choosing limits. Require a 24-hour target-host qualification including scheduled jobs, no OOM, healthy writes, sufficient disk reserve and acceptable response times. Do not reduce capacity merely to meet an estimate.
 
-A 30-GiB disk saves $2.40/month; recommend 50 GiB for copy, restore and growth
-headroom. These totals use one combined boot/data disk; a separate boot disk
-must be added to the estimate if chosen. IPv4 is $0.005/hour under
-[Google's network pricing](https://cloud.google.com/vpc/pricing).
-Internet egress, snapshots/object storage, tax and any continued Railway plan
-fee are additional. Allow an initial $1–3/month contingency for low traffic
-and backups, then replace it with measured usage. Large downloads can exceed
-that allowance. No load balancer, Cloud NAT, Kubernetes or Cloud SQL is needed.
-
-Cleaned-up Railway production measures about $1.16/day, approximately
-$35/month at the current workload. A safe unchanged-build GCE move is therefore
-not an immediate cost saving. A qualified `e2-medium` mainly adds disk headroom
-and predictable compute cost. Do not choose an unsafe size to meet a budget.
-
-At approved provisioning time create a project-scoped **$50/month alerts-only
-budget** for the medium configuration, with actual-spend alerts at 50%, 75%,
-90% and 100%, and forecast alert at 100%. Send to billing owners and the
-project owner. If the 8-GiB configuration is selected, explicitly approve an
-approximately $80 budget first. Alerts are not a hard spending cap and are
-not instantaneous. See [Google budget setup](https://docs.cloud.google.com/billing/docs/how-to/budgets).
-No budget has been created by this planning task.
+Obtain current compute, disk, IPv4, egress and backup-storage prices before selecting a budget. The old cost comparison is not a current quote. The future budget covers the chosen VM platform and backup storage only, with no legacy-host subscription or rollback allowance. Configure alerts for actual and forecast spend at approved thresholds; alerts are not a hard spending cap. No budget or billing setting is changed by this plan.
 
 ## Runtime and security
 
-Use one VM in `asia-south1` with a static external IP and a 50-GiB
-`pd-balanced` disk. Disable automatic deletion of the production disk when a
-VM is deleted. Mount durable application state at `/srv/portwatch/state`,
-mapped to `/app/state`; keep Caddy certificate storage durable too. Retain
-the existing authoritative state paths and test ownership/permissions on the
-destination copy. Monitor free bytes, alert at 70% and 80% used, and retain
-the 20% free reserve. More disk does not solve unbounded evidence growth:
-the separate [retention proposal](DATA_RETENTION.md) still needs approval.
+- Run the backend and Caddy in a dedicated Docker Compose project, using an image pinned by digest and source SHA. Do not start development profiles or duplicate refresh workers.
+- Keep exactly one scheduler owner and one production writer. Request handlers continue to read stored source snapshots; opening a workspace never calls a provider.
+- Mount durable state at `/srv/portwatch/state` on the VM, mapped to the application's `/app/state`. Preserve the established subpaths, ownership, permissions, SQLite sidecars, evidence and source provenance. Keep certificate storage durable.
+- Expose HTTPS on the owned API subdomain, with the backend reachable only through the private Compose network. Verify unbuffered SSE and keep-alive through the frontend path.
+- Set restart-on-failure/boot behaviour, bounded container and proxy logs, disk alarms, and service-health monitoring. Preserve the 20% free-space reserve. Do not restart a healthy service for upstream publication lag.
+- Keep secrets in an owner-only environment file or approved secret store. Never place values in Git, image layers, process arguments, screenshots, manifests or logs. Preserve identity/signing continuity during transfer.
+- Keep existing source permissions, honesty labels, data policies and the weather-relay setting. The relay is an independent Vercel component; moving the backend does not justify enabling, disabling or deleting it without qualification and approval.
 
-Prepare a dedicated production Compose file, rather than starting the existing
-development Compose stack with its pipeline, optional refresher, Kafka and
-Postgres profiles. Exactly two long-running containers are needed:
+## Backups and independent recovery
 
-1. Backend: approved image pinned by digest and source SHA, existing bootstrap
-   and API entry point, **one Uvicorn worker** and one in-process freshness
-   scheduler owner. No second cron/refresher or trial collector. Backend port
-   8000 stays on the private Compose network. Preserve licence/authentication,
-   source provenance, honesty labels and all approved source policies.
-2. Caddy: HTTPS reverse proxy on 80/443 to the backend. Use a subdomain the
-   user owns (`api.<owned-domain>` is a placeholder, not an assigned domain).
-   Add its A record after the target IP is verified. Configure long-lived SSE
-   forwarding without response buffering, and test it through Vercel.
+Follow [DATA_RETENTION](DATA_RETENTION.md). Preserve all critical databases, referenced originals, ledgers, declarations, audit trails, outcomes and unclassified files. An old local export is historical evidence, not a current migration snapshot.
 
-Set `restart: unless-stopped`; enable Docker at boot and a systemd unit for
-the Compose project. Set Docker logs to `json-file`, `max-size: 10m`,
-`max-file: 3` per container, and cap host journald around 100 MB. Rotate Caddy
-access logs or send them to bounded stdout. Disable debug payload logging.
-Probe parsed **service** health, not merely HTTP 200 and not upstream data
-freshness; do not restart a healthy service because IMF publication is late.
+Before a release, back up the actual selected critical scope, including committed WAL and critical non-database dependencies. Keep the 1.5-times free-space guard on the selected uncompressed scope and at least 20% free after staging. Compression never waives a guard. A failed guard stops the release; it is not permission to delete data.
 
-Store secrets in `/etc/portwatch/backend.env`: directory mode 0700, file mode
-0600, owned by the dedicated service user. Never commit it, bake it into an
-image, place it in startup metadata, expose it in process arguments or print
-it in logs. Docker-admin access is privileged; restrict it accordingly. Copy
-the required values through an authenticated private channel at migration
-time. Preserve the weather relay flag exactly until a separately approved
-change; do not silently enable the held candidate. No secret values appear
-in this plan.
+The target-host policy retains two verified critical sets and one verified full set, with a full backup weekly. Keep private off-host copies so a lost VM/disk is recoverable; storage choice and spend need approval. A newer verified set and dependency manifest must exist before any separately approved retirement of an older set. Do not use helpers that lack the approved critical/full scope and guards.
 
-Build from a clean Git archive with the approved provenance manifest, not the
-dirty workspace root or its private backups. Validate the image's reported
-SHA and state paths. The current main and the running image differ; select
-the migration SHA explicitly. If code or Vercel routing changes are needed,
-use a normal merge and green CI on the exact new main SHA before deployment.
-Do not combine this migration with the held weather release by accident.
+Record file names, sizes, SHA-256, image digest, source SHA, configuration revision and integrity results without secret values. Test restore into a disposable copy on the chosen platform. The rehearsal must recover workflow and audit records as well as provider/model inputs. Never manually unlink live WAL/SHM/journal files.
 
-## Data transfer and cutover
+## Migration and cutover gates
 
-The verified local export contains 171 critical SQLite databases and is
-913,649,664 uncompressed bytes. It is per-database consistent, not a single
-transaction across all stores. **It is not a full-volume migration copy.**
-The move must also preserve critical non-database originals, JSONL records,
-forecasts, pinned evidence, permissions and backup manifests described in
-`DATA_RETENTION.md`.
+1. Prepare and verify an isolated target restore while its scheduler and external collectors are disabled. Do not let validation write back to the existing live source.
+2. Implement and test a real all-writers maintenance gate before scheduling cutover. It must cover API mutations, schedulers, startup importers and private jobs. A proxy write block alone is insufficient; do not invent an unsupported environment flag.
+3. In an explicitly approved short read-only window, drain writers, create the final consistent database and non-database image, transfer the delta and compare every checksum. Record the cutover manifest and elapsed maintenance time.
+4. Prove destination health and a tested recovery checkpoint before routing users. The replacement becomes the sole writer/scheduler owner; old copies do not continue independently.
+5. Stage a frontend whose `/api` rewrite and release-identity checks refer only to the new API. Establish a verified VM-bound frontend checkpoint before any subsequent candidate release. Existing frontend deployments with old API rewrites are not eligible future rollback targets.
+6. After the separately approved routing cutover, run the full production checks in [the release procedure](../work/integration/RELEASE_PLAN.md). On failure, recover the VM/image/state and its matching frontend checkpoint. Do not route back to the former provider.
+7. Retire the legacy account, resources and integrations using the separate [retirement checklist](operations/HOST_RETIREMENT_CHECKLIST.md), only after independent restore is verified and deletion/billing approval is explicit. There is no seven-day paid legacy-host fallback in this plan.
 
-1. Inventory the complete source path set, hashes, sizes and active writers.
-   Recheck local backup hashes and perform a restore rehearsal on an isolated
-   destination. Preserve the existing production volume and on-volume sets;
-   no pruning is authorized by this plan. Where a new backup is needed, apply
-   the 1.5× free-space guard to the actual selected set and require at least
-   20% free after backup. Current low source free space is a blocker to any
-   additional on-volume backup, not permission to delete files.
-2. Stage a bulk encrypted transfer with checksums while the source remains
-   live. Live SQLite bases alone are not adequate: use verified consistent
-   snapshots including committed WAL contents. Do not let destination
-   validation jobs write to the source or start a second owner of its data.
-3. **Pre-cutover requirement:** prove an all-writers maintenance gate that
-   blocks API mutations and pauses scheduled, startup and private background
-   writers while the old container remains reachable. There is no verified
-   such control in the current release. A proxy write block alone does not
-   stop a scheduler. Implement/review/test this control before scheduling the
-   window; do not invent an unsupported environment flag. Railway SSH needs
-   a running deployment, so “stop Railway, then SSH-copy it” is not a plan.
-4. In the announced short read-only window, activate the maintenance gate,
-   drain writers, take the final consistent database/non-database snapshots,
-   transfer the delta and compare every path/hash. Record the cutover manifest
-   and elapsed downtime. Stop the old Railway service only after final
-   transfer verification. Its volume and service remain undeleted.
-5. Start the GCE backend with one scheduler owner, verify its service health,
-   SHA, free space, writer and source provenance. Run direct-API checks before
-   routing real users. Change the reviewed Vercel API rewrite to the new HTTPS
-   origin and promote only after the exact-main CI gate, required backup and
-   rollback receipts pass. Keep previews pointed at local/ephemeral backends.
-6. Smoke the same-origin production path at 1366×768 and 1280×720: health,
-   demo-session, S10 → Company → Port → Vessel → outcome → Company completed,
-   Admin, Research, tour, split twin and SSE. Require zero console/API errors,
-   current/stale labels to be truthful, one scheduler and no failed writers.
-   Check TLS/cert renewal, reboot restart, log bounds and disk alarms too.
-7. Keep Railway **stopped, not deleted, for seven days**. Its preserved volume
-   still incurs storage charges (roughly $0.14 for seven days at 4 GB), and
-   workspace plan charges may remain. No second live scheduler. Decommission
-   only after explicit approval and a tested off-host restore.
+## Releases and rollback on the target platform
 
-## Rollback without losing new decisions
+Use normal merge commits only after the user authorises a merge. Require full CI green on the exact approved main SHA, verified backups, a recorded last-known-good image/disk/configuration checkpoint, and frontend/backend identity agreement before release. Any platform-specific verification changes require their own reviewed code and tests; do not weaken identity assertions.
 
-Record Vercel deployment, Railway deployment, GCE image/disk snapshot, source
-SHA and configuration before any future cutover. Current reference targets:
-Vercel `dpl_5w6JMpAvptww7SUS4h4vDciSxoBp`; Railway
-`18d755a3-c18b-4d94-8d03-878eaaf6f197` at `3aa2859`. Re-record them at the
-actual migration, since a plan is not a fresh rollback receipt.
+Deploy and verify the backend first, then promote the matching frontend. Service health gates release: database opens, disk reserve, an advancing sole scheduler and no failed writes. Record source freshness separately. Verify both projector sizes, the full role handoff, Story, Research, tour, command palette, split twin and SSE with honest labels and no golden-path console/API errors.
 
-If the new backend has accepted writes, pointing at Railway's old baseline
-would lose handoffs, outcomes and audit entries. Re-enter a read-only window,
-freeze GCE writers, take a verified consistent backup of the new state and
-reverse-copy the compatible current critical and non-database state onto the
-preserved Railway volume using a reviewed restore procedure. Verify hashes
-and schema compatibility before starting its single scheduler. Restore the
-old Vercel API routing, run smoke and keep the GCE writer stopped. Never run
-two active writers or use a force-push. A schema-changing migration needs a
-tested reverse-restore or forward recovery plan before cutover.
+Rollback uses the previous verified image on this VM platform and a matching frontend that still routes to the new API. Preserve current data when compatible. If a state restore or schema reversal is necessary, quiesce writers and preserve/reconcile post-cutover decisions and audit entries before restoring; never discard new writes silently. Keep tested forward recovery when reverse compatibility cannot be proved. Never activate two writers.
 
-## Google-network weather relay decision
+## Weather-network qualification
 
-No GCE VM exists in the active Google project, and creating one would execute
-part of the migration and incur spend. Therefore the Mumbai TLS test is
-**not run** in this plan-only task. Cloud Shell or a laptop would not prove
-the target VM's network path. Keep the existing Vercel relay deployment
-`dpl_E6dmcT2CsD4jJcTdxTeDY9NRtrGn` and secrets intact; the current Railway
-relay flag stays unchanged.
+No target-host TLS result is claimed. On an approved Mumbai VM, repeat the surface/marine DNS, address-family, TLS, HTTP and handshake/certificate timing matrix, then measure real registered-port cycles. Report per-attempt and per-cycle delivery and all 429s. Retain the existing relay if uncertain; any relay change requires a separate approval and smoke gate.
 
-On an explicitly approved Mumbai test VM, repeat the same matrix for
-`api.open-meteo.com` and `marine-api.open-meteo.com`: DNS A/AAAA, actual chosen
-address, IPv4/IPv6, TLS 1.2/1.3, HTTP/1.1 versus HTTP/2, time to ServerHello
-and certificate, chain bytes, and path-MTU evidence. Follow with persistent
-client/keep-alive and the real registered-port batch cycles. Save timings and
-redacted receipts, never credentials. Compare per-attempt and per-cycle
-delivery over at least 12 hours, target ≥98% cycles and report every 429.
-Retain the relay if there is any doubt; changing the flag or production
-configuration needs the normal approval and smoke gate.
+## Previews and offline fallback
 
-## Future preview rule
+Default previews and demo fallback to the local PC with retained backup data and blocked external collection where required. The existing `start-panel.ps1` path remains independent of any cloud backend. If a cloud preview is explicitly approved, use a short-lived VM on the selected platform with an owner, expiry and verified teardown of the VM, disks and reserved IP. Do not leave persistent preview services or stopped charged disks.
 
-Default to local previews. Any cloud preview must be explicitly approved,
-short-lived, labelled with an owner/expiry and have an actual external cleanup
-mechanism plus a `finally` teardown. A label alone does not expire a VM.
-After verification, destroy its VM, disks and reserved IP and verify absence;
-do not leave stopped charged disks or create persistent Railway previews.
-Keep production resources excluded by immutable IDs from every cleanup list.
+## Status
 
-## Completion gates before implementation
-
-Approval is still needed for the migration, selected size/budget, owned API
-subdomain, all-writers maintenance control, actual cutover and any production
-retention change. No GCP resources or budgets were provisioned, no Google-VM
-TLS result is claimed, and no production state was deleted by this work.
+Plan revised; no execution performed. Live configuration, current deployment bindings, integrations, resources, secrets, state and billing remain unchanged. Historical receipts are indexed in [hosting handoff history](operations/HOSTING_HANDOFF_HISTORY.md).

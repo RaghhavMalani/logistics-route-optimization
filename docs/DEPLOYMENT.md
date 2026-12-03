@@ -1,4 +1,6 @@
-# Deployment
+# Deployment history
+
+> Future deployments follow [the backend hosting plan](VM_MIGRATION_PLAN.md) and [VM release procedure](../work/integration/RELEASE_PLAN.md). The platform-specific descriptions and commands below are historical records, not future deployment or rollback instructions. No live configuration has been changed by the plan revision.
 
 The public application is published at [PortWatch](https://india-portwatch.vercel.app/). The October 9 Milestone A entry exposes Company, Vessel, Port and Admin demonstrations backed by isolated server-owned visitor worlds. [Global Intelligence](https://india-portwatch.vercel.app/explore) preserves the recovered interactive globe, report selection, affected assets, dated forecasts and constrained shipping comparisons. `/research` retains the published results and reviewed case. See [the role-demo implementation](MILESTONE_A_ROLE_DEMOS.md), [verified release](PUBLIC_ROLE_DEMO_RELEASE.md) and [preceding globe release](PUBLIC_WORKSPACE_RELEASE.md). Anonymous APIs use explicit public projections; operational workflows retain verified identity. Railway uses its existing `/app/state` volume, one backend scheduler and the packaged public evidence. Demo SQLite state occupies its own `/app/state/demo` directory; no operator database is copied into the release.
 
